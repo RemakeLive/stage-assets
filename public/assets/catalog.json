@@ -850,6 +850,158 @@
         2
       ],
       "sha256": "aeaaf8367ac462474754bd3935e134696304131eb335fb2afd355f406943464c"
+    },
+    {
+      "id": "structure-cottage-yard",
+      "name": "Cottage homestead",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-cottage-yard.glb",
+      "prefab": "structure-cottage-yard.stage-prefab.json",
+      "preview": "structure-cottage-yard.webp",
+      "bytes": 34312,
+      "triangles": 1764,
+      "size": [
+        6.665,
+        4.62,
+        6.065
+      ],
+      "sha256": "854e2780f63872bf5db1e0961f4e5133e9f111ca35682614d17b7c9e37ecbfe3",
+      "parts": 10
+    },
+    {
+      "id": "structure-market-square",
+      "name": "Market square",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-market-square.glb",
+      "prefab": "structure-market-square.stage-prefab.json",
+      "preview": "structure-market-square.webp",
+      "bytes": 26036,
+      "triangles": 1176,
+      "size": [
+        9.076,
+        2.58,
+        7.488
+      ],
+      "sha256": "a431dcddc5450a55c23e16a3b00bc22c5e5bb99c569e74529965130dd9a33092",
+      "parts": 8
+    },
+    {
+      "id": "structure-watchtower-gate",
+      "name": "Watchtower gate",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-watchtower-gate.glb",
+      "prefab": "structure-watchtower-gate.stage-prefab.json",
+      "preview": "structure-watchtower-gate.webp",
+      "bytes": 25464,
+      "triangles": 1776,
+      "size": [
+        11.04,
+        6.5,
+        6.5
+      ],
+      "sha256": "d1625df31924d1b859ae7a6577a4a4a26e08d05c7dec2f2aab031a9c393b5e08",
+      "parts": 8
+    },
+    {
+      "id": "structure-garden-farm",
+      "name": "Farm garden",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-garden-farm.glb",
+      "prefab": "structure-garden-farm.stage-prefab.json",
+      "preview": "structure-garden-farm.webp",
+      "bytes": 68764,
+      "triangles": 4752,
+      "size": [
+        8.52,
+        4.62,
+        7.121
+      ],
+      "sha256": "10d37d27c1bb3acd8e950c46c2dbc146e25b19e8cec7d91e090d76d8a26c81e1",
+      "parts": 21
+    },
+    {
+      "id": "structure-river-crossing",
+      "name": "River crossing",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-river-crossing.glb",
+      "prefab": "structure-river-crossing.stage-prefab.json",
+      "preview": "structure-river-crossing.webp",
+      "bytes": 50940,
+      "triangles": 3180,
+      "size": [
+        7,
+        4.62,
+        5.995
+      ],
+      "sha256": "249143fe6f405ac773630f7191a861b3a2be5ede8b47706b90888969337e1e25",
+      "parts": 22
+    },
+    {
+      "id": "structure-village-street",
+      "name": "Village street",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-village-street.glb",
+      "prefab": "structure-village-street.stage-prefab.json",
+      "preview": "structure-village-street.webp",
+      "bytes": 78192,
+      "triangles": 6180,
+      "size": [
+        14.525,
+        5.97,
+        15.205
+      ],
+      "sha256": "cf879011e4665cb0650af98c83de71222940d6aa95d7a49d06f6302b2828c884",
+      "parts": 14
+    },
+    {
+      "id": "structure-forest-camp",
+      "name": "Forest camp",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-forest-camp.glb",
+      "prefab": "structure-forest-camp.stage-prefab.json",
+      "preview": "structure-forest-camp.webp",
+      "bytes": 45788,
+      "triangles": 2748,
+      "size": [
+        8.76,
+        4.62,
+        6.825
+      ],
+      "sha256": "b9b394ed058716feb7af22a80974048905c36795eecbeaaa0040f3cad09fb766",
+      "parts": 10
+    },
+    {
+      "id": "structure-village-center",
+      "name": "Village center",
+      "category": "Structures",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "structure-village-center.glb",
+      "prefab": "structure-village-center.stage-prefab.json",
+      "preview": "structure-village-center.webp",
+      "bytes": 76008,
+      "triangles": 4608,
+      "size": [
+        14.69,
+        6.5,
+        16
+      ],
+      "sha256": "64d6c916cab37a3720eebf7ea91970dcfe1575f0e60418b2a7e5612d1f810fbd",
+      "parts": 14
     }
   ]
 }

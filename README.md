@@ -29,3 +29,9 @@ bun run build
 The Vue gallery uses Vize and build-time WindRust; the catalog JSON is the portable SDK contract. Use the relative asset filenames from the manifest and verify SHA-256 before caching downloads.
 
 Code: MIT. Original generated GLB models and preview images: CC0-1.0. No third-party models or textures are included.
+
+### Structure presets
+
+Eight modular presets are available as both a combined GLB and an editable, self-contained `.stage-prefab.json`: homestead, market square, gate, farm garden, crossing, street, camp and village center.
+
+A prefab is a versioned JSON document with a name, a map of embedded GLBs keyed by asset ID, and parts referencing those keys with position, Euler rotation (degrees), and positive scale. In Stage 3D, choose Add object → Import structure to edit each part separately.
