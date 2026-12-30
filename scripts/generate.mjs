@@ -1,3 +1,5 @@
+import {architecturePack} from './voxel-architecture.mjs'
+import {embedPixelTextures} from './pixel-glb.mjs'
 import {voxelPack} from './voxel.mjs'
 import * as T from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
@@ -46,14 +48,15 @@ const definitions=[
  ['water-tile','Water tile','Terrain',g=>{box(g,'water',0,.06,0,2,.12,2);for(let i=0;i<3;i++)box(g,'#acd2ce',-.4+i*.35,.13,-.35+i*.35,.55,.015,.025)}],
 ]
 const exporter=new GLTFExporter(), rows=[]
-for(const [id,name,category,build,style='Village / Low poly'] of [...definitions,...voxelPack()]){
+const architecture=architecturePack(),replaced=new Set(architecture.map(a=>a[0]))
+for(const [id,name,category,build,style='Village / Low poly'] of [...definitions,...voxelPack().filter(a=>!replaced.has(a[0])),...architecture]){
   const g=new T.Group();g.name=name;build(g)
   const bounds=new T.Box3().setFromObject(g), size=bounds.getSize(new T.Vector3()), center=bounds.getCenter(new T.Vector3())
   g.position.set(-center.x,-bounds.min.y,-center.z);g.updateMatrixWorld(true)
   let triangles=0;g.traverse(o=>{if(o.isMesh)triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3})
-  const buffer=Buffer.from(await exporter.parseAsync(g,{binary:true,onlyVisible:true}))
+  let buffer=Buffer.from(await exporter.parseAsync(g,{binary:true,onlyVisible:true}));if(replaced.has(id))buffer=embedPixelTextures(buffer)
   await writeFile(new URL(id+'.glb',root),buffer)
-  rows.push({id,name,category,style,license:'CC0-1.0',model:id+'.glb',preview:id+'.webp',bytes:buffer.length,triangles,size:size.toArray().map(n=>+n.toFixed(3)),sha256:createHash('sha256').update(buffer).digest('hex')})
+  rows.push({id,name,category,style,...(style==='Voxel / Block world'?{unit:'block',metersPerUnit:1}:{}),license:'CC0-1.0',model:id+'.glb',preview:id+'.webp',bytes:buffer.length,triangles,size:size.toArray().map(n=>+n.toFixed(3)),sha256:createHash('sha256').update(buffer).digest('hex')})
 }
 await writeFile(new URL('catalog.json',root),JSON.stringify({version:1,assets:rows},null,2)+'\n')
 console.log('Generated',rows.length,'assets;',rows.reduce((n,r)=>n+r.bytes,0),'bytes')

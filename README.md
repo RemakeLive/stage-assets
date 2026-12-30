@@ -35,3 +35,9 @@ Code: MIT. Original generated GLB models and preview images: CC0-1.0. No third-p
 Eight modular presets are available as both a combined GLB and an editable, self-contained `.stage-prefab.json`: homestead, market square, gate, farm garden, crossing, street, camp and village center.
 
 A prefab is a versioned JSON document with a name, a map of embedded GLBs keyed by asset ID, and parts referencing those keys with position, Euler rotation (degrees), and positive scale. In Stage 3D, choose Add object → Import structure to edit each part separately.
+
+### Plains-style architecture and scale
+
+The voxel collection uses one unit per full block, with a 2-block-tall doorway, 3-block-wide village paths, full stepped roofs, and terrain-level origins. Original procedural 16×16 pixel textures are embedded with nearest sampling. Buildings have actual window/opening geometry and selected interiors; no Minecraft game assets, textures or structure files are included. Architecture is independently built, informed by the [Plains village reference](https://minecraft.wiki/w/Village/Structure/Blueprints/Plains), not a block-for-block extraction.
+
+For scenes combining voxel assets with Stage's five-unit legacy rigs, set each actor's height to 1.85 units (or the desired character height). Existing low-poly models remain unchanged.
