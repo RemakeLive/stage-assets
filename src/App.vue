@@ -1,0 +1,52 @@
+<script setup>
+import {computed,onMounted,onBeforeUnmount,ref,watch,nextTick} from 'vue'
+const base=import.meta.env.BASE_URL+'assets/'
+const items=ref([]),query=ref(''),category=ref('All'),selected=ref(null),canvas=ref(null),error=ref(''),loading=ref(false)
+const categories=computed(()=>['All',...new Set(items.value.map(x=>x.category))])
+const filtered=computed(()=>items.value.filter(x=>(category.value==='All'||x.category===category.value)&&[x.name,x.id,x.category].join(' ').toLowerCase().includes(query.value.toLowerCase())))
+let dispose=()=>{},revision=0
+const setCanvas=el=>{canvas.value=el}
+async function preview(asset){
+  dispose();const current=++revision
+  if(!asset)return
+  loading.value=true;error.value=''
+  await nextTick()
+  if(current!==revision)return
+  if(!canvas.value){loading.value=false;error.value="Preview surface was not mounted.";return}
+  let renderer,controls,observer,frame=0,model
+  let scene
+  function release(object){object?.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose()}})}
+  dispose=()=>{cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();release(model);renderer?.dispose()}
+  try{
+    const [T,{GLTFLoader},{OrbitControls}]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js')]);if(current!==revision)return
+    scene=new T.Scene();renderer=new T.WebGLRenderer({canvas:canvas.value,antialias:true})
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
+    const camera=new T.PerspectiveCamera(36,1,.01,100)
+    const hemi=new T.HemisphereLight('#fcf5e9','#83978f',2.4),sun=new T.DirectionalLight('#fff0ce',3.0);sun.position.set(4,7,5);scene.add(hemi,sun)
+    const gltf=await new GLTFLoader().loadAsync(base+asset.model)
+    if(current!==revision){release(gltf.scene);return}
+    model=gltf.scene;scene.add(model)
+    const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3()),span=bounds.getSize(new T.Vector3()).length()
+    camera.position.copy(center).add(new T.Vector3(1,.67,1.35).normalize().multiplyScalar(span*1.65));camera.lookAt(center)
+    controls=new OrbitControls(camera,canvas.value);controls.target.copy(center);controls.enableDamping=true;controls.update()
+    const resize=()=>{const box=canvas.value?.getBoundingClientRect();if(!box?.width||!box.height)return;renderer.setSize(box.width,box.height,false);camera.aspect=box.width/box.height;camera.updateProjectionMatrix()}
+    observer=new ResizeObserver(resize);observer.observe(canvas.value);resize()
+    const loop=()=>{controls.update();renderer.render(scene,camera);frame=requestAnimationFrame(loop)};loop()
+  }catch(e){if(current===revision)error.value='Interactive preview is unavailable. The GLB and screenshot are still available.'}
+  finally{if(current===revision)loading.value=false}
+}
+watch(selected,preview,{flush:'post'})
+function escape(e){if(e.key==='Escape')selected.value=null}
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();items.value=(await r.json()).assets}catch{error.value='Could not load the catalog.'}})
+onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
+function bytes(n){return (n/1024).toFixed(1)+' KiB'}
+</script>
+<template>
+<header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine ↗</a><a href="https://github.com/RemakeLive/stage-assets">GitHub ↗</a></nav></header>
+<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>01 / VILLAGE</span><b>Low poly</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
+<div class="toolbar"><label class="search"><span>⌕</span><input v-model="query" placeholder="Search assets" aria-label="Search assets"></label><div class="filters"><button v-for="c in categories" :key="c" :class="{active:category===c}" @click="category=c">{{c}}</button></div><small>{{filtered.length}} results</small></div>
+<div class="grid"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D ↗</span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
+<p v-if="filtered.length===0" class="empty">{{error||'No matching assets.'}}</p></main>
+<footer><span>Models <b>CC0 1.0</b> · Code MIT</span><a :href="base+'catalog.json'">Catalog JSON ↗</a></footer>
+<div v-if="selected" class="backdrop" @click.self="selected=null"><section class="dialog" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / LOW POLY</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div class="details"><div><b>{{selected.triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(selected.bytes)}}</b><small>GLB size</small></div><div><b>CC0</b><small>License</small></div><a class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB into Stage 3D</p></section></div>
+</template>

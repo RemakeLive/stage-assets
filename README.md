@@ -1,2 +1,25 @@
-# stage-assets
-Open 3D assets for Stage 3D and real-time creative workflows.
+# Stage Assets
+
+A collection of original, portable 3D assets for Stage 3D and any glTF-compatible renderer.
+
+## Village / Low poly
+
+26 modular assets: trees, rocks, buildings, village furniture, props and terrain. Each has an embedded GLB 2.0, WebP preview, triangle count, dimensions, and SHA-256 in [catalog.json](public/assets/catalog.json).
+
+Import any GLB through Stage 3D → Add object → Import GLB. Models are Y-up, in meters, centered on the ground plane. No remote textures or decoder required.
+
+## Development
+
+```sh
+bun install --frozen-lockfile
+bun run generate
+bun run dev -- --host 127.0.0.1 --port 4190
+# in another terminal, with Chromium installed:
+CHROMIUM=/usr/bin/chromium node scripts/previews.mjs
+bun run test
+bun run build
+```
+
+The Vue gallery uses Vize and build-time WindRust; the catalog JSON is the portable SDK contract. Use the relative asset filenames from the manifest and verify SHA-256 before caching downloads.
+
+Code: MIT. Original generated GLB models and preview images: CC0-1.0. No third-party models or textures are included.

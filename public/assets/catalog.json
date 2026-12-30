@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "oak",
+      "name": "Oak tree",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "oak.glb",
+      "preview": "oak.webp",
+      "bytes": 12188,
+      "triangles": 84,
+      "size": [
+        2.058,
+        3.013,
+        2.106
+      ],
+      "sha256": "051e0761b9b4223dde1f170df0b5f9036e75ca73803008f2284c889ee021f383"
+    },
+    {
+      "id": "pine",
+      "name": "Pine tree",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "pine.glb",
+      "preview": "pine.webp",
+      "bytes": 9496,
+      "triangles": 66,
+      "size": [
+        1.657,
+        2.985,
+        1.616
+      ],
+      "sha256": "00eb0a8b238a0995a96131d69b86bb40a680207eeff765cfc12dfb3de768edd1"
+    },
+    {
+      "id": "birch",
+      "name": "Birch tree",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "birch.glb",
+      "preview": "birch.webp",
+      "bytes": 19644,
+      "triangles": 156,
+      "size": [
+        2.058,
+        3.013,
+        2.106
+      ],
+      "sha256": "20ee50c40c6a3313701b3be1de0d90614c613bd900e4355938e5848445b22c5c"
+    },
+    {
+      "id": "boulder",
+      "name": "Field boulder",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "boulder.glb",
+      "preview": "boulder.webp",
+      "bytes": 3472,
+      "triangles": 20,
+      "size": [
+        1.704,
+        1.401,
+        1.783
+      ],
+      "sha256": "47ee01ccfbefa6cc85c4458b2942a100e1ff807042363b76b778188a66f31267"
+    },
+    {
+      "id": "stones",
+      "name": "Stone cluster",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "stones.glb",
+      "preview": "stones.webp",
+      "bytes": 9532,
+      "triangles": 60,
+      "size": [
+        1.735,
+        0.805,
+        1.379
+      ],
+      "sha256": "ad35ad025c0b100fa40719ae6b387f5244c01f2aaa108e11de4f88726cf3f3f1"
+    },
+    {
+      "id": "bush",
+      "name": "Shrub",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "bush.glb",
+      "preview": "bush.webp",
+      "bytes": 6624,
+      "triangles": 40,
+      "size": [
+        1.487,
+        1.09,
+        1.436
+      ],
+      "sha256": "ff642252a6444dbf1e90bf948f0ca6f36b65579d3c80cdb689829015a1e0f6ba"
+    },
+    {
+      "id": "flowers",
+      "name": "Wildflowers",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "flowers.glb",
+      "preview": "flowers.webp",
+      "bytes": 37792,
+      "triangles": 280,
+      "size": [
+        0.902,
+        0.486,
+        0.927
+      ],
+      "sha256": "aeee100445fefd29967852103347691db0eede9a394b5e97a7f105cb58e6fb94"
+    },
+    {
+      "id": "mushroom",
+      "name": "Mushroom cluster",
+      "category": "Nature",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "mushroom.glb",
+      "preview": "mushroom.webp",
+      "bytes": 16572,
+      "triangles": 168,
+      "size": [
+        0.98,
+        0.633,
+        0.656
+      ],
+      "sha256": "e8dc25ea46fc42e3f778566d33034112463804572e14c609e9163704e584f714"
+    },
+    {
+      "id": "cottage",
+      "name": "Village cottage",
+      "category": "Buildings",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "cottage.glb",
+      "preview": "cottage.webp",
+      "bytes": 24240,
+      "triangles": 152,
+      "size": [
+        2.72,
+        3,
+        1.95
+      ],
+      "sha256": "bcdc9dcb4226573d0e562b85e9101a47284053a2e38af8d982d5903aad317697"
+    },
+    {
+      "id": "townhouse",
+      "name": "Tall townhouse",
+      "category": "Buildings",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "townhouse.glb",
+      "preview": "townhouse.webp",
+      "bytes": 24252,
+      "triangles": 152,
+      "size": [
+        2.72,
+        3.7,
+        1.95
+      ],
+      "sha256": "b151fb4106f2c411191914def90c7db564a2f2c0331363a6f286f1869a9ebf91"
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "category": "Buildings",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "workshop.glb",
+      "preview": "workshop.webp",
+      "bytes": 31528,
+      "triangles": 200,
+      "size": [
+        2.72,
+        3,
+        2.8
+      ],
+      "sha256": "3517d35e64c96b623c4fe6078eed4f112b16d0af19b0c36ee31a0e8bac6a1e05"
+    },
+    {
+      "id": "well",
+      "name": "Stone well",
+      "category": "Village",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "well.glb",
+      "preview": "well.webp",
+      "bytes": 27132,
+      "triangles": 188,
+      "size": [
+        1.55,
+        1.99,
+        1.318
+      ],
+      "sha256": "9503bebcf271b99541144b47452b0a7f144697ae8bdcf850856db66be55962bc"
+    },
+    {
+      "id": "fence",
+      "name": "Fence section",
+      "category": "Village",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "fence.glb",
+      "preview": "fence.webp",
+      "bytes": 7736,
+      "triangles": 48,
+      "size": [
+        1.96,
+        1.1,
+        0.16
+      ],
+      "sha256": "14051a3923caaead8d3a4bab115e45e063d58616f9015ac3760ff7f5404d28d1"
+    },
+    {
+      "id": "gate",
+      "name": "Garden gate",
+      "category": "Village",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "gate.glb",
+      "preview": "gate.webp",
+      "bytes": 11472,
+      "triangles": 72,
+      "size": [
+        1.96,
+        1.1,
+        0.19
+      ],
+      "sha256": "35e9f9828480e0523ead5948c0815a57ecbe57446f5c71d7cf6468a0bd30ba33"
+    },
+    {
+      "id": "bench",
+      "name": "Wooden bench",
+      "category": "Village",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "bench.glb",
+      "preview": "bench.webp",
+      "bytes": 14788,
+      "triangles": 96,
+      "size": [
+        1.6,
+        1.025,
+        0.63
+      ],
+      "sha256": "e0f76fb31b60c8960a582ca12d2e95f65dda0f98b66b465359a117a7ad792b5c"
+    },
+    {
+      "id": "lantern",
+      "name": "Street lantern",
+      "category": "Village",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "lantern.glb",
+      "preview": "lantern.webp",
+      "bytes": 19004,
+      "triangles": 148,
+      "size": [
+        0.56,
+        2.515,
+        0.56
+      ],
+      "sha256": "2e38502eff846497fc11d612f5b9c98e562968670b074b30b342282cf0bfb227"
+    },
+    {
+      "id": "signpost",
+      "name": "Trail signpost",
+      "category": "Village",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "signpost.glb",
+      "preview": "signpost.webp",
+      "bytes": 7868,
+      "triangles": 48,
+      "size": [
+        1.35,
+        1.8,
+        0.12
+      ],
+      "sha256": "70e177855967db514591c65bed32c634a21a4375bc41f32ac3f52492865dfa3c"
+    },
+    {
+      "id": "barrel",
+      "name": "Storage barrel",
+      "category": "Props",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "barrel.glb",
+      "preview": "barrel.webp",
+      "bytes": 13764,
+      "triangles": 160,
+      "size": [
+        0.685,
+        1.03,
+        0.72
+      ],
+      "sha256": "cfda601cecfd951a0ee2d3cc7c690f6345507aa8e378b15bbbcc9b82aa01e1e6"
+    },
+    {
+      "id": "crate",
+      "name": "Shipping crate",
+      "category": "Props",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "crate.glb",
+      "preview": "crate.webp",
+      "bytes": 11420,
+      "triangles": 72,
+      "size": [
+        0.921,
+        0.9,
+        0.965
+      ],
+      "sha256": "3dfb9934ece9d0dbf517caebdb6e5c27b7b22abf03702ece0fb69fb4da8bfeb3"
+    },
+    {
+      "id": "stacked-crates",
+      "name": "Stacked crates",
+      "category": "Props",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "stacked-crates.glb",
+      "preview": "stacked-crates.webp",
+      "bytes": 22384,
+      "triangles": 144,
+      "size": [
+        1.081,
+        1.83,
+        1.112
+      ],
+      "sha256": "1f0ec7104dd927bda2eb2863cf1f45d150f374beb3d68a59006feef3e63f5f9b"
+    },
+    {
+      "id": "cart",
+      "name": "Hand cart",
+      "category": "Props",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "cart.glb",
+      "preview": "cart.webp",
+      "bytes": 19336,
+      "triangles": 196,
+      "size": [
+        1.77,
+        0.89,
+        2.6
+      ],
+      "sha256": "610314a6ab9353afdbe75e59bd589251eeb46384a51bbf9c1b3a2ac23c98edbe"
+    },
+    {
+      "id": "hay-bale",
+      "name": "Hay bale",
+      "category": "Props",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "hay-bale.glb",
+      "preview": "hay-bale.webp",
+      "bytes": 13116,
+      "triangles": 84,
+      "size": [
+        1.15,
+        0.922,
+        0.825
+      ],
+      "sha256": "8291730768c3361020dd430096ff79f7a89db5f85fc0de725773438e59d2b702"
+    },
+    {
+      "id": "bridge",
+      "name": "Timber footbridge",
+      "category": "Terrain",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "bridge.glb",
+      "preview": "bridge.webp",
+      "bytes": 27504,
+      "triangles": 180,
+      "size": [
+        1.42,
+        0.96,
+        2.5
+      ],
+      "sha256": "9bb92d3794b2ec9736d5c7b3c19b7998e463658369c0dc786b7057c13729d46d"
+    },
+    {
+      "id": "path-tile",
+      "name": "Cobblestone path",
+      "category": "Terrain",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "path-tile.glb",
+      "preview": "path-tile.webp",
+      "bytes": 31172,
+      "triangles": 204,
+      "size": [
+        2,
+        0.16,
+        2
+      ],
+      "sha256": "4b6906db72ca10755c6fcf47cccbaa9bcf55500e0a027e6df35ca32cf3a6397c"
+    },
+    {
+      "id": "grass-tile",
+      "name": "Grass tile",
+      "category": "Terrain",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "grass-tile.glb",
+      "preview": "grass-tile.webp",
+      "bytes": 4040,
+      "triangles": 24,
+      "size": [
+        2,
+        0.275,
+        2
+      ],
+      "sha256": "8a8084ecc4b5dc79d1c669b4adec9392f2227415834d26c0e5799d95cdf86ca1"
+    },
+    {
+      "id": "water-tile",
+      "name": "Water tile",
+      "category": "Terrain",
+      "style": "Village / Low poly",
+      "license": "CC0-1.0",
+      "model": "water-tile.glb",
+      "preview": "water-tile.webp",
+      "bytes": 7720,
+      "triangles": 48,
+      "size": [
+        2,
+        0.137,
+        2
+      ],
+      "sha256": "3ad43e5ef0ed416926f39aff345cc59a10081e5795c3b3062f3dfbf9c6f64ab8"
+    }
+  ]
+}
