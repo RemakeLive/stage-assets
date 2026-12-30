@@ -2,9 +2,15 @@
 
 A collection of original, portable 3D assets for Stage 3D and any glTF-compatible renderer.
 
-## Village / Low poly
+## Collections
+
+### Village / Low poly
 
 26 modular assets: trees, rocks, buildings, village furniture, props and terrain. Each has an embedded GLB 2.0, WebP preview, triangle count, dimensions, and SHA-256 in [catalog.json](public/assets/catalog.json).
+
+### Voxel / Block world
+
+24 original block-style assets: textured-looking blocks, trees, modular village buildings, props and path tiles. Created procedurally without Minecraft assets or game textures.
 
 Import any GLB through Stage 3D → Add object → Import GLB. Models are Y-up, in meters, centered on the ground plane. No remote textures or decoder required.
 

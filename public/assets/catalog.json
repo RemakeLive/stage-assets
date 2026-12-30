@@ -442,6 +442,414 @@
         2
       ],
       "sha256": "3ad43e5ef0ed416926f39aff345cc59a10081e5795c3b3062f3dfbf9c6f64ab8"
+    },
+    {
+      "id": "voxel-grass",
+      "name": "Grass block",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-grass.glb",
+      "preview": "voxel-grass.webp",
+      "bytes": 6432,
+      "triangles": 360,
+      "size": [
+        1,
+        1.003,
+        1.003
+      ],
+      "sha256": "0a96549c3493b7c79a5ed1d8b113e0852a6fa9235d46a24f24be28797faf4655"
+    },
+    {
+      "id": "voxel-dirt",
+      "name": "Dirt block",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-dirt.glb",
+      "preview": "voxel-dirt.webp",
+      "bytes": 5592,
+      "triangles": 348,
+      "size": [
+        1,
+        1.003,
+        1.003
+      ],
+      "sha256": "ecec045d785adebfe4d475256fa3a5d942c0d7a58ec3ffff0a5ad63a0816f7d0"
+    },
+    {
+      "id": "voxel-stone",
+      "name": "Stone block",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-stone.glb",
+      "preview": "voxel-stone.webp",
+      "bytes": 5592,
+      "triangles": 348,
+      "size": [
+        1,
+        1.003,
+        1.003
+      ],
+      "sha256": "2a4b420c0d7db01b2a47d20ec5c692157b5274883d94c58a102f6566acad8f14"
+    },
+    {
+      "id": "voxel-sand",
+      "name": "Sand block",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-sand.glb",
+      "preview": "voxel-sand.webp",
+      "bytes": 5588,
+      "triangles": 348,
+      "size": [
+        1,
+        1.003,
+        1.003
+      ],
+      "sha256": "af8601a166eb677669d2907ce45f6852f215d3f428f1d2f28c704eb5c615ef20"
+    },
+    {
+      "id": "voxel-planks",
+      "name": "Plank block",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-planks.glb",
+      "preview": "voxel-planks.webp",
+      "bytes": 6492,
+      "triangles": 408,
+      "size": [
+        1,
+        1.003,
+        1.005
+      ],
+      "sha256": "0f2dcf2b203aa460321bb5678d061bebb870d52656cb20ff7a2eb37d9a988806"
+    },
+    {
+      "id": "voxel-log",
+      "name": "Timber block",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-log.glb",
+      "preview": "voxel-log.webp",
+      "bytes": 6564,
+      "triangles": 420,
+      "size": [
+        1,
+        1.01,
+        1.006
+      ],
+      "sha256": "046847d2210325cf28ddd0e46d7174193ad5a021b7adaa76a95ef5b636a09652"
+    },
+    {
+      "id": "voxel-cobble",
+      "name": "Cobblestone block",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-cobble.glb",
+      "preview": "voxel-cobble.webp",
+      "bytes": 5548,
+      "triangles": 396,
+      "size": [
+        1,
+        1.009,
+        1.009
+      ],
+      "sha256": "8836ff607d055cba508646d7aeecff8e875d11d36621ffc6f1133afbcc1c6320"
+    },
+    {
+      "id": "voxel-water",
+      "name": "Pond water",
+      "category": "Blocks",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-water.glb",
+      "preview": "voxel-water.webp",
+      "bytes": 2844,
+      "triangles": 72,
+      "size": [
+        1,
+        0.135,
+        1
+      ],
+      "sha256": "2741cb0df8aa58e6335abb4f48a2f227b69ab2f7d98fed39c30d5767883d960b"
+    },
+    {
+      "id": "voxel-oak",
+      "name": "Block oak",
+      "category": "Nature",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-oak.glb",
+      "preview": "voxel-oak.webp",
+      "bytes": 5292,
+      "triangles": 324,
+      "size": [
+        2.29,
+        4.62,
+        2.29
+      ],
+      "sha256": "943d9be55f4f438635680c81e195c7708be98da9c618e1386c464219db68b8bb"
+    },
+    {
+      "id": "voxel-pine",
+      "name": "Block spruce",
+      "category": "Nature",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-pine.glb",
+      "preview": "voxel-pine.webp",
+      "bytes": 6684,
+      "triangles": 528,
+      "size": [
+        2.76,
+        4.23,
+        2.76
+      ],
+      "sha256": "5f4e3380f67cc5e06c8fe811b5c12f82365e09fae9c94455db4b3de9cb4fa3d4"
+    },
+    {
+      "id": "voxel-bush",
+      "name": "Block hedge",
+      "category": "Nature",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-bush.glb",
+      "preview": "voxel-bush.webp",
+      "bytes": 2564,
+      "triangles": 48,
+      "size": [
+        1.51,
+        1,
+        0.6
+      ],
+      "sha256": "099b3237cd8562fd788738e786e58975cf80022719d4120bc08fa97a0a9a3299"
+    },
+    {
+      "id": "voxel-flowers",
+      "name": "Pixel flowers",
+      "category": "Nature",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-flowers.glb",
+      "preview": "voxel-flowers.webp",
+      "bytes": 3384,
+      "triangles": 96,
+      "size": [
+        0.95,
+        0.6,
+        0.18
+      ],
+      "sha256": "918e59ceba59a84a3fcab690b9134ecef386703cc22b3875378d7e4232d56bb2"
+    },
+    {
+      "id": "voxel-cottage",
+      "name": "Block cottage",
+      "category": "Buildings",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-cottage.glb",
+      "preview": "voxel-cottage.webp",
+      "bytes": 8448,
+      "triangles": 636,
+      "size": [
+        4.04,
+        4.4,
+        3.62
+      ],
+      "sha256": "911b52e6face8748c0745613464c6f1d0337f5e0c3d71c53a75c724a1e17a1eb"
+    },
+    {
+      "id": "voxel-lodge",
+      "name": "Block lodge",
+      "category": "Buildings",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-lodge.glb",
+      "preview": "voxel-lodge.webp",
+      "bytes": 11316,
+      "triangles": 1068,
+      "size": [
+        5.04,
+        5.97,
+        4.62
+      ],
+      "sha256": "a09d545c5b2709d69c04b36958a21df4c480f3164088f5e55726efaedf633535"
+    },
+    {
+      "id": "voxel-tower",
+      "name": "Watchtower",
+      "category": "Buildings",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-tower.glb",
+      "preview": "voxel-tower.webp",
+      "bytes": 4704,
+      "triangles": 420,
+      "size": [
+        4,
+        6.5,
+        4
+      ],
+      "sha256": "d6f92cdb341cd14bacf9938abf0f213067713226d0fc7d846c54c7a504463ff8"
+    },
+    {
+      "id": "voxel-market",
+      "name": "Market stall",
+      "category": "Buildings",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-market.glb",
+      "preview": "voxel-market.webp",
+      "bytes": 4772,
+      "triangles": 204,
+      "size": [
+        2.45,
+        2.5,
+        1.9
+      ],
+      "sha256": "9937c8b91e9cd362c626e4227c2fcb5bb244df638b33c89aa0f39637596de239"
+    },
+    {
+      "id": "voxel-fence",
+      "name": "Block fence",
+      "category": "Village",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-fence.glb",
+      "preview": "voxel-fence.webp",
+      "bytes": 2820,
+      "triangles": 48,
+      "size": [
+        2.24,
+        1.2,
+        0.24
+      ],
+      "sha256": "8d26f8ef42fda010098dbc445dc5d023b2448aca39d6084a1eb0a5ee83ce2288"
+    },
+    {
+      "id": "voxel-lamp",
+      "name": "Block lantern",
+      "category": "Village",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-lamp.glb",
+      "preview": "voxel-lamp.webp",
+      "bytes": 3684,
+      "triangles": 108,
+      "size": [
+        0.7,
+        2.58,
+        0.7
+      ],
+      "sha256": "d36f7e7c077bfe1a3e81e2963fe4b23677b25989a93dabf9a108747b1e5ed5ef"
+    },
+    {
+      "id": "voxel-crate",
+      "name": "Pixel crate",
+      "category": "Props",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-crate.glb",
+      "preview": "voxel-crate.webp",
+      "bytes": 3836,
+      "triangles": 144,
+      "size": [
+        1,
+        1,
+        1.021
+      ],
+      "sha256": "bc198dc2a01c0a2c4ab10a9845a673184f30624f28cc27dd6522e68ea6ecca1f"
+    },
+    {
+      "id": "voxel-chest",
+      "name": "Treasure chest",
+      "category": "Props",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-chest.glb",
+      "preview": "voxel-chest.webp",
+      "bytes": 3232,
+      "triangles": 60,
+      "size": [
+        1.16,
+        0.845,
+        0.865
+      ],
+      "sha256": "510c76e896c1f6622a5b91cbd65fd8f48ae493038c9cbae2827b7a35a0fa5717"
+    },
+    {
+      "id": "voxel-sign",
+      "name": "Pixel sign",
+      "category": "Village",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-sign.glb",
+      "preview": "voxel-sign.webp",
+      "bytes": 3000,
+      "triangles": 60,
+      "size": [
+        1.12,
+        1.525,
+        0.134
+      ],
+      "sha256": "b3760eb2318ad0e0038c15a5ff331a9a395b3249947c4021c9e54efb5aaf34ba"
+    },
+    {
+      "id": "voxel-well",
+      "name": "Block well",
+      "category": "Village",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-well.glb",
+      "preview": "voxel-well.webp",
+      "bytes": 4428,
+      "triangles": 144,
+      "size": [
+        2,
+        2.1,
+        1.65
+      ],
+      "sha256": "63e02f904cf446b9e8f9032886f761a515d6221d89ecabd7ecbd52bbbadfd82c"
+    },
+    {
+      "id": "voxel-steps",
+      "name": "Block stairs",
+      "category": "Terrain",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-steps.glb",
+      "preview": "voxel-steps.webp",
+      "bytes": 2244,
+      "triangles": 36,
+      "size": [
+        1,
+        0.96,
+        1.56
+      ],
+      "sha256": "5a0a7eed854d8bb10af6d7386f1ab559d21e0306b272a0abb3c71c9e3fd160b9"
+    },
+    {
+      "id": "voxel-path",
+      "name": "Pixel path tile",
+      "category": "Terrain",
+      "style": "Voxel / Block world",
+      "license": "CC0-1.0",
+      "model": "voxel-path.glb",
+      "preview": "voxel-path.webp",
+      "bytes": 4760,
+      "triangles": 312,
+      "size": [
+        2,
+        0.227,
+        2
+      ],
+      "sha256": "aeaaf8367ac462474754bd3935e134696304131eb335fb2afd355f406943464c"
     }
   ]
 }
