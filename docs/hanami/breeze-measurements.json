@@ -1,0 +1,384 @@
+[
+  {
+    "label": "old",
+    "browser": "156.0.8078.79",
+    "width": 640,
+    "height": 360,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "calls": [
+      202,
+      205
+    ],
+    "triangles": [
+      602019,
+      602379
+    ],
+    "medianMs": 884,
+    "maxMs": 1120.8,
+    "frames": [
+      {
+        "at": 8400,
+        "calls": 205,
+        "triangles": 602379,
+        "ms": 1120.8
+      },
+      {
+        "at": 8567,
+        "calls": 205,
+        "triangles": 602379,
+        "ms": 963.2
+      },
+      {
+        "at": 8733,
+        "calls": 204,
+        "triangles": 602259,
+        "ms": 1093.2
+      },
+      {
+        "at": 8900,
+        "calls": 204,
+        "triangles": 602259,
+        "ms": 852.9
+      },
+      {
+        "at": 9067,
+        "calls": 202,
+        "triangles": 602019,
+        "ms": 797.8
+      },
+      {
+        "at": 9233,
+        "calls": 202,
+        "triangles": 602019,
+        "ms": 859.8
+      },
+      {
+        "at": 9400,
+        "calls": 203,
+        "triangles": 602139,
+        "ms": 845.5
+      },
+      {
+        "at": 9567,
+        "calls": 203,
+        "triangles": 602139,
+        "ms": 1042.8
+      },
+      {
+        "at": 9733,
+        "calls": 203,
+        "triangles": 602139,
+        "ms": 901.4
+      },
+      {
+        "at": 9900,
+        "calls": 203,
+        "triangles": 602139,
+        "ms": 866.2
+      },
+      {
+        "at": 10067,
+        "calls": 203,
+        "triangles": 602139,
+        "ms": 866.6
+      },
+      {
+        "at": 10233,
+        "calls": 203,
+        "triangles": 602139,
+        "ms": 913.8
+      }
+    ]
+  },
+  {
+    "label": "new",
+    "browser": "156.0.8078.79",
+    "width": 640,
+    "height": 360,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "calls": [
+      630,
+      637
+    ],
+    "triangles": [
+      708788,
+      708858
+    ],
+    "medianMs": 994.7,
+    "maxMs": 1187.7,
+    "frames": [
+      {
+        "at": 8400,
+        "calls": 630,
+        "triangles": 708788,
+        "ms": 1187.7
+      },
+      {
+        "at": 8567,
+        "calls": 632,
+        "triangles": 708808,
+        "ms": 1095.6
+      },
+      {
+        "at": 8733,
+        "calls": 631,
+        "triangles": 708798,
+        "ms": 962.5
+      },
+      {
+        "at": 8900,
+        "calls": 632,
+        "triangles": 708808,
+        "ms": 1179.8
+      },
+      {
+        "at": 9067,
+        "calls": 634,
+        "triangles": 708828,
+        "ms": 991
+      },
+      {
+        "at": 9233,
+        "calls": 634,
+        "triangles": 708828,
+        "ms": 1092.7
+      },
+      {
+        "at": 9400,
+        "calls": 632,
+        "triangles": 708808,
+        "ms": 969.1
+      },
+      {
+        "at": 9567,
+        "calls": 633,
+        "triangles": 708818,
+        "ms": 1120.4
+      },
+      {
+        "at": 9733,
+        "calls": 636,
+        "triangles": 708848,
+        "ms": 998.4
+      },
+      {
+        "at": 9900,
+        "calls": 635,
+        "triangles": 708838,
+        "ms": 956
+      },
+      {
+        "at": 10067,
+        "calls": 636,
+        "triangles": 708848,
+        "ms": 938.5
+      },
+      {
+        "at": 10233,
+        "calls": 637,
+        "triangles": 708858,
+        "ms": 989.2
+      }
+    ]
+  },
+  {
+    "label": "fine",
+    "browser": "156.0.8078.79",
+    "width": 640,
+    "height": 360,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "stats": {
+      "windBytes": 1807128,
+      "poseBytes": 10944,
+      "petalBytes": 14808560,
+      "geometry": 59,
+      "textures": 66,
+      "calls": 201,
+      "triangles": 1175157
+    },
+    "calls": [
+      201,
+      201
+    ],
+    "triangles": [
+      1175157,
+      1175157
+    ],
+    "medianMs": 1694.95,
+    "maxMs": 2538.7,
+    "frames": [
+      {
+        "at": 8400,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 2010.9
+      },
+      {
+        "at": 8567,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1971.2
+      },
+      {
+        "at": 8733,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1772.9
+      },
+      {
+        "at": 8900,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 2136.6
+      },
+      {
+        "at": 9067,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1656
+      },
+      {
+        "at": 9233,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1669.8
+      },
+      {
+        "at": 9400,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1543.4
+      },
+      {
+        "at": 9567,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1661.3
+      },
+      {
+        "at": 9733,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1594.2
+      },
+      {
+        "at": 9900,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1632.5
+      },
+      {
+        "at": 10067,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 2538.7
+      },
+      {
+        "at": 10233,
+        "calls": 201,
+        "triangles": 1175157,
+        "ms": 1720.1
+      }
+    ]
+  },
+  {
+    "label": "light",
+    "browser": "156.0.8078.79",
+    "width": 640,
+    "height": 360,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "stats": {
+      "windBytes": 1807128,
+      "poseBytes": 10944,
+      "petalBytes": 14808560,
+      "geometry": 60,
+      "textures": 68,
+      "calls": 131,
+      "triangles": 640834
+    },
+    "calls": [
+      131,
+      131
+    ],
+    "triangles": [
+      640834,
+      640834
+    ],
+    "medianMs": 948.7,
+    "maxMs": 1133.5,
+    "frames": [
+      {
+        "at": 8400,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 947.1
+      },
+      {
+        "at": 8567,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 932.9
+      },
+      {
+        "at": 8733,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 860
+      },
+      {
+        "at": 8900,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 915.4
+      },
+      {
+        "at": 9067,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 974.6
+      },
+      {
+        "at": 9233,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 920.4
+      },
+      {
+        "at": 9400,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 1060
+      },
+      {
+        "at": 9567,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 1021
+      },
+      {
+        "at": 9733,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 1002.2
+      },
+      {
+        "at": 9900,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 942.1
+      },
+      {
+        "at": 10067,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 1133.5
+      },
+      {
+        "at": 10233,
+        "calls": 131,
+        "triangles": 640834,
+        "ms": 950.3
+      }
+    ]
+  }
+]

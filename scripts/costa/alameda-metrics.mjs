@@ -29,7 +29,8 @@ export function inventory(props){
 // Paused Stage inspector. Time the complete seek -> render -> GPU barrier,
 // not a theoretical FPS or a playback estimate. Warm the shaders first.
 export async function measure(page,project,props){
-  const results=await page.evaluate(async()=>{
+  const park=project.id.startsWith('hanami-')
+  const results=await page.evaluate(async park=>{
     const canvas=document.querySelector('main canvas')
     const bar=document.querySelector('input[aria-label="Buscar en la escena"]')
     const gl=canvas.getContext('webgl2')
@@ -59,17 +60,17 @@ export async function measure(page,project,props){
       }
       const frames=[]
       for(const t of [9550,12100,15900,21300])await seek(t)
-      for(let i=0;i<60;i++)frames.push(await seek(9100+285*i))
+      for(let i=0;i<60;i++)frames.push(await seek(park?250+355*i:9100+285*i))
       return {width:canvas.width,height:canvas.height,renderer,frames}
     }finally{
       for(const k of methods)gl[k]=original[k]
     }
-  })
+  },park)
   const {frames,...device}=results
   const sorted=frames.map(f=>f.ms).sort((a,b)=>a-b)
   const calls=frames.map(f=>f.calls)
   const info={browser:page.context().browser().version(),...device,...project,...inventory(props),
     medianMs:+((sorted[29]+sorted[30])/2).toFixed(2),p95Ms:sorted[56],calls:[Math.min(...calls),Math.max(...calls)]}
-  await writeFile('test-results/alameda/'+project.id+'.json',JSON.stringify({...info,frames},null,2)+'\n')
+  await writeFile((park?'test-results/':'test-results/alameda/')+project.id+'.json',JSON.stringify({...info,frames},null,2)+'\n')
   console.log(info)
 }

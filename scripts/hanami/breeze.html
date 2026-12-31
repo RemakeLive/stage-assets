@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Hanami · Spring breeze</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131f1d;color:#faeee7;font:15px system-ui,sans-serif}
+main{width:min(100%,1440px);margin:auto;padding:14px 2.6vw}
+header,fieldset,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 16px;border:0;margin:0}
+header,footer{justify-content:space-between}
+h1{margin:0;font:32px Georgia,serif;letter-spacing:-.04em}small,footer{color:#d8d7c8;font-size:13px}
+canvas{width:100%;aspect-ratio:16/9;display:block;background:#233d32;border-radius:8px;touch-action:none}
+button,select{border:1px solid #52726a;background:#19302d;color:inherit;border-radius:7px;min-height:41px;font:inherit;padding:0 11px;cursor:pointer}
+button:hover,select:hover{background:#324c43}
+#play{background:#f5c2c9;color:#25291d;min-width:78px;font-weight:700}
+input{min-width:90px;flex:1;accent-color:#eeb5c0;cursor:pointer}
+output{font-variant-numeric:tabular-nums;min-width:80px}
+footer{border-top:1px solid #37514c}
+@media(max-width:740px){main{padding:10px}header{gap:4px}fieldset{font-size:14px;gap:7px}input{min-width:calc(100% - 180px)}h1{font-size:27px}}
+</style>
+<main>
+<header><h1>Hanami · Spring breeze</h1><small id="status" role="status">Loading the garden…</small></header>
+<canvas id="screen" aria-label="Spring park"></canvas>
+<fieldset id="panel" disabled>
+<button id="play">Play</button><input id="scrub" type="range" aria-label="Time" min="0" max="22000" step="1" value="6000"><output id="time">6 / 22 s</output>
+<select id="mode" aria-label="Wind"><option value="gust">Gusts</option><option value="steady">Breeze</option><option value="off">Wind off</option></select>
+<select id="quality" aria-label="Quality"><option value="fine">High</option><option value="light">Light</option></select>
+<button id="view">Explore</button><button id="still">Save PNG</button>
+</fieldset>
+<footer><span>Explore to orbit or zoom. High enables reflected water and the meadow.</span><span>Stage Assets · WebGL 2</span></footer>
+</main>
+<script id="data" type="application/json"></script>
+<!-- scripts --></html>
