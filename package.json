@@ -9,12 +9,12 @@
   },
   "scripts": {
     "generate": "node scripts/generate.mjs && node scripts/structures.mjs && node scripts/costa/generate.mjs && node scripts/animals/generate.mjs",
-    "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs",
+    "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs && node sdk/pets/portable.mjs",
     "dev": "vite",
     "downloads": "node scripts/downloads.mjs",
     "build:api": "node scripts/project-api.mjs && node --test scripts/project-api.test.mjs",
     "pack:costa": "node scripts/costa/pack.mjs",
-    "test": "node scripts/downloads.mjs && node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/costa/cli.test.mjs sdk/architecture/standalone.test.mjs scripts/animals/animals.test.mjs scripts/animals/domestic/domestic.test.mjs scripts/animals/wildlife/wildlife.test.mjs scripts/animals/wetlands/wildlife.test.mjs"
+    "test": "node scripts/downloads.mjs && node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/costa/cli.test.mjs sdk/architecture/standalone.test.mjs scripts/animals/animals.test.mjs scripts/animals/domestic/domestic.test.mjs scripts/animals/wildlife/wildlife.test.mjs scripts/animals/wetlands/wildlife.test.mjs sdk/pets/pets.test.mjs"
   },
   "dependencies": {
     "three": "0.184.0",
