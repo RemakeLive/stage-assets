@@ -283,15 +283,17 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
 <main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{collections.length}} COLLECTIONS · {{styles.length-1}} STYLES</span><b>{{collections.join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
 <section v-if="showParks" class="hanami" aria-label="Hanami park">
-  <a href="./recipes/breeze.html" aria-label="Open animated park"><img :src="base+'hanami-breeze.webp'" alt="A red footbridge framed by flowering cherry trees in the WebGL park"></a>
-  <div><p class="eyebrow">HANAMI / BOTANICAL + VOXEL</p><h2>Cherry blossom walk</h2>
-    <p>Watch branches flex in the wind and petals settle on the pond. Try the interactive park or open Spring breeze in Stage to edit the animation.</p>
-    <a class="nursery" href="./recipes/breeze.html">Play park →</a>
+  <a href="./recipes/year.html" aria-label="Open annual garden"><img :src="base+'hanami-year.webp'" alt="The same footbridge seen through cherry blossom, summer leaves and autumn foliage"></a>
+  <div><p class="eyebrow">HANAMI / BOTANICAL + VOXEL</p><h2>A year in the park</h2>
+    <p>Scrub through bloom, summer growth and falling leaves. Pick a cluster, change the climate or export a tree with separate layers.</p>
+    <a class="nursery" href="./recipes/year.html">Explore the year →</a>
+    <a class="grow" href="./recipes/breeze.html" aria-label="Open animated park">Spring breeze →</a>
     <a class="grow" href="./recipes/hanami.html">Grow a tree →</a>
     <button @click="style='All';query='hanami-'">Browse kit ↓</button>
     <div class="parks">
-      <a v-for="(p,i) in parks" :key="p.id" :href="base+p.file" :download="p.file">{{['Original','Light','Voxel','Spring breeze'][i]}} · {{bytes(p.bytes)}} ↓</a>
-      <a href="./recipes/breeze.html" download="Breeze.html">Offline park ↓</a>
+      <a v-for="(p,i) in parks" :key="p.id" :href="base+p.file" :download="p.file">{{['Original','Light','Voxel','Spring breeze','Year · Stage'][i]}} · {{bytes(p.bytes)}} ↓</a>
+      <a href="./recipes/year.html" download="Hanami-Year.html">Offline year ↓</a>
+      <a href="./recipes/breeze.html" download="Breeze.html">Offline spring ↓</a>
       <a href="./recipes/hanami.html" download="Hanami.html">Offline editor ↓</a>
     </div>
     <div class="parks effects">

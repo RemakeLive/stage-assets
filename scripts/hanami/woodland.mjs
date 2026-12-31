@@ -42,7 +42,7 @@ class Surface{
   }
 }
 
-export function woodland({seed=8,height=6.5,color=0xffc5d9,lite=false,fullness=1}={}){
+export function woodland({seed=8,height=6.5,color=0xffc5d9,lite=false,fullness=1,sites}={}){
   if(!Number.isFinite(height)||height<=0)throw Error('Invalid cherry height')
   const topColor=new T.Color(color??0xffc5d9)
   const wood=0x8f6253
@@ -63,7 +63,7 @@ export function woodland({seed=8,height=6.5,color=0xffc5d9,lite=false,fullness=1
     name:'Sakura · silk petals',vertexColors:true,roughness:.69,
     emissive:normalizeColor(topColor,.045),side:T.DoubleSide,
   })
-  const groups=[]
+  const groups=[],sockets=[]
   let timber,leaves,petals,tips
   function joint(parent,points,radius){
     const root=new T.Group()
@@ -210,6 +210,7 @@ export function woodland({seed=8,height=6.5,color=0xffc5d9,lite=false,fullness=1
   // Keep the random streams for limb placement, flowers and relief separate.
   // Increasing blossom density never moves a joint.
   function tuft(p,a,size,count,raise=0,relief=false){
+    if(sites)sockets.push([groups.length-1,p,a,size,raise])
     const key=Math.floor(rng()*0xffffffff)
     const r=stream(key)
     const hue=topColor.clone().lerp(new T.Color(0xfff1ef),.53*r())
@@ -313,5 +314,6 @@ export function woodland({seed=8,height=6.5,color=0xffc5d9,lite=false,fullness=1
     return {parent,root,anchor:parent<0?[0,0,0]:meters(anchor),radius:radius*scale,
       length:length*scale,tips:tips.map(meters)}
   })
+  if(sites)for(const [joint,p,a,r,h] of sockets)sites.push([joint,...meters(p),a,r*scale,h])
   return {parts,tiles}
 }

@@ -30,7 +30,7 @@ function shore(x,z){
   return (x*(v.z-u.z)-z*(v.x-u.x))/(u.x*v.z-u.z*v.x)
 }
 
-function surface(x,z,y){
+export function surface(x,z,y){
   if(abs(x)<=1.04&&abs(z)<3.85){
     const deck=.0375+.795*(1-(z/3.85)**2)
     // Let petals carried under the bridge float through its shadow.

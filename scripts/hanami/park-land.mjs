@@ -281,14 +281,14 @@ function petals(g,rng){
   }
 }
 
-export function landscape(root){
+export function landscape(root,includePetals=true){
   island(root)
   const scatter=g=>{
     const rng=seed(687537)
     promenade(g,rng)
     shore(g,rng)
     pond(g,rng)
-    petals(g,rng)
+    if(includePetals!==false)petals(g,rng)
   }
   bakeRooms(root,new Map([['garden',scatter]]),[['garden',0,0,0]],()=> 'Walking garden')
 }

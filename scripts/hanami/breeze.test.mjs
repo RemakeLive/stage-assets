@@ -11,7 +11,7 @@ import {drift} from './drift.mjs'
 
 const file=p=>readFile('public/assets/'+p)
 const catalog=JSON.parse(await file('catalog.json'))
-const entry=catalog.projects.at(-1)
+const entry=catalog.projects.find(p=>p.id==='hanami-breeze-tour')
 const doc=JSON.parse(await file(entry.file)),props=doc.scenes[0].layers[0].props
 const {parts}=woodland({seed:105,height:3.3,fullness:.85})
 const plant=parkLayout[18]

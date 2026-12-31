@@ -21,6 +21,6 @@ if(!treesOnly){
   }
   const previous=a=>!a.id.startsWith('hanami-')
   catalog.assets=[...catalog.assets.filter(previous),...[...models.values()].map(v=>v.entry)]
-  catalog.projects=[...catalog.projects.filter(previous),...entries,...catalog.projects.filter(a=>a.id==='hanami-breeze-tour')]
+  catalog.projects=[...catalog.projects.filter(previous),...entries,...catalog.projects.filter(a=>['hanami-breeze-tour','hanami-year-tour'].includes(a.id))]
   await writeFile(new URL('catalog.json',dir),JSON.stringify(catalog,null,2)+'\n')
 }

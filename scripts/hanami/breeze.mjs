@@ -172,7 +172,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const result=await buildBreeze({stage})
   if(stage){
     const catalog=JSON.parse(await readFile(dir+'catalog.json'))
-    catalog.projects=[...catalog.projects.filter(p=>p.id!==result.entry.id),result.entry]
+    const index=catalog.projects.findIndex(p=>p.id===result.entry.id)
+    if(index===-1)catalog.projects.push(result.entry)
+    else catalog.projects[index]=result.entry
     await writeFile(dir+result.entry.file,result.bytes)
     if(process.argv.includes('--controls')){
       const still=JSON.parse(result.bytes)

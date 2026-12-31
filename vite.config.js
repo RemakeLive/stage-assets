@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite'
 import vize from '@vizejs/vite-plugin'
+import {calendar} from './scripts/hanami/year-page.mjs'
 import {garden} from './scripts/hanami/breeze-page.mjs'
 import {nursery} from './scripts/hanami/portable.mjs'
 import {portable} from './scripts/costa/trazo-portable.mjs'
@@ -8,7 +9,7 @@ import {portable} from './scripts/costa/trazo-portable.mjs'
 const editor={
   name:'trazo-offline-editor',
   configureServer(server){
-    for(const [path,render] of [['trazo-editor',portable],['hanami',nursery],['breeze',garden]])
+    for(const [path,render] of [['trazo-editor',portable],['hanami',nursery],['breeze',garden],['year',calendar]])
     server.middlewares.use('/recipes/'+path+'.html',async(req,res,next)=>{
       try{
         res.setHeader('Content-Type','text/html; charset=utf-8')

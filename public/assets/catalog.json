@@ -6521,6 +6521,18 @@
       "placementBytes": 31528272,
       "shots": 6,
       "sha256": "c4e0b596b45575a6521678e3e45df79461ff27bfaa99de605ec9e1647d3dc3db"
+    },
+    {
+      "id": "hanami-year-tour",
+      "name": "Hanami · A year in the park",
+      "file": "hanami-year.stage.json",
+      "bytes": 41687780,
+      "duration": 30000,
+      "triangles": 459493,
+      "draws": 266,
+      "placementBytes": 29950364,
+      "shots": 6,
+      "sha256": "4d1a5061d9db97cc5f53cd56049bf7558692924a526b865d1d3f9dc817831e13"
     }
   ]
 }

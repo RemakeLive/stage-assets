@@ -20,7 +20,7 @@ const corners=[[0,0],[1,0],[1,1],[0,1]]
 const polar=([x,,z],radius,angle,y)=>[x+radius*Math.cos(angle),y,z+radius*Math.sin(angle)]
 
 export function voxel(root,{species='sakura',seed=8,height=6,branching=1,season='spring',
-  color=null,fullness=1,lite=false}={}){
+  color=null,fullness=1,lite=false,sites,outward}={}){
   const pine=species==='pine',oak=species==='oak'
   if(!pine&&!oak&&species!=='sakura')throw Error('Unknown voxel species: '+species)
   if(!Number.isFinite(height)||height<=0)throw Error('Tree height must be positive')
@@ -177,6 +177,21 @@ export function voxel(root,{species='sakura',seed=8,height=6,branching=1,season=
       queue.push(next)
     }
   }
+  // Expose every occupied crown cell and close the wood underneath it.
+  if(sites)for(const id of queue){
+    const {x,y,z,wood}=cells.get(id)
+    if(!wood){
+      if(outward){
+        // Test all occupied cells, including permanent wood and earlier sites.
+        // Point small seasonal organs out of an exposed face.
+        const free=faces.map(([normal])=>normal).filter(n=>!cells.has(id+key(...n)))
+        const score=([a,b,c])=>a*x+c*z-.75*b
+        outward.push(free.sort((a,b)=>score(b)-score(a))[0]??null)
+      }
+      sites.push([0,x*unit,(y+.5)*unit,z*unit,0,unit,0])
+      connected.delete(id)
+    }
+  }
   const batches=new Map()
   const tint=new T.Color(color??(flower?0xffffff:pine?0x83b698:
     season==='autumn'?0xf48e41:snow?0x82bcb5:oak?0x9fc46f:0x9ed770))
@@ -187,7 +202,8 @@ export function voxel(root,{species='sakura',seed=8,height=6,branching=1,season=
   const paint=new T.Color()
   for(const id of queue){
     const {x,y,z,wood:branch}=cells.get(id)
-    const wood=branch&&(!pine||y<level*.65)
+    if(sites&&!branch)continue
+    const wood=branch&&(!pine||y<level*.65||!!sites)
     const p=[x,y,z]
     const variation=noise(x>>1,y>>1,z>>1,seed)
     const height=y/level

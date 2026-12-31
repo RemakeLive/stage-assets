@@ -47,7 +47,7 @@ class Part{
 
 export function natural(root,{
   species='sakura',seed=8,height=6,branching=1,season='spring',
-  color=null,fullness=1,lite=false,
+  color=null,fullness=1,lite=false,sites,
 }={}){
   if(!['sakura','pine','oak'].includes(species))throw Error('Unknown species '+species)
   const pine=species==='pine',oak=species==='oak',cherry=species==='sakura'
@@ -191,7 +191,9 @@ export function natural(root,{
 
   // Seeds for the airier sprays never consume the structural random stream.
   // Matching hero and light trees share every fork and the same woody frame.
+  const sockets=[]
   function tuft(p,a,size,count,raise=0,source=rng){
+    if(sites)sockets.push([p,a,size,raise])
     const r=stream(Math.floor(source()*0xffffffff))
     if(bare||density===0)return
     const hue=new T.Color(topColor)
@@ -327,5 +329,9 @@ export function natural(root,{
     top=max(top,p[i])
   }
   for(const part of parts)part.emit(root,height/(top-bottom),bottom)
+  if(sites){
+    const k=height/(top-bottom)
+    for(const [p,a,r,h] of sockets)sites.push([0,p.x*k,(p.y-bottom)*k,p.z*k,a,r*k,h])
+  }
   return root
 }

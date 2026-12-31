@@ -8,9 +8,11 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 [![A red footbridge framed by spring cherries in Stage](public/assets/hanami-park.webp)](docs/hanami/README.md)
 
+Choose **Explore the year** to grow and shed foliage on the same 15 trees. Pick a blossom to detach it, save the garden plan, or regenerate editable crown animation in Stage. [Year editor and source kit](docs/hanami/year.md) · [Four seasons](docs/hanami/year-natural.webp) · [Voxel views](docs/hanami/year-voxel.webp) · [Playback checks](docs/hanami/year-review.md)
+
 Choose **Grow a tree** in the catalog to create a cherry, pine or oak, change its seed and season and download a textured GLB. The [Hanami guide](docs/hanami/README.md) covers 14 original tree presets, nine park modules, wind, petal trails, shader ZIPs and the [light](public/assets/hanami-light.stage.json), [botanical](public/assets/hanami-camera.stage.json) and [voxel](public/assets/hanami-voxel.stage.json) Stage projects.
 
-Select **Play park** for [Spring breeze](docs/hanami/breeze.md). Compare the wind controls, inspect the pond and open the [editable Stage document](public/assets/hanami-breeze.stage.json). The [matched views](docs/hanami/breeze-comparison.webp) show the original, the Stage animation and the standalone WebGL player.
+In [Spring breeze](docs/hanami/breeze.md), compare the wind controls, inspect the pond and open the [editable Stage document](public/assets/hanami-breeze.stage.json). The [matched views](docs/hanami/breeze-comparison.webp) show the original, the Stage animation and the standalone WebGL player.
 
 [Compare the trees](docs/hanami/trees.webp) · [Compare the walks](docs/hanami/park.webp) · [Rebuild and verify](docs/hanami/review.md)
 

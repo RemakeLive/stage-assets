@@ -72,7 +72,7 @@ test('both styles accept original recipes and reject bad ranges',async()=>{
 })
 
 test('native park timelines and embedded GLB budgets match the three exported projects',async()=>{
-  assert.equal(catalog.projects.length,16)
+  assert.equal(catalog.projects.length,17)
   let camera
   for(const [i,mode] of ['camera','light','voxel'].entries()){
     const {entry,data}=await makePark(models,mode)
