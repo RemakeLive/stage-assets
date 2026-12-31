@@ -1,0 +1,230 @@
+{
+  "browser": "156.0.8078.79",
+  "track": {
+    "name": "Street",
+    "eye": [
+      -7.86,
+      1.48,
+      19.1
+    ],
+    "end": [
+      -4.36,
+      1.51,
+      18.62
+    ],
+    "target": [
+      0,
+      2.99,
+      1.4
+    ],
+    "fov": 42,
+    "moves": [
+      {
+        "name": "Street",
+        "eye": [
+          -7.86,
+          1.48,
+          19.1
+        ],
+        "end": [
+          -4.36,
+          1.51,
+          18.62
+        ],
+        "target": [
+          0,
+          2.99,
+          1.4
+        ],
+        "fov": 42
+      },
+      {
+        "name": "Salon",
+        "eye": [
+          -1.49,
+          1.52,
+          3.67
+        ],
+        "end": [
+          -2.44,
+          1.38,
+          3.57
+        ],
+        "target": [
+          -4.68,
+          1.24,
+          -0.76
+        ],
+        "fov": 62
+      },
+      {
+        "name": "Kitchen",
+        "eye": [
+          1.58,
+          1.57,
+          2.16
+        ],
+        "end": [
+          1.5,
+          1.52,
+          0.99
+        ],
+        "target": [
+          3.92,
+          1.38,
+          -3.13
+        ],
+        "fov": 62
+      },
+      {
+        "name": "Dining",
+        "eye": [
+          5.44,
+          1.52,
+          3.65
+        ],
+        "end": [
+          4.83,
+          1.52,
+          3.65
+        ],
+        "target": [
+          3.3,
+          0.92,
+          1.25
+        ],
+        "fov": 48
+      },
+      {
+        "name": "Suite",
+        "eye": [
+          -0.62,
+          4.8,
+          -3.53
+        ],
+        "end": [
+          -1.94,
+          4.71,
+          -2.87
+        ],
+        "target": [
+          -4.44,
+          4.45,
+          0.13
+        ],
+        "fov": 65
+      },
+      {
+        "name": "Bath",
+        "eye": [
+          2.07,
+          4.81,
+          -0.4
+        ],
+        "end": [
+          2.83,
+          4.79,
+          -0.62
+        ],
+        "target": [
+          4.16,
+          4.39,
+          -3.34
+        ],
+        "fov": 68
+      }
+    ],
+    "samples": [
+      5,
+      15,
+      25,
+      35,
+      45,
+      55
+    ],
+    "sky": true,
+    "sunDirection": [
+      -4,
+      5,
+      3
+    ]
+  },
+  "results": [
+    {
+      "id": "costa-lumbre",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 0
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 2994,
+      "medianMs": 483.70000000018626,
+      "p95Ms": 600.1000000005588,
+      "meanCalls": 170,
+      "meanTriangles": 93780
+    },
+    {
+      "id": "costa-lumbre-home",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 0.579
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 1.584
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 1.027
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 3.138
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 0.76
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 2.166
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 1151,
+      "medianMs": 393.79999999981374,
+      "p95Ms": 513.2000000001863,
+      "meanCalls": 47,
+      "meanTriangles": 70703
+    }
+  ]
+}

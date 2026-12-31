@@ -1,0 +1,269 @@
+{
+  "browser": "156.0.8078.79",
+  "track": {
+    "name": "Kitchen",
+    "eye": [
+      -1.04,
+      1.59,
+      0.56
+    ],
+    "end": [
+      -1.76,
+      1.46,
+      0.06
+    ],
+    "target": [
+      -4.86,
+      1.31,
+      -3.28
+    ],
+    "fov": 57,
+    "moves": [
+      {
+        "name": "Kitchen",
+        "eye": [
+          -1.04,
+          1.59,
+          0.56
+        ],
+        "end": [
+          -1.76,
+          1.46,
+          0.06
+        ],
+        "target": [
+          -4.86,
+          1.31,
+          -3.28
+        ],
+        "fov": 57
+      },
+      {
+        "name": "Lounge",
+        "eye": [
+          -2.12,
+          1.45,
+          -0.16
+        ],
+        "end": [
+          -3.37,
+          1.32,
+          -0.33
+        ],
+        "target": [
+          -4.96,
+          1.06,
+          2.99
+        ],
+        "fov": 63
+      },
+      {
+        "name": "Stair",
+        "eye": [
+          0.048,
+          1.48,
+          4.46
+        ],
+        "end": [
+          1.29,
+          1.51,
+          2.65
+        ],
+        "target": [
+          1.33,
+          1.68,
+          -0.73
+        ],
+        "fov": 60
+      },
+      {
+        "name": "Suite",
+        "eye": [
+          -2.18,
+          4.71,
+          -2.47
+        ],
+        "end": [
+          -2.03,
+          4.54,
+          -1.42
+        ],
+        "target": [
+          -6.31,
+          4.12,
+          0.83
+        ],
+        "fov": 56
+      },
+      {
+        "name": "Bath",
+        "eye": [
+          3.98,
+          4.76,
+          -1.22
+        ],
+        "end": [
+          4.52,
+          4.59,
+          -1.48
+        ],
+        "target": [
+          6.47,
+          3.92,
+          -3.4
+        ],
+        "fov": 55
+      },
+      {
+        "name": "Veranda",
+        "eye": [
+          -1.84,
+          1.73,
+          12.85
+        ],
+        "end": [
+          -8.36,
+          5.29,
+          17.19
+        ],
+        "target": [
+          0,
+          2.89,
+          1.5
+        ],
+        "fov": 54
+      }
+    ],
+    "samples": [
+      5,
+      15,
+      25,
+      35,
+      45,
+      55
+    ],
+    "sky": true,
+    "sunDirection": [
+      -2,
+      3,
+      6
+    ],
+    "interior": true
+  },
+  "results": [
+    {
+      "id": "costa-trazo",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 0
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 6251,
+      "medianMs": 724.6999999992549,
+      "p95Ms": 1178.699999999255,
+      "meanCalls": 353,
+      "meanTriangles": 178973
+    },
+    {
+      "id": "costa-trazo-medium",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 5.005
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 6.536
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 10.268
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 15.275
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 10.691
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 15.416
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 1559,
+      "medianMs": 411.5,
+      "p95Ms": 510.3999999985099,
+      "meanCalls": 29,
+      "meanTriangles": 81783
+    },
+    {
+      "id": "costa-trazo-distant",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 35.832
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 46.622
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 30.398
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 46.139
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 59.367
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 31.428
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 598,
+      "medianMs": 135,
+      "p95Ms": 191.80000000074506,
+      "meanCalls": 16,
+      "meanTriangles": 4630
+    }
+  ]
+}

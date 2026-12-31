@@ -1,0 +1,231 @@
+{
+  "browser": "156.0.8078.79",
+  "track": {
+    "name": "Salon",
+    "eye": [
+      -0.15,
+      1.53,
+      -0.005
+    ],
+    "end": [
+      -0.768,
+      1.274,
+      1.042
+    ],
+    "target": [
+      -4.616,
+      1.109,
+      2.146
+    ],
+    "fov": 55,
+    "moves": [
+      {
+        "name": "Salon",
+        "eye": [
+          -0.15,
+          1.53,
+          -0.005
+        ],
+        "end": [
+          -0.768,
+          1.274,
+          1.042
+        ],
+        "target": [
+          -4.616,
+          1.109,
+          2.146
+        ],
+        "fov": 55
+      },
+      {
+        "name": "Kitchen",
+        "eye": [
+          -0.77,
+          1.72,
+          1.456
+        ],
+        "end": [
+          -1.21,
+          1.414,
+          -0.44
+        ],
+        "target": [
+          -3.17,
+          1.274,
+          -3.534
+        ],
+        "fov": 58
+      },
+      {
+        "name": "Counter",
+        "eye": [
+          -3.991,
+          1.501,
+          -2.42
+        ],
+        "end": [
+          -3.146,
+          1.346,
+          -2.675
+        ],
+        "target": [
+          -2.154,
+          1.171,
+          -3.661
+        ],
+        "fov": 59
+      },
+      {
+        "name": "Suite",
+        "eye": [
+          0.137,
+          1.672,
+          1.59
+        ],
+        "end": [
+          2.193,
+          1.421,
+          1.701
+        ],
+        "target": [
+          5.213,
+          1.168,
+          1.904
+        ],
+        "fov": 63
+      },
+      {
+        "name": "Bath",
+        "eye": [
+          1.434,
+          1.652,
+          -1.174
+        ],
+        "end": [
+          2.913,
+          1.484,
+          -1.006
+        ],
+        "target": [
+          3.597,
+          1.211,
+          -3.741
+        ],
+        "fov": 66
+      },
+      {
+        "name": "Basin",
+        "eye": [
+          1.541,
+          1.355,
+          -2.871
+        ],
+        "end": [
+          2.456,
+          1.541,
+          -2.932
+        ],
+        "target": [
+          2.087,
+          1.086,
+          -3.742
+        ],
+        "fov": 60
+      }
+    ],
+    "samples": [
+      5,
+      15,
+      25,
+      35,
+      45,
+      55
+    ],
+    "sky": true,
+    "sunDirection": [
+      -2,
+      3,
+      6
+    ],
+    "interior": true
+  },
+  "results": [
+    {
+      "id": "costa-nido",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 0
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 2935,
+      "medianMs": 355.2999999988824,
+      "p95Ms": 552.6000000014901,
+      "meanCalls": 155,
+      "meanTriangles": 59780
+    },
+    {
+      "id": "costa-nido-flat",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 2.475
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 2.986
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 7.27
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 6.489
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 5.897
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 8.703
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 985,
+      "medianMs": 250.10000000149012,
+      "p95Ms": 396,
+      "meanCalls": 36,
+      "meanTriangles": 30443
+    }
+  ]
+}

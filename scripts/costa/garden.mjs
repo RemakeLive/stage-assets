@@ -1,0 +1,156 @@
+import * as T from 'three'
+import {finish,m,group,mesh,box,cyl,beam,seed} from './street-kit.mjs'
+
+const leaf=(name,color)=>finish(name,color,.76,0,null,{side:T.DoubleSide})
+const aloe=[leaf('Agave wax',0x749687),leaf('Agave teal',0x437765),leaf('Agave lime',0xa5b778)]
+const reed=[leaf('Blue fescue',0x566d4c),leaf('Dune grass',0x98a054),leaf('Straw',0xceaf6c)]
+const palm=[leaf('Shaded date leaf',0x2f5333),leaf('Mature date leaf',0x537334),leaf('Young date leaf',0x86963b)]
+const trunk=finish('Palm bark',0x80573a,.8,0,'walnut')
+const bark=finish('Boot scars',0xb6875d,.75,0,'oak')
+const flower=finish('Coral flower',0xe45a32,.65)
+const {sin,cos}=Math
+const vec=(angle,r,h)=>new T.Vector3(cos(angle)*r,h,sin(angle)*r)
+
+// Folded leaf blade swept down an arch, split along its midrib.
+function blade(g,mat,base,a,length,rise,bend,width,n=4) {
+  const pos=[],indices=[]
+  for(let i=0;i<=n;i++) {
+    const t=i/n
+    const p=vec(a,length*t,rise*t+bend*4*t*(1-t)).add(base)
+    const half=width*((1-t)**.65)*(.45+1.12*t)
+    for(const side of [-1,0,1]){
+      const v=vec(a+Math.PI/2,side*half,side?half*.36:0).add(p)
+      pos.push(...v.toArray())
+    }
+    if(!i) continue
+    const k=3*i
+    indices.push(k-3,k-2,k,k-2,k-1,k+2)
+    if(i<n)indices.push(k,k-2,k+1,k+1,k-2,k+2)
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  geo.setIndex(indices)
+  geo.computeVertexNormals()
+  mesh(g,mat,geo)
+}
+function agave(g,x,y,z,s=1) {
+  const base=new T.Vector3(x,y,z)
+  for(let i=0;i<26;i++){
+    const t=i/26
+    blade(g,aloe[i%3],base,i*2.4,s*(.57-.52*t),s*(.1+.65*t),s*(1-t)*.15,.094*s,5)
+  }
+}
+function rush(g,x,y,z,s,rng) {
+  for(let i=0;i<39;i++){
+    const a=i*2.4
+    const base=vec(a,.085*s*rng(),0).add(new T.Vector3(x,y,z))
+    const t=rng()
+    blade(g,reed[i%3],base,a,.29*s*t,s*(.16+.33*(1-t)),.09*s,.017*s,3)
+  }
+}
+function bloom(g,x,y,z,s) {
+  for(let i=0;i<3;i++){
+    const a=i*2.4
+    const tip=vec(a,.1*s,(.52+.073*i)*s).add(new T.Vector3(x,y,z))
+    beam(g,reed[0],[x,y,z],tip.toArray(),.007*s,.005*s,5)
+    for(let j=0;j<3;j++)
+      blade(g,flower,tip,a+.6*j,.095*s,.038*s*(j+1),.009*s,.027*s,3)
+  }
+}
+function planter(g) {
+  const shell=group(g,'Folded corten')
+  box(shell,m.dark,0,.061,0,2,.122,.545,.024)
+  box(shell,m.rust,0,.291,0,2.24,.453,.713,.023)
+  box(shell,m.earth,0,.52,0,2.149,.008,.62)
+  for(const z of [-.341,.341])box(shell,m.rust,0,.538,z,2.24,.051,.034,.006)
+  for(const x of [-1.103,1.103])box(shell,m.rust,x,.538,0,.034,.051,.668,.006)
+  const bed=group(g,'Agave and dune grass',0,.524,0), rng=seed(460)
+  for(const x of [-.73,.04,.74])agave(bed,x,0,0,x===.04?.97:.73)
+  for(let i=0;i<6;i++)rush(bed,(i-2.5)*.366,0,i%2?.19:-.18,.81,rng)
+  for(const x of [-.51,.36])bloom(bed,x,0,.018,1.14)
+}
+// A phyllotactic spiral lifts younger fronds above the hanging skirt.
+function datePalm(g) {
+  const rng=seed(115),stem=group(g,'Arched trunk')
+  const at=t=>[.26*t*t,.01+t*4.37,.13*sin(t*Math.PI)]
+  for(let i=0;i<29;i++){
+    const a=i/29,b=(i+1)/29
+    const radius=.142+.14*(1-a)**8+.04*a**4
+    const start=at(a),end=at(b)
+    end[1]+=.014
+    beam(stem,i%3?trunk:bark,start,end,radius,radius+.015,13)
+  }
+  cyl(stem,trunk,0,.052,0,.304,.104,.265,14)
+  for(let i=0;i<34;i++) {
+    const angle=i*2.4
+    beam(stem,i%4?trunk:bark,[.26,3.73+.021*i,0],
+      [.26+cos(angle)*.313,3.91+.02*i,sin(angle)*.313],.107,.046,5)
+  }
+  const crown=group(g,'Feather crown',.26,4.28,0)
+  for(let i=0;i<24;i++) {
+    const t=i/24,a=2.4*i+.23*rng()
+    const r=(1.45+1.02*sin(t*Math.PI))*(.82+.18*rng())*(1-t**8)
+    const mid=u=>vec(a,r*u,(3.84*t-1.62)*u+(.82-.45*t)*4*u*(1-u))
+    const points=Array.from({length:10},(_,k)=>mid(k/9))
+    mesh(crown,reed[1],new T.TubeGeometry(new T.CatmullRomCurve3(points),10,.018,5,false))
+    for(let j=0;j<19;j++)for(const side of [-1,1]){
+      const u=.13+(j+(side>0?.45:0))*.045
+      const length=(.33+.32*sin(u*Math.PI))*(1-u**4)*(.75+.25*rng())
+      const base=mid(u)
+      const dy=mid(u+.02).y-base.y
+      blade(crown,palm[Math.min(2,Math.floor(t*1.6+rng()*1.5))],base,
+        a+side*(.62+.32*sin(u*Math.PI)),length,
+        dy*length*12-(.42-.32*t)*length,.09*length,.054,3)
+    }
+  }
+}
+function garden(g) {
+  const paving=group(g,'Entry path')
+  box(paving,m.grout,0,.088,0,20,.176,18)
+  box(paving,m.grass,0,.186,0,20,.02,18)
+  for(let i=0;i<5;i++){
+    for(const d of [-1,1])box(paving,m.sand,.66+.729*d,.217,6.2+i*.621,1.44,.066,.601,.006)
+  }
+  const walls=group(g,'Boundary and mailbox')
+  box(walls,m.sand,0,.86,-8.88,20,1.38,.24,.016)
+  for(const d of [-1,1]){
+    box(walls,m.sand,9.88*d,.831,-.6,.24,1.34,16.45,.02)
+    box(walls,m.edge,9.88*d,1.505,-.6,.24,.034,16.45,.005)
+    for(let i=-4;i<=4;i++)box(walls,m.stone,9.753*d,.85,i*1.7-.5,.025,1.26,.021)
+  }
+  box(walls,m.stone,2.73,.76,8.521,1.04,1.128,.359,.018)
+  box(walls,m.dark,2.73,1.068,8.706,.711,.127,.04,.01)
+  box(walls,m.brass,2.73,1.093,8.74,.61,.026,.033)
+  // Number 17 in individual bronze strokes.
+  box(walls,m.brass,2.57,.686,8.716,.037,.29,.035)
+  box(walls,m.brass,2.795,.816,8.716,.185,.03,.035)
+  box(walls,m.brass,2.808,.677,8.716,.034,.286,.035).rotation.z=-.449
+  for(let j=0;j<5;j++){
+    const x=3.91+j*1.28
+    box(walls,m.sand,x,.416,8.52,1.272,.45,.232,.009)
+    for(let i=0;i<11;i++)
+      box(walls,i%4?m.wood:m.end,x+(i-5)*.116,.947,8.52,.081,.67,.119)
+  }
+  const planting=group(g,'Xeric border'),rng=seed(824)
+  for(const [x,w] of [[-5.62,8.21],[6.13,5.45]]) {
+    box(planting,m.earth,x,.208,7.14,w,.026,1.61,.009)
+    for(const z of [6.33,7.95])box(planting,m.rust,x,.229,z,w,.074,.016)
+    const count=Math.floor(w/1.18)
+    for(let i=0;i<count;i++){
+      const cx=x+w*((i+.5)/count-.5)
+      agave(planting,cx,.22,7.05,.88+.56*rng())
+      for(const d of [-1,1])rush(planting,cx+.39*d,.22,7.62,.77+.54*rng(),rng)
+      if(i%2)bloom(planting,cx-.354,.22,7.15,1.11)
+    }
+  }
+  for(const x of [-1.137,2.41])for(const z of [6.29,7.87]){
+    cyl(walls,m.dark,x,.416,z,.058,.44,.058)
+    cyl(walls,m.diffuser,x,.672,z,.049,.072)
+    cyl(walls,m.dark,x,.724,z,.069,.032)
+  }
+}
+export const landscape=[
+  ['costa-garden','Mirador garden','Landscape',garden],
+  ['costa-palm','Date palm','Landscape',datePalm],
+  ['costa-planter','Corten planter','Landscape',planter],
+]

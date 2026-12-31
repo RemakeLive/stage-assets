@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Planta baja",
+    "time": 4417,
+    "files": [
+      "Completo/01-4417.png",
+      "Ligero/01-4417.png"
+    ],
+    "mae": 6.852,
+    "sha256": [
+      "04e6f715605f82c4c1b0d93a12b04dfa98b98ab5f7b2b2e0eae5ef4968489878",
+      "0daaabfe3949e18c2cfb2ca9292a630488e69b17f1f851f26e433bb620fa8755"
+    ]
+  },
+  {
+    "name": "Escalera",
+    "time": 7917,
+    "files": [
+      "Completo/02-7917.png",
+      "Ligero/02-7917.png"
+    ],
+    "mae": 9.767,
+    "sha256": [
+      "52ab6ef1e09e320189b99fc4de708643df1432d33316519904cf53978a4fa9e7",
+      "8104f36456570871dc54a91935124e25f3435ad27c32d7101f43d446180b42c7"
+    ]
+  },
+  {
+    "name": "Habitaciones",
+    "time": 14250,
+    "files": [
+      "Completo/03-14250.png",
+      "Ligero/03-14250.png"
+    ],
+    "mae": 5.93,
+    "sha256": [
+      "9032a075ced33dd381504cc50e7963fe6713ac0ec46e082ef01a9f5a689a0d02",
+      "ad088e43e8f7fef2f4d8a32427d64417abd6fa79e07328b9acee970881f3b032"
+    ]
+  },
+  {
+    "name": "Cubierta",
+    "time": 17500,
+    "files": [
+      "Completo/04-17500.png",
+      "Ligero/04-17500.png"
+    ],
+    "mae": 11.163,
+    "sha256": [
+      "b78a8b02540b6812cc8ee0d0adcf9132074abb66f9c047e08ca254e76097c79f",
+      "7939ad5c25eeeb3e5a02a703e75ce47ee21d623e771e7add67787a99b521056a"
+    ]
+  },
+  {
+    "name": "Umbral",
+    "time": 19875,
+    "files": [
+      "Completo/05-19875.png",
+      "Ligero/05-19875.png"
+    ],
+    "mae": 31.211,
+    "sha256": [
+      "8ca2150291e27ca3d85893a91ca790116cbc9e1c36d68ffa7777360a631a3075",
+      "54cd2b4626565e8d60935800164489439b74b0e142e11b1a2b3279dc219e32e4"
+    ]
+  },
+  {
+    "name": "Comedor",
+    "time": 22750,
+    "files": [
+      "Completo/06-22750.png",
+      "Ligero/06-22750.png"
+    ],
+    "mae": 4.606,
+    "sha256": [
+      "b6c37d2a853d071c4dbfa56e5e72f733e6b46184ee882e192d8f98217ae9f9be",
+      "5d2df03b6271756b4d80a230af3a0b3d185815b49a1193a95a0763700a39a5b8"
+    ]
+  },
+  {
+    "name": "Sala",
+    "time": 24750,
+    "files": [
+      "Completo/07-24750.png",
+      "Ligero/07-24750.png"
+    ],
+    "mae": 5.745,
+    "sha256": [
+      "f6bf2ecd7e9971affe1a009f60e66ff2b0587cf56fe728b8673a7d88f74beddb",
+      "41aa0b20265ccba22c92e0f5a0fef35a81666fb078c7769f6976be18cd269da5"
+    ]
+  },
+  {
+    "name": "Chimenea",
+    "time": 27250,
+    "files": [
+      "Completo/08-27250.png",
+      "Ligero/08-27250.png"
+    ],
+    "mae": 5.992,
+    "sha256": [
+      "6067a9bdac9a5493189b858bb64b9e89922ea339fb48f1f8d3bc47b3d9471b65",
+      "90b6a37fda16668c9da79f38a940d260ae304edaa543fbbcfcfe78599a1786f6"
+    ]
+  },
+  {
+    "name": "Peldaños",
+    "time": 29750,
+    "files": [
+      "Completo/09-29750.png",
+      "Ligero/09-29750.png"
+    ],
+    "mae": 10.63,
+    "sha256": [
+      "19ee0effcdfa82974f19d513f19a08a02b200080793482344651dc608ae7875b",
+      "02466f6a97354b9855ac7e676b62955e8f4fc876ade4a7413369cc6982f8034c"
+    ]
+  },
+  {
+    "name": "Ascenso",
+    "time": 31917,
+    "files": [
+      "Completo/10-31917.png",
+      "Ligero/10-31917.png"
+    ],
+    "mae": 17.89,
+    "sha256": [
+      "45c0c8c0db547a5c83986dfdf77c7373516b867476a78f52ef469451ca8882df",
+      "3b0e0b73a5744c58ddd16074dc415aa0726dd1b8e4b9301fe29143f36b095ad0"
+    ]
+  },
+  {
+    "name": "Dormitorio",
+    "time": 34000,
+    "files": [
+      "Completo/11-34000.png",
+      "Ligero/11-34000.png"
+    ],
+    "mae": 14.462,
+    "sha256": [
+      "d9e9e4a086d042bbb2c1046412c8c4c85b9c36a4bf0acecfa8ecde294c77d7fe",
+      "4812f4dcc3d981180e6eb0fa7b8ce0100df81e1aa9a223af844655339da509bd"
+    ]
+  },
+  {
+    "name": "Baño",
+    "time": 36000,
+    "files": [
+      "Completo/12-36000.png",
+      "Ligero/12-36000.png"
+    ],
+    "mae": 10.248,
+    "sha256": [
+      "2a243f2b92d75cfd409a7b5e1430e60e716c3f8890d9d14da03704ad7e743a88",
+      "2df2191c5fbbc00bf2834e39ab94bdf290de5d4df2c7fe42bec3cb69f788ab12"
+    ]
+  },
+  {
+    "name": "Fachada",
+    "time": 39000,
+    "files": [
+      "Completo/13-39000.png",
+      "Ligero/13-39000.png"
+    ],
+    "mae": 15.377,
+    "sha256": [
+      "bab9bb60d116a086b0eeb6b487844eb33d8d0fe2b95f2dc7d23b9a07c1b3e175",
+      "e6a1ed88501d012accfdacfc65932414019535ac07b8bff1c572cbb3dbb55f10"
+    ]
+  },
+  {
+    "name": "Jardín",
+    "time": 40458,
+    "files": [
+      "Completo/14-40458.png",
+      "Ligero/14-40458.png"
+    ],
+    "mae": 10.127,
+    "sha256": [
+      "d57b717f78216d3798f259fe79fedde322d6b2102e33e4aa0f1501aed37887e3",
+      "cd61386bb57ec186a1bff7da970f7740737cc6699b04beb37a81e617af90d6b9"
+    ]
+  }
+]

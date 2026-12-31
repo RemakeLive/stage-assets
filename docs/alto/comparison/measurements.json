@@ -1,0 +1,269 @@
+{
+  "browser": "156.0.8078.79",
+  "track": {
+    "name": "Pool",
+    "eye": [
+      8.31,
+      1.46,
+      9.26
+    ],
+    "end": [
+      6.38,
+      1.27,
+      9.39
+    ],
+    "target": [
+      -0.32,
+      1.18,
+      4.05
+    ],
+    "fov": 52,
+    "moves": [
+      {
+        "name": "Pool",
+        "eye": [
+          8.31,
+          1.46,
+          9.26
+        ],
+        "end": [
+          6.38,
+          1.27,
+          9.39
+        ],
+        "target": [
+          -0.32,
+          1.18,
+          4.05
+        ],
+        "fov": 52
+      },
+      {
+        "name": "Drainage",
+        "eye": [
+          10.22,
+          1.58,
+          6.03
+        ],
+        "end": [
+          9.45,
+          1.72,
+          6.19
+        ],
+        "target": [
+          7.42,
+          2.25,
+          4.25
+        ],
+        "fov": 52
+      },
+      {
+        "name": "Kitchen",
+        "eye": [
+          -1.62,
+          1.68,
+          0.95
+        ],
+        "end": [
+          -2.37,
+          1.49,
+          -0.19
+        ],
+        "target": [
+          -5.51,
+          1.42,
+          -1.67
+        ],
+        "fov": 64
+      },
+      {
+        "name": "Hearth",
+        "eye": [
+          -2.432,
+          1.617,
+          0.56
+        ],
+        "end": [
+          -1.367,
+          1.416,
+          0.189
+        ],
+        "target": [
+          -0.583,
+          1.594,
+          -3.61
+        ],
+        "fov": 55
+      },
+      {
+        "name": "Suite",
+        "eye": [
+          1.107,
+          1.599,
+          1.65
+        ],
+        "end": [
+          2.935,
+          1.358,
+          1.62
+        ],
+        "target": [
+          6.335,
+          1.24,
+          1.77
+        ],
+        "fov": 60
+      },
+      {
+        "name": "Villa",
+        "eye": [
+          -8.372,
+          3.492,
+          15.61
+        ],
+        "end": [
+          -11.156,
+          7.032,
+          20.53
+        ],
+        "target": [
+          0,
+          0.943,
+          2.68
+        ],
+        "fov": 51
+      }
+    ],
+    "samples": [
+      5,
+      15,
+      25,
+      35,
+      45,
+      55
+    ],
+    "sky": true,
+    "sunDirection": [
+      -2,
+      3,
+      6
+    ],
+    "interior": true
+  },
+  "results": [
+    {
+      "id": "costa-alto",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 0
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 3775,
+      "medianMs": 666.6000000014901,
+      "p95Ms": 960.5,
+      "meanCalls": 465,
+      "meanTriangles": 210966
+    },
+    {
+      "id": "costa-alto-medium",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 8.504
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 11.293
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 5.937
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 8.314
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 6.934
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 7.843
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 1557,
+      "medianMs": 427.09999999962747,
+      "p95Ms": 582.9000000003725,
+      "meanCalls": 71,
+      "meanTriangles": 65355
+    },
+    {
+      "id": "costa-alto-distant",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 11.556
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 11.493
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 23.673
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 36.131
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 20.187
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 8.429
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 1386,
+      "medianMs": 366.80000000074506,
+      "p95Ms": 533.5,
+      "meanCalls": 23,
+      "meanTriangles": 45449
+    }
+  ]
+}

@@ -3,9 +3,21 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json','utf8'))
+const budgets={
+ 'costa-trazo-medium':85000,'costa-trazo-distant':6000,
+ 'costa-kiri-medium':90000,'costa-kiri-distant':22000,
+ 'costa-patio-medium':110000,'costa-patio-distant':30000,
+ 'costa-alto-medium':80000,'costa-alto-distant':50000,
+ 'costa-nido-flat':70000,
+ 'costa-sol-medium':95000,'costa-sol-distant':55000,
+ 'costa-lumbre-home':85000,
+ 'costa-ola-residence':75000,'costa-ola-furnished':140000,
+ 'costa-villa':95000,'costa-ola':95000,
+ 'costa-paseo-medium':120000,'costa-paseo-distant':50000,
+}
 test('unique, bounded and genuinely portable GLB assets with original previews',async()=>{
- assert.equal(catalog.version,1);assert.equal(new Set(catalog.assets.map(a=>a.id)).size,catalog.assets.length);assert.equal(catalog.assets.length,66);assert.equal(new Set(catalog.assets.map(a=>a.style)).size,2)
- for(const a of catalog.assets){assert.equal(a.license,'CC0-1.0');assert.ok(a.triangles>0&&a.triangles<40000);const b=await readFile('public/assets/'+a.model);assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.equal(b.readUInt32LE(0),0x46546c67);assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.length);const json=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());assert.ok(json.meshes.length);assert.ok((json.buffers??[]).every(x=>!x.uri));assert.ok((json.images??[]).every(x=>!x.uri));const preview=await readFile('public/assets/'+a.preview);assert.equal(preview.subarray(0,4).toString(),'RIFF');assert.equal(preview.subarray(8,12).toString(),'WEBP')}
+ assert.equal(catalog.version,1);assert.equal(new Set(catalog.assets.map(a=>a.id)).size,catalog.assets.length);assert.equal(catalog.assets.filter(a=>!a.id.startsWith('costa-')).length,66);assert.equal(new Set(catalog.assets.map(a=>a.style)).size,3)
+ for(const a of catalog.assets){assert.equal(a.license,'CC0-1.0');assert.ok(a.triangles>0&&a.triangles<(budgets[a.id]??40000),a.id);const b=await readFile('public/assets/'+a.model);assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.equal(b.readUInt32LE(0),0x46546c67);assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.length);const json=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());assert.ok(json.meshes.length);assert.ok((json.buffers??[]).every(x=>!x.uri));assert.ok((json.images??[]).every(x=>!x.uri));const preview=await readFile('public/assets/'+a.preview);assert.equal(preview.subarray(0,4).toString(),'RIFF');assert.equal(preview.subarray(8,12).toString(),'WEBP')}
 })
 
 test('all prefab parts use local verified GLBs and preserve transforms',async()=>{

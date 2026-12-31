@@ -1,0 +1,269 @@
+{
+  "browser": "156.0.8078.79",
+  "track": {
+    "name": "District",
+    "eye": [
+      -8.17,
+      12.6,
+      29.7
+    ],
+    "end": [
+      1.62,
+      10.04,
+      26.75
+    ],
+    "target": [
+      0,
+      7.43,
+      -2
+    ],
+    "fov": 49,
+    "moves": [
+      {
+        "name": "District",
+        "eye": [
+          -8.17,
+          12.6,
+          29.7
+        ],
+        "end": [
+          1.62,
+          10.04,
+          26.75
+        ],
+        "target": [
+          0,
+          7.43,
+          -2
+        ],
+        "fov": 49
+      },
+      {
+        "name": "Avenue",
+        "eye": [
+          3.62,
+          1.271,
+          23.65
+        ],
+        "end": [
+          1.46,
+          1.699,
+          23.805
+        ],
+        "target": [
+          4.424,
+          2.352,
+          11
+        ],
+        "fov": 57
+      },
+      {
+        "name": "Studio",
+        "eye": [
+          11.35,
+          1.59,
+          2
+        ],
+        "end": [
+          16.27,
+          1.59,
+          2
+        ],
+        "target": [
+          21.6,
+          1.37,
+          2.05
+        ],
+        "fov": 55
+      },
+      {
+        "name": "Balconies",
+        "eye": [
+          -4.54,
+          6.375,
+          5.396
+        ],
+        "end": [
+          -1.407,
+          7.29,
+          4.522
+        ],
+        "target": [
+          1.021,
+          8.477,
+          -2
+        ],
+        "fov": 55
+      },
+      {
+        "name": "Court",
+        "eye": [
+          -1.2,
+          1.602,
+          9.973
+        ],
+        "end": [
+          0,
+          1.538,
+          3.067
+        ],
+        "target": [
+          0,
+          1.92,
+          -2.26
+        ],
+        "fov": 64
+      },
+      {
+        "name": "Salon",
+        "eye": [
+          10.753,
+          1.546,
+          -6.192
+        ],
+        "end": [
+          9.021,
+          1.678,
+          -5.949
+        ],
+        "target": [
+          5.53,
+          1.198,
+          -4.302
+        ],
+        "fov": 60
+      }
+    ],
+    "samples": [
+      5,
+      15,
+      25,
+      35,
+      45,
+      55
+    ],
+    "sky": true,
+    "sunDirection": [
+      -2,
+      3,
+      6
+    ],
+    "interior": true
+  },
+  "results": [
+    {
+      "id": "costa-patio",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 0
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 0
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 4916,
+      "medianMs": 774,
+      "p95Ms": 1115.0999999996275,
+      "meanCalls": 823,
+      "meanTriangles": 253919
+    },
+    {
+      "id": "costa-patio-medium",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 15.336
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 11.202
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 6.183
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 26.97
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 15.378
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 5.185
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 1589,
+      "medianMs": 381.09999999962747,
+      "p95Ms": 509.19999999925494,
+      "meanCalls": 60,
+      "meanTriangles": 80141
+    },
+    {
+      "id": "costa-patio-distant",
+      "width": 640,
+      "height": 360,
+      "frames": 60,
+      "samples": [
+        {
+          "frame": 5,
+          "meanRgbError": 23.24
+        },
+        {
+          "frame": 15,
+          "meanRgbError": 18.4
+        },
+        {
+          "frame": 25,
+          "meanRgbError": 58.493
+        },
+        {
+          "frame": 35,
+          "meanRgbError": 32.94
+        },
+        {
+          "frame": 45,
+          "meanRgbError": 29.973
+        },
+        {
+          "frame": 55,
+          "meanRgbError": 43.565
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "firstCaptureMs": 868,
+      "medianMs": 210.19999999925494,
+      "p95Ms": 290.2000000011176,
+      "meanCalls": 17,
+      "meanTriangles": 17579
+    }
+  ]
+}
