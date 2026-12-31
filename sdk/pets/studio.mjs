@@ -62,8 +62,8 @@ for(const key of ['shape',...Object.keys(options)]) {
     update(next)
   }
 }
-fields.insertAdjacentHTML('beforeend','<label style="grid-column:1/-1"><span>Scale <output id="scale"></output></span><input type="range" id="size" min=".5" max="1.6" step=".05"></label>')
-el('size').oninput=e=>{current.size=+e.target.value;el('scale').textContent=current.size.toFixed(2)+'×';requestRender()}
+fields.insertAdjacentHTML('beforeend','<label style="grid-column:1/-1"><span>Scale <output id="scale"></output></span><input type="range" id="size" min=".5" max="1.6" step="any"></label>')
+el('size').oninput=e=>{current.size=Number(Number(e.target.value).toFixed(3));e.target.value=current.size;el('scale').textContent=String(current.size)+'×';requestRender()}
 for(const [i,name] of ['Base','Marking','Accent','Bib'].entries()) {
   const field=document.createElement('label'),input=document.createElement('input')
   input.type='color'
@@ -77,7 +77,7 @@ function update(recipe) {
   fill(el('pattern'),Object.keys(coats[species]))
   fill(el('shape'),Object.keys(shapes[species]))
   for(const id of ['pattern','shape','seed','size','resolution',...Object.keys(options)]) el(id).value=current[id]
-  el('scale').textContent=current.size.toFixed(2)+'×'
+  el('scale').textContent=String(current.size)+'×'
   for(const key of ['species','style']) for(const b of el(key).children) b.setAttribute('aria-pressed',String(b.dataset.value===current[key]))
   const fixed=['white','black','grey','solid'].includes(pattern)
   el('seed').disabled=el('shuffle').disabled=fixed || ['siamese','tuxedo'].includes(pattern)

@@ -66,6 +66,13 @@ try {
     await page.locator('#file').setInputFiles({name:'pet.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(recipe))})
     await ready(page)
     assert.equal(await sha256(await download(page,'#save')),await sha256(model))
+    const scaled={...recipe,size:1.023}
+    await page.locator('#file').setInputFiles({name:'scale.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(scaled))})
+    await page.waitForFunction(()=>document.getElementById('scale').textContent==='1.023×')
+    await ready(page)
+    assert.equal(await page.locator('#size').inputValue(),'1.023')
+    assert.equal(JSON.parse(await download(page,'#json')).size,scaled.size)
+    assert.equal(await sha256(await download(page,'#save')),await sha256(generatePet(scaled).glb))
     await page.locator('#species button').nth(mobile?0:1).click()
     await page.locator('#style button').nth(mobile?0:1).click()
     await ready(page)
