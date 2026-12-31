@@ -20,13 +20,15 @@ for(const pack of packs) {
 }
 if(!args.length) {
   const catalog=JSON.parse(await readFile(new URL('catalog.json',dir)))
-  catalog.assets=[...catalog.assets.filter(a=>a.style!==style),...rows]
+  // A standalone Costa rebuild must keep later collections and project IDs.
+  const hanami=a=>a.id.startsWith('hanami-')
+  catalog.assets=[...catalog.assets.filter(a=>a.style!==style&&!hanami(a)),...rows,...catalog.assets.filter(hanami)]
   const {writeScenes}=await import("./scenes.mjs")
   catalog.scenes=await writeScenes(dir,rows)
   const {writeTour}=await import('./tour.mjs')
   const {writeHouseTour}=await import('./lumbre-project.mjs')
   const {writeStreetTour}=await import('./sol-project.mjs')
-  catalog.projects=[await writeTour(dir,rows),await writeHouseTour(dir,rows),await writeStreetTour(dir,rows),await writeHouseTour(dir,rows,true),await writeAltoTour(dir,rows),await writePatioTour(dir,rows),await writePatioTour(dir,rows,true),await writeKiriTour(dir,rows),await writeKiriTour(dir,rows,true),await writeTrazoTour(dir,rows),await writeTrazoTour(dir,rows,true),await writeTrazoTour(dir,rows,true,'clay')]
+  catalog.projects=[await writeTour(dir,rows),await writeHouseTour(dir,rows),await writeStreetTour(dir,rows),await writeHouseTour(dir,rows,true),await writeAltoTour(dir,rows),await writePatioTour(dir,rows),await writePatioTour(dir,rows,true),await writeKiriTour(dir,rows),await writeKiriTour(dir,rows,true),await writeTrazoTour(dir,rows),await writeTrazoTour(dir,rows,true),await writeTrazoTour(dir,rows,true,'clay'),...(catalog.projects??[]).filter(hanami)]
   await writeFile(new URL('../recipes/trazo-editor.html',dir),editor(rows))
   await writeFile(new URL('catalog.json',dir),JSON.stringify(catalog,null,2)+'\n')
 }

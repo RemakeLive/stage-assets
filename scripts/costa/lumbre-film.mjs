@@ -12,10 +12,11 @@ const trazo=process.argv.includes('--trazo')
 const alameda=process.argv.includes('--alameda')
 const intro=alameda?JSON.parse(await readFile('test-results/alameda/intro.json')):[]
 const offset=intro.reduce((sum,shot)=>sum+shot.frames,0)
-const slug=alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
-const output=alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const hanami=process.argv.includes('--hanami')
+const slug=hanami?'hanami-camera':alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
+const output=hanami?'dist-pack/Hanami.mp4':alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
-const path=alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'
+const path=hanami?'public/assets/hanami-camera.stage.json':alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'
 const duration=JSON.parse(await readFile(path)).scenes[0].duration
 const width=1280,height=720,frameRate=24,count=duration*frameRate/1000+offset
 const out=output

@@ -11,8 +11,9 @@ const trazo=process.argv.includes('--trazo')
 const alameda=process.argv.includes('--alameda')
 const intro=alameda?JSON.parse(await readFile('test-results/alameda/intro.json')):[]
 const offset=intro.reduce((sum,shot)=>sum+shot.frames,0)
-const slug=alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
-const output=alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const hanami=process.argv.includes('--hanami')
+const slug=hanami?'hanami-camera':alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
+const output=hanami?'dist-pack/Hanami.mp4':alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 // The local WebCodecs muxer writes a single, unfragmented AVC track.
 // Check its actual sample timing as well as the browser's decoded duration.
 function oneBox(parent,type){
@@ -55,7 +56,7 @@ try {
   const page=await browser.newPage({viewport:{width:640,height:360}})
   await page.setContent('<body style="margin:0"><video style="width:640px;height:360px" muted></video>')
   const data=async p=>(await readFile(p)).toString('base64')
-  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile(alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'))
+  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile(hanami?'public/assets/hanami-camera.stage.json':alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'))
   const bytes=await readFile(output)
   checkTrack(bytes,duration+offset*1000/24)
   const meta=await page.evaluate(async b=>{
@@ -73,7 +74,7 @@ try {
     frame+=shot.frames
   }
   for(const {at:t} of shots){
-    const stamp=alameda||trazo||kiri||patio?'frame-'+Math.round(Math.floor(t*24/1000)*1000/24):t
+    const stamp=hanami||alameda||trazo||kiri||patio?'frame-'+Math.round(Math.floor(t*24/1000)*1000/24):t
     refs.push({at:t+offset*1000/24,path:'test-results/'+slug+'-'+stamp+'.png'})
   }
   for(const [i,{at:t,path}] of refs.entries()){

@@ -1,0 +1,63 @@
+# Reviewing Hanami
+
+[Usage and budgets](README.md) · [Trees and close-ups](trees.webp) · [Stage camera comparison](park.webp)
+
+![Tree nursery open on the 6.5 metre Yoshino](nursery.webp)
+
+## Source and playback checks
+
+Use Node 24, Bun 1.4.4 and Chromium with WebGL 2. From the repository root, install with `bun install --frozen-lockfile`. Set `CHROMIUM` to the browser executable or use Playwright's Chromium. Run `bun run generate` for the entire catalog, or just the first two commands below to rebuild this collection in an existing checkout.
+
+```sh
+node scripts/hanami/generate.mjs
+node scripts/hanami/shaders.mjs
+bun run test
+bun run build
+bun run pack:hanami
+npm install --prefix test-results/validation --ignore-scripts gltf-validator@2.0.0-dev.3.10
+node scripts/costa/validate-glb.mjs
+node scripts/hanami/verify-kit.mjs
+```
+
+The kit check extracts the actual archive, calls the shipped generator, verifies all 37 GLBs with Khronos, compares each hash, checks all three project files and swaps one tree recipe in a second run. Automated camera tests sample 25 points in each move using a static planting and 11 cm clearance on each axis. Petals are intentionally excluded. This is a camera check, not a simulation of collisions under every possible wind pose.
+
+Serve the built catalog with `bunx vite preview --host 127.0.0.1 --port 4191 --strictPort`. Run the browser checks in another terminal.
+
+```sh
+node scripts/browser-test.mjs
+node scripts/voxel-browser-test.mjs
+node scripts/hanami/browser-test.mjs
+```
+
+This exercises the catalog as well as phone-sized Chromium layouts, actual downloads, texture-bearing GLB previews, a different winter recipe, reopening the recipe and running the single-file editor with networking disabled. A desktop browser policy blocked direct file URLs here. The downloaded HTML was loaded in memory offline. No physical phone or desktop GPU was tested.
+
+Use a local [Stage Engine checkout](https://github.com/RemakeLive/stage-engine/tree/c34c5c13c9d557a99dd20e88524ee84c2b099c23) with its playground running. Point `STAGE_URL` to the scene editor, for example `http://127.0.0.1:4187/?view=scene`. The checks load the application and switch the browser offline before opening documents. The first command also imports each of the six principal tree types from a blank scene and compares the re-exported model bytes.
+
+```sh
+node scripts/costa/stage-test.mjs --hanami --play 5550
+node scripts/hanami/shader-test.mjs
+node scripts/costa/stage-test.mjs --tour --hanami --stills 2000 6000 10200 12100 16700 20400
+node scripts/costa/stage-test.mjs --tour --hanami --film-frames --measure 2000 6000 9000 12000 15500 20600
+```
+
+![Same light project with no shader, Early light, and Cut paper](effects.webp)
+
+The left image is the unmodified light study. The centre and right use Early light and Cut paper at 6 seconds. Both shader ZIPs were imported from the World panel into that same project. Removing each effect restored the original screenshot hash.
+
+## Preview and film reproduction
+
+Serve the repository with `bunx vite --host 127.0.0.1 --port 4190 --strictPort`. The preview script uses the catalog's Three.js studio to render GLB thumbnails and matched close-ups. The film and park contact sheet use the real Stage editor canvas. The optional local muxer stays outside the application dependencies. The clip is silent, with one AVC track at 1280 × 720, 24 frames per second for 22 seconds.
+
+```sh
+node scripts/hanami/preview.mjs
+node scripts/hanami/preview.mjs --details
+node scripts/hanami/cover.mjs
+node scripts/hanami/sheets.mjs
+node scripts/hanami/review.mjs
+npm install --prefix test-results/mux --ignore-scripts mp4-muxer@5.2.2
+node scripts/costa/stage-test.mjs --tour --hanami-camera --film-frames
+node scripts/costa/lumbre-film.mjs --hanami
+node scripts/costa/lumbre-film-check.mjs --hanami
+```
+
+The independent decode check verifies the sample count, timing and dimensions, then compares both ends of every camera move with separately captured Stage frames. The encoded frame rate is a delivery setting. Rendering in software is much slower than playback of the finished file.

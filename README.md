@@ -4,6 +4,14 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ## Collections
 
+### Hanami / Botanical and Voxel
+
+[![A red footbridge framed by spring cherries in Stage](public/assets/hanami-park.webp)](docs/hanami/README.md)
+
+Choose **Grow a tree** in the catalog to create a cherry, pine or oak, change its seed and season and download a textured GLB. The [Hanami guide](docs/hanami/README.md) covers 14 original tree presets, nine park modules, wind, petal trails, shader ZIPs and the [light](public/assets/hanami-light.stage.json), [botanical](public/assets/hanami-camera.stage.json) and [voxel](public/assets/hanami-voxel.stage.json) Stage projects.
+
+[Compare the trees](docs/hanami/trees.webp) · [Compare the walks](docs/hanami/park.webp) · [Rebuild and verify](docs/hanami/review.md)
+
 ### Costa / Architecture
 
 175 original CC0 models in metres.

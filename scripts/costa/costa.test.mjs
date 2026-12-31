@@ -1,3 +1,4 @@
+import {accessor} from '../accessor.mjs'
 import {recipe,senda,trazo} from './trazo.mjs'
 import {checkSenda} from './trazo-check.mjs'
 import {compile} from '../../sdk/architecture/index.mjs'
@@ -62,7 +63,7 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
   assert.equal(sha256(JSON.stringify([assets.slice(0,220),scenes.slice(0,14),projects.slice(0,9)])),
     '36fdde923292f775ea8787031ccc8c7ebf6224aa6be8322051e65176665b5cf4')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
-  assert.equal(assets.length,66+definitions.length)
+  assert.equal(assets.filter(a=>!a.id.startsWith('hanami-')).length,66+definitions.length)
 })
 test('regeneration matches the shipped GLB bytes, dimensions and material draws',async()=>{
   for(const [i,def] of definitions.entries()){
@@ -81,20 +82,6 @@ test('static levels restore the editable street frame and reduce submission cost
     assert.equal(a.size[2],30)
   }
 })
-function accessor(json,bin,i) {
-  const a=json.accessors[i],v=json.bufferViews[a.bufferView]
-  const Ctor={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType]
-  const components={SCALAR:1,VEC2:2,VEC3:3}[a.type]
-  assert.ok(Ctor&&components)
-  const step=v.byteStride?v.byteStride/Ctor.BYTES_PER_ELEMENT:components
-  assert.ok(Number.isInteger(step)&&step>=components)
-  const count=step*(a.count-1)+components
-  assert.ok((a.byteOffset??0)+count*Ctor.BYTES_PER_ELEMENT<=v.byteLength)
-  const raw=new Ctor(bin.buffer,bin.byteOffset+(v.byteOffset??0)+(a.byteOffset??0),count)
-  const data=step===components?raw:raw.filter((_,i)=>i%step<components)
-  assert.ok(data.every(Number.isFinite))
-  return data
-}
 test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel contact',async()=>{
   for(const row of rows){
     assert.equal(row.unit,'meter')

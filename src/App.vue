@@ -6,7 +6,9 @@ import {assemble,assemblyDuration} from './alto-build.js'
 import {views,tours,actions} from './views.js'
 import {kiriOptions,kiriFile,configureKiri} from './kiri-layout.js'
 import {elevations,refit} from './patio-bays.js'
-const scenes=ref([])
+const scenes=ref([]),parks=ref([])
+const showParks=computed(()=>parks.value.length>0&&!query.value&&category.value==='All'&&(style.value==='All'||style.value.startsWith('Hanami')))
+const collections=computed(()=>[...new Set(styles.value.slice(1).map(s=>s.split(' / ')[0]))])
 const layout=ref(0)
 const senda=computed(()=>scenes.value.find(x=>x.id==='costa-trazo'))
 const trazoProjects=ref([])
@@ -77,7 +79,7 @@ async function preview(asset){
     scene=new T.Scene();renderer=new T.WebGLRenderer({canvas:canvas.value,antialias:true})
     renderer.setPixelRatio(Math.min(devicePixelRatio,asset.prefab?1:2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
     const camera=new T.PerspectiveCamera(36,1,.01,100)
-    if(asset.style===costa)rig=studio(renderer,scene)
+    if(asset.style===costa||asset.style.startsWith('Hanami'))rig=studio(renderer,scene)
     else {const hemi=new T.HemisphereLight('#fcf5e9','#83978f',2.4),sun=new T.DirectionalLight('#fff0ce',3.0);sun.position.set(4,7,5);scene.add(hemi,sun)}
     // Exercise the same single-file path that users download.
     let document,gltf,sequence
@@ -273,13 +275,30 @@ async function preview(asset){
 watch(selected,()=>{layout.value=0})
 watch([selected,quality,facade,layout],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
-onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;trazoProjects.value=catalog.projects?.filter(p=>p.id.startsWith('costa-trazo-'))??[];kiriTour.value=catalog.projects?.find(p=>p.id==='costa-kiri-tour');kiriLite.value=catalog.projects?.find(p=>p.id==='costa-kiri-lite-tour');rehearsal.value=catalog.projects?.find(p=>p.id==='costa-patio-lite-tour');districtTour.value=catalog.projects?.find(p=>p.id==='costa-patio-tour');assemblyTour.value=catalog.projects?.find(p=>p.id==='costa-alto-tour');studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;parks.value=(catalog.projects??[]).filter(p=>p.id.startsWith('hanami-'));trazoProjects.value=catalog.projects?.filter(p=>p.id.startsWith('costa-trazo-'))??[];kiriTour.value=catalog.projects?.find(p=>p.id==='costa-kiri-tour');kiriLite.value=catalog.projects?.find(p=>p.id==='costa-kiri-lite-tour');rehearsal.value=catalog.projects?.find(p=>p.id==='costa-patio-lite-tour');districtTour.value=catalog.projects?.find(p=>p.id==='costa-patio-tour');assemblyTour.value=catalog.projects?.find(p=>p.id==='costa-alto-tour');studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
 function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
 </script>
 <template>
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
-<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{styles.length-1}} COLLECTIONS</span><b>{{styles.slice(1).map(s=>s.split(' / ')[0]).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
+<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{collections.length}} COLLECTIONS · {{styles.length-1}} STYLES</span><b>{{collections.join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
+<section v-if="showParks" class="hanami" aria-label="Hanami park">
+  <a href="./recipes/hanami.html" aria-label="Open tree nursery"><img :src="base+'hanami-park.webp'" alt="A red footbridge framed by flowering cherry trees in Stage"></a>
+  <div><p class="eyebrow">HANAMI / BOTANICAL + VOXEL</p><h2>Cherry blossom walk</h2>
+    <p>Grow your own cherry, pine or oak. Open the 22-second park in Stage to edit the trees, wind and falling petals.</p>
+    <a class="nursery" href="./recipes/hanami.html">Grow a tree →</a>
+    <button @click="style='All';query='hanami-'">Browse kit ↓</button>
+    <div class="parks">
+      <a v-for="(p,i) in parks" :key="p.id" :href="base+p.file" :download="p.file">{{['Park','Light','Voxel'][i]}} · {{bytes(p.bytes)}} ↓</a>
+      <a href="./recipes/hanami.html" download="Hanami.html">Offline editor ↓</a>
+    </div>
+    <div class="parks effects">
+      <span>Shader ZIP</span>
+      <a :href="base+'hanami-early-light.zip'" download="hanami-early-light.zip">Early light ↓</a>
+      <a :href="base+'hanami-cut-paper.zip'" download="hanami-cut-paper.zip">Cut paper ↓</a>
+    </div>
+  </div>
+</section>
 <div v-if="showFeature" class="stories">
 <section v-if="senda" class="trazo">
   <button class="feature-image" @click="quality='medium';selected=senda" aria-label="Preview Casa Senda"><img :src="base+'costa-trazo.webp'" alt="Two storeys of timber fins, stone and glass under a butterfly roof"></button>

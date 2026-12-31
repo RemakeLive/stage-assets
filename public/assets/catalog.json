@@ -5494,6 +5494,723 @@
           0
         ]
       }
+    },
+    {
+      "id": "hanami-sakura",
+      "name": "Yoshino · sakura",
+      "category": "Trees",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-sakura.glb",
+      "preview": "hanami-sakura.webp",
+      "bytes": 2462828,
+      "triangles": 54680,
+      "draws": 3,
+      "size": [
+        7.562,
+        6.5,
+        8.53
+      ],
+      "placement": [
+        -0.184543,
+        0,
+        1.058087
+      ],
+      "recipe": {
+        "species": "sakura",
+        "voxel": false,
+        "seed": 8,
+        "height": 6.5,
+        "season": "spring",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "90ed8ac1055fe0c1171f9dd96c7b701690677cbba91884a79e3d6d03276a8eaa"
+    },
+    {
+      "id": "hanami-sakura-blush",
+      "name": "Beni · blush sakura",
+      "category": "Trees",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-sakura-blush.glb",
+      "preview": "hanami-sakura-blush.webp",
+      "bytes": 2657052,
+      "triangles": 59102,
+      "draws": 3,
+      "size": [
+        6.715,
+        5.7,
+        6.651
+      ],
+      "placement": [
+        0.099316,
+        0,
+        0.142566
+      ],
+      "recipe": {
+        "species": "sakura",
+        "voxel": false,
+        "seed": 37,
+        "height": 5.7,
+        "season": "spring",
+        "branching": 1.12,
+        "fullness": 1,
+        "lite": false,
+        "color": "#f68bab"
+      },
+      "sha256": "73ff16655f66f7aab60640b6bda72848fcf9216222d40a2da614bd05b00ef81a"
+    },
+    {
+      "id": "hanami-sakura-young",
+      "name": "Haru · young sakura",
+      "category": "Trees",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-sakura-young.glb",
+      "preview": "hanami-sakura-young.webp",
+      "bytes": 1526840,
+      "triangles": 33836,
+      "draws": 3,
+      "size": [
+        3.244,
+        3.3,
+        3.895
+      ],
+      "placement": [
+        -0.223065,
+        0,
+        0.440123
+      ],
+      "recipe": {
+        "species": "sakura",
+        "voxel": false,
+        "seed": 105,
+        "height": 3.3,
+        "season": "spring",
+        "branching": 0.74,
+        "fullness": 0.85,
+        "lite": false
+      },
+      "sha256": "dd7b41526a499fca9fa1880b265a0802a14defe7c6ef1f77736fd90671fd6628"
+    },
+    {
+      "id": "hanami-pine",
+      "name": "Matsu · mountain pine",
+      "category": "Trees",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-pine.glb",
+      "preview": "hanami-pine.webp",
+      "bytes": 1066956,
+      "triangles": 23404,
+      "draws": 2,
+      "size": [
+        7.123,
+        9,
+        7.804
+      ],
+      "placement": [
+        -0.074742,
+        0,
+        -0.131967
+      ],
+      "recipe": {
+        "species": "pine",
+        "voxel": false,
+        "seed": 27,
+        "height": 9,
+        "season": "spring",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "72f2405c89d8ca01d6d6042708cbc27a97052e8d7ba3606af3def226bbf1e496"
+    },
+    {
+      "id": "hanami-pine-slim",
+      "name": "Kita · slender pine",
+      "category": "Trees",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-pine-slim.glb",
+      "preview": "hanami-pine-slim.webp",
+      "bytes": 842212,
+      "triangles": 18266,
+      "draws": 2,
+      "size": [
+        3.987,
+        7,
+        4.17
+      ],
+      "placement": [
+        -0.27319,
+        0,
+        -0.089752
+      ],
+      "recipe": {
+        "species": "pine",
+        "voxel": false,
+        "seed": 64,
+        "height": 7,
+        "season": "spring",
+        "branching": 0.76,
+        "fullness": 0.8,
+        "lite": false
+      },
+      "sha256": "baf8b30fbe1b43fcd0f70657856b437075880f65e297955451eb04cf75c6f9f1"
+    },
+    {
+      "id": "hanami-oak",
+      "name": "Nara · old oak",
+      "category": "Trees",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-oak.glb",
+      "preview": "hanami-oak.webp",
+      "bytes": 1735392,
+      "triangles": 42644,
+      "draws": 2,
+      "size": [
+        7.868,
+        8,
+        8.957
+      ],
+      "placement": [
+        0.277313,
+        0,
+        0.242179
+      ],
+      "recipe": {
+        "species": "oak",
+        "voxel": false,
+        "seed": 95,
+        "height": 8,
+        "season": "spring",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "e08f6c176875d2fbdb415136b801ddd853783f7cdcee0138bdb879c0b712ee34"
+    },
+    {
+      "id": "hanami-oak-autumn",
+      "name": "Aki · autumn oak",
+      "category": "Trees",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-oak-autumn.glb",
+      "preview": "hanami-oak-autumn.webp",
+      "bytes": 1735412,
+      "triangles": 42644,
+      "draws": 2,
+      "size": [
+        8.362,
+        7.2,
+        8.036
+      ],
+      "placement": [
+        -0.075058,
+        0,
+        0.176338
+      ],
+      "recipe": {
+        "species": "oak",
+        "voxel": false,
+        "seed": 79,
+        "height": 7.2,
+        "season": "autumn",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "aadd275b5899793cb7dcd87abf75686ba7b46aeb61b147f3b6cc80bc166b0464"
+    },
+    {
+      "id": "hanami-voxel-sakura",
+      "name": "Block · Yoshino · sakura",
+      "category": "Trees",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-sakura.glb",
+      "preview": "hanami-voxel-sakura.webp",
+      "bytes": 459128,
+      "triangles": 6140,
+      "draws": 3,
+      "size": [
+        7.583,
+        6.5,
+        6.5
+      ],
+      "placement": [
+        -0.677083,
+        0,
+        -0.40625
+      ],
+      "recipe": {
+        "species": "sakura",
+        "voxel": true,
+        "seed": 8,
+        "height": 6.5,
+        "season": "spring",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "9b128b18255761955cfc2e8ee7c7e0f57684c3534f5e3fc0df3b3c839465b0b9"
+    },
+    {
+      "id": "hanami-voxel-sakura-blush",
+      "name": "Block · Beni · blush sakura",
+      "category": "Trees",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-sakura-blush.glb",
+      "preview": "hanami-voxel-sakura-blush.webp",
+      "bytes": 471448,
+      "triangles": 6388,
+      "draws": 3,
+      "size": [
+        5.938,
+        5.7,
+        5.938
+      ],
+      "placement": [
+        0.2375,
+        0,
+        0.475
+      ],
+      "recipe": {
+        "species": "sakura",
+        "voxel": true,
+        "seed": 37,
+        "height": 5.7,
+        "season": "spring",
+        "branching": 1.12,
+        "fullness": 1,
+        "lite": false,
+        "color": "#f68bab"
+      },
+      "sha256": "22fec96c651a8c6f7f701bfb4279157d5faaffba95bf6cd333a44a6c9c18d089"
+    },
+    {
+      "id": "hanami-voxel-sakura-young",
+      "name": "Block · Haru · young sakura",
+      "category": "Trees",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-sakura-young.glb",
+      "preview": "hanami-voxel-sakura-young.webp",
+      "bytes": 185104,
+      "triangles": 2408,
+      "draws": 3,
+      "size": [
+        3.919,
+        3.3,
+        3.3
+      ],
+      "placement": [
+        -0.4125,
+        0,
+        -0.309375
+      ],
+      "recipe": {
+        "species": "sakura",
+        "voxel": true,
+        "seed": 105,
+        "height": 3.3,
+        "season": "spring",
+        "branching": 0.74,
+        "fullness": 0.85,
+        "lite": false
+      },
+      "sha256": "27996b5e234884c42162f59e5dc42b6ddfb159d72a2bc34f960e334a03713357"
+    },
+    {
+      "id": "hanami-voxel-pine",
+      "name": "Block · Matsu · mountain pine",
+      "category": "Trees",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-pine.glb",
+      "preview": "hanami-voxel-pine.webp",
+      "bytes": 510684,
+      "triangles": 6644,
+      "draws": 3,
+      "size": [
+        5.906,
+        9,
+        6.188
+      ],
+      "placement": [
+        0,
+        0,
+        0.140625
+      ],
+      "recipe": {
+        "species": "pine",
+        "voxel": true,
+        "seed": 27,
+        "height": 9,
+        "season": "spring",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "a31aedc0331ed33f682f8021f9d316c7a57f3b80252be2e42cf8d3d1db7b8a6b"
+    },
+    {
+      "id": "hanami-voxel-pine-slim",
+      "name": "Block · Kita · slender pine",
+      "category": "Trees",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-pine-slim.glb",
+      "preview": "hanami-voxel-pine-slim.webp",
+      "bytes": 368072,
+      "triangles": 4748,
+      "draws": 3,
+      "size": [
+        3.5,
+        7,
+        3.719
+      ],
+      "placement": [
+        0.109375,
+        0,
+        0
+      ],
+      "recipe": {
+        "species": "pine",
+        "voxel": true,
+        "seed": 64,
+        "height": 7,
+        "season": "spring",
+        "branching": 0.76,
+        "fullness": 0.8,
+        "lite": false
+      },
+      "sha256": "71953125fac011d195586801cb4e7111a4f0fc1ee2eb1a0b45ee5ef1756e3e29"
+    },
+    {
+      "id": "hanami-voxel-oak",
+      "name": "Block · Nara · old oak",
+      "category": "Trees",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-oak.glb",
+      "preview": "hanami-voxel-oak.webp",
+      "bytes": 474096,
+      "triangles": 6376,
+      "draws": 3,
+      "size": [
+        8.308,
+        8,
+        7.692
+      ],
+      "placement": [
+        -0.307692,
+        0,
+        0.307692
+      ],
+      "recipe": {
+        "species": "oak",
+        "voxel": true,
+        "seed": 95,
+        "height": 8,
+        "season": "spring",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "81f95ceae7998c7d3ddea3ac3f2aaab0c7f4e421b3909f0c5abd1e963d0b37d2"
+    },
+    {
+      "id": "hanami-voxel-oak-autumn",
+      "name": "Block · Aki · autumn oak",
+      "category": "Trees",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-oak-autumn.glb",
+      "preview": "hanami-voxel-oak-autumn.webp",
+      "bytes": 476488,
+      "triangles": 6444,
+      "draws": 3,
+      "size": [
+        7.2,
+        7.2,
+        7.2
+      ],
+      "placement": [
+        -0.138461,
+        0,
+        -0.969231
+      ],
+      "recipe": {
+        "species": "oak",
+        "voxel": true,
+        "seed": 79,
+        "height": 7.2,
+        "season": "autumn",
+        "branching": 1,
+        "fullness": 1,
+        "lite": false
+      },
+      "sha256": "c2d1efd0814468c12f2214a9cb7eed730e3f63d35094fc1483eb9002acac71a7"
+    },
+    {
+      "id": "hanami-garden",
+      "name": "Hanami · water garden",
+      "category": "Landscape",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-garden.glb",
+      "preview": "hanami-garden.webp",
+      "bytes": 2947116,
+      "triangles": 35262,
+      "draws": 8,
+      "size": [
+        36,
+        2.516,
+        36
+      ],
+      "sha256": "d3321bcd49018fd7b791c4b28cc1d76780705039c2d81e060f7cfcbd7b739cbc",
+      "placement": [
+        -0.00005,
+        -1.145753,
+        0
+      ]
+    },
+    {
+      "id": "hanami-ridges",
+      "name": "Hanami · wooded foothills",
+      "category": "Landscape",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-ridges.glb",
+      "preview": "hanami-ridges.webp",
+      "bytes": 886908,
+      "triangles": 20635,
+      "draws": 2,
+      "size": [
+        175.998,
+        18.891,
+        176
+      ],
+      "sha256": "2f8e2f608cf01d9672de9bc3920c953194cc0997a3b547209c714be538d5568f",
+      "placement": [
+        -0.00024,
+        -0.18,
+        0
+      ]
+    },
+    {
+      "id": "hanami-bridge",
+      "name": "Hanami · vermilion footbridge",
+      "category": "Landscape",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-bridge.glb",
+      "preview": "hanami-bridge.webp",
+      "bytes": 559832,
+      "triangles": 11100,
+      "draws": 5,
+      "size": [
+        2.436,
+        2.394,
+        7.777
+      ],
+      "sha256": "149506bba2a2a6350d892d62eb11e5df5f7392870050d02bab652e92dd7f8d02",
+      "placement": [
+        0,
+        -0.372,
+        0
+      ]
+    },
+    {
+      "id": "hanami-lantern",
+      "name": "Hanami · snow-viewing lantern",
+      "category": "Landscape",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-lantern.glb",
+      "preview": "hanami-lantern.webp",
+      "bytes": 60008,
+      "triangles": 848,
+      "draws": 2,
+      "size": [
+        0.852,
+        1.681,
+        0.812
+      ],
+      "sha256": "5269531e48ef8298f9ca60fc371a95453b9e89c50b94dd5b6b72919d3a213fa6",
+      "placement": [
+        0,
+        -0.026,
+        0
+      ]
+    },
+    {
+      "id": "hanami-bench",
+      "name": "Hanami · cedar bench",
+      "category": "Furniture",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-bench.glb",
+      "preview": "hanami-bench.webp",
+      "bytes": 89116,
+      "triangles": 1504,
+      "draws": 4,
+      "size": [
+        1.866,
+        0.885,
+        0.588
+      ],
+      "sha256": "a59ea46f23d95c6a68cf83852cfd9cfa56392708ff474514a6a8f0fcac1b8508",
+      "placement": [
+        0,
+        0,
+        -0.015491
+      ]
+    },
+    {
+      "id": "hanami-tea",
+      "name": "Hanami · open tea pavilion",
+      "category": "Architecture",
+      "style": "Hanami / Botanical",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-tea.glb",
+      "preview": "hanami-tea.webp",
+      "bytes": 1083424,
+      "triangles": 21504,
+      "draws": 9,
+      "size": [
+        6.323,
+        4.54,
+        5.391
+      ],
+      "sha256": "649e83158475b6c16f2f8da4965e742c48de8d0515c392c7ebef0cfc75a1a96f",
+      "placement": [
+        0,
+        -0.005,
+        0.05175
+      ]
+    },
+    {
+      "id": "hanami-voxel-bridge",
+      "name": "Block · Vermilion crossing",
+      "category": "Landscape",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-bridge.glb",
+      "preview": "hanami-voxel-bridge.webp",
+      "bytes": 537760,
+      "triangles": 7476,
+      "draws": 8,
+      "size": [
+        2.197,
+        2.519,
+        7.7
+      ],
+      "placement": [
+        0,
+        -0.51,
+        0
+      ],
+      "sha256": "679325feaf0c8dcf66c6054419be4936c35424c6f7824f5eda9bcc4439e402b0"
+    },
+    {
+      "id": "hanami-voxel-bench",
+      "name": "Block · Cedar bench",
+      "category": "Landscape",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-bench.glb",
+      "preview": "hanami-voxel-bench.webp",
+      "bytes": 37832,
+      "triangles": 384,
+      "draws": 5,
+      "size": [
+        1.86,
+        0.88,
+        0.545
+      ],
+      "placement": [
+        0,
+        0,
+        -0.0025
+      ],
+      "sha256": "e2fdf9a35741d81a19acedbe944fe5f8bcfea3aa9983ad0eda282bdcf4bc5b55"
+    },
+    {
+      "id": "hanami-voxel-lantern",
+      "name": "Block · Stone lantern",
+      "category": "Landscape",
+      "style": "Hanami / Voxel",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "hanami-voxel-lantern.glb",
+      "preview": "hanami-voxel-lantern.webp",
+      "bytes": 41328,
+      "triangles": 432,
+      "draws": 7,
+      "size": [
+        0.85,
+        1.66,
+        0.85
+      ],
+      "placement": [
+        0,
+        0,
+        0
+      ],
+      "sha256": "1f8b11a1a027a6b5021599165357189ee35cc6b32b2c8726bec89444905e45f2"
     }
   ],
   "scenes": [
@@ -5756,6 +6473,42 @@
       "shots": 13,
       "bytes": 9215745,
       "sha256": "59842cd5d51741efdbf3bd5de613a0581fd4e386b9af7588a81fa92a9970a27a"
+    },
+    {
+      "id": "hanami-camera-tour",
+      "name": "Hanami · Morning light",
+      "file": "hanami-camera.stage.json",
+      "bytes": 24547510,
+      "duration": 22000,
+      "triangles": 325585,
+      "draws": 116,
+      "placementBytes": 18069188,
+      "shots": 6,
+      "sha256": "5d2e61c13e21d83c258391e4c7fe0f0cbc9b6edeed76b0e3624205c2feb2b4c3"
+    },
+    {
+      "id": "hanami-light-tour",
+      "name": "Hanami · Study",
+      "file": "hanami-light.stage.json",
+      "bytes": 17738749,
+      "duration": 22000,
+      "triangles": 209154,
+      "draws": 97,
+      "placementBytes": 13078824,
+      "shots": 6,
+      "sha256": "01655959b149a77772ceeccc1617932e9901fb6a3fce949993f3d4f3a08f117c"
+    },
+    {
+      "id": "hanami-voxel-tour",
+      "name": "Hanami · Block grove",
+      "file": "hanami-voxel.stage.json",
+      "bytes": 16961135,
+      "duration": 22000,
+      "triangles": 175169,
+      "draws": 170,
+      "placementBytes": 12379688,
+      "shots": 6,
+      "sha256": "daf64f5df292e874b7b35f4fa9946ed37ed50a87b1c2286d0d8d737ac02e9546"
     }
   ]
 }
