@@ -14,7 +14,7 @@ The gallery's **Edit plan** link opens a self-contained HTML form. The offline k
 
 [![Sections through the garden floor and upper floor](plan.png)](plan.png)
 
-The 15 × 11 m ground floor opens onto Kiri's path. Mirador dining, Nido kitchen and seating, a Kiri alcove and an Alto hearth sit around a straight stair. Its 18 rises cover 3.2 m. The 17 treads have 290 mm going. The upper slab has a 1.44 × 4.93 m opening with guards on three sides. The open landing connects the suite, bathing room, reading room and gallery. The shutters, frames, open entry leaves, glass panels, pickets, stair trim, roof seams, soffit and floor joints are geometric.
+The 15 × 11 m ground floor opens onto Kiri's path. Mirador dining, Nido kitchen and seating, a Kiri alcove and an Alto hearth sit around a straight stair. Its 18 rises cover 3.2 m. The 17 treads have 290 mm going. The upper slab has a 1.44 × 4.93 m opening with guards on three sides. The open landing connects the suite, bathing room, reading room and gallery. The sliding panels, frames, open entry leaves, glass panels, pickets, stair trim, roof seams, soffit and floor joints are geometric.
 
 The [furnished prefab](../../public/assets/costa-trazo.stage-prefab.json) uses 19 new parametric parts and 24 existing models across 50 placements. The two additional static levels bring the collection to 241 assets. Original recipes, 220 previous entries, 14 earlier Costa structures and nine prior projects remain unchanged. The camera project adds a removable hills model, eight lights and ten room groups. Only the three landscape placements remain fixed in the editable assembly.
 
@@ -36,6 +36,10 @@ Totals count repeated geometry each time it appears. The prefab's fully expanded
 [![Stage playback at the same timestamps](comparison.png)](comparison.png)
 
 [Fourteen matched Stage pairs](stills/matches.json) were captured from the offline editor at 1920 × 1080, including camera endpoints inside the rooms. Mean absolute RGB channel difference between full and study was 11.43 on a 0–255 scale. See [full](stills/39000.webp) and [study](stills/39000-lite.webp) at the facade. The study simplifies the maple, soffit, rails, lamp and joinery. Use the full project for close-ups. The downloadable comparison bundle includes 28 original PNGs, five Clay frames and the interactive **Comparar.html** slider. The repository stores 960 × 540 proof images for each pair.
+
+### Silent preview
+
+The 40.5-second preview is a direct recording of the offline Stage project's canvas at 1280 × 720. Its single AVC track has 972 samples at 24 fps and no audio. The [verification log](stills/film-check.txt) records the 24,117,659-byte file's SHA-256 and RGB differences for 26 reference captures. At each shot boundary the test samples the matching presented video frame and the independent Stage reference at 320 × 180. The maximum mean absolute RGB difference was 6.459 on a 0–255 scale. Three consecutive checks produced identical logs. The separate stills use native 1920 × 1080 captures.
 
 ## Matched camera cost
 

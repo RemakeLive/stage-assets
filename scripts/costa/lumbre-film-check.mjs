@@ -74,8 +74,24 @@ try {
       const ref=new Image()
       ref.src='data:image/png;base64,'+img
       await ref.decode()
-      v.currentTime=i%2===0?t/1000+.004:t/1000-.023
-      await new Promise(ok=>v.onseeked=ok)
+      // A seeked event can precede presentation of the decoded frame.
+      // Confirm the actual sample time before comparing pixels at a cut.
+      const expected=Math.floor(t*24/1000)/24
+      if(i!==0){
+        const presented=new Promise((resolve,reject)=>{
+          const timer=setTimeout(()=>reject(Error('No decoded sample at '+expected)),15000)
+          function check(_,meta){
+            if(Math.abs(meta.mediaTime-expected)<.002){
+              clearTimeout(timer)
+              resolve()
+            }else v.requestVideoFrameCallback(check)
+          }
+          v.requestVideoFrameCallback(check)
+        })
+        const seeked=new Promise(ok=>v.onseeked=ok)
+        v.currentTime=expected+.004
+        await Promise.all([seeked,presented])
+      }
       const a=sample(v),b=sample(ref)
       let s=0
       for(let i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i])
