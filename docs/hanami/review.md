@@ -61,3 +61,17 @@ node scripts/costa/lumbre-film-check.mjs --hanami
 ```
 
 The independent decode check verifies the sample count, timing and dimensions, then compares both ends of every camera move with separately captured Stage frames. The encoded frame rate is a delivery setting. Rendering in software is much slower than playback of the finished file.
+
+## Matched measurements
+
+Chromium 156.0.8078.79 used ANGLE Vulkan SwiftShader on a four-vCPU cloud worker. Each project was opened offline in Stage. The editor sought four warm-up positions and then the same 60 times at 1280 × 720. Elapsed time includes UI dispatch, two animation-frame waits and a synchronized one-pixel readback. WebGL calls were counted during each seek, including shadows and any final pass. [All samples and project hashes](measurements.json) are included for comparison.
+
+| Scene | Models | Triangles | Primitives | WebGL calls | Median ms | P95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Morning light | 63 | 325,585 | 116 | 137–233 | 1683.55 | 2190.5 |
+| Study | 47 | 209,154 | 97 | 113–194 | 1526.4 | 2032.5 |
+| Block grove | 63 | 175,169 | 170 | 191–336 | 466.7 | 568 |
+
+The pruned study saves 35.8% of the triangles and 27.7% of the document bytes. The voxel kit has fewer triangles but a higher primitive count because its joinery retains more separate finishes. These timings are for the software renderer and include editor overhead.
+
+The silent MP4 contains 528 video samples over 22 seconds and no audio track. On a 320 × 180 RGB comparison against independent Stage captures, the mean absolute channel error over each of the 12 sampled frames ranged from 2.734 to 4.534 on a 0–255 scale. The AVC file is 13,092,321 bytes with SHA-256 `e4e86af36500ebf1b10a7e0852bfe1ec9b1191bfff05d6ce6fe00bdf2ce3191c`.
