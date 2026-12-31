@@ -3,8 +3,12 @@ import {section as cutWalls} from './section.js'
 import {computed,onMounted,onBeforeUnmount,ref,watch,nextTick} from 'vue'
 import {assemble,assemblyDuration} from './alto-build.js'
 import {views,tours,actions} from './views.js'
+import {kiriOptions,kiriFile,configureKiri} from './kiri-layout.js'
 import {elevations,refit} from './patio-bays.js'
 const scenes=ref([])
+const layout=ref(0)
+const court=computed(()=>scenes.value.find(x=>x.id==='costa-kiri'))
+const kiriTour=ref(null),kiriLite=ref(null)
 const district=computed(()=>scenes.value.find(x=>x.id==='costa-patio'))
 const districtTour=ref(null),rehearsal=ref(null),facade=ref(0),edition=ref(null)
 function exploreDistrict(detail){
@@ -17,7 +21,7 @@ const studioTour=ref(null),assemblyTour=ref(null)
 const hill=computed(()=>scenes.value.find(x=>x.id==='costa-alto'))
 const stack=computed(()=>scenes.value.find(x=>x.id==='costa-alto-stack'))
 const exploded=computed(()=>selected.value?.id==='costa-alto-stack')
-const activeTours=computed(()=>tours[['costa-alto-distant','costa-patio-distant'].includes(level.value?.id)?level.value.id:selected.value?.id])
+const activeTours=computed(()=>tours[['costa-alto-distant','costa-patio-distant','costa-kiri-distant'].includes(level.value?.id)?level.value.id:selected.value?.id])
 const flat=computed(()=>scenes.value.find(x=>x.id==='costa-nido'))
 const cook=computed(()=>scenes.value.find(x=>x.id==='costa-nido-cook'))
 const wash=computed(()=>scenes.value.find(x=>x.id==='costa-nido-wash'))
@@ -78,12 +82,15 @@ async function preview(asset){
       const {loadPrefab}=await import('./prefab.js')
       if(current!==revision)return
       function prepare(doc){
-        if(current!==revision||asset.id!=='costa-patio'||!facade.value)return doc
-        const {prefab,triangles}=refit(doc,items.value,facade.value)
+        if(current!==revision)return doc
+        const house=asset.id==='costa-kiri'&&layout.value
+        if(!house&&(asset.id!=='costa-patio'||!facade.value))return doc
+        const {prefab,triangles}=house?configureKiri(doc,items.value,layout.value):refit(doc,items.value,facade.value)
         const file=new Blob([JSON.stringify(prefab,null,2)+'\n'],{type:'application/json'})
         downloadUrl=URL.createObjectURL(file)
         edition.value={url:downloadUrl,triangles,bytes:file.size,
-          name:'costa-patio-'+elevations[facade.value][0].toLowerCase()+'.stage-prefab.json'}
+          label:house?kiriOptions[layout.value]:elevations[facade.value][0],
+          name:house?kiriFile(layout.value):'costa-patio-'+elevations[facade.value][0].toLowerCase()+'.stage-prefab.json'}
         return prefab
       }
       gltf={scene:await loadPrefab(base+asset.prefab,abort.signal,prepare)}
@@ -104,7 +111,8 @@ async function preview(asset){
     if(current!==revision){release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
     const patio=asset.id==='costa-patio'||asset.lod?.source==='costa-patio'
-    if(asset.lod&&(patio||asset.lod.source==='costa-alto'))model.position.fromArray(asset.lod.position)
+    const kiri=asset.id==='costa-kiri'||asset.lod?.source==='costa-kiri'
+    if(asset.lod&&(kiri||patio||asset.lod.source==='costa-alto'))model.position.fromArray(asset.lod.position)
     if(['costa-nido-flat','costa-lumbre-home'].includes(asset.id))model.position.fromArray(asset.lod.position)
     if(['costa-nido-shell','costa-lumbre-shell'].includes(asset.id))model.position.fromArray(asset.placement)
     if(asset.id==='costa-sol'||asset.lod?.source==='costa-sol'){
@@ -125,11 +133,15 @@ async function preview(asset){
     const center=bounds.getCenter(new T.Vector3()),span=bounds.getSize(new T.Vector3()).length()
     const nido=['costa-nido','costa-nido-flat','costa-nido-shell'].includes(asset.id)
     const alto=asset.id==='costa-alto'||asset.lod?.source==='costa-alto'
-    rig?.light(model,patio||alto||nido?{sky:true,interior:true,sunDirection:[-2,3,6]}:{sky:!asset.model})
+    rig?.light(model,kiri||patio||alto||nido?{sky:true,interior:true,sunDirection:[-2,3,6]}:{sky:!asset.model})
     controls=new OrbitControls(camera,canvas.value)
     controls.maxDistance=span*9
     controls.enableDamping=true
     let dirty=true,activeView=!asset.model?activeTours.value?.[0]:null
+    if(kiri&&edition.value){
+      activeView=layout.value===1?['Interior',[-6.04,17.34,9.5],[0,0,0],43]:
+        activeTours.value.find(([name])=>name===(layout.value===2?'Salon':'Threshold'))
+    }
     if(exploded.value){
       const seek=assemble(model)
       buildProgress.value=0
@@ -178,12 +190,12 @@ async function preview(asset){
       // A horizontal near plane cuts the building 1.5 m above the
       // finished floor. Orthographic zoom leaves the cut height unchanged.
       const section=preset==='Ground plan'||preset==='Upper plan'
-      if(patio&&section&&!caps){caps=cutWalls(model);scene.add(caps)}
+      if((kiri||patio)&&section&&!caps){caps=cutWalls(model);scene.add(caps)}
       if(caps)caps.visible=section
       controls.enableRotate=!section
       controls.object=section?plan:camera
       if(section){
-        const half=patio?Math.max(9.4,14.8/camera.aspect):alto?Math.max(7.56,9.6/camera.aspect):Math.max(6.62,7.06/camera.aspect)
+        const half=kiri?Math.max(6.2,8.4/camera.aspect):patio?Math.max(9.4,14.8/camera.aspect):alto?Math.max(7.56,9.6/camera.aspect):Math.max(6.62,7.06/camera.aspect)
         const top=preset==='Upper plan'?4.74:1.5
         Object.assign(plan,{left:-half*camera.aspect,right:half*camera.aspect,
           top:half,bottom:-half,near:20-top,far:21,zoom:1})
@@ -223,9 +235,10 @@ async function preview(asset){
   }catch(e){if(current===revision){dispose();dispose=()=>{};error.value='Interactive preview is unavailable. You can still download the file.'}}
   finally{if(current===revision)loading.value=false}
 }
-watch([selected,quality,facade],()=>preview(selected.value),{flush:'post'})
+watch(selected,()=>{layout.value=0})
+watch([selected,quality,facade,layout],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
-onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;rehearsal.value=catalog.projects?.find(p=>p.id==='costa-patio-lite-tour');districtTour.value=catalog.projects?.find(p=>p.id==='costa-patio-tour');assemblyTour.value=catalog.projects?.find(p=>p.id==='costa-alto-tour');studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;kiriTour.value=catalog.projects?.find(p=>p.id==='costa-kiri-tour');kiriLite.value=catalog.projects?.find(p=>p.id==='costa-kiri-lite-tour');rehearsal.value=catalog.projects?.find(p=>p.id==='costa-patio-lite-tour');districtTour.value=catalog.projects?.find(p=>p.id==='costa-patio-tour');assemblyTour.value=catalog.projects?.find(p=>p.id==='costa-alto-tour');studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
 function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
 </script>
@@ -233,6 +246,20 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
 <main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{styles.length-1}} COLLECTIONS</span><b>{{styles.slice(1).map(s=>s.split(' / ')[0]).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
 <div v-if="showFeature" class="stories">
+<section v-if="kiriTour && court" class="kiri">
+  <button class="feature-image" @click="quality='medium';selected=court" aria-label="Preview Kiri"><img :src="base+'costa-kiri.webp'" alt="A scarlet maple framed by a round cedar window"></button>
+  <div><p class="eyebrow">COSTA / COURTYARD HOUSE</p><h2>Kiri</h2>
+    <p>Slide the paper screens apart to reveal a maple garden. Explore a cypress soaking bath and lift the planted roof in the editable Stage project.</p>
+    <button class="primary" @click="quality='medium';selected=court">Visit Kiri</button>
+    <button class="browse" @click="quality='high';selected=court">Edit layers</button>
+    <div class="extras">
+      <a :href="base+kiriTour.file" :download="kiriTour.file">Kiri project · {{kiriTour.duration/1000}}s · {{bytes(kiriTour.bytes)}} ↓</a>
+      <a v-if="kiriLite" :href="base+kiriLite.file" :download="kiriLite.file">Rehearsal · {{bytes(kiriLite.bytes)}} ↓</a>
+      <a :href="base+court.prefab" :download="court.prefab">Furnished house ↓</a>
+      <button @click="style=costa;query='costa-kiri'">Browse Kiri ↓</button>
+    </div>
+  </div>
+</section>
 <section v-if="districtTour && district" class="patio">
   <button class="feature-image" @click="exploreDistrict('medium')" aria-label="Preview Patio Sur"><img :src="base+'costa-patio.webp'" alt="Apartment balconies and a design studio around a courtyard of flowering jacarandas"></button>
   <div><p class="eyebrow">COSTA / MIXED USE</p><h2>Patio Sur</h2>
@@ -315,14 +342,18 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <div class="grid"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
 <p v-if="filtered.length===0" class="empty">{{error||'No matching assets.'}}</p></main>
 <footer><span>Models <b>CC0 1.0</b> · Code MIT</span><a :href="base+'catalog.json'">Catalog JSON <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
-<div v-if="selected" class="backdrop" @click.self="selected=null"><section class="dialog" :class="{construction:exploded}" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / {{selected.style}}</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas" :key="quality"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div v-if="activeTours && !loading && !error" class="tour">
+<div v-if="selected" class="backdrop" @click.self="selected=null"><section class="dialog" :class="{construction:exploded,courtyard:selected.id===court?.id}" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / {{selected.style}}</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas" :key="quality"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div v-if="activeTours && !loading && !error" class="tour">
   <button @click="setView()">Overview</button>
   <button v-for="shot in activeTours" :key="shot[0]" @click="setView(shot)">{{shot[0]}}</button>
 </div>
-<div v-if="selected.id===district?.id || selected.id===hill?.id || selected.id===featured?.id || selected.id===residence?.id || selected.id===street?.id || selected.id===flat?.id" class="tour quality" role="group" aria-label="Preview quality">
+<div v-if="selected.id===court?.id || selected.id===district?.id || selected.id===hill?.id || selected.id===featured?.id || selected.id===residence?.id || selected.id===street?.id || selected.id===flat?.id" class="tour quality" role="group" aria-label="Preview quality">
   <span>Detail</span>
-  <button v-for="q in [residence?.id,flat?.id].includes(selected.id)?['high','medium']:['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q;facade=0">{{q}}</button>
+  <button v-for="q in [residence?.id,flat?.id].includes(selected.id)?['high','medium']:['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q;facade=0;layout=0">{{q}}</button>
   <a v-if="level" :href="base+level.model" :download="level.model">Static GLB · {{bytes(level.bytes)}} ↓</a>
+</div>
+<div v-if="selected.id===court?.id && quality==='high'" class="tour quality" role="group" aria-label="Kiri layers">
+  <span>Layers</span>
+  <button v-for="(name,i) in kiriOptions" :key="name" :aria-pressed="layout===i" @click="layout=i">{{name}}</button>
 </div>
 <div v-if="selected.id===district?.id && quality==='high'" class="tour quality" role="group" aria-label="District façades">
   <span>Façades</span>
@@ -333,5 +364,5 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button class="build-play" @click="playBuild">{{building?'Pause':'Play assembly'}}</button>
   <input id="assembly-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild">
 </div>
-<div class="details"><div><b>{{(edition||level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{elevations[facade][0]}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
+<div class="details"><div><b>{{(edition||level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
 </template>

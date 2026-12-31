@@ -1,3 +1,4 @@
+import {kiriFile} from '../../src/kiri-layout.js'
 import {chromium} from '@playwright/test'
 import {readFile,mkdir} from 'node:fs/promises'
 import {sha256} from './export.mjs'
@@ -10,7 +11,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
 await mkdir('test-results',{recursive:true})
 try {
   const frames24=process.argv.includes('--film-frames')
-  const page=await browser.newPage({locale:'es-ES',viewport:frames24?{width:1920,height:1130}:{width:1440,height:900}})
+  const stills=process.argv.includes('--stills')
+  const page=await browser.newPage({locale:'es-ES',viewport:stills?{width:3200,height:1480}:frames24?{width:1920,height:1130}:{width:1440,height:900}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
@@ -18,11 +20,13 @@ try {
   const button=name=>page.getByRole('button',{name,exact:true})
   const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
   await ready()
-  if(frames24)await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
+  if(stills)await page.addStyleTag({content:'.scene-stage .viewport{width:1920px!important;height:1080px!important}'})
+  else if(frames24)await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
   await page.context().setOffline(true)
-  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc',...scenes]
-  const designs=process.argv.includes('--patio-edits')
-  const custom=['loggias','terracotta'].map(label=>({id:'patio-'+label,prefab:'costa-patio-'+label+'.stage-prefab.json'}))
+  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc','costa-kiri-medium','costa-kiri-distant','costa-kiri-shoji','costa-kiri-ofuro','costa-kiri-acer','costa-kiri-moon',...scenes]
+  const kiri=process.argv.includes('--kiri-edits')
+  const designs=kiri||process.argv.includes('--patio-edits')
+  const custom=kiri?[1,2,3].map(i=>({id:'kiri-'+i,prefab:kiriFile(i)})):['loggias','terracotta'].map(label=>({id:'patio-'+label,prefab:'costa-patio-'+label+'.stage-prefab.json'}))
   for(const item of designs?custom:process.argv.includes('--tour')?[]:cases) {
     const prefab=typeof item!=='string'
     const file=prefab?item.prefab:item+'.glb',id=prefab?item.id:item
@@ -64,6 +68,8 @@ try {
     if(process.argv.includes('--alto')&&project.id!=='costa-alto-tour')continue
     if(process.argv.includes('--patio')&&project.id!=='costa-patio-tour')continue
     if(process.argv.includes('--patio-lite')&&project.id!=='costa-patio-lite-tour')continue
+    if(process.argv.includes('--kiri')&&project.id!=='costa-kiri-tour')continue
+    if(process.argv.includes('--kiri-lite')&&project.id!=='costa-kiri-lite-tour')continue
     await testTour(project)
   }
   async function testTour(project){
@@ -78,12 +84,28 @@ try {
     const selected=process.argv.slice(2).filter(t=>/^\d+$/.test(t)).map(Number)
     // A cut key is 1 ms before the next shot, after the final sample at 24 fps.
     const sampled=t=>frames24?Math.round(Math.floor(t*24/1000)*1000/24):t
-    const prefix=frames24?slug+'-frame':slug
+    const prefix=stills?slug+'-1080':frames24?slug+'-frame':slug
     const times=selected.length?selected:props.shots.map(s=>sampled(s.at))
     for(const time of times){
       await seek.fill(String(time))
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
-      const shot=await page.locator('main canvas').screenshot({path:'test-results/'+prefix+'-'+time+'.png'})
+      const path='test-results/'+prefix+'-'+time+'.png'
+      const canvas=page.locator('main canvas')
+      // A fractional CSS origin can add an extra column to a locator capture.
+      // Use the canvas's native pixel rectangle without scaling the image.
+      const bounds=stills?await canvas.boundingBox():null
+      if(stills)assert.ok(await canvas.evaluate(c=>{
+        const {left,top,width,height}=c.getBoundingClientRect()
+        return [4,width/2,width-4].every(x=>[4,height/2,height-4].every(y=>
+          document.elementFromPoint(left+x,top+y)===c))
+      }),'Stage editor overlaps still')
+      const shot=stills?await page.screenshot({path,clip:{
+        x:Math.round(bounds.x),y:Math.round(bounds.y),width:1920,height:1080,
+      }}):await canvas.screenshot({path})
+      if(stills){
+        assert.deepEqual([shot.readUInt32BE(16),shot.readUInt32BE(20)],[1920,1080])
+        assert.deepEqual(await page.locator('main canvas').evaluate(c=>[c.width,c.height]),[1920,1080])
+      }
       assert.ok(shot.length>15000,'Empty shot at '+time)
       frames.add(sha256(shot))
       console.log(time,shot.length,'B')

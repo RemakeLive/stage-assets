@@ -1,3 +1,4 @@
+import {kiriFile,kiriOptions,configureKiri} from '../../src/kiri-layout.js'
 import {elevations,refit} from '../../src/patio-bays.js'
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -35,6 +36,81 @@ async function checkCatalog(){
   await page.locator('.house img').evaluate(e=>e.decode())
   await page.locator('.junction img').evaluate(e=>e.decode())
   await page.screenshot({path:'test-results/gallery.png'})
+  if(!process.argv.includes('--alto')&&!process.argv.includes('--patio')){
+    await page.locator('.kiri img').evaluate(el=>el.decode())
+    for(const [label,id] of [[/Kiri project/,'costa-kiri-tour'],[/Rehearsal/,'costa-kiri-lite-tour'],[/Furnished house/,'costa-kiri']]){
+      const entry=[...catalog.scenes,...catalog.projects].find(row=>row.id===id)
+      const download=page.waitForEvent('download')
+      await page.locator('.kiri').getByRole('link',{name:label}).click()
+      const handle=await download
+      assert.equal(handle.suggestedFilename(),entry.file??entry.prefab)
+      assert.equal(sha256(await readFile(await handle.path())),entry.sha256)
+    }
+    await button('Visit Kiri').click()
+    await ready()
+    for(const q of ['medium','distant','high']){
+      await button(q).click()
+      await ready()
+      await fit()
+      if(q==='distant')assert.equal(await button('Bath').count(),0)
+      const hashes=new Set()
+      const views=tours[q==='high'?'costa-kiri':'costa-kiri-'+q]
+      for(const [label] of views){
+        await button(label).click()
+        const path='test-results/kiri-'+q+'-'+label.replaceAll(' ','-')+'.png'
+        const png=await page.locator('canvas').screenshot({path})
+        assert.ok(png.length>12500,label)
+        hashes.add(sha256(png))
+      }
+      assert.equal(hashes.size,views.length)
+      if(q!=='high'){
+        const request=page.waitForEvent('download')
+        await page.getByRole('link',{name:/Static GLB/}).click()
+        const expected=costa.find(a=>a.id==='costa-kiri-'+q)
+        assert.equal(sha256(await readFile(await (await request).path())),expected.sha256)
+      }
+    }
+    await close()
+    await button('Edit layers').click()
+    await ready()
+    const layout=JSON.parse(await readFile('public/assets/costa-kiri.stage-prefab.json'))
+    const previews=new Set()
+    for(const i of [1,2,3]){
+      const label=kiriOptions[i]
+      await button(label).click()
+      await ready()
+      const request=page.waitForEvent('download')
+      await page.getByRole('link',{name:'Save '+label+' prefab ↓',exact:true}).click()
+      const handle=await request
+      assert.equal(handle.suggestedFilename(),kiriFile(i))
+      const path='test-results/'+kiriFile(i)
+      await handle.saveAs(path)
+      assert.deepEqual(JSON.parse(await readFile(path)),configureKiri(layout,costa,i).prefab)
+      previews.add(sha256(await page.locator('canvas').screenshot({path:'test-results/kiri-option-'+i+'.png'})))
+    }
+    assert.equal(previews.size,3)
+    await close()
+    await button('Browse Kiri ↓').click()
+    assert.equal(await page.locator('article').count(),costa.filter(a=>a.id.startsWith('costa-kiri')).length)
+    await button('Preview Kiri · sliding kozo leaf').click()
+    await ready()
+    await close()
+    await page.getByRole('textbox',{name:'Search assets'}).fill('')
+    await page.setViewportSize({width:390,height:844})
+    for(const label of ['Bath','Ground plan']){
+      await button('Preview Kiri').click()
+      await ready()
+      await button(label).click()
+      await ready()
+      await fit()
+      await page.screenshot({path:'test-results/kiri-mobile-'+label.replace(' ','-')+'.png'})
+      await close()
+    }
+    await page.setViewportSize({width:1440,height:1000})
+    assert.deepEqual(errors,[])
+    console.log('Kiri browser checks passed')
+    if(process.argv.includes('--kiri'))return
+  }
   if(!process.argv.includes('--alto')){
     await page.locator('.patio img').evaluate(el=>el.decode())
     for(const [label,id] of [[/District project/,'costa-patio-tour'],[/Light project/,'costa-patio-lite-tour'],[/Original district/,'costa-patio']]){

@@ -12,6 +12,7 @@ try {
   await page.waitForFunction(()=>typeof window.capture==='function')
   for(const a of rows){
     const opts={direction:views[a.id]}
+    if(a.lod?.source==='costa-kiri')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-10,6.8,19.2],target:[0,1.4,1.3],fov:44})
     if(a.lod?.source==='costa-patio')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-8.5,14,35],target:[0,6.71,-1.5],fov:45})
     if(a.lod?.source==='costa-alto')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-13,8,23],target:[0,.44,2.5],fov:43})
     if(a.id==='costa-nido-flat'||a.id==='costa-nido-shell')
@@ -51,6 +52,11 @@ try {
     const image=await page.evaluate(()=>window.capture('costa-alto',{valley:true,near:.6,prefab:true,sky:true,photo:true,interior:true,
       sunDirection:[-3,4,6],width:1920,height:1080,eye:[-8.18,4.12,16.74],target:[0,1.54,3.48],fov:46}))
     await writeFile('public/assets/costa-alto.webp',Buffer.from(image,'base64'))
+  }
+  if(!prefixes.length||prefixes.some(p=>'costa-kiri'.startsWith(p))){
+    const image=await page.evaluate(()=>window.capture('costa-kiri',{prefab:true,sky:true,photo:true,interior:true,
+      sunDirection:[-2,3,6],width:1440,height:800,eye:[.08,1.413,5.151],target:[0,1.412,.38],fov:51,near:.12}))
+    await writeFile('public/assets/costa-kiri.webp',Buffer.from(image,'base64'))
   }
   const showPatio=!prefixes.length||prefixes.some(p=>'costa-patio'.startsWith(p))
   if(showPatio){

@@ -1,9 +1,14 @@
+import {kiriViews} from './kiri-views.js'
 import {patioViews} from './patio-views.js'
 import {altoViews,stackViews} from './alto-views.js'
 import {nidoViews} from './nido-views.js'
 import {streetViews} from './sol-views.js'
 import {lumbreViews} from './lumbre-views.js'
 export const views={
+  'costa-kiri-moon':[.27,.19,1],
+  'costa-kiri-shoji':[.32,.245,1],
+  'costa-kiri-tokonoma':[.367,.225,1],
+  'costa-kiri-acer':[1,.64,1.6],
   'costa-patio-court':[.15,2.21,1],
   'costa-patio-stair':[1.2,.85,1],
   'costa-patio-arcade':[1.9,.94,1],
@@ -101,6 +106,9 @@ const raise=([x,y,z])=>[x,y+13.44,z]
 const plans=[['Ground plan'],['Upper plan']]
 const homeViews=[...lumbreViews.filter(v=>v[0]!=='Water garden'),...plans]
 export const tours={
+  'costa-kiri':kiriViews,
+  'costa-kiri-medium':kiriViews,
+  'costa-kiri-distant':kiriViews.filter(([name])=>['House','Canopy'].includes(name)),
   'costa-patio':patioViews,
   'costa-patio-medium':patioViews,
   'costa-patio-distant':patioViews.filter(([name])=>['District','Avenue','Court','Balconies'].includes(name)),
