@@ -48,6 +48,7 @@ export function compile(input,{library=[],context,variant}={}){
     const plan=items.filter(i=>!distant||i.exterior||Object.hasOwn(recipe.parts,i.ref))
       .map(({ref,at,yaw})=>[ref,...at,yaw])
     if(!plan.length)continue
+    if(catalog.has(id+'-'+level))throw Error('Reserved asset ID '+id+'-'+level)
     const build=root=>bakeRooms(root,functions,plan,()=>name,distant?'distant':true)
     definitions.push([id+'-'+level,name+' · '+level,'Buildings',build,{source:id,level,height:0}])
   }
