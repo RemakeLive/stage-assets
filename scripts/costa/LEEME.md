@@ -1,6 +1,12 @@
 # Costa · guía para grabar en Stage 3D
 
-## Reproducir el recorrido
+## Casa Lumbre
+
+En **Abrir documento** selecciona `costa-lumbre.stage.json`. El recorrido dura 34 segundos y las diez tomas se filman sobre la misma casa. La hoja `Casa-Lumbre.png` identifica el comienzo de cada toma. El dormitorio y el baño están a 3,24 m sobre la planta baja. El acceso sube suavemente desde la acera hasta la puerta.
+
+Para aligerar el trabajo, empieza una escena vacía con **Añadir objeto → Importar GLB** y selecciona `assets/costa-lumbre-home.glb`. Es una versión simplificada con los acabados agrupados por estancia. Para los primeros planos utiliza el proyecto completo o la estructura editable. Guarda una copia del documento antes de modificar las cámaras.
+
+## Recorrido por el barrio
 
 En Stage 3D elige **Abrir documento** y selecciona `costa-tour.stage.json` en la raíz del paquete. Pulsa reproducir o desplaza el cursor de tiempo. El proyecto incluye la avenida a los 0 s, el salón de Mirador a los 4 s, la cocina a los 8 s, el ático de Ola a los 12 s y su dormitorio a los 16 s. Dura 20 s y no lleva audio. Todos los modelos viajan dentro del proyecto. Si otra versión del editor solicita actualizar el componente para exportar, entra en **Mundo → Reemplazar por Characters actual**.
 
@@ -10,6 +16,8 @@ Para trabajar con menos carga usa un GLB por plano. Elige `costa-paseo-medium.gl
 
 Abre una escena vacía y elige **Añadir objeto → Importar estructura**. Los archivos están en la carpeta `assets`.
 
+- **costa-lumbre.stage-prefab.json** agrupa la envolvente, la escalera y cuatro conjuntos de mobiliario independientes.
+- **costa-lumbre-lot.stage-prefab.json** suma la parcela con piscina y pérgola, la calle, el coche, la vegetación, una farola y la bahía.
 - **costa-paseo.stage-prefab.json** carga la avenida, los edificios, el jardín y los vehículos. Selecciona el grupo para mover el conjunto o edita sus 30 componentes por separado.
 - **costa-parada.stage-prefab.json** carga la parada de autobús, la bicicleta, el cargador, el cruce y el edificio Ola con su ático amueblado.
 - **costa-mirador.stage-prefab.json** carga únicamente la casa, con seis grupos de mobiliario independientes y la estructura del edificio. Es una buena elección para las tomas interiores.

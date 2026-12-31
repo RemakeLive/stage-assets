@@ -15,6 +15,7 @@ async function add(path,key=path,expected){
   files.set(key,data)
 }
 await add('ASSET-LICENSE.md')
+await add('docs/lumbre/contact.png','Casa-Lumbre.png')
 await add('scripts/costa/LEEME.md','LEEME.md')
 for(const a of assets){
   await add('public/assets/'+a.model,'assets/'+a.model,a.sha256)

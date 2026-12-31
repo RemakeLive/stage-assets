@@ -6,14 +6,22 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ### Costa / Architecture
 
+[![Casa Lumbre, street view](public/assets/costa-lumbre.webp)](docs/lumbre/README.md)
+
+47 original CC0 models in metres. In **Stage 3D → Open document**, choose [Casa Lumbre](public/assets/costa-lumbre.stage.json) for a 34-second visit from the street through a two-storey home to its water garden. The [ten shots](docs/lumbre/contact.png) share one continuous set. Each room, the stair, the site, five lights and the camera path remain editable.
+
+Choose **Tour the house** to preview the [compact house GLB](public/assets/costa-lumbre-home.glb). Switch to **high** for the full-detail rooms or choose **Full property** to include the ocean, landscape and street. See the [floor levels, camera plan and measured budgets](docs/lumbre/README.md).
+
 [![Paseo del Sol, rendered from its Stage structure](public/assets/costa-paseo.webp)](public/assets/costa-paseo.stage-prefab.json)
 
-40 original CC0 models in metres. Start with **Stage 3D → Open document** and the [20-second camera tour](public/assets/costa-tour.stage.json). It moves from the avenue to Casa Mirador and the furnished penthouse at Ola. All models are embedded.
+For a wider view, open the [20-second camera tour](public/assets/costa-tour.stage.json). It moves from the avenue to Casa Mirador and the furnished penthouse at Ola. All models are embedded.
 
 Choose **Explore in 3D** for the medium street preview. Switch to **high** for the full layout or **distant** for long shots. Each static variant downloads as one GLB. To rearrange objects choose **Stage 3D → Add object → Import structure** with one of the layouts below.
 
 | Structure | Contents |
 | --- | --- |
+| [Casa Lumbre](public/assets/costa-lumbre.stage-prefab.json) | The shell, open stair, music room, kitchen with dining area, bedroom with study and bathroom. |
+| [Casa Lumbre with grounds](public/assets/costa-lumbre-lot.stage-prefab.json) | The six house parts plus a waterfront garden, two avenue tiles, a parked car, trees, a light and a bay backdrop. |
 | [Paseo del Sol](public/assets/costa-paseo.stage-prefab.json) | 30 editable placements, including Casa Mirador, a ceramics atelier with a work loft, Ola apartments, a café, three vehicles, street furniture, palms and gardens. |
 | [Parada 07](public/assets/costa-parada.stage-prefab.json) | 14 parts with the furnished Ola building, bus shelter, bicycle, street figs, charging point and crossing. |
 | [Casa Mirador](public/assets/costa-mirador.stage-prefab.json) | Shell plus six movable furniture suites. Also available as [one furnished GLB](public/assets/costa-villa.glb). |

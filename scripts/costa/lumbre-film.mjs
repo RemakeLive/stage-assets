@@ -1,0 +1,98 @@
+import {chromium} from '@playwright/test'
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+// Optional, isolated muxer. See docs/lumbre. No server or encoder service.
+import {pathToFileURL} from 'node:url'
+const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
+const path='public/assets/costa-lumbre.stage.json'
+const duration=JSON.parse(await readFile(path)).scenes[0].duration
+const width=1280,height=720,frameRate=24,count=duration*frameRate/1000
+const out='dist-pack/Lumbre.mp4'
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
+  '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+await mkdir('dist-pack',{recursive:true})
+try{
+  const page=await browser.newPage({locale:'es-ES',viewport:{width:1920,height:1130}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  const target=new ArrayBufferTarget()
+  const mux=new Muxer({target,video:{codec:'avc',width,height,frameRate},fastStart:'in-memory'})
+  let sent=0
+  await page.exposeFunction('writeSample',({data,type,time,duration,description})=>{
+    const meta=description?{decoderConfig:{codec:'avc1.42001F',codedWidth:width,codedHeight:height,description:Buffer.from(description,'base64')}}:undefined
+    mux.addVideoChunkRaw(Buffer.from(data,'base64'),type,time,duration,meta)
+    if(++sent%24===0)console.log(sent,'frames',new Date().toISOString())
+  })
+  await page.goto(process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene')
+  const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
+  await ready()
+  await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
+  await page.context().setOffline(true)
+  await page.getByLabel('Abrir documento').setInputFiles(path)
+  await page.locator('input[type=range][max="'+duration+'"]').first().waitFor()
+  await ready()
+  await page.waitForFunction(()=>document.querySelector('main canvas').width===1280)
+  console.log('Rendering',count,new Date().toISOString())
+  await page.evaluate(async({width,height,frameRate,count})=>{
+    const canvas=document.querySelector('main canvas')
+    if(canvas.height!==height)throw Error('Unexpected resolution')
+    const bar=document.querySelector('input[aria-label="Buscar en la escena"]')
+    const wait=()=>new Promise(resolve=>requestAnimationFrame(()=>resolve()))
+    function b64(bytes){
+      let s=''
+      for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192))
+      return btoa(s)
+    }
+    const writes=[]
+    let failure
+    const encoder=new VideoEncoder({error:e=>{failure=e},output:(chunk,meta)=>{
+      const bytes=new Uint8Array(chunk.byteLength)
+      chunk.copyTo(bytes)
+      const desc=meta?.decoderConfig?.description
+      writes.push(window.writeSample({data:b64(bytes),type:chunk.type,time:chunk.timestamp,duration:chunk.duration,description:desc?b64(new Uint8Array(desc)):null}))
+    }})
+    encoder.configure({codec:'avc1.42001F',width,height,framerate:frameRate,bitrate:4800000,latencyMode:'realtime',avc:{format:'avc'}})
+    const stamp=i=>Math.round(i*1e6/frameRate)
+    for(let i=0;i<count;i++){
+      bar.value=String(Math.round(stamp(i)/1000))
+      bar.dispatchEvent(new Event('input',{bubbles:true}))
+      await wait()
+      await wait()
+      if(failure)throw failure
+      const f=new VideoFrame(canvas,{timestamp:stamp(i),duration:stamp(i+1)-stamp(i)})
+      encoder.encode(f,{keyFrame:i%(2*frameRate)===0})
+      f.close()
+      if(encoder.encodeQueueSize>6)await encoder.flush()
+    }
+    await encoder.flush()
+    encoder.close()
+    await Promise.all(writes)
+  },{width,height,frameRate,count})
+  assert.equal(sent,count)
+  mux.finalize()
+  const bytes=Buffer.from(target.buffer)
+  await writeFile(out,bytes)
+  const meta=await page.evaluate(async raw=>{
+    const video=document.createElement('video')
+    video.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(raw),x=>x.charCodeAt(0))],{type:'video/mp4'}))
+    await new Promise((resolve,reject)=>{video.onloadeddata=resolve;video.onerror=()=>reject(video.error.message)})
+    const c=document.createElement('canvas')
+    c.width=160;c.height=90
+    const ctx=c.getContext('2d')
+    const frame=[]
+    for(let t=.03;t<video.duration;t+=3.4){
+      video.currentTime=t
+      await new Promise(r=>video.onseeked=r)
+      ctx.drawImage(video,0,0,160,90)
+      frame.push(ctx.getImageData(0,0,160,90).data.reduce((s,x)=>s+x,0))
+    }
+    return {width:video.videoWidth,height:video.videoHeight,duration:video.duration,frame}
+  },bytes.toString('base64'))
+  assert.equal(meta.width,width)
+  assert.equal(meta.height,height)
+  assert.ok(Math.abs(meta.duration-count/frameRate)<.02)
+  assert.equal(new Set(meta.frame).size,meta.frame.length)
+  assert.deepEqual(errors,[])
+  console.log(out,bytes.length,meta)
+}finally{await browser.close()}
