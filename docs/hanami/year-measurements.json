@@ -1,0 +1,373 @@
+{
+  "source": "8b533b4e8476d3459c7828fcc1b35ca8c96258f4",
+  "stageEngine": "c34c5c13c9d557a99dd20e88524ee84c2b099c23",
+  "files": {
+    "public/assets/hanami-year.stage.json": {
+      "bytes": 41687780,
+      "sha256": "4d1a5061d9db97cc5f53cd56049bf7558692924a526b865d1d3f9dc817831e13"
+    },
+    "dist/recipes/year.html": {
+      "bytes": 11642269,
+      "sha256": "36fb63e1073cd8c4a8cefc14c725b00aa4f061514a38078c85ea842281ccf462"
+    },
+    "dist-pack/Hanami-Year-Kit.zip": {
+      "bytes": 15386980,
+      "sha256": "9de52f0f3b80eb40069444e927ce910024f668bbdd02d1b7dcb3833e43221157"
+    },
+    "dist-pack/Hanami-Seasons.png": {
+      "bytes": 4570725,
+      "sha256": "503b06ee66f0469268b0d2c04521b752f3c0db98a1e543dee7ee79739d40b5b5"
+    },
+    "dist-pack/Hanami-Voxel.png": {
+      "bytes": 3700163,
+      "sha256": "b503e1e869f700ccc2f8160c4a0703739999af7df1d629e8b802a254f577939f"
+    },
+    "dist-pack/Hanami-Year.mp4": {
+      "bytes": 16222779,
+      "sha256": "3f58c554a5000482d364e0c6c8512da70f5311c3b602cf9daa0487ced65d587b"
+    }
+  },
+  "silentFilm": {
+    "width": 960,
+    "height": 540,
+    "fps": 18,
+    "seconds": 30,
+    "frames": 540,
+    "rgbMeanAbsoluteErrorAt240x135": [
+      {
+        "frame": 0,
+        "error": 0
+      },
+      {
+        "frame": 45,
+        "error": 9.029
+      },
+      {
+        "frame": 90,
+        "error": 6.101
+      },
+      {
+        "frame": 135,
+        "error": 5.968
+      },
+      {
+        "frame": 180,
+        "error": 4.848
+      },
+      {
+        "frame": 225,
+        "error": 4.567
+      },
+      {
+        "frame": 270,
+        "error": 4.868
+      },
+      {
+        "frame": 315,
+        "error": 4.223
+      },
+      {
+        "frame": 360,
+        "error": 3.601
+      },
+      {
+        "frame": 405,
+        "error": 4.467
+      },
+      {
+        "frame": 450,
+        "error": 4.827
+      },
+      {
+        "frame": 495,
+        "error": 8.808
+      }
+    ]
+  },
+  "measurement": [
+    {
+      "mode": "stage",
+      "width": 640,
+      "height": 360,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resources": {},
+      "browser": "156.0.8078.79",
+      "calls": [
+        332,
+        488
+      ],
+      "triangles": [
+        606953,
+        887932
+      ],
+      "medianMs": 705,
+      "maxMs": 888.4,
+      "frames": [
+        {
+          "at": 1600,
+          "calls": 488,
+          "triangles": 887932,
+          "ms": 334.1
+        },
+        {
+          "at": 4500,
+          "calls": 432,
+          "triangles": 794966,
+          "ms": 377.3
+        },
+        {
+          "at": 6000,
+          "calls": 397,
+          "triangles": 754044,
+          "ms": 327.8
+        },
+        {
+          "at": 7400,
+          "calls": 399,
+          "triangles": 764262,
+          "ms": 749.3
+        },
+        {
+          "at": 7900,
+          "calls": 389,
+          "triangles": 754832,
+          "ms": 576.2
+        },
+        {
+          "at": 10000,
+          "calls": 472,
+          "triangles": 850177,
+          "ms": 888.4
+        },
+        {
+          "at": 13500,
+          "calls": 376,
+          "triangles": 713469,
+          "ms": 739.3
+        },
+        {
+          "at": 16500,
+          "calls": 350,
+          "triangles": 654653,
+          "ms": 793.6
+        },
+        {
+          "at": 20200,
+          "calls": 332,
+          "triangles": 606953,
+          "ms": 670.7
+        },
+        {
+          "at": 23900,
+          "calls": 395,
+          "triangles": 744784,
+          "ms": 776.5
+        },
+        {
+          "at": 26000,
+          "calls": 420,
+          "triangles": 798588,
+          "ms": 808
+        },
+        {
+          "at": 27900,
+          "calls": 474,
+          "triangles": 871746,
+          "ms": 574.9
+        }
+      ]
+    },
+    {
+      "mode": "fine",
+      "width": 640,
+      "height": 360,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resources": {
+        "geometries": 64,
+        "textures": 62,
+        "slots": 85752
+      },
+      "browser": "156.0.8078.79",
+      "calls": [
+        139,
+        195
+      ],
+      "triangles": [
+        977751,
+        1917389
+      ],
+      "medianMs": 1938.7,
+      "maxMs": 2939.8,
+      "frames": [
+        {
+          "at": 1600,
+          "calls": 182,
+          "triangles": 995751,
+          "ms": 1006.1
+        },
+        {
+          "at": 4500,
+          "calls": 173,
+          "triangles": 977751,
+          "ms": 1076.9
+        },
+        {
+          "at": 6000,
+          "calls": 174,
+          "triangles": 1111799,
+          "ms": 999.3
+        },
+        {
+          "at": 7400,
+          "calls": 185,
+          "triangles": 1785455,
+          "ms": 2162.4
+        },
+        {
+          "at": 7900,
+          "calls": 191,
+          "triangles": 1899243,
+          "ms": 1597.4
+        },
+        {
+          "at": 10000,
+          "calls": 174,
+          "triangles": 1917389,
+          "ms": 2939.8
+        },
+        {
+          "at": 13500,
+          "calls": 164,
+          "triangles": 1687161,
+          "ms": 2291.8
+        },
+        {
+          "at": 16500,
+          "calls": 139,
+          "triangles": 1639913,
+          "ms": 2071.8
+        },
+        {
+          "at": 20200,
+          "calls": 152,
+          "triangles": 1677689,
+          "ms": 1805.6
+        },
+        {
+          "at": 23900,
+          "calls": 184,
+          "triangles": 1731867,
+          "ms": 2342.1
+        },
+        {
+          "at": 26000,
+          "calls": 184,
+          "triangles": 1833111,
+          "ms": 2609
+        },
+        {
+          "at": 27900,
+          "calls": 195,
+          "triangles": 1414867,
+          "ms": 1185
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "width": 640,
+      "height": 360,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resources": {
+        "geometries": 65,
+        "textures": 64,
+        "slots": 85752
+      },
+      "browser": "156.0.8078.79",
+      "calls": [
+        95,
+        124
+      ],
+      "triangles": [
+        462589,
+        824786
+      ],
+      "medianMs": 947.75,
+      "maxMs": 1338,
+      "frames": [
+        {
+          "at": 1600,
+          "calls": 120,
+          "triangles": 471197,
+          "ms": 619.8
+        },
+        {
+          "at": 4500,
+          "calls": 115,
+          "triangles": 462589,
+          "ms": 469.2
+        },
+        {
+          "at": 6000,
+          "calls": 114,
+          "triangles": 503173,
+          "ms": 532.2
+        },
+        {
+          "at": 7400,
+          "calls": 118,
+          "triangles": 759821,
+          "ms": 999.5
+        },
+        {
+          "at": 7900,
+          "calls": 120,
+          "triangles": 796693,
+          "ms": 702.9
+        },
+        {
+          "at": 10000,
+          "calls": 110,
+          "triangles": 824786,
+          "ms": 1338
+        },
+        {
+          "at": 13500,
+          "calls": 108,
+          "triangles": 736102,
+          "ms": 1007.9
+        },
+        {
+          "at": 16500,
+          "calls": 95,
+          "triangles": 712170,
+          "ms": 978.7
+        },
+        {
+          "at": 20200,
+          "calls": 100,
+          "triangles": 729042,
+          "ms": 922.3
+        },
+        {
+          "at": 23900,
+          "calls": 115,
+          "triangles": 752213,
+          "ms": 973.2
+        },
+        {
+          "at": 26000,
+          "calls": 117,
+          "triangles": 790729,
+          "ms": 1228.8
+        },
+        {
+          "at": 27900,
+          "calls": 124,
+          "triangles": 631325,
+          "ms": 657.2
+        }
+      ]
+    }
+  ]
+}

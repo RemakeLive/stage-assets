@@ -60,3 +60,17 @@ The sample plan from the extracted kit regenerated a 38,727,214-byte scene with 
 The test follows the catalog link, compares both downloads, walks 14 dates, wraps the year and seeks five earlier dates with identical pixels. It hides and restores a whole layer, removes a single blossom, reopens that plan, switches styles and checks that a litter mask affects only the intended organ. It verifies the outward positions of 197 pine pollen clusters, 66 seed cones and 62 oak acorns in the voxel scene. Five GLB downloads, including wood, full bloom, an oak, a winter pine and a mobile voxel export, passed the Khronos validator.
 
 The HTML is self-contained and weighs 11,642,269 bytes. The portable kit weighs 15,386,980 bytes and contains 103 files. Desktop and 390-pixel mobile layouts ran in cloud Chromium. Browser policy restricted direct file URLs. The downloaded HTML was loaded into a blank document with networking disabled. A physical phone, a physical GPU and the operating system’s file association were not tested.
+
+## Matched rendering measurements
+
+Chromium 156.0.8078.79 used ANGLE Vulkan SwiftShader on a four-vCPU cloud worker. Each run sought four warm-up dates and then the same 12 positions on the uniform 30-second camera timeline at 640 × 360. Timing includes the input or update, two animation-frame waits and a blocking pixel read. The counts include shadow and reflection passes. These are seek costs on a software renderer. They do not predict frame rate on any physical GPU.
+
+| Player | WebGL calls | Submitted triangles | Median seek, ms | Slowest seek, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Stage | 332–488 | 606,953–887,932 | 705.00 | 888.40 |
+| Botanical High | 139–195 | 977,751–1,917,389 | 1,938.70 | 2,939.80 |
+| Botanical Light | 95–124 | 462,589–824,786 | 947.75 | 1,338.00 |
+
+Light reduced the median seek time by 51% relative to High on this worker. Stage uses simpler materials and crown groups. The live editor spends more time on overdraw from overlapping alpha-masked sprays, even with fewer submissions. The instance pools reserved 85,752 slots across the measured views. Switching quality retains cached geometry and textures. Resource counts include prior visits, and do not measure total video memory. Use the silent movie for smooth playback on constrained devices.
+
+The film used the high botanical renderer before the final voxel organ placement and removal-mask refinements. Those changes do not alter the unedited botanical calendar. The final botanical contact sheet differed from the earlier capture by a mean absolute RGB error below 0.001 on a 0–255 scale. The 16,222,779-byte film passed the AVC timing and decode checks. All twelve comparison frames were below 9.03 mean absolute RGB units at 240 × 135. See the [individual measurements, decoder comparisons and artifact hashes](year-measurements.json).
