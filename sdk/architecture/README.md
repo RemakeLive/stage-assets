@@ -4,7 +4,7 @@ Trazo turns local JSON into grounded GLB modules, an editable prefab and Stage p
 
 ## Direct browser export
 
-The catalog's **Offline editor** is also included in the ZIP. Open it, select **Alameda**, set the upper balcony depth to 1.45 m and choose **Light** or **Camera → Build Stage**. Use **Save recipe** to keep the JSON source. The editor's placement checks cover approximate supports, wall crossings, openings and stair access. They use measured GLB bounds. The CLI enforces the recipe schema and assembly limits independently.
+The catalog's **Offline editor** is also included in the ZIP. Open it, select **Alameda**, set the upper balcony depth to 1.45 m and choose **Light** or **Camera → Build Stage**. Use **Save recipe** to keep the JSON source. The editor and CLI check approximate supports, wall crossings, openings and stair access using measured GLB bounds.
 
 The optional `setting` is `garden` by default. With `street`, the project adds a separate batched frontage and full Savia model instead of the hills. These two objects belong to the Stage project only. The model list, prefab and static LODs contain just the placed house kit. Call `project(compile(input),{lite:true,camera:true})` from `project.mjs` to preserve close-up geometry. Both editor modes use material batching. For a full export of all geometry use the CLI.
 
@@ -17,13 +17,18 @@ node sdk/architecture/cli.mjs --list
 node sdk/architecture/cli.mjs public/recipes/starter.json studio
 node sdk/architecture/cli.mjs public/recipes/trazo.json output
 node sdk/architecture/cli.mjs public/recipes/trazo.json clay --variant=clay
+node sdk/architecture/cli.mjs public/recipes/alameda.json alameda --strict
 ```
+
+The CLI reports placement issues on stderr with the severity, placement ID and reason. By default it continues exporting. Add `--strict` to stop with exit code 1 before writing any output when a placement error occurs, such as a sofa blocking an entrance. Approximate warnings remain advisory in both modes. Schema and assembly validation always apply.
 
 Use a separate folder for each design. Rebuilding replaces the matching files in that folder. Each output contains metre-scale GLBs, an editable `.stage-prefab.json`, detailed and light `.stage.json` projects, and `manifest.json` with anchors, sizes, draws and hashes. An unplaced part is not emitted. Furniture and landscape modules are regenerated from the existing Costa sources. Alternative finishes apply to generated construction only.
 
 The seven-piece `starter.json` leaves its floor fixed. Try changing `parts.back.openings[0].width` from 3.2 to 2.4, changing `parts.eaves.style` to `butterfly` or moving the origin of the lounge 0.25 m toward +Z. Both stone wings use a single definition. Keep their different yaws. Rebuild and open the light project with **Open document** in Stage 3D. Use **Import structure** for the prefab.
 
 ## Programmatic use
+
+Pass an optional `onPlacement(issues)` callback to `build` to inspect the resolved design before writing. Each issue has `id`, `level` and `message`. Throw from the callback to cancel the export. Without the callback, `build` keeps its original validation and export behaviour.
 
 ```js
 import {readFile} from 'node:fs/promises'
