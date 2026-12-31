@@ -58,3 +58,20 @@ The contact shots are the released Stage project with only the cameras changed. 
 For this shadow check the Stage camera looks down from 1.18 m, below the canopy. Only the entrance cherry's branch keys remain active. The paving and scattered petals stay fixed. The shadow at 4.50 s (left) changes at 6.50 s (right), then returns to exactly the original pixels at 4.50 s.
 
 Desktop Chromium exercised the catalog links, player controls, direct scrubbing, free orbit, quality switches and PNG export. The 390 × 844 viewport used the downloaded HTML with networking disabled and defaulted to Light without horizontal overflow. Managed Chromium blocked direct file URLs. The offline check loaded the downloaded bytes into a blank tab. Physical mobile hardware and double-click launching were not tested.
+
+## Matched rendering costs
+
+[Raw samples](breeze-measurements.json) from Chromium 156.0.8078.79 with ANGLE and SwiftShader on a four-vCPU cloud runner. The main canvas was forced to 640 × 360 for all four runs. Two warmups preceded 12 paused seeks between 8.40 and 10.23 s at identical timestamps. The benchmark counts native WebGL draw calls, including instanced, depth and reflection passes, and triangles submitted as GL_TRIANGLES. Times include the seek, rendering, two animation-frame waits and a blocking one-pixel readback. The movie encoder was idle. These are software-renderer latency measurements. They do not predict hardware FPS or measure continuous playback.
+
+| Mode | Draw calls | Submitted triangles | Median ms | Maximum ms |
+| --- | ---: | ---: | ---: | ---: |
+| Previous Stage | 202–205 | 602,019–602,379 | 884.0 | 1,120.8 |
+| Spring breeze in Stage | 630–637 | 708,788–708,858 | 994.7 | 1,187.7 |
+| Standalone High | 201 | 1,175,157 | 1,694.95 | 2,538.7 |
+| Standalone Light | 131 | 640,834 | 948.7 | 1,133.5 |
+
+The Stage cost of individual pivots and separate petals is visible in the submission count. High batches cherries by cultivar and material but draws reflected scenery too. Light removes the reflected pass and extra foliage, reduces shadow resolution and draws 300 petals. The measured median fell by 44% relative to High at this resolution. On this CPU even Light was too slow for smooth playback. Use the film for a presentation on a slow machine.
+
+The shared fixed-size tables hold 1,807,128 bytes of angular samples, 10,944 bytes of current joint matrices and 14,808,560 bytes of particle samples and reset offsets. Light keeps the same allocations to support switching. These figures exclude JS object overhead, duplicate loader buffers, texture uploads, shadow maps and render targets. Renderer memory counters in the raw file show pooled resources after a mode change.
+
+The cinematic was rendered from the standalone player at 1280 × 720, one exact time sample per encoded frame. Chromium decoded one silent AVC track, 528 frames at 24 fps, lasting 22 s. Independent captures at all 12 shot boundaries gave mean absolute pixel errors from 2.441 to 4.590 on an 8-bit RGB scale after reduction to 320 × 180. SHA-256 of the reviewed MP4 is `e50a40de1d9791e4d3d5dbf9b0f07e681e848093dfa91cfa466ba5ecd23e757a`.
