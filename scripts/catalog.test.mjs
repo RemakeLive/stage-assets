@@ -37,3 +37,60 @@ test('invalid composition and timeline inputs fail closed',async()=>{
  for(const mutate of [p=>p.pieces[0].size[1]=0,p=>p.pieces[0].material='missing',p=>p.pieces[1].id=p.pieces[0].id,p=>p.pieces.reverse(),p=>p.version=999,p=>p.palette.stone.texture='https://example.com/texture']){const q=copy();mutate(q);assert.throws(()=>validateComposition(q))}
  assert.throws(()=>visiblePieces(p,0,0,0));assert.throws(()=>visiblePieces(p,NaN,0,1))
 })
+
+import * as THREE from 'three'
+import {createVoxelReveal} from '../sdk/three-voxel-reveal.mjs'
+test('all material batches preserve maps, box transforms and bounds across reseeks',async()=>{
+ for(const row of catalog.assets.filter(a=>a.composition)){
+  const doc=JSON.parse(await readFile('public/assets/'+row.composition))
+  const model=new THREE.Group()
+  for(const {texture} of Object.values(doc.palette))model.add(new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshStandardMaterial({name:texture,map:new THREE.Texture()})))
+  const build=createVoxelReveal(doc,model),groups=groupByMaterial(doc)
+  for(const t of [0,3000,4000,1000,4000]){
+   const visible=build.seek(t)
+   for(const mesh of build.object.children){
+    const key=mesh.material.name.slice('stage-pixel-'.length),rows=groups.get(key)
+    assert.equal(mesh.material,model.children.find(o=>o.material.name===mesh.material.name).material)
+    assert.equal(mesh.count,rows.filter(r=>r.index<visible).length)
+    if(t!==4000)continue
+    rows.forEach(({piece},i)=>{
+      const matrix=new THREE.Matrix4()
+      mesh.getMatrixAt(i,matrix)
+      const expected=new THREE.Matrix4().makeScale(...piece.size).setPosition(...piece.position)
+      assert.ok(matrix.elements.every((x,i)=>Math.abs(x-expected.elements[i])<1e-5))
+      assert.ok(mesh.boundingBox.containsPoint(new THREE.Vector3(...piece.position)))
+    })
+   }
+  }
+  model.add(build.object);build.dispose();build.dispose()
+  assert.equal(build.object.parent,null)
+ }
+})
+
+import {architecturePack} from './voxel-architecture.mjs'
+test('each recipe matches the shipped plan and every merged vertex and UV',async()=>{
+ const unit=new THREE.BoxGeometry(),point=new THREE.Vector3()
+ let recipe
+ for(const [id,,,build] of architecturePack(p=>recipe=p)){
+  const model=new THREE.Group()
+  build(model)
+  const {glb,...shipped}=JSON.parse(await readFile('public/assets/'+id+'.stage-voxels.json'))
+  assert.deepEqual(recipe,shipped)
+  const bounds=new THREE.Box3().setFromObject(model),center=bounds.getCenter(new THREE.Vector3())
+  center.y=bounds.min.y
+  for(const mesh of model.children){
+   const material=mesh.material.name.slice('stage-pixel-'.length)
+   assert.equal('#'+mesh.material.color.getHexString(),shipped.palette[material].color)
+   const pieces=shipped.pieces.filter(p=>p.material===material).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)))
+   const {position,uv}=mesh.geometry.attributes
+   assert.equal(position.count,pieces.length*unit.attributes.position.count)
+   for(let i=0;i<position.count;i++){
+    const j=i%unit.attributes.position.count,p=pieces[Math.floor(i/unit.attributes.position.count)]
+    point.fromBufferAttribute(unit.attributes.position,j)
+    for(let k=0;k<3;k++)assert.ok(Math.abs(position.getComponent(i,k)-center.getComponent(k)-p.position[k]-point.getComponent(k)*p.size[k])<1e-5)
+    assert.equal(uv.getX(i),unit.attributes.uv.getX(j))
+    assert.equal(uv.getY(i),unit.attributes.uv.getY(j))
+   }
+  }
+ }
+})

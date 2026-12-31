@@ -12,7 +12,7 @@ let dispose=()=>{},revision=0,setBuildProgress=()=>{}
 function updateBuild(){setBuildProgress(Number(buildProgress.value));if(building.value)buildStart=performance.now()-buildProgress.value*40}
 const setCanvas=el=>{canvas.value=el}
 async function preview(asset){
-  dispose();building.value=false;setBuildProgress=()=>{};buildProgress.value=100;buildCount.value=0;const current=++revision
+  dispose();dispose=()=>{};building.value=false;setBuildProgress=()=>{};buildProgress.value=100;buildCount.value=0;const current=++revision
   if(!asset)return
   loading.value=true;error.value=''
   await nextTick()
@@ -20,19 +20,45 @@ async function preview(asset){
   if(!canvas.value){loading.value=false;error.value="Preview surface was not mounted.";return}
   let renderer,controls,observer,frame=0,model,reveal
   let scene
-  function release(object){object?.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose()}})}
-  dispose=()=>{cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();reveal?.dispose();release(model);renderer?.dispose()}
+  const abort=new AbortController()
+  function release(object){
+    const resources=new Set()
+    object?.traverse(o=>{
+      if(!o.isMesh)return
+      resources.add(o.geometry)
+      for(const m of Array.isArray(o.material)?o.material:[o.material]){
+        resources.add(m)
+        for(const v of Object.values(m))if(v?.isTexture)resources.add(v)
+      }
+    })
+    for(const resource of resources)resource.dispose()
+  }
+  dispose=()=>{abort.abort();cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();reveal?.dispose();release(model);renderer?.dispose()}
   try{
     const [T,{GLTFLoader},{OrbitControls}]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js')]);if(current!==revision)return
     scene=new T.Scene();renderer=new T.WebGLRenderer({canvas:canvas.value,antialias:true})
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
     const camera=new T.PerspectiveCamera(36,1,.01,100)
     const hemi=new T.HemisphereLight('#fcf5e9','#83978f',2.4),sun=new T.DirectionalLight('#fff0ce',3.0);sun.position.set(4,7,5);scene.add(hemi,sun)
-    const gltf=await new GLTFLoader().loadAsync(base+asset.model)
+    // Exercise the same single-file path that users download.
+    let document,gltf
+    if(asset.composition){
+      const r=await fetch(base+asset.composition,{signal:abort.signal})
+      if(!r.ok)throw Error('Missing composition')
+      document=await r.json()
+      if(current!==revision)return
+      const manager=new T.LoadingManager().setURLModifier(url=>{
+        if(!/^(blob:|data:)/i.test(url))throw Error('External asset')
+        return url
+      })
+      if(typeof document.glb!=='string'||document.glb.length>12*1024*1024)throw Error('Invalid GLB')
+      const data=Uint8Array.from(atob(document.glb),c=>c.charCodeAt(0))
+      if(data.byteLength!==asset.bytes)throw Error('Unexpected GLB size')
+      gltf=await new GLTFLoader(manager).parseAsync(data.buffer,'')
+    }else gltf=await new GLTFLoader().loadAsync(base+asset.model)
     if(current!==revision){release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
     if(asset.composition){
-      const r=await fetch(base+asset.composition);if(!r.ok)throw Error('Missing composition');const document=await r.json()
       const {createVoxelReveal}=await import('../sdk/three-voxel-reveal.mjs');if(current!==revision)return
       reveal=createVoxelReveal(document,model);scene.add(reveal.object);model.visible=false
       setBuildProgress=p=>{buildCount.value=reveal.seek(p*40)};setBuildProgress(100)
@@ -43,7 +69,7 @@ async function preview(asset){
     const resize=()=>{const box=canvas.value?.getBoundingClientRect();if(!box?.width||!box.height)return;renderer.setSize(box.width,box.height,false);camera.aspect=box.width/box.height;camera.updateProjectionMatrix()}
     observer=new ResizeObserver(resize);observer.observe(canvas.value);resize()
     const loop=()=>{if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/40);setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}controls.update();renderer.render(scene,camera);frame=requestAnimationFrame(loop)};loop()
-  }catch(e){if(current===revision)error.value='Interactive preview is unavailable. The GLB and screenshot are still available.'}
+  }catch(e){if(current===revision){dispose();dispose=()=>{};error.value='Interactive preview is unavailable. The GLB and screenshot are still available.'}}
   finally{if(current===revision)loading.value=false}
 }
 watch(selected,preview,{flush:'post'})
