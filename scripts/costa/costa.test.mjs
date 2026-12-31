@@ -64,7 +64,7 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
   assert.equal(sha256(JSON.stringify([assets.slice(0,220),scenes.slice(0,14),projects.slice(0,9)])),
     '36fdde923292f775ea8787031ccc8c7ebf6224aa6be8322051e65176665b5cf4')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
-  assert.equal(assets.length,66+definitions.length)
+  assert.equal(assets.filter(a=>!a.id.startsWith('animal-')).length,66+definitions.length)
 })
 test('regeneration matches the shipped GLB bytes, dimensions and material draws',async()=>{
   for(const [i,def] of definitions.entries()){

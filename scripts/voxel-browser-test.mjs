@@ -19,7 +19,7 @@ try {
   page.on('request', (r) => {
     if (r.url().endsWith('.glb')) staticFetches++
   })
-  await page.goto('http://127.0.0.1:4191/')
+  await page.goto(process.env.CATALOG_URL??'http://127.0.0.1:4191/')
   await page.getByRole('button', { name: 'Preview Plains cottage', exact: true }).click()
   const slider = page.locator('#build-progress')
   await slider.waitFor()

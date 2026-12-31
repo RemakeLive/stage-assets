@@ -11,7 +11,7 @@ try {
   await page.goto(process.env.PREVIEW_URL??'http://127.0.0.1:4190/preview.html')
   await page.waitForFunction(()=>typeof window.capture==='function')
   for(const a of rows){
-    const opts={direction:views[a.id]}
+    const opts={direction:a.direction??views[a.id]}
     if(a.lod?.source==='costa-trazo')Object.assign(opts,{sky:true,position:a.lod.position,eye:[9,7.8,21],target:[0,2.7,1.3],fov:47})
     if(a.lod?.source==='costa-kiri')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-10,6.8,19.2],target:[0,1.4,1.3],fov:44})
     if(a.lod?.source==='costa-patio')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-8.5,14,35],target:[0,6.71,-1.5],fov:45})

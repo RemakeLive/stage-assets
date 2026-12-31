@@ -6,6 +6,10 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ## Collections
 
+### Fauna / Low poly and voxel
+
+[Browse all 36 species](docs/fauna/README.md) in paired styles, including six animated fish. Use **Browse animals** in the gallery for filters, previews and independent GLB downloads.
+
 ### Costa / Architecture
 
 175 original CC0 models in metres.

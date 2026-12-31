@@ -43,13 +43,15 @@ const costa='Costa / Architecture'
 const showFeature=computed(()=>featured.value && !query.value && category.value==='All' && ['All',costa].includes(style.value))
 let setView=()=>{}
 const base=import.meta.env.BASE_URL+'assets/'
-const items=ref([]),query=ref(''),category=ref('All'),style=ref('All'),selected=ref(null),canvas=ref(null),error=ref(''),loading=ref(false)
+const items=ref([]),query=ref(''),category=ref('All'),style=ref(new URLSearchParams(location.search).get('collection')==='animals'?'Animals':'All'),selected=ref(null),canvas=ref(null),error=ref(''),loading=ref(false)
 const quality=ref('medium')
 const level=computed(()=>items.value.find(a=>a.lod?.source===selected.value?.id && a.lod?.level===quality.value))
 const styles=computed(()=>['All',...new Set(items.value.map(x=>x.style))])
-const categories=computed(()=>['All',...new Set(items.value.filter(x=>style.value==='All'||x.style===style.value).map(x=>x.category))])
+const swimming=ref(false)
+const matchesStyle=x=>style.value==='Animals'?x.id.startsWith('animal-'):style.value==='All'||x.style===style.value
+const categories=computed(()=>['All',...new Set(items.value.filter(matchesStyle).map(x=>x.category))])
 watch(style,()=>{category.value='All'})
-const filtered=computed(()=>items.value.filter(x=>(category.value==='All'||x.category===category.value)&&(style.value==='All'||x.style===style.value)&&[x.name,x.id,x.category].join(' ').toLowerCase().includes(query.value.toLowerCase())))
+const filtered=computed(()=>items.value.filter(x=>(category.value==='All'||x.category===category.value)&&matchesStyle(x)&&[x.name,x.id,x.category,x.species].join(' ').toLowerCase().includes(query.value.toLowerCase())))
 const buildProgress=ref(100),buildCount=ref(0),building=ref(false)
 let buildStart=0
 const stepMs=()=>sequential.value?duration.value/100:exploded.value?assemblyDuration/100:40
@@ -87,7 +89,7 @@ async function preview(asset){
     scene=new T.Scene();renderer=new T.WebGLRenderer({canvas:canvas.value,antialias:true})
     renderer.setPixelRatio(Math.min(devicePixelRatio,asset.prefab?1:2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
     const camera=new T.PerspectiveCamera(36,1,.01,100)
-    if(asset.style===costa)rig=studio(renderer,scene)
+    if(asset.style===costa||asset.id.startsWith('animal-'))rig=studio(renderer,scene)
     else {const hemi=new T.HemisphereLight('#fcf5e9','#83978f',2.4),sun=new T.DirectionalLight('#fff0ce',3.0);sun.position.set(4,7,5);scene.add(hemi,sun)}
     // Exercise the same single-file path that users download.
     let document,gltf,sequence
@@ -129,6 +131,12 @@ async function preview(asset){
     }else gltf=await new GLTFLoader().loadAsync(base+asset.model)
     if(current!==revision){release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
+    let swimmer
+    if(asset.animation&&gltf.animations?.length){
+      swimmer=new T.AnimationMixer(model)
+      swimmer.clipAction(gltf.animations[0]).play()
+      swimming.value=!matchMedia('(prefers-reduced-motion: reduce)').matches
+    }
     const patio=asset.id==='costa-patio'||asset.lod?.source==='costa-patio'
     const kiri=asset.id==='costa-kiri'||asset.lod?.source==='costa-kiri'
     if(asset.lod&&(trazo||kiri||patio||asset.lod.source==='costa-alto'))model.position.fromArray(asset.lod.position)
@@ -153,6 +161,7 @@ async function preview(asset){
     const nido=['costa-nido','costa-nido-flat','costa-nido-shell'].includes(asset.id)
     const alto=asset.id==='costa-alto'||asset.lod?.source==='costa-alto'
     rig?.light(model,trazo||kiri||patio||alto||nido?{sky:true,interior:true,sunDirection:[-2,3,6]}:{sky:!asset.model})
+    if(asset.id.startsWith('animal-'))scene.background=new T.Color('#c6d8d2')
     controls=new OrbitControls(camera,canvas.value)
     controls.maxDistance=span*9
     controls.enableDamping=true
@@ -259,7 +268,7 @@ async function preview(asset){
         camera.updateProjectionMatrix()
       }else{
         camera.fov=36
-        const angle=preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:views[asset.id]
+        const angle=preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:asset.direction??views[asset.id]
         fit(camera,model,center,span,angle)
         controls.target.copy(center)
       }
@@ -275,7 +284,18 @@ async function preview(asset){
       setView(activeView)
     }
     observer=new ResizeObserver(resize);observer.observe(canvas.value);resize()
-    const loop=()=>{if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/stepMs());setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}controls.update();if(dirty||reveal){renderer.render(scene,controls.object);dirty=false}frame=requestAnimationFrame(loop)};loop()
+    let previous=performance.now()
+    const loop=()=>{
+      if(swimmer){
+        const now=performance.now()
+        if(swimming.value){
+          swimmer.update(Math.min((now-previous)/1000,.1))
+          renderer.shadowMap.needsUpdate=true
+          dirty=true
+        }
+        previous=now
+      }
+      if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/stepMs());setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}controls.update();if(dirty||reveal){renderer.render(scene,controls.object);dirty=false}frame=requestAnimationFrame(loop)};loop()
   }catch(e){if(current===revision){dispose();dispose=()=>{};error.value='Interactive preview is unavailable. You can still download the file.'}}
   finally{if(current===revision)loading.value=false}
 }
@@ -288,7 +308,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 </script>
 <template>
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
-<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{styles.length-1}} COLLECTIONS</span><b>{{styles.slice(1).map(s=>s.split(' / ')[0]).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
+<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p><a class="fauna-link" href="?collection=animals#browse">Browse animals · low poly and voxel ↓</a></div><div class="edition"><span>{{styles.length-1}} STYLES</span><b>{{Array.from(new Set(styles.slice(1).map(s=>s.split(' / ')[0]))).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
 <div v-if="showFeature" class="stories">
 <section v-if="senda" class="trazo">
   <button class="feature-image" @click="quality='medium';selected=senda" aria-label="Preview Casa Senda"><img :src="base+'costa-trazo.webp'" alt="Two storeys of timber fins, stone and glass under a butterfly roof"></button>
@@ -398,7 +418,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   </div></div>
 </section>
 </div>
-<div class="toolbar"><label class="search"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.7"/><path d="M10 10l5 5"/></svg><input v-model="query" placeholder="Search assets" aria-label="Search assets"></label><label class="style-select"><select v-model="style" aria-label="Art style"><option v-for="s in styles" :key="s" :value="s">{{s==='All'?'All styles':s}}</option></select></label><div class="filters"><button v-for="c in categories" :key="c" :class="{active:category===c}" @click="category=c">{{c}}</button></div><small>{{filtered.length}} results</small></div>
+<div class="toolbar" id="browse"><label class="search"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.7"/><path d="M10 10l5 5"/></svg><input v-model="query" placeholder="Search assets" aria-label="Search assets"></label><label class="style-select"><select v-model="style" aria-label="Art style"><option value="Animals">All animals</option><option v-for="s in styles" :key="s" :value="s">{{s==='All'?'All styles':s}}</option></select></label><div class="filters"><button v-for="c in categories" :key="c" :class="{active:category===c}" :aria-pressed="category===c" @click="category=c">{{c}}</button></div><small role="status">{{filtered.length}} results</small></div>
 <div class="grid"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
 <p v-if="filtered.length===0" class="empty">{{error||'No matching assets.'}}</p></main>
 <footer><span>Models <b>CC0 1.0</b> · Code MIT</span><a :href="base+'catalog.json'">Catalog JSON <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
@@ -430,5 +450,6 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button class="build-play" @click="playBuild">{{building?'Pause':'Play assembly'}}</button>
   <input id="assembly-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild">
 </div>
+<div v-if="selected.animation && !loading && !error" class="tour"><button @click="swimming=!swimming">{{swimming?'Pause swim':'Play swim'}}</button></div>
 <div class="details"><div><b>{{(edition||level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
 </template>
