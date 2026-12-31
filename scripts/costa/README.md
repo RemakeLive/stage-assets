@@ -1,0 +1,41 @@
+# Costa
+
+All dimensions are metres. The ground pivot is the centre of the exact X/Z bounds at minimum Y. Front faces +Z. Stage structure files use XYZ Euler angles in degrees relative to the group that Stage creates on import.
+
+## Set dressing
+
+- Start with `costa-garden` at the origin. Place `costa-villa` at [0, 0.196, 0]. Its entry meets the path at X = 0.66. The finished floor is 0.33 m above the villa pivot.
+- Put a 12 × 12 m avenue or crossing at [0, 0, 15] and repeat along X at 12 m centres. The carriageway is at Y = 0.10. Place car centres at Z = 13.24 and 16.81 with yaw −90° and +90° respectively. Sidewalks, the garden path and the plaza meet at Y = 0.25. The promenade light projects along +Z.
+- `costa-plaza` matches the 20 × 18 m garden footprint. Place adjoining lots 20 m apart along X. Allow space for the café terrace on the +X/+Z corner of Ola.
+- The seven placements in `villa.mjs` align furniture with the empty shell. The complete street uses the finished house once. The separate room structure lets you rearrange furniture without importing a second house.
+- The four Wheel groups are centred on the axles. Rotate around local X for rolling. The van's CargoDoorL and CargoDoorR pivots open about local Y through −1.73 and +1.73 radians respectively. No animation clips are included.
+
+## Build and check
+
+Run from the repository root with Bun 1.4.4 and Node 24.22.3. The generator uses Three.js, indexed material batches and original periodic 128 × 128 PNG base colour and roughness maps. There are no external textures, models or decoding extensions.
+
+```sh
+bun install --frozen-lockfile
+bun run generate
+bun run dev -- --host 127.0.0.1 --port 4190
+# In a second terminal
+export CHROMIUM=/usr/bin/chromium
+node scripts/previews.mjs costa-
+bun run test
+bun run build
+node_modules/.bin/vite preview --host 127.0.0.1 --port 4191
+# In another terminal with CHROMIUM set
+node scripts/browser-test.mjs
+node scripts/voxel-browser-test.mjs
+node scripts/costa/browser-test.mjs
+```
+
+For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
+
+To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports three GLBs and both structures, exports the resulting projects, then checks the bytes and transforms.
+
+## Budgets
+
+Each asset has one entry in catalog.assets. The two layouts live in catalog.scenes, separate from the original voxel structures. GLBs must fit within 8 MiB. Each layout has at most 512 placements with a combined decoded payload below 32 MiB. Count every occurrence because Stage stores a copy of the model for each placement. The scene fields bytes and placementBytes report the prefab file size and this expanded binary total. The exported Stage document must fit within 64 MiB.
+
+All except the two detailed buildings stay below 40,000 triangles. The complete house and apartment block have a 95,000-triangle ceiling. Draws count indexed mesh primitives before frustum culling, extra shadow passes or double-sided transparency.

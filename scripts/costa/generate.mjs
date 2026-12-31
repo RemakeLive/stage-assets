@@ -1,0 +1,22 @@
+import {readFile,writeFile} from 'node:fs/promises'
+import {generateAsset,style} from './export.mjs'
+const dir=new URL('../../public/assets/',import.meta.url)
+const args=process.argv.slice(2)
+const packs=args.length?args:['villa','urban','cars','street']
+const rows=[]
+for(const pack of packs) {
+  const definitions=(await import('./'+pack+'.mjs'))[pack]
+  for(const def of definitions) {
+    const {entry,glb}=await generateAsset(def)
+    console.log(entry.id,entry.size,entry.triangles,'tris',entry.draws,'draws',entry.bytes,'B')
+    await writeFile(new URL(entry.model,dir),glb)
+    rows.push(entry)
+  }
+}
+if(!args.length) {
+  const catalog=JSON.parse(await readFile(new URL('catalog.json',dir)))
+  catalog.assets=[...catalog.assets.filter(a=>a.style!==style),...rows]
+  const {writeScenes}=await import("./scenes.mjs")
+  catalog.scenes=await writeScenes(dir,rows)
+  await writeFile(new URL('catalog.json',dir),JSON.stringify(catalog,null,2)+'\n')
+}

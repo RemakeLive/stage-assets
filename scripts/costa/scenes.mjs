@@ -1,0 +1,49 @@
+import {readFile,writeFile} from 'node:fs/promises'
+import {villaPlacements} from './villa.mjs'
+import {sha256} from './export.mjs'
+
+function place(slug,x,y,z,yaw=0,s=1) {
+  return {asset:'costa-'+slug,position:[x,y,z],rotation:[0,yaw,0],scale:[s,s,s]}
+}
+// The grade at the top of a street tile is shared with the forecourt and
+// the last tread of the garden. The villa sits on the lower lawn.
+const paseo=[
+  place('garden',0,0,-12),place('villa',0,.196,-12),
+  place('plaza',20,0,-12),place('ola',20,.25,-10.44),
+  place('plaza',-20,0,-12),place('ola-cafe',-23.68,.25,-8.08),place('bruma',-13.81,.25,-8.65),
+  ...[-24,-12,0,12,24].map(x=>place(x===12?'crossing':'avenue',x,0,3)),
+  place('vela',-23,.1,4.81,90),place('nacar',-4.6,.1,1.24,-90),place('brasa',20.4,.1,4.81,90),
+  place('palm',-8.68,.196,-6.3,35,1.09),place('palm',8.91,.196,-5.84,148,1.14),
+  place('palm',-8.82,.196,-16.87,228,.96),place('palm',-17.5,.25,-3.26,12,.84),
+  place('palm',28.9,.25,-4.03,54),place('palm',-29,.25,-4.7,224),
+  place('lamp',-12,.25,-.48),place('lamp',7.94,.25,-.48),place('lamp',25.2,.25,-.48),
+  place('bench',15.13,.25,-2.42),place('bin',16.61,.25,-2.42),
+  place('bench',-12.21,.25,-2.81),place('planter',-16.01,.25,-2.66),
+  place('planter',18.55,.25,-3.55),place('planter',24.25,.25,-3.55),
+]
+export async function writeScenes(dir,rows) {
+  const index=new Map(rows.map(a=>[a.id,a]))
+  const scenes=[]
+  for(const [id,name,parts] of [
+    ['costa-mirador','Casa Mirador · editable rooms',villaPlacements],
+    ['costa-paseo','Paseo del Sol',paseo],
+  ]) {
+    const assets={},objects=[]
+    let placementBytes=0,triangles=0
+    for(const part of parts) {
+      const row=index.get(part.asset)
+      if(!row) throw Error('Unknown scene asset '+part.asset)
+      assets[row.id]??=(await readFile(new URL(row.model,dir))).toString('base64')
+      placementBytes+=row.bytes
+      triangles+=row.triangles
+      objects.push({id:'part-'+objects.length,name:row.name,...part})
+    }
+    const prefab=id+'.stage-prefab.json'
+    const data=Buffer.from(JSON.stringify({version:1,name,assets,objects},null,2)+'\n')
+    if(placementBytes>32*1024*1024)throw Error('Stage placement budget exceeded')
+    await writeFile(new URL(prefab,dir),data)
+    scenes.push({id,name,prefab,parts:objects.length,bytes:data.length,placementBytes,triangles,sha256:sha256(data)})
+    console.log(name,objects.length,'parts',placementBytes,'placed bytes',data.length,'prefab bytes')
+  }
+  return scenes
+}

@@ -1,0 +1,51 @@
+import {chromium} from '@playwright/test'
+import {readFile,mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+
+const {scenes}=JSON.parse(await readFile('public/assets/catalog.json','utf8'))
+const url=process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene'
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
+  '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+await mkdir('test-results',{recursive:true})
+try {
+  const page=await browser.newPage({locale:'es-ES',viewport:{width:1440,height:900}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  await page.goto(url)
+  const button=name=>page.getByRole('button',{name,exact:true})
+  const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
+  await ready()
+  await page.context().setOffline(true)
+  for(const item of ['costa-villa','costa-nacar','costa-lounge',...scenes]) {
+    const prefab=typeof item!=='string'
+    const file=prefab?item.prefab:item+'.glb',id=prefab?item.id:item
+    await button('Ejemplos').click()
+    await button('Escena vacía').click()
+    await ready()
+    await button('Añadir objeto').click()
+    await page.getByLabel(prefab?'Importar estructura':'Importar GLB').setInputFiles('public/assets/'+file)
+    await button(prefab?item.name:file).waitFor()
+    await ready()
+    await page.waitForTimeout(650)
+    await page.screenshot({path:'test-results/stage-'+id+'.png'})
+    const download=page.waitForEvent('download',{timeout:60000})
+    await button('Exportar Stage').click()
+    const handle=await download
+    const raw=await readFile(await handle.path())
+    const objects=JSON.parse(raw).scenes[0].layers[0].props.objects
+    assert.ok(raw.length<64*1024*1024)
+    assert.equal(objects.length,prefab?item.parts+1:1)
+    if(prefab) {
+      const doc=JSON.parse(await readFile('public/assets/'+file))
+      for(const [i,part] of doc.objects.entries()) {
+        const row=objects[i+1]
+        assert.equal(row.parent,objects[0].id)
+        assert.deepEqual(row.position,part.position)
+        assert.equal(row.glb,doc.assets[part.asset])
+      }
+    } else assert.deepEqual(Buffer.from(objects[0].glb,'base64'),await readFile('public/assets/'+file))
+    console.log(file,'offline round trip',objects.length,'objects',raw.length,'bytes')
+    assert.deepEqual(errors,[])
+  }
+}finally{await browser.close()}

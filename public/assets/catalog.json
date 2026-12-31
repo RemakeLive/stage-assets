@@ -1263,6 +1263,508 @@
       ],
       "sha256": "007c26e2117c870033ec188acbae9a8479f0c8c28a4c1a1def991f94232610da",
       "parts": 14
+    },
+    {
+      "id": "costa-villa",
+      "name": "Casa Mirador",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-villa.glb",
+      "preview": "costa-villa.webp",
+      "bytes": 3205316,
+      "triangles": 77712,
+      "draws": 170,
+      "size": [
+        15.8,
+        5.09,
+        11.8
+      ],
+      "sha256": "f24a122d50623f7bcb2e0b08c7c0216ea2b614dff929f969700994d3564bb0a6"
+    },
+    {
+      "id": "costa-villa-shell",
+      "name": "Casa Mirador shell",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-villa-shell.glb",
+      "preview": "costa-villa-shell.webp",
+      "bytes": 1444416,
+      "triangles": 30573,
+      "draws": 68,
+      "size": [
+        15.8,
+        5.09,
+        11.8
+      ],
+      "sha256": "af0c229a6af8496a8fd9065b8ed61e4f722764659ea6507027a2e4a1c61a3653"
+    },
+    {
+      "id": "costa-lounge",
+      "name": "Mirador lounge suite",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lounge.glb",
+      "preview": "costa-lounge.webp",
+      "bytes": 403992,
+      "triangles": 8424,
+      "draws": 43,
+      "size": [
+        4.624,
+        1.716,
+        4.359
+      ],
+      "sha256": "51f8b7fc1d0d4f9a3e99e56da35bc7cc162cfe53bafe9ec4c21cdf586b1a0eaa"
+    },
+    {
+      "id": "costa-kitchen",
+      "name": "Mirador island kitchen",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kitchen.glb",
+      "preview": "costa-kitchen.webp",
+      "bytes": 487204,
+      "triangles": 11536,
+      "draws": 28,
+      "size": [
+        5.996,
+        2.613,
+        3.107
+      ],
+      "sha256": "8d2819dbd62d1be20a69e8270ff262d2e1997396451893923f6cae0e42c360c8"
+    },
+    {
+      "id": "costa-dining",
+      "name": "Mirador dining for four",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-dining.glb",
+      "preview": "costa-dining.webp",
+      "bytes": 317772,
+      "triangles": 7032,
+      "draws": 39,
+      "size": [
+        1.81,
+        1.543,
+        1.81
+      ],
+      "sha256": "e53eb59e298ae5e8863547a44b3b5b1d33674c8fb221d823598f08128736e935"
+    },
+    {
+      "id": "costa-bedroom",
+      "name": "Mirador bedroom suite",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-bedroom.glb",
+      "preview": "costa-bedroom.webp",
+      "bytes": 383324,
+      "triangles": 8671,
+      "draws": 33,
+      "size": [
+        5.3,
+        2.698,
+        3.874
+      ],
+      "sha256": "af58720295fa438221ae4a5f30d2de0eca413f910899e35e65dd56869d1e4ddf"
+    },
+    {
+      "id": "costa-bathroom",
+      "name": "Mirador bathroom suite",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-bathroom.glb",
+      "preview": "costa-bathroom.webp",
+      "bytes": 330912,
+      "triangles": 5872,
+      "draws": 24,
+      "size": [
+        2.812,
+        2.274,
+        4.389
+      ],
+      "sha256": "258441f1f262db6b09bf6b56b1bc2691c55acac6a875ff20e133fbbcf5f87f31"
+    },
+    {
+      "id": "costa-study",
+      "name": "Mirador home office",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-study.glb",
+      "preview": "costa-study.webp",
+      "bytes": 370600,
+      "triangles": 5604,
+      "draws": 29,
+      "size": [
+        2.083,
+        2.484,
+        4.311
+      ],
+      "sha256": "6984565e0bf1b09c2ca2f4b96669716061dceb07ce0c31471db8ac58f68313c7"
+    },
+    {
+      "id": "costa-bruma",
+      "name": "Bruma ceramics atelier",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-bruma.glb",
+      "preview": "costa-bruma.webp",
+      "bytes": 1595980,
+      "triangles": 33724,
+      "draws": 64,
+      "size": [
+        7.174,
+        8.252,
+        10.534
+      ],
+      "sha256": "be78d95661e96cb725b7c2aabf816a0f4aba6ac663c0d002d1370528847ab5ec"
+    },
+    {
+      "id": "costa-ola",
+      "name": "Ola corner apartments",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-ola.glb",
+      "preview": "costa-ola.webp",
+      "bytes": 3065252,
+      "triangles": 59874,
+      "draws": 70,
+      "size": [
+        17,
+        20.134,
+        12.551
+      ],
+      "sha256": "f42d0cec47a196668edbcc0c4987e58d149cec0a00ea835a033ce89533d78d9d"
+    },
+    {
+      "id": "costa-ola-cafe",
+      "name": "Ola corner café",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-ola-cafe.glb",
+      "preview": "costa-ola-cafe.webp",
+      "bytes": 1066744,
+      "triangles": 21536,
+      "draws": 17,
+      "size": [
+        12.15,
+        5.385,
+        9.375
+      ],
+      "sha256": "8f409d3a028a07ce761e1044c1aa443eac28cebc4c81fb5e583862de8f989bdb"
+    },
+    {
+      "id": "costa-ola-pergola",
+      "name": "Ola rooftop lounge",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-ola-pergola.glb",
+      "preview": "costa-ola-pergola.webp",
+      "bytes": 325728,
+      "triangles": 5248,
+      "draws": 12,
+      "size": [
+        7.662,
+        2.907,
+        4.78
+      ],
+      "sha256": "6b094e094b8086e451a25ed595a9eec0ae09ecd60a6c45aa1dc8ca9d238ab00c"
+    },
+    {
+      "id": "costa-nacar",
+      "name": "Nácar fastback",
+      "category": "Vehicles",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-nacar.glb",
+      "preview": "costa-nacar.webp",
+      "bytes": 958452,
+      "triangles": 28446,
+      "draws": 23,
+      "size": [
+        2.167,
+        1.419,
+        4.768
+      ],
+      "sha256": "4c9e6adafc6e1f316d74af5179b574e5b830d2383ffd6170be7e479a3e968207"
+    },
+    {
+      "id": "costa-brasa",
+      "name": "Brasa crossover",
+      "category": "Vehicles",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-brasa.glb",
+      "preview": "costa-brasa.webp",
+      "bytes": 967144,
+      "triangles": 28810,
+      "draws": 23,
+      "size": [
+        2.167,
+        1.783,
+        4.715
+      ],
+      "sha256": "dd8b661a8cb68e88cb52a7d54c9a40918b090537d901c8a7fb41ddb2e42099de"
+    },
+    {
+      "id": "costa-vela",
+      "name": "Vela service van",
+      "category": "Vehicles",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-vela.glb",
+      "preview": "costa-vela.webp",
+      "bytes": 996360,
+      "triangles": 28266,
+      "draws": 31,
+      "size": [
+        2.448,
+        2.65,
+        5.371
+      ],
+      "sha256": "52ee9dcac3bfe1b088be1cd645fb57ee0c3a869b0dfb47139f8c47fc5e127120"
+    },
+    {
+      "id": "costa-garden",
+      "name": "Mirador garden",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-garden.glb",
+      "preview": "costa-garden.webp",
+      "bytes": 817156,
+      "triangles": 17586,
+      "draws": 20,
+      "size": [
+        20,
+        1.55,
+        18
+      ],
+      "sha256": "733fc1ac06787672b8fdf939087e4987459af90d451d829ddbb59df536538260"
+    },
+    {
+      "id": "costa-palm",
+      "name": "Date palm",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-palm.glb",
+      "preview": "costa-palm.webp",
+      "bytes": 576116,
+      "triangles": 13764,
+      "draws": 6,
+      "size": [
+        4.18,
+        6.362,
+        4.338
+      ],
+      "sha256": "0055b903f94f669699ad0707df9419547e737f7b9488ae32fcb152f14523211e"
+    },
+    {
+      "id": "costa-planter",
+      "name": "Corten planter",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-planter.glb",
+      "preview": "costa-planter.webp",
+      "bytes": 224844,
+      "triangles": 4704,
+      "draws": 10,
+      "size": [
+        2.316,
+        1.413,
+        0.952
+      ],
+      "sha256": "20e4f51efe09747fd03cbe1e7526503250283177c009fd69cd1f02f4bb14f0dc"
+    },
+    {
+      "id": "costa-avenue",
+      "name": "Avenue · 12 m",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-avenue.glb",
+      "preview": "costa-avenue.webp",
+      "bytes": 274496,
+      "triangles": 5200,
+      "draws": 16,
+      "size": [
+        12,
+        0.25,
+        12
+      ],
+      "sha256": "7a3f6674371c2d7993f685de00d323b0a3169697cd2a5f4f80fecf6f172316e7"
+    },
+    {
+      "id": "costa-crossing",
+      "name": "Pedestrian crossing",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-crossing.glb",
+      "preview": "costa-crossing.webp",
+      "bytes": 624308,
+      "triangles": 13412,
+      "draws": 16,
+      "size": [
+        12,
+        0.25,
+        12
+      ],
+      "sha256": "696021a2dc601d4df267a40a7e9329f9d12e918dd9d543d97a700bea19b8cc71"
+    },
+    {
+      "id": "costa-bench",
+      "name": "Iroko bench",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-bench.glb",
+      "preview": "costa-bench.webp",
+      "bytes": 197940,
+      "triangles": 4416,
+      "draws": 10,
+      "size": [
+        1.966,
+        0.878,
+        0.566
+      ],
+      "sha256": "e58d27558881ce72d700abd43ec2892d51486f4dd39d09ae9003043cb47a2a02"
+    },
+    {
+      "id": "costa-lamp",
+      "name": "Avenue light",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lamp.glb",
+      "preview": "costa-lamp.webp",
+      "bytes": 97948,
+      "triangles": 1736,
+      "draws": 9,
+      "size": [
+        0.398,
+        5.358,
+        1.628
+      ],
+      "sha256": "ba80b8e21a4caea89d0eebc2f405c9c1011e60ce278bb69c32b705bf10aee797"
+    },
+    {
+      "id": "costa-bin",
+      "name": "Slatted litter bin",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-bin.glb",
+      "preview": "costa-bin.webp",
+      "bytes": 151932,
+      "triangles": 3512,
+      "draws": 6,
+      "size": [
+        0.47,
+        0.902,
+        0.47
+      ],
+      "sha256": "a8fc6018fbd810c5f98daf4ee6b1d13211f6146c6fbe3c8eae7666073301dc7a"
+    },
+    {
+      "id": "costa-plaza",
+      "name": "Plaza paving",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-plaza.glb",
+      "preview": "costa-plaza.webp",
+      "bytes": 124756,
+      "triangles": 1524,
+      "draws": 3,
+      "size": [
+        20,
+        0.25,
+        18
+      ],
+      "sha256": "6d1cabed86e10c535bbaadc65b42d3fd7c23bcf6d6c00fd999feac8bf1cafb63"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "costa-mirador",
+      "name": "Casa Mirador · editable rooms",
+      "prefab": "costa-mirador.stage-prefab.json",
+      "parts": 7,
+      "bytes": 4986649,
+      "placementBytes": 3738220,
+      "triangles": 77712,
+      "sha256": "7afba804302212a69152732b8b89486cc4c1e82822fc78b6797bea5644beeb3b"
+    },
+    {
+      "id": "costa-paseo",
+      "name": "Paseo del Sol",
+      "prefab": "costa-paseo.stage-prefab.json",
+      "parts": 30,
+      "bytes": 19935374,
+      "placementBytes": 19617092,
+      "triangles": 447462,
+      "sha256": "83714ebaea85eef9069d93806d7095a75ab206cb53c98d8210d9fe6abfdd5ba4"
     }
   ]
 }

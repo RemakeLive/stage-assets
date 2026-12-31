@@ -4,6 +4,21 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ## Collections
 
+### Costa / Architecture
+
+[![Paseo del Sol, rendered from its Stage structure](public/assets/costa-paseo.webp)](public/assets/costa-paseo.stage-prefab.json)
+
+24 original CC0 models in metres. Choose **Browse Costa** in the gallery, or choose **Explore in 3D** to load the complete street. Use **Stage 3D → Add object → Import structure** for either layout below.
+
+| Structure | Contents |
+| --- | --- |
+| [Paseo del Sol](public/assets/costa-paseo.stage-prefab.json) | 30 editable placements, including Casa Mirador, a ceramics atelier with a work loft, Ola apartments, a café, three vehicles, street furniture, palms and gardens. |
+| [Casa Mirador](public/assets/costa-mirador.stage-prefab.json) | Shell plus six movable furniture suites. Also available as [one furnished GLB](public/assets/costa-villa.glb). |
+
+In the Casa Mirador preview, choose **Cutaway** to hide the roof or use the interior camera buttons. The roof is a named assembly in the GLB. The apartment block has a furnished café, balconies and a rooftop terrace. Its residential floors are exterior sets. The models are static. Light fixtures use emissive surfaces, so add lights in your renderer for illumination.
+
+See [Costa placement and reproduction notes](scripts/costa/README.md) for alignment, budgets and verification.
+
 ### Village / Low poly
 
 26 modular assets: trees, rocks, buildings, village furniture, props and terrain. Each has an embedded GLB 2.0, WebP preview, triangle count, dimensions, and SHA-256 in [catalog.json](public/assets/catalog.json).

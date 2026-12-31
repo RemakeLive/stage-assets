@@ -1,0 +1,130 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import * as T from 'three'
+import {generateAsset,sha256,style} from './export.mjs'
+import {street} from './street.mjs'
+import {villa} from './villa.mjs'
+import {urban} from './urban.mjs'
+import {cars} from './cars.mjs'
+
+const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
+const {assets,scenes}=JSON.parse(await asset('catalog.json'))
+const rows=assets.filter(row=>row.style===style)
+const definitions=[...villa,...urban,...cars,...street]
+const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
+test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
+  assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
+  assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
+  assert.equal(assets.length,66+definitions.length)
+})
+test('regeneration matches the shipped GLB bytes, dimensions and material draws',async()=>{
+  for(const [i,def] of definitions.entries()){
+    const {entry}=await generateAsset(def)
+    assert.deepEqual(entry,rows[i])
+  }
+})
+function accessor(json,bin,i) {
+  const a=json.accessors[i],v=json.bufferViews[a.bufferView]
+  const Ctor={5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType]
+  const components={SCALAR:1,VEC2:2,VEC3:3}[a.type]
+  assert.ok(Ctor&&components&&(!v.byteStride||v.byteStride===components*Ctor.BYTES_PER_ELEMENT))
+  const data=new Ctor(bin.buffer,bin.byteOffset+(v.byteOffset??0)+(a.byteOffset??0),a.count*components)
+  assert.ok(data.every(Number.isFinite))
+  return data
+}
+test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel contact',async()=>{
+  for(const row of rows){
+    assert.equal(row.unit,'meter')
+    assert.equal(row.metersPerUnit,1)
+    assert.ok(row.bytes<8*1024*1024)
+    const b=await asset(row.model),len=b.readUInt32LE(12)
+    const j=JSON.parse(b.subarray(20,20+len)),bin=b.subarray(28+len)
+    assert.ok(!j.extensionsRequired?.length)
+    assert.ok(j.images.length>=2)
+    for(const image of j.images) {
+      const v=j.bufferViews[image.bufferView]
+      assert.equal(image.mimeType,'image/png')
+      assert.equal(bin.readUInt32BE(v.byteOffset+16),128)
+      assert.equal(bin.readUInt32BE(v.byteOffset+20),128)
+    }
+    for(const mat of j.materials) {
+      const p=mat.pbrMetallicRoughness
+      for(const n of [p.roughnessFactor??1,p.metallicFactor??1,...(p.baseColorFactor??[])])assert.ok(n>=0&&n<=1)
+      if(mat.extras?.surface)for(const tex of [p.baseColorTexture,p.metallicRoughnessTexture]){
+        assert.ok(j.images[j.textures[tex.index].source])
+      }
+    }
+    const bounds=new T.Box3(),point=new T.Vector3()
+    let wheels=0,draws=0,triangles=0
+    function visit(index,parent){
+      const n=j.nodes[index],matrix=new T.Matrix4()
+      if(n.matrix)matrix.fromArray(n.matrix)
+      else matrix.compose(new T.Vector3(...n.translation??[0,0,0]),new T.Quaternion(...n.rotation??[0,0,0,1]),new T.Vector3(...n.scale??[1,1,1]))
+      matrix.premultiply(parent)
+      const box=new T.Box3()
+      for(const child of n.children??[])box.union(visit(child,matrix))
+      for(const p of j.meshes[n.mesh]?.primitives??[]) {
+        const pos=accessor(j,bin,p.attributes.POSITION)
+        const norm=accessor(j,bin,p.attributes.NORMAL)
+        const uv=accessor(j,bin,p.attributes.TEXCOORD_0)
+        const indices=accessor(j,bin,p.indices)
+        assert.equal(pos.length,norm.length)
+        assert.equal(uv.length*3,pos.length*2)
+        assert.ok(indices.every(k=>k*3<pos.length))
+        assert.equal(indices.length%3,0)
+        for(let i=0;i<pos.length;i+=3) {
+          box.expandByPoint(point.fromArray(pos,i).applyMatrix4(matrix))
+          close(point.fromArray(norm,i).length(),1,.001)
+        }
+        draws++
+        triangles+=indices.length/3
+      }
+      if(/^Wheel(F|R)(L|R)$/.test(n.name)){
+        wheels++
+        close(box.min.y,0,.002)
+      }
+      return box
+    }
+    for(const i of j.scenes[j.scene].nodes)bounds.union(visit(i,new T.Matrix4()))
+    assert.equal(triangles,row.triangles)
+    assert.equal(draws,row.draws)
+    assert.ok(draws<200)
+    if(row.category==='Vehicles'){
+      assert.equal(wheels,4,row.id)
+      assert.ok(row.size[2]>3.8&&row.size[2]<6.5)
+    }
+    close(bounds.min.y,0)
+    close(bounds.min.x,-bounds.max.x)
+    close(bounds.min.z,-bounds.max.z)
+    bounds.getSize(point).toArray().forEach((v,i)=>{assert.ok(v>0);close(v,row.size[i])})
+  }
+})
+test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo'])
+  for(const scene of scenes) {
+    const b=await asset(scene.prefab), p=JSON.parse(b)
+    assert.equal(sha256(b),scene.sha256)
+    assert.equal(b.length,scene.bytes)
+    assert.equal(p.version,1)
+    assert.equal(p.objects.length,scene.parts)
+    assert.ok(scene.parts<=512)
+    assert.equal(new Set(p.objects.map(x=>x.id)).size,p.objects.length)
+    let bytes=0,tris=0
+    for(const part of p.objects) {
+      const row=rows.find(a=>a.id===part.asset)
+      assert.equal(sha256(Buffer.from(p.assets[part.asset],'base64')),row.sha256)
+      for(const v of [part.position,part.rotation,part.scale]){
+        assert.equal(v.length,3)
+        assert.ok(v.every(Number.isFinite))
+      }
+      assert.ok(part.scale.every(x=>x>0))
+      bytes+=row.bytes
+      tris+=row.triangles
+    }
+    assert.equal(bytes,scene.placementBytes)
+    assert.equal(tris,scene.triangles)
+    assert.ok(bytes<32*1024*1024)
+    if(scene.id==='costa-mirador')assert.equal(tris,rows.find(a=>a.id==='costa-villa').triangles)
+  }
+})

@@ -1,0 +1,60 @@
+import {readFile,mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {chromium} from '@playwright/test'
+const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
+const costa=catalog.assets.filter(a=>a.style==='Costa / Architecture')
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
+ '--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+await mkdir('test-results',{recursive:true})
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:1000}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+  const button=name=>page.getByRole('button',{name,exact:true})
+  const ready=async()=>{
+    await page.getByRole('dialog').waitFor()
+    await page.getByText('Loading model…').waitFor({state:'hidden'})
+    assert.equal(await page.locator('.viewport p').count(),0)
+    await page.locator('canvas').waitFor()
+    assert.ok(await page.locator('canvas').evaluate(el=>el.width>250&&el.height>200))
+  }
+  const close=async()=>{
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({state:'hidden'})
+  }
+  const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+    [...document.querySelectorAll('.dialog')].every(d=>d.scrollWidth<=d.clientWidth)))
+  await page.goto('http://127.0.0.1:4191/')
+  await button('Browse Costa ↓').click()
+  assert.equal(await page.locator('article').count(),costa.length)
+  await page.locator('.feature img').evaluate(e=>e.decode())
+  await page.screenshot({path:'test-results/gallery.png'})
+  await button('Explore in 3D').click()
+  await ready()
+  for(const name of ['Overview','Ola','Avenue','Mirador'])await button(name).click()
+  const download=page.waitForEvent('download')
+  await page.getByRole('link',{name:'Editable Stage prefab ↓'}).click()
+  assert.equal((await download).suggestedFilename(),'costa-paseo.stage-prefab.json')
+  await close()
+  for(const name of ['Casa Mirador','Nácar fastback','Casa Mirador']){
+    await button('Preview '+name).click()
+    await ready()
+    if(name==='Casa Mirador'){
+      for(const preset of ['Cutaway','Kitchen','Entrance','Overview','Salon'])await button(preset).click()
+      await page.screenshot({path:'test-results/interior.png'})
+    }
+    await close()
+  }
+  await page.setViewportSize({width:390,height:844})
+  await fit()
+  await button('Vehicles').click()
+  assert.equal(await page.locator('article').count(),costa.filter(x=>x.category==='Vehicles').length)
+  await button('Preview Brasa crossover').click()
+  await ready()
+  await fit()
+  await page.screenshot({path:'test-results/mobile.png'})
+  await close()
+  assert.deepEqual(errors,[])
+  console.log('Costa browser checks passed',costa.length,'cards, camera presets, prefab download, reopens, mobile')
+}finally{await browser.close()}
