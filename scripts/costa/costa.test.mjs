@@ -12,17 +12,22 @@ import {transit} from './transit.mjs'
 import {apartment} from './apartment.mjs'
 import {bay} from './bay.mjs'
 import {tourData} from './tour.mjs'
+import {lumbre} from './lumbre.mjs'
+import {houseData} from './lumbre-project.mjs'
+import {checkHouse} from './lumbre-check.mjs'
 import {district} from './district.mjs'
 
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
   assert.equal(sha256(JSON.stringify([assets.slice(0,90),scenes.slice(0,2)])),
     'c18acde03aaffbda14c8947a68fa9b78d58b2e6134bb9699c9bc1622dee063f8')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,106),scenes.slice(0,3),projects.slice(0,1)])),
+    '9aa0fad9490336b86e5cef8b8a6910eda2c099da14675333ec13952a9ee8733d')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -137,7 +142,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -166,7 +171,7 @@ test('each structure references exact GLBs and fits the expanded Stage project',
 })
 test('the 20 s Stage tour regenerates with exact model bytes and timed cuts',async()=>{
   const {data,entry}=await tourData(new URL('../../public/assets/',import.meta.url),rows)
-  assert.deepEqual(projects,[entry])
+  assert.deepEqual(projects[0],entry)
   assert.equal(sha256(await asset(entry.file)),entry.sha256)
   assert.ok(data.length<64*1024*1024)
   const {scenes:[scene],components}=JSON.parse(data)
@@ -229,4 +234,36 @@ test('assembly hinges and the furnished residence retain their local datums',asy
     close(b.world.z,a.world.z)
     close(b.world.y-a.world.y,13.44)
   }
+})
+test('Casa Lumbre room placements, route clearances and camera sweeps',async()=>{
+  const {entry,data}=await houseData(new URL('../../public/assets/',import.meta.url),rows)
+  assert.deepEqual(projects[1],entry)
+  assert.equal(entry.sha256,sha256(await asset(entry.file)))
+  const project=JSON.parse(data),scene=project.scenes[0]
+  const {objects,shots}=scene.layers[0].props
+  assert.equal(scene.duration,34000)
+  assert.equal(shots.length,20)
+  assert.ok(data.length<64*1024*1024)
+  assert.equal(objects.length,20)
+  const lot=JSON.parse(await asset('costa-lumbre-lot.stage-prefab.json'))
+  for(const [i,part] of lot.objects.entries()){
+    const obj=objects[i]
+    for(const key of ['position','rotation','scale'])assert.deepEqual(obj[key],part[key])
+    assert.equal(obj.glb,lot.assets[part.asset])
+  }
+  const compact=rows.find(a=>a.id==='costa-lumbre-home')
+  assert.ok(compact.draws<=60&&compact.bytes<5*1024*1024)
+  assert.deepEqual(compact.lod.position,[0,-.25,0])
+  assert.ok(compact.triangles<scenes.find(s=>s.id==='costa-lumbre').triangles)
+  for(const [i,s] of shots.entries()){
+    assert.ok(s.at>=0&&s.at<scene.duration&&(!i||s.at>shots[i-1].at))
+    assert.equal(!!s.cut,i!==0&&i%2===0)
+    assert.ok([...s.from,...s.to,s.fov].every(Number.isFinite))
+  }
+  checkHouse(project,accessor)
+  // The grouped house must retain both clearances and contact surfaces.
+  const model={...objects[0],position:compact.lod.position,name:compact.name,
+    glb:(await asset(compact.model)).toString('base64')}
+  scene.layers[0].props.objects=[model,...objects.slice(6)]
+  checkHouse(project,accessor)
 })

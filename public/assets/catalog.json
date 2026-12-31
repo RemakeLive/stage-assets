@@ -2081,6 +2081,185 @@
         180
       ],
       "sha256": "d328b01958ad7c46b6ba4f302648928d55f536f397ae675d156820f1c7d4ce8e"
+    },
+    {
+      "id": "costa-lumbre-shell",
+      "name": "Casa Lumbre · shell",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lumbre-shell.glb",
+      "preview": "costa-lumbre-shell.webp",
+      "bytes": 1490252,
+      "triangles": 23132,
+      "draws": 41,
+      "size": [
+        13.3,
+        6.971,
+        12.6
+      ],
+      "sha256": "afbb7ab50d0069ff04ad0e02b54e39bd2f182378a52070c8fa6dfe51d4777d38",
+      "placement": [
+        0,
+        -0.25,
+        0
+      ]
+    },
+    {
+      "id": "costa-lumbre-salon",
+      "name": "Lumbre · living and music room",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lumbre-salon.glb",
+      "preview": "costa-lumbre-salon.webp",
+      "bytes": 1091908,
+      "triangles": 25868,
+      "draws": 64,
+      "size": [
+        3.84,
+        2.526,
+        8.413
+      ],
+      "sha256": "3c2aca3519f217039ae6ec2f9d98f7b5dd65e6d1985d96e9edf15f66a2c7e6f1",
+      "placement": [
+        -3.97925,
+        0,
+        0.02503
+      ]
+    },
+    {
+      "id": "costa-lumbre-kitchen",
+      "name": "Lumbre · kitchen and dining",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lumbre-kitchen.glb",
+      "preview": "costa-lumbre-kitchen.webp",
+      "bytes": 1204164,
+      "triangles": 26440,
+      "draws": 53,
+      "size": [
+        4.769,
+        3.02,
+        7.359
+      ],
+      "sha256": "90a7b3acda739bda74a4dd9fed5bc2561516a403311538d889af2837a6268c03",
+      "placement": [
+        3.515,
+        0,
+        -0.7175
+      ]
+    },
+    {
+      "id": "costa-lumbre-suite",
+      "name": "Lumbre · bedroom and study",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lumbre-suite.glb",
+      "preview": "costa-lumbre-suite.webp",
+      "bytes": 863892,
+      "triangles": 22972,
+      "draws": 32,
+      "size": [
+        4.797,
+        3.02,
+        8.742
+      ],
+      "sha256": "e6774b46cd45bd25892f9041f653dd545fd9d635320331fbefb3be90e36afca4",
+      "placement": [
+        -3.4945,
+        3.24,
+        -0.013325
+      ]
+    },
+    {
+      "id": "costa-lumbre-spa",
+      "name": "Lumbre · bath and gallery",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lumbre-spa.glb",
+      "preview": "costa-lumbre-spa.webp",
+      "bytes": 982276,
+      "triangles": 24299,
+      "draws": 40,
+      "size": [
+        4.802,
+        3.02,
+        8.624
+      ],
+      "sha256": "45d18a3e83f275f2e04b18745051191ca3ae15bb01afdb8e077553fc12794297",
+      "placement": [
+        3.4955,
+        3.24,
+        -0.086644
+      ]
+    },
+    {
+      "id": "costa-lumbre-court",
+      "name": "Lumbre · water garden and entry",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lumbre-court.glb",
+      "preview": "costa-lumbre-court.webp",
+      "bytes": 1764200,
+      "triangles": 33816,
+      "draws": 42,
+      "size": [
+        24,
+        3.278,
+        20
+      ],
+      "sha256": "19862708e191f398c2899cb8824df9155a9a375c88782465a298058ea1b585db",
+      "placement": [
+        0,
+        -0.43,
+        0
+      ]
+    },
+    {
+      "id": "costa-lumbre-home",
+      "name": "Casa Lumbre · furnished home",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-lumbre-home.glb",
+      "preview": "costa-lumbre-home.webp",
+      "bytes": 4518632,
+      "triangles": 82647,
+      "draws": 55,
+      "size": [
+        13.3,
+        6.971,
+        12.6
+      ],
+      "sha256": "5dd17201ca3b5d0c82c5e04987658ed15850f425c72893f7ff07986a531dec01",
+      "lod": {
+        "source": "costa-lumbre",
+        "level": "medium",
+        "position": [
+          0,
+          -0.25,
+          0
+        ]
+      }
     }
   ],
   "scenes": [
@@ -2113,6 +2292,26 @@
       "placementBytes": 10552232,
       "triangles": 241124,
       "sha256": "1d2aeb1f21e5f6c7ca3d4c162e9f5644df1a74a74472e5d47373bd486aecf570"
+    },
+    {
+      "id": "costa-lumbre",
+      "name": "Casa Lumbre · editable rooms",
+      "prefab": "costa-lumbre.stage-prefab.json",
+      "parts": 6,
+      "bytes": 8407195,
+      "placementBytes": 6303816,
+      "triangles": 134847,
+      "sha256": "aabb782fe29ab77b8a042ebfcc0178402c26b264a56e3103c9c97dcf9d2197f0"
+    },
+    {
+      "id": "costa-lumbre-lot",
+      "name": "Casa Lumbre · street to garden",
+      "prefab": "costa-lumbre-lot.stage-prefab.json",
+      "parts": 15,
+      "bytes": 14959739,
+      "placementBytes": 12066736,
+      "triangles": 256779,
+      "sha256": "ac32222cdde0557185e06c24a1a5caa868681287560dd0adc95a56f73bde554d"
     }
   ],
   "projects": [
@@ -2124,6 +2323,15 @@
       "shots": 5,
       "bytes": 19576815,
       "sha256": "59f755957397d5980fd992f896d69a9557cbb4a356baa07d0ead0a5d07812c19"
+    },
+    {
+      "id": "costa-lumbre-tour",
+      "name": "Casa Lumbre",
+      "file": "costa-lumbre.stage.json",
+      "duration": 34000,
+      "shots": 10,
+      "bytes": 16111083,
+      "sha256": "7d00f6a52d9eff4b43db73cd4c398c38b77eedb68eac741aaa4a3d707fdefe84"
     }
   ]
 }

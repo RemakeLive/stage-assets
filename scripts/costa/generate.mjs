@@ -2,7 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {generateAsset,style} from './export.mjs'
 const dir=new URL('../../public/assets/',import.meta.url)
 const args=process.argv.slice(2)
-const packs=args.length?args:['villa','urban','cars','street','district','modules','transit','apartment','bay']
+const packs=args.length?args:['villa','urban','cars','street','district','modules','transit','apartment','bay','lumbre']
 const rows=[]
 for(const pack of packs) {
   const definitions=(await import('./'+pack+'.mjs'))[pack]
@@ -19,6 +19,7 @@ if(!args.length) {
   const {writeScenes}=await import("./scenes.mjs")
   catalog.scenes=await writeScenes(dir,rows)
   const {writeTour}=await import('./tour.mjs')
-  catalog.projects=[await writeTour(dir,rows)]
+  const {writeHouseTour}=await import('./lumbre-project.mjs')
+  catalog.projects=[await writeTour(dir,rows),await writeHouseTour(dir,rows)]
   await writeFile(new URL('catalog.json',dir),JSON.stringify(catalog,null,2)+'\n')
 }

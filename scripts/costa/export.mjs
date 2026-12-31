@@ -98,6 +98,9 @@ export async function generateAsset([id,name,category,build,level]) {
   const glb=embedSurfaces(Buffer.from(await new GLTFExporter().parseAsync(model,{binary:true})))
   const entry={id,name,category,style,unit:'meter',metersPerUnit:1,license:'CC0-1.0',
     model:id+'.glb',preview:id+'.webp',bytes:glb.length,triangles,draws,size,sha256:sha256(glb)}
-  if(level)entry.lod={source:"costa-paseo",level,position:[center.x,bounds.min.y,center.z].map(x=>+x.toFixed(6))}
+  const anchor=y=>[center.x,bounds.min.y+y,center.z].map(x=>+x.toFixed(6)||0)
+  if(typeof level==='string')entry.lod={source:'costa-paseo',level,position:anchor(0)}
+  else if(level?.level)entry.lod={source:'costa-lumbre',level:level.level,position:anchor(level.height)}
+  else if(level)entry.placement=anchor(level.height)
   return {entry,glb}
 }

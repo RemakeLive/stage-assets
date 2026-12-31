@@ -32,6 +32,23 @@ const parada=[
   place('bench',3.1,.25,-6.52),place('bin',4.6,.25,-6.55),
   place('brasa',-.95,.1,-1.76,-90),place('lamp',-9.66,.25,-3.58),
 ]
+export function houseParts(rows){
+  const room=id=>{
+    const {placement}=rows.find(row=>row.id==='costa-lumbre-'+id)
+    return place('lumbre-'+id,...placement)
+  }
+  return [room('shell'),place('stair',0,0,0),room('salon'),room('kitchen'),room('suite'),room('spa')]
+}
+export function propertyParts(rows){
+  return [...houseParts(rows),
+    place('lumbre-court',...rows.find(r=>r.id==='costa-lumbre-court').placement),
+    place('avenue',-6,-.43,16),place('avenue',6,-.43,16),
+    place('nacar',-9.45,-.33,14.24,-90),
+    place('palm',-8.22,-.18,5.58,41,1.13),place('palm',8.4,-.18,-4.26,156,1.07),
+    place('fig',7.72,-.18,7.95,180,1.09),
+    place('lamp',10.64,-.18,12.38),place('bay',0,-1.46,0)]
+}
+
 export async function writeScenes(dir,rows) {
   const index=new Map(rows.map(a=>[a.id,a]))
   const scenes=[]
@@ -39,6 +56,8 @@ export async function writeScenes(dir,rows) {
     ['costa-mirador','Casa Mirador · editable rooms',villaPlacements],
     ['costa-paseo','Paseo del Sol',paseo],
     ['costa-parada','Parada 07 · Ola',parada],
+    ['costa-lumbre','Casa Lumbre · editable rooms',houseParts(rows)],
+    ['costa-lumbre-lot','Casa Lumbre · street to garden',propertyParts(rows)],
   ]) {
     const assets={},objects=[]
     let placementBytes=0,triangles=0

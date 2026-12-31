@@ -3,7 +3,7 @@ import {deflateSync} from 'node:zlib'
 import {chunk} from '../pixel-glb.mjs'
 export const repeatMeters = {
   oak:1.5, walnut:1.25, concrete:2, stone:1.6, terrazzo:.72,
-  grass:1.4, asphalt:1.8, rubber:.34, leather:.23, linen:.28,
+  grass:1.4, asphalt:1.8, water:2.9, rubber:.34, leather:.23, linen:.28,
 }
 const width=128
 const fract=n=>n-Math.floor(n)
@@ -20,6 +20,11 @@ function noise(x,y,w,h=w) {
   return (1-b)*row(j)+b*row((j+1)%h)
 }
 const shades={
+  water(u,v,r){
+    const x=u+noise(u,v,4)*.14,y=v+noise(u,v,3,6)*.2
+    const contour=Math.abs(noise(x,y,7,11)-.5)
+    return .65+.18*noise(x,y,9,12)+.25*Math.exp(-contour*29)+.03*r
+  },
   concrete:(u,v,r)=>.87+.08*noise(u,v,5)+.05*noise(u,v,14)+.04*r-(r<.012?.18:0),
   stone:(u,v,r)=>.85+.09*noise(u,v,3,8)+.06*noise(u,v+.06*noise(u,v,3),7,51)+.04*r,
   asphalt:(u,v,r)=>.74+.08*noise(u,v,8)+.20*r+(r>.935?.12:0),
