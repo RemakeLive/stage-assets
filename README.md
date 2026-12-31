@@ -6,9 +6,15 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ### Costa / Architecture
 
+154 original CC0 models in metres.
+
+[![Kiri courtyard through its circular cedar window](public/assets/costa-kiri.webp)](docs/kiri/README.md)
+
+Play the [26-second Kiri assembly and tour](public/assets/costa-kiri.stage.json) or its [light rehearsal](public/assets/costa-kiri-lite.stage.json) in Stage 3D. **Edit layers** in the gallery downloads layouts with the roof removed, rooms cleared or entrance closed. [Full HD comparison](docs/kiri/comparison.png) · [Concept plan](docs/kiri/plan.png) · [Spanish guide](scripts/costa/kiri-guide.md).
+
 [![Patio Sur courtyard and balconies](public/assets/costa-patio.webp)](docs/patio/README.md)
 
-132 original CC0 models in metres. Open the [lightweight 30-second tour](public/assets/costa-patio-lite.stage.json) or the [editable project](public/assets/costa-patio.stage.json) in Stage 3D. In the gallery choose **Design façades** to compare three arrangements of 32 bays and download the matching prefab. [Ground plan](docs/patio/plan.png) · [Spanish placement guide](scripts/costa/patio-guide.md) · [Scene budgets and close-ups](docs/patio/README.md).
+Open the [lightweight 30-second tour](public/assets/costa-patio-lite.stage.json) or the [editable project](public/assets/costa-patio.stage.json) in Stage 3D. In the gallery choose **Design façades** to compare three arrangements of 32 bays and download the matching prefab. [Ground plan](docs/patio/plan.png) · [Spanish placement guide](scripts/costa/patio-guide.md) · [Scene budgets and close-ups](docs/patio/README.md).
 
 [![Alto and its hillside terrace](public/assets/costa-alto.webp)](docs/alto/README.md)
 
@@ -38,6 +44,7 @@ Choose **Explore in 3D** for the medium street preview. Switch to **high** for t
 
 | Structure | Contents |
 | --- | --- |
+| [Kiri](public/assets/costa-kiri.stage-prefab.json) | Garden house with 37 placements, a planted roof, a soaking bath and an open courtyard. |
 | [Patio Sur](public/assets/costa-patio.stage-prefab.json) | Mixed-use district with 82 placements, including an apartment, reading room, design studio and cargo cycle hub. |
 | [Alto](public/assets/costa-alto.stage-prefab.json) | Hillside villa with a fitted kitchen, bedroom, bath, pool and outdoor grill. |
 | [Alto exploded](public/assets/costa-alto-stack.stage-prefab.json) | The same 39 placements arranged into seven layers. |

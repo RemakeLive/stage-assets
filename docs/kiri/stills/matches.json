@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Despiece",
+    "time": 0,
+    "files": [
+      "Completo/01-0.png",
+      "Ligero/01-0.png"
+    ],
+    "mae": 3.801,
+    "sha256": [
+      "ca0b80ba6f35d9952c0382c884522d7b598b775be7c8a98c511bc0eb5a6232eb",
+      "27f3a48ce4ff7ddc5f8ebcfdc27a4f1918f905ef195b057977705bf6ccd3dcd2"
+    ]
+  },
+  {
+    "name": "Montaje",
+    "time": 2042,
+    "files": [
+      "Completo/02-2042.png",
+      "Ligero/02-2042.png"
+    ],
+    "mae": 4.953,
+    "sha256": [
+      "d4dec98e4f307b38f750dcff9f19013526015181f11e6c9d7d31c26ccd51754d",
+      "57ed63ac168964e21562c6a1ebd7e28565b532386ecba4cd9d1e0a5e3a1c9c34"
+    ]
+  },
+  {
+    "name": "Fachada",
+    "time": 4292,
+    "files": [
+      "Completo/03-4292.png",
+      "Ligero/03-4292.png"
+    ],
+    "mae": 7.697,
+    "sha256": [
+      "a7f75ac3956d949ff41b9797583474eb1ec36f607efdb6d58881ae76ec19b101",
+      "905ec5cadbdb7ea3786153391e530ea6615c105bd33d9dae85e457bc2edb5e2c"
+    ]
+  },
+  {
+    "name": "Celosías",
+    "time": 5375,
+    "files": [
+      "Completo/04-5375.png",
+      "Ligero/04-5375.png"
+    ],
+    "mae": 13.22,
+    "sha256": [
+      "2a362c78530a4ea2a0c1745fdc061746e84e126caca1f965802543a315f6442c",
+      "ebe61628b25e5acc2bfe82bb040f20a77e2e6f8e4b181b1898f98fb0088fb3e6"
+    ]
+  },
+  {
+    "name": "Entrada",
+    "time": 6708,
+    "files": [
+      "Completo/05-6708.png",
+      "Ligero/05-6708.png"
+    ],
+    "mae": 5.902,
+    "sha256": [
+      "9e6ff60faf9b8d33e2dcc85e738e5260ba6f612338176a4feb333c851a012dbc",
+      "79e9324c88fadfd87e7f8e2ba9028917c2883faadbf17e2cb8f836ac8a5d3943"
+    ]
+  },
+  {
+    "name": "Ventana circular",
+    "time": 7875,
+    "files": [
+      "Completo/06-7875.png",
+      "Ligero/06-7875.png"
+    ],
+    "mae": 6.932,
+    "sha256": [
+      "bcb8552d9721ac251255acde4bd8f24e988f436228e3798b7e5e6893bdf1b715",
+      "fe005f3aa0529fa5d2cdb810ac4872fd404f4e6b1c239d39116598e7d63e28f5"
+    ]
+  },
+  {
+    "name": "Patio",
+    "time": 9250,
+    "files": [
+      "Completo/07-9250.png",
+      "Ligero/07-9250.png"
+    ],
+    "mae": 13.309,
+    "sha256": [
+      "133ddf59f77d7b8c332a00f950820468a414913cfc07aa41141e1f5f498fde66",
+      "646382197bf6b85cde030e3850fef6effa7771090e7608b5faea475a75e65655"
+    ]
+  },
+  {
+    "name": "Sala",
+    "time": 11125,
+    "files": [
+      "Completo/08-11125.png",
+      "Ligero/08-11125.png"
+    ],
+    "mae": 6.318,
+    "sha256": [
+      "4e962f1b3f5264ce4d97b6c74661571d24268eb31b70dad855976899a6d5eda1",
+      "470d4263b2cb69e5c59c52ffd40cf92b9ef1ea242aaefd70f9a8de048ee3fb04"
+    ]
+  },
+  {
+    "name": "Comedor",
+    "time": 13167,
+    "files": [
+      "Completo/09-13167.png",
+      "Ligero/09-13167.png"
+    ],
+    "mae": 9.05,
+    "sha256": [
+      "903cf26c9226bb50b615cfd4749c3f03310d2e917612956437d90f9f69816afe",
+      "bc9cb8524ddf9d7414a1de0632d9db483e88ce46bb438c7a837973d2b6d91119"
+    ]
+  },
+  {
+    "name": "Dormitorio",
+    "time": 15333,
+    "files": [
+      "Completo/10-15333.png",
+      "Ligero/10-15333.png"
+    ],
+    "mae": 7,
+    "sha256": [
+      "3c06e6be7bf7f582eb620840949bf878dd668ed9d205190c457ec0b2eb687574",
+      "8e21d7b1129cf567456c710c1dc69042b7f383b286cf16d949c652daecb5488d"
+    ]
+  },
+  {
+    "name": "Baño",
+    "time": 17708,
+    "files": [
+      "Completo/11-17708.png",
+      "Ligero/11-17708.png"
+    ],
+    "mae": 15.529,
+    "sha256": [
+      "6ad276e1c56b4af79eeab4c2edfa50b1d483327e22bb88668cb35af3d6011ea5",
+      "326883e6336ea192a39c78656e6ed0c87ba31e22842950b347b4560e28b36b1d"
+    ]
+  },
+  {
+    "name": "Madera y agua",
+    "time": 20208,
+    "files": [
+      "Completo/12-20208.png",
+      "Ligero/12-20208.png"
+    ],
+    "mae": 11.485,
+    "sha256": [
+      "f9e5e8b2dd422241aa06d2338306c4695c620b07f76a71d76c5da0ab82d3bff1",
+      "2724ac8084088e8860d987ada41cc3affa275a7ebeac02cc715d421970fbdf6c"
+    ]
+  },
+  {
+    "name": "Cadenas de lluvia",
+    "time": 22542,
+    "files": [
+      "Completo/13-22542.png",
+      "Ligero/13-22542.png"
+    ],
+    "mae": 9.95,
+    "sha256": [
+      "4fd39e4c5ba22768667455bda2c8cb2ea6879edd76860a4f4ee13e6f490b5085",
+      "2a4ef38c9050397a1ae9f9136660602ff9c0973125f17ec2615bb87f0b630b5f"
+    ]
+  },
+  {
+    "name": "Cubierta",
+    "time": 25417,
+    "files": [
+      "Completo/14-25417.png",
+      "Ligero/14-25417.png"
+    ],
+    "mae": 8.757,
+    "sha256": [
+      "b13d980cf7a3e3b25c0925f01fcfec1640b0997c7e482ecbadf2916ba41bf9aa",
+      "b959e6a67417f8b9bf93edf90ee3053658d4f431e9b992600d091d372c5b3ffd"
+    ]
+  }
+]

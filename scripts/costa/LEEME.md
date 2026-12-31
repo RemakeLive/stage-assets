@@ -1,5 +1,9 @@
 # Costa · guía para grabar en Stage 3D
 
+## Kiri
+
+Para ensayar el montaje, abre `costa-kiri-lite.stage.json`. El proyecto `costa-kiri.stage.json` separa las 37 piezas de la casa. Consulta `Kiri.md`, `Kiri.png` y `Kiri-Planta.png`.
+
 ## Patio Sur
 
 Abre `costa-patio-lite.stage.json` para ensayar el recorrido del barrio. Elige `costa-patio.stage.json` si quieres mover los muebles y cambiar la fachada. Consulta el plano `Planta.png`, las capturas `Patio-Sur.png` y la guía de colocación `Patio-Sur.md`.

@@ -2,6 +2,10 @@
 
 All dimensions are metres. The ground pivot is the centre of the exact X/Z bounds at minimum Y. Front faces +Z. Stage structure files use XYZ Euler angles in degrees relative to the group that Stage creates on import.
 
+## Kiri
+
+The [house](../../docs/kiri/README.md) has nine animated or editable groups, 37 placements, a [plan](../../docs/kiri/plan.png) and a [Spanish guide](kiri-guide.md). Run `node scripts/costa/pack.mjs --kiri` to include 35 GLBs, all four layout choices, two projects and the standalone JS generator with its pinned dependency. Test the three downloads with `node scripts/costa/browser-test.mjs --kiri` before `node scripts/costa/nido-pack-test.mjs --kiri`.
+
 ## Patio Sur
 
 The [district](../../docs/patio/README.md) comes with a [ground plan](../../docs/patio/plan.png), interchangeable façades, a [detailed project](../../public/assets/costa-patio.stage.json) and a [lighter rehearsal](../../public/assets/costa-patio-lite.stage.json). Use `node scripts/costa/pack.mjs --patio` to package 47 GLBs, three layout options, two projects, a local image index and [Spanish instructions](patio-guide.md). Run the Patio browser test before `node scripts/costa/nido-pack-test.mjs --patio` to compare the archive with the gallery downloads.
@@ -42,7 +46,7 @@ Open [the 34-second house project](../../public/assets/costa-lumbre.stage.json) 
 
 ## Build and check
 
-To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, seven Stage projects, Lumbre, Cruce, Nido, Alto and Patio Sur contact sheets, the assembly key, thirteen 1080p stills and a [Spanish camera guide](LEEME.md).
+To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, nine Stage projects, Lumbre, Cruce, Nido, Alto, Patio Sur and Kiri contact sheets, the assembly key, thirteen 1080p stills and a [Spanish camera guide](LEEME.md).
 
 Run from the repository root with Bun 1.4.4 and Node 24.22.3. The generator uses Three.js, indexed material batches and original periodic 128 × 128 PNG base colour and roughness maps. There are no external textures, models or decoding extensions.
 
@@ -62,12 +66,12 @@ node scripts/voxel-browser-test.mjs
 node scripts/costa/browser-test.mjs
 ```
 
-For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street, district, modules, transit, apartment, bay, lumbre, sol, nido, alto). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. Use the **Cargo bay** camera in the Vela preview to inspect the open rear doors. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
+For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street, district, modules, transit, apartment, bay, lumbre, sol, nido, alto, patio, kiri). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. Use the **Cargo bay** camera in the Vela preview to inspect the open rear doors. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
 
-To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports 22 GLBs and twelve structures, exports the resulting projects and checks bytes and transforms. It opens all five tours, seeks to both ends of each shot and verifies the exported keys. Use `--tour` for this last check alone.
+To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports 33 GLBs and fourteen structures, exports the resulting projects and checks bytes and transforms. It opens all nine projects, seeks to both ends of each shot and verifies the exported keys. Use `--tour` for this last check alone.
 
 ## Budgets
 
-Each asset has one entry in catalog.assets. The twelve layouts live in catalog.scenes, separate from the original voxel structures. GLBs must fit within 8 MiB. Each layout has at most 512 placements with a combined decoded payload below 32 MiB. Count every occurrence because Stage stores a copy of the model for each placement. The scene fields bytes and placementBytes report the prefab file size and this expanded binary total. The exported Stage document must fit within 64 MiB.
+Each asset has one entry in catalog.assets. The fourteen layouts live in catalog.scenes, separate from the original voxel structures. GLBs must fit within 8 MiB. Each layout has at most 512 placements with a combined decoded payload below 32 MiB. Count every occurrence because Stage stores a copy of the model for each placement. The scene fields bytes and placementBytes report the prefab file size and this expanded binary total. The exported Stage document must fit within 64 MiB.
 
-The default ceiling is 40,000 triangles. The original villa and Ola block have a 95,000-triangle ceiling. The top-floor unit and furnished tower have ceilings of 75,000 and 140,000. Alto uses ceilings of 80,000 and 50,000. The compact Lumbre and Nido models have ceilings of 85,000 and 70,000 respectively. Paseo street variants have ceilings of 120,000 and 50,000. Cruce variants have ceilings of 95,000 and 55,000. Draws count indexed mesh primitives before frustum culling, extra shadow passes or double-sided transparency.
+The default ceiling is 40,000 triangles. The original villa and Ola block have a 95,000-triangle ceiling. The top-floor unit and furnished tower have ceilings of 75,000 and 140,000. Kiri uses ceilings of 90,000 and 22,000. Patio Sur uses ceilings of 110,000 and 30,000. Alto uses ceilings of 80,000 and 50,000. The compact Lumbre and Nido models have ceilings of 85,000 and 70,000 respectively. Paseo street variants have ceilings of 120,000 and 50,000. Cruce variants have ceilings of 95,000 and 55,000. Draws count indexed mesh primitives before frustum culling, extra shadow passes or double-sided transparency.
