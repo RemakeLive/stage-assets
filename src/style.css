@@ -84,3 +84,20 @@
   .construction .build-controls:has(#step-progress){grid-template-columns:1fr auto auto}
   .construction .build-controls:has(#step-progress) input{grid-row:2}
 }
+
+.hanami{display:grid;grid-template-columns:1.42fr 1fr;border-radius:12px;overflow:hidden;background:#f3e4df;color:#39262b;margin-bottom:22px}
+.hanami>a{display:block;position:relative;min-height:310px}
+.hanami img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hanami>div{padding:clamp(20px,3vw,42px);align-self:center}
+.hanami h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.045em;margin:0}
+.hanami p{font-size:15px;line-height:1.5;margin:10px 0 20px}
+.hanami .eyebrow{color:#84445a;font-size:12px;margin:0 0 10px}
+.hanami .nursery,.hanami button{display:inline-block;font:600 14px/1.45 system-ui;padding:10px 14px;border-radius:8px;border:0}
+.hanami button{background:transparent;color:#692f43}
+.hanami .nursery{background:#672a40;color:#fff}
+.hanami .parks{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:20px}
+.hanami .parks a{font-size:13px;color:#72283f;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:870px){.hanami{grid-template-columns:1fr}.hanami>a{min-height:0;aspect-ratio:2/1}}
+.hanami .effects{font-size:13px;margin-top:14px}
+.hanami .effects span{font-weight:600}
+.hanami .grow{display:inline-block;color:#672a40;font-weight:600;font-size:14px;padding:12px 0;margin-left:14px}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanami · A year in the park</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10201e;color:#f7edde;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1750px;margin:auto;padding:22px 3vw}
+header,.row,footer{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:18px}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;margin:0}
+h1{font-size:clamp(29px,3vw,48px)}h2{font-size:27px}
+small,footer,p{font-size:13px;color:#c1ccc0;margin:0}
+.eyebrow{font-size:11px;color:#f1babc;letter-spacing:.18em;font-weight:700}
+article{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:20px}
+canvas{width:100%;display:block;aspect-ratio:16/9;touch-action:none;background:#1e342e;border-radius:13px}
+section,aside{min-width:0}
+aside,.bar{background:#1c332f;border:1px solid #385049;border-radius:13px;padding:17px}
+.bar{margin:14px 0}.bar .row{justify-content:start}
+button,select{color:inherit;font:inherit;font-size:14px;min-height:39px;background:#17302b;border:1px solid #58716a;padding:7px 12px;border-radius:8px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#35554d}
+button.active,#play,#export{background:#ffc9ce;border-color:#ffc9ce;color:#241e21;font-weight:600}
+#play{min-width:82px}#date{font:27px Georgia;min-width:90px;color:#fed0d3}
+input{accent-color:#ffbcc3;vertical-align:middle;margin:0;cursor:pointer}
+input[type=range]{min-width:50px;flex:1}
+#scrub{display:block;width:100%;margin:18px 0 7px}
+nav{display:flex;gap:0;justify-content:space-between}
+nav button{background:none;border:none;font-size:12px;color:#b6c9c3;padding:0;min-height:28px}
+nav button[aria-current=true]{color:#ffced3;font-weight:800}
+#tree{width:100%;margin:10px 0 5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid label{padding:7px 4px;font-size:14px}
+.grid span{color:#afc9bd;font-size:11px;margin-left:4px}
+hr{border:0;border-top:1px solid #3d5750;margin:13px 0}
+.control{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:13px}
+.control span{min-width:89px}.control output{min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+#hint{margin:9px 0;min-height:35px}
+#layers{margin-top:9px}
+#stage{position:relative}
+#status{position:absolute;bottom:12px;left:12px;padding:5px 10px;background:#10201ecf;color:#f7edde;border-radius:6px;pointer-events:none}
+footer{margin-top:18px;border-top:1px solid #35544a;padding:12px 0}
+@media(max-width:1000px){article{grid-template-columns:1fr}main{padding:14px}aside{max-width:none}.bar{padding:11px;margin-bottom:0}header{gap:10px}nav button{font-size:11px}}
+@media(max-width:440px){button,select{font-size:13px;padding:6px 8px}nav button{font-size:10px;padding:0}.row{gap:6px}#date{font-size:23px}aside{padding:14px}}
+</style>
+<main>
+<header><div><p class="eyebrow">HANAMI &nbsp; / &nbsp; BOTANICAL STUDIES</p><h1>A year in the park</h1></div>
+<div class="row"><select id="style" aria-label="Style"><option value="natural">Botanical</option><option value="voxel">Voxel</option></select>
+<select id="quality" aria-label="Quality"><option value="fine">High</option><option value="light">Light</option></select>
+<button id="png">Save PNG</button></div></header>
+<article><section>
+<div id="stage"><canvas id="screen" aria-label="A year in the park"></canvas><small id="status" role="status">Preparing the grove…</small></div>
+<div class="bar">
+<div class="row"><button id="play">Play</button><output id="date"></output>
+<select id="view" aria-label="Camera"><option value="fixed">Bridge view</option><option value="tour">Camera tour</option><option value="free">Explore</option><option value="focus">Selected tree</option></select>
+<select id="speed" aria-label="Playback speed"><option value="1">30 s / year</option><option value=".25">2 min / year</option><option value="-1">Reverse</option></select>
+</div>
+<input id="scrub" type="range" min="0" max="364.99" step=".01" aria-label="Day of year">
+<nav aria-label="Month"></nav>
+</div>
+<div class="row"><div class="row"><button id="bloom">Peak bloom</button><button id="color">Autumn color</button><button id="reset">Reset garden</button></div>
+<div class="row"><button id="save">Save plan</button><button id="open">Open plan</button><input id="file" type="file" accept=".json" hidden></div></div>
+</section>
+<aside><p class="eyebrow">TREE INSPECTOR</p>
+<select id="tree" aria-label="Tree"></select><p id="summary"></p>
+<div id="layers" class="grid"></div>
+<div class="row"><button id="pick">Pick a cluster</button><button id="restore">Restore tree</button></div>
+<p id="hint">Pick a cluster in the scene to remove one decoration. The wood stays in place.</p>
+<div class="control"><span>Tree offset</span><input type="range" id="offset" aria-label="Tree offset" min="-20" max="20"><output></output></div>
+<div class="row"><button id="export">Tree GLB</button><button id="wood">Wood</button><button id="sites">Anchors</button></div>
+<hr><h2>Local climate</h2>
+<label class="control"><span>Latitude</span><input type="range" id="latitude" min="30" max="44" step=".01"><output></output></label>
+<label class="control"><span>Temperature</span><input type="range" id="warmth" min="-4" max="4" step=".1"><output></output></label>
+<label class="control"><span>Season shift</span><input type="range" id="shift" min="-30" max="30"><output></output></label>
+<div class="grid"><label><input type="checkbox" id="wind"> Wind</label><label><input type="checkbox" id="frost"> Frost tint</label></div>
+<p>Temperate Japan, calibrated near Tokyo. Timing and temperature offsets illustrate seasonal responses.</p>
+</aside></article>
+<footer><span>Save a plan to keep your edits. Tree GLB captures the current pose without litter or airborne particles.</span><span>Stage Assets · CC0 models</span></footer>
+</main>
+<script id="data" type="application/json"></script>
+<!-- scripts --></html>

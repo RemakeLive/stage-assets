@@ -18,7 +18,9 @@ for(const pack of packs) {
 }
 if(!args.length) {
   const catalog=JSON.parse(await readFile(new URL('catalog.json',dir)))
-  catalog.assets=[...catalog.assets.filter(a=>a.style!==style),...rows]
+  // A standalone Costa rebuild must keep later collections and project IDs.
+  const hanami=a=>a.id.startsWith('hanami-')
+  catalog.assets=[...catalog.assets.filter(a=>a.style!==style&&!hanami(a)),...rows,...catalog.assets.filter(hanami)]
   await stageModels(rows)
   const {scenes,projects}=await writeCosta(output,rows)
   catalog.scenes=scenes

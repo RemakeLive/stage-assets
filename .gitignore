@@ -3,6 +3,7 @@ dist/
 test-results/
 dist-pack/
 
-# Embedded Costa downloads are rebuilt in dist/assets.
+# Embedded Costa and Hanami downloads are rebuilt in dist/assets.
 /public/assets/costa-*.stage.json
 /public/assets/costa-*.stage-prefab.json
+/public/assets/hanami-*.stage.json

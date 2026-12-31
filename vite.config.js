@@ -1,16 +1,20 @@
 import {stageDownloads} from './scripts/vite-downloads.mjs'
 import {defineConfig} from 'vite'
 import vize from '@vizejs/vite-plugin'
+import {calendar} from './scripts/hanami/year-page.mjs'
+import {garden} from './scripts/hanami/breeze-page.mjs'
+import {nursery} from './scripts/hanami/portable.mjs'
 import {portable} from './scripts/costa/trazo-portable.mjs'
 
 // Dev serves the same self-contained HTML as the static build and the ZIP.
 const editor={
   name:'trazo-offline-editor',
   configureServer(server){
-    server.middlewares.use('/recipes/trazo-editor.html',async(req,res,next)=>{
+    for(const [path,render] of [['trazo-editor',portable],['hanami',nursery],['breeze',garden],['year',calendar]])
+    server.middlewares.use('/recipes/'+path+'.html',async(req,res,next)=>{
       try{
         res.setHeader('Content-Type','text/html; charset=utf-8')
-        res.end(await portable())
+        res.end(await render())
       }catch(error){next(error)}
     })
   },

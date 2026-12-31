@@ -26,7 +26,8 @@ try {
   if(stills)await page.addStyleTag({content:'.scene-stage .viewport{width:1920px!important;height:1080px!important}'})
   else if(frames24)await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
   await page.context().setOffline(true)
-  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc','costa-kiri-medium','costa-kiri-distant','costa-kiri-shoji','costa-kiri-ofuro','costa-kiri-acer','costa-kiri-moon','costa-trazo-medium','costa-trazo-distant','costa-trazo-flight','costa-trazo-entrance',...scenes]
+  const hanami=process.argv.find(x=>x.startsWith('--hanami'))
+  const cases=hanami?['hanami-sakura','hanami-pine','hanami-oak','hanami-voxel-sakura','hanami-voxel-pine','hanami-voxel-oak']:['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc','costa-kiri-medium','costa-kiri-distant','costa-kiri-shoji','costa-kiri-ofuro','costa-kiri-acer','costa-kiri-moon','costa-trazo-medium','costa-trazo-distant','costa-trazo-flight','costa-trazo-entrance',...scenes]
   const kiri=process.argv.includes('--kiri-edits')
   const steps=process.argv.includes('--trazo-edits')
   const alameda=process.argv.includes('--alameda')
@@ -80,6 +81,9 @@ try {
     }
   }
   for(const project of designs||alameda?[]:projects){
+    if(hanami){
+      if(!project.id.startsWith('hanami-')||hanami!=='--hanami'&&project.id!==hanami.slice(2)+'-tour')continue
+    }
     if(process.argv.includes('--sol')&&project.id!=='costa-sol-tour')continue
     if(process.argv.includes('--lumbre')&&project.id!=='costa-lumbre-tour')continue
     if(process.argv.includes('--nido')&&project.id!=='costa-nido-tour')continue
@@ -94,7 +98,7 @@ try {
   }
   async function testTour(project,dir='dist/assets/'){
     const file=dir+project.file
-    const slug=project.id==='costa-tour'?'tour':project.id.slice(6,-5)
+    const slug=project.id.startsWith('hanami-')?project.id.slice(0,-5):project.id==='costa-tour'?'tour':project.id.slice(6,-5)
     const doc=JSON.parse(await readFile(file)),scene=doc.scenes[0],props=scene.layers[0].props
     // Equal-duration projects have indistinguishable seek ranges. The file
     // is read asynchronously, so the old renderer can still report ready.
@@ -106,7 +110,14 @@ try {
     const seek=page.getByLabel('Buscar en la escena')
     await page.locator('input[type=range][max="'+scene.duration+'"]').first().waitFor()
     await ready()
-    if(alameda&&process.argv.includes('--measure'))await measure(page,project,props)
+    if(hanami&&process.argv.includes('--play')){
+      await button('Reproducir').click()
+      await page.waitForFunction(()=>+document.querySelector('input[aria-label="Buscar en la escena"]').value>420)
+      await button('Pausar').click()
+      await ready()
+      console.log(slug,'native play and pause',await seek.inputValue())
+    }
+    if((alameda||hanami)&&process.argv.includes('--measure'))await measure(page,project,props)
     const frames=new Set()
     const selected=process.argv.slice(2).filter(t=>/^\d+$/.test(t)).map(Number)
     // A cut key is 1 ms before the next shot, after the final sample at 24 fps.
@@ -144,6 +155,7 @@ try {
     const saved=JSON.parse(raw).scenes[0],out=saved.layers[0].props
     assert.ok(raw.length<64*1024*1024)
     assert.equal(saved.duration,scene.duration)
+    if(project.id.startsWith('hanami-'))assert.deepEqual(out.shaderPack,props.shaderPack)
     for(const key of ['objects','shots','atmosphere','lighting'])assert.equal(sha256(JSON.stringify(out[key])),sha256(JSON.stringify(props[key])),key)
     assert.deepEqual(errors,[])
     console.log(project.id,'offline import, seek and export',raw.length,'B')
