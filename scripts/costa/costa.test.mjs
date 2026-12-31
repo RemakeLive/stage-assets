@@ -1,3 +1,4 @@
+import {ensureDownloads,assetURL} from '../downloads.mjs'
 import {recipe,senda,trazo} from './trazo.mjs'
 import {checkSenda} from './trazo-check.mjs'
 import {compile} from '../../sdk/architecture/index.mjs'
@@ -38,7 +39,8 @@ import {streetViews} from '../../src/sol-views.js'
 import {checkHouse,checkCameras,survey} from './lumbre-check.mjs'
 import {district} from './district.mjs'
 
-const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
+await ensureDownloads()
+const asset=file=>readFile(assetURL(file))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
 const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto,...patio,...kiri,...trazo]

@@ -1,3 +1,4 @@
+import {ensureDownloads} from '../downloads.mjs'
 import {measure} from './alameda-metrics.mjs'
 import {kiriFile} from '../../src/kiri-layout.js'
 import {chromium} from '@playwright/test'
@@ -5,6 +6,7 @@ import {readFile,mkdir} from 'node:fs/promises'
 import {sha256} from './export.mjs'
 import assert from 'node:assert/strict'
 
+await ensureDownloads()
 const {scenes,projects}=JSON.parse(await readFile('public/assets/catalog.json','utf8'))
 const url=process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
@@ -32,7 +34,7 @@ try {
   for(const item of designs?custom:process.argv.includes('--tour')?[]:cases) {
     const prefab=typeof item!=='string'
     const file=prefab?item.prefab:item+'.glb',id=prefab?item.id:item
-    const source=(designs?'test-results/':'public/assets/')+file
+    const source=(designs?'test-results/':prefab?'dist/assets/':'public/assets/')+file
     const layout=prefab?JSON.parse(await readFile(source)):null
     if(prefab&&!designs){assert.equal(item.name,layout.name);assert.equal(item.parts,layout.objects.length)}
     await button('Ejemplos').click()
@@ -90,7 +92,7 @@ try {
     if(filter&&project.id!=='costa-'+filter.slice(2)+'-tour')continue
     await testTour(project)
   }
-  async function testTour(project,dir='public/assets/'){
+  async function testTour(project,dir='dist/assets/'){
     const file=dir+project.file
     const slug=project.id==='costa-tour'?'tour':project.id.slice(6,-5)
     const doc=JSON.parse(await readFile(file)),scene=doc.scenes[0],props=scene.layers[0].props

@@ -1,8 +1,8 @@
 # Alto · tropical hillside villa
 
-[![Looking across the valley terrace](view-villa.webp)](../../public/assets/costa-alto.stage.json)
+[![Looking across the valley terrace](view-villa.webp)](../downloads.md#costa-alto-tour)
 
-Open the [24-second Stage project](../../public/assets/costa-alto.stage.json) to play the assembly and tour. In the gallery, **Explore assembly** opens a slider with the same group timings. Select a layer to restore the exploded layout. **Tour the villa** starts with the furnished medium model. Use high detail for individual finishes or distant for exterior shots. The [Spanish guide](../../scripts/costa/alto-guide.md) gives the exact heights and key times.
+Open the [24-second Stage project](../downloads.md#costa-alto-tour) to play the assembly and tour. In the gallery, **Explore assembly** opens a slider with the same group timings. Select a layer to restore the exploded layout. **Tour the villa** starts with the furnished medium model. Use high detail for individual finishes or distant for exterior shots. The [Spanish guide](../../scripts/costa/alto-guide.md) gives the exact heights and key times.
 
 ## Assembly
 
@@ -28,9 +28,9 @@ The valley backdrop shares the site boundary vertices. Only the project adds tha
 
 | Download | Placements | Triangles | File bytes | Decoded placed bytes |
 | --- | ---: | ---: | ---: | ---: |
-| [Stage document](../../public/assets/costa-alto.stage.json) | 40 models | 314,389 | 21,169,811 | 15,841,704 |
-| [Furnished villa](../../public/assets/costa-alto.stage-prefab.json) | 39 | 277,833 | 19,021,740 | 14,650,548 |
-| [Exploded layers](../../public/assets/costa-alto-stack.stage-prefab.json) | 39 | 277,833 | 19,021,839 | 14,650,548 |
+| [Stage document](../downloads.md#costa-alto-tour) | 40 models | 314,389 | 21,169,811 | 15,841,704 |
+| [Furnished villa](../downloads.md#costa-alto-prefab) | 39 | 277,833 | 19,021,740 | 14,650,548 |
+| [Exploded layers](../downloads.md#costa-alto-stack-prefab) | 39 | 277,833 | 19,021,839 | 14,650,548 |
 | [Medium GLB](../../public/assets/costa-alto-medium.glb) | 1 | 69,431 | 3,876,940 | 3,876,940 |
 | [Distant GLB](../../public/assets/costa-alto-distant.glb) | 1 | 42,590 | 2,523,972 | 2,523,972 |
 

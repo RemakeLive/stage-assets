@@ -2,6 +2,8 @@
 
 A collection of original, portable 3D assets for Stage 3D and any glTF-compatible renderer.
 
+[Build the self-contained Stage downloads](docs/downloads.md) with `bun run build`. The gallery and offline kits keep the same filenames.
+
 ## Collections
 
 ### Costa / Architecture
@@ -10,61 +12,61 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 [![Casa Senda · timber and stone under a butterfly roof](public/assets/costa-trazo.webp)](docs/trazo/README.md)
 
-**Trazo** builds an editable two-storey house from a [JSON recipe](public/recipes/trazo.json). Open the [light project](public/assets/costa-trazo-lite.stage.json) to see 47 pieces settle in 40.5 seconds. Compare the [Clay variant](public/assets/costa-trazo-clay.stage.json) at the same time. Use **Edit plan** to change the layout in the gallery and **Build in steps** to save a partial prefab. The [JavaScript SDK](sdk/architecture/README.md), [English video guide](scripts/costa/trazo-guide.md) and [matched views](docs/trazo/README.md) cover rebuilding, editing and performance.
+**Trazo** builds an editable two-storey house from a [JSON recipe](public/recipes/trazo.json). Open the [light project](docs/downloads.md#costa-trazo-lite-tour) to see 47 pieces settle in 40.5 seconds. Compare the [Clay variant](docs/downloads.md#costa-trazo-clay-tour) at the same time. Use **Edit plan** to change the layout in the gallery and **Build in steps** to save a partial prefab. The [JavaScript SDK](sdk/architecture/README.md), [English video guide](scripts/costa/trazo-guide.md) and [matched views](docs/trazo/README.md) cover rebuilding, editing and performance.
 
 **[Alameda](scripts/costa/alameda-guide.md)** uses the same kit with a stone frontage, a variable balcony, a street and a parked Savia. Choose **Edit plan** in the built catalog, or download **Offline editor**. Select a piece on either floor, adjust its dimensions or finish and choose **Build Stage**. The editor exports the entire project in a local browser worker.
 
 [![Kiri courtyard through its circular cedar window](public/assets/costa-kiri.webp)](docs/kiri/README.md)
 
-Play the [26-second Kiri assembly and tour](public/assets/costa-kiri.stage.json) or its [light rehearsal](public/assets/costa-kiri-lite.stage.json) in Stage 3D. **Edit layers** in the gallery downloads layouts with the roof removed, rooms cleared or entrance closed. [Full HD comparison](docs/kiri/comparison.png) · [Concept plan](docs/kiri/plan.png) · [Spanish guide](scripts/costa/kiri-guide.md).
+Play the [26-second Kiri assembly and tour](docs/downloads.md#costa-kiri-tour) or its [light rehearsal](docs/downloads.md#costa-kiri-lite-tour) in Stage 3D. **Edit layers** in the gallery downloads layouts with the roof removed, rooms cleared or entrance closed. [Full HD comparison](docs/kiri/comparison.png) · [Concept plan](docs/kiri/plan.png) · [Spanish guide](scripts/costa/kiri-guide.md).
 
 [![Patio Sur courtyard and balconies](public/assets/costa-patio.webp)](docs/patio/README.md)
 
-Open the [lightweight 30-second tour](public/assets/costa-patio-lite.stage.json) or the [editable project](public/assets/costa-patio.stage.json) in Stage 3D. In the gallery choose **Design façades** to compare three arrangements of 32 bays and download the matching prefab. [Ground plan](docs/patio/plan.png) · [Spanish placement guide](scripts/costa/patio-guide.md) · [Scene budgets and close-ups](docs/patio/README.md).
+Open the [lightweight 30-second tour](docs/downloads.md#costa-patio-lite-tour) or the [editable project](docs/downloads.md#costa-patio-tour) in Stage 3D. In the gallery choose **Design façades** to compare three arrangements of 32 bays and download the matching prefab. [Ground plan](docs/patio/plan.png) · [Spanish placement guide](scripts/costa/patio-guide.md) · [Scene budgets and close-ups](docs/patio/README.md).
 
 [![Alto and its hillside terrace](public/assets/costa-alto.webp)](docs/alto/README.md)
 
-Open the [24-second Alto project](public/assets/costa-alto.stage.json) in Stage 3D to see the villa assemble and tour the rooms. In the gallery, try **Explore assembly** to scrub the six moving groups. See the [assembly key](docs/alto/assembly.png), the [Spanish guide](scripts/costa/alto-guide.md) and [rendering notes](docs/alto/README.md).
+Open the [24-second Alto project](docs/downloads.md#costa-alto-tour) in Stage 3D to see the villa assemble and tour the rooms. In the gallery, try **Explore assembly** to scrub the six moving groups. See the [assembly key](docs/alto/assembly.png), the [Spanish guide](scripts/costa/alto-guide.md) and [rendering notes](docs/alto/README.md).
 
 [![Nido living room and loggia](public/assets/costa-nido.webp)](docs/nido/README.md)
 
-Choose **Stage 3D → Open document** for the [22-second Nido apartment](public/assets/costa-nido.stage.json). Take the [interior tour](docs/nido/README.md) to inspect the cabinets, wardrobe and tiled shower, or use **Browse the kit** to download individual pieces. The [Spanish guide](scripts/costa/nido-guide.md) covers the compact apartment and mounting heights.
+Choose **Stage 3D → Open document** for the [22-second Nido apartment](docs/downloads.md#costa-nido-tour). Take the [interior tour](docs/nido/README.md) to inspect the cabinets, wardrobe and tiled shower, or use **Browse the kit** to download individual pieces. The [Spanish guide](scripts/costa/nido-guide.md) covers the compact apartment and mounting heights.
 
 [![Cruce del Sol from the avenue](public/assets/costa-sol.webp)](docs/sol/README.md)
 
-Choose **Stage 3D → Open document** and load the [18-second drive-by](public/assets/costa-sol.stage.json). Follow the Marea wagon through the intersection, inspect the parked Savia roadster and step inside the bakery. The [camera and performance notes](docs/sol/README.md) include a frame sheet, import instructions and comparisons of the three detail levels.
+Choose **Stage 3D → Open document** and load the [18-second drive-by](docs/downloads.md#costa-sol-tour). Follow the Marea wagon through the intersection, inspect the parked Savia roadster and step inside the bakery. The [camera and performance notes](docs/sol/README.md) include a frame sheet, import instructions and comparisons of the three detail levels.
 
 In the gallery, **Explore the block** starts on medium detail. Use **high** for the editable layout, **distant** for a lighter street or **Inside MIGA** to load only the café and terrace.
 
 [![Casa Lumbre, street view](public/assets/costa-lumbre.webp)](docs/lumbre/README.md)
 
-Choose [Casa Lumbre](public/assets/costa-lumbre.stage.json) for a 34-second visit from the street through a two-storey home to its water garden. The [ten shots](docs/lumbre/contact.png) share one continuous set. Each room, the stair, the site, five lights and the camera path remain editable.
+Choose [Casa Lumbre](docs/downloads.md#costa-lumbre-tour) for a 34-second visit from the street through a two-storey home to its water garden. The [ten shots](docs/lumbre/contact.png) share one continuous set. Each room, the stair, the site, five lights and the camera path remain editable.
 
 Choose **Tour the house** to preview the [compact house GLB](public/assets/costa-lumbre-home.glb). Switch to **high** for the full-detail rooms or choose **Full property** to include the ocean, landscape and street. See the [floor levels, camera plan and measured budgets](docs/lumbre/README.md).
 
-[![Paseo del Sol, rendered from its Stage structure](public/assets/costa-paseo.webp)](public/assets/costa-paseo.stage-prefab.json)
+[![Paseo del Sol, rendered from its Stage structure](public/assets/costa-paseo.webp)](docs/downloads.md#costa-paseo-prefab)
 
-For a wider view, open the [20-second camera tour](public/assets/costa-tour.stage.json). It moves from the avenue to Casa Mirador and the furnished penthouse at Ola. All models are embedded.
+For a wider view, open the [20-second camera tour](docs/downloads.md#costa-tour-tour). It moves from the avenue to Casa Mirador and the furnished penthouse at Ola. All models are embedded.
 
 Choose **Explore in 3D** for the medium street preview. Switch to **high** for the full layout or **distant** for long shots. Each static variant downloads as one GLB. To rearrange objects choose **Stage 3D → Add object → Import structure** with one of the layouts below.
 
 | Structure | Contents |
 | --- | --- |
-| [Casa Senda](public/assets/costa-trazo.stage-prefab.json) | Two levels, open stair and 50 independently placed modules. |
-| [Kiri](public/assets/costa-kiri.stage-prefab.json) | Garden house with 37 placements, a planted roof, a soaking bath and an open courtyard. |
-| [Patio Sur](public/assets/costa-patio.stage-prefab.json) | Mixed-use district with 82 placements, including an apartment, reading room, design studio and cargo cycle hub. |
-| [Alto](public/assets/costa-alto.stage-prefab.json) | Hillside villa with a fitted kitchen, bedroom, bath, pool and outdoor grill. |
-| [Alto exploded](public/assets/costa-alto-stack.stage-prefab.json) | The same 39 placements arranged into seven layers. |
-| [Nido](public/assets/costa-nido.stage-prefab.json) | Apartment with 33 placements, one bedroom, a living room, a kitchen, a bathroom and a planted loggia. |
-| [Nido kitchen](public/assets/costa-nido-cook.stage-prefab.json) | Four modules span 4.65 m with a shared counter height of 0.91 m. |
-| [Nido bathroom](public/assets/costa-nido-wash.stage-prefab.json) | Four separate fixtures include a walk-in shower and heated towel rail. |
-| [Cruce del Sol](public/assets/costa-sol.stage-prefab.json) | 24 placements with a commercial corner, signalized crossing, bus stop, plazas, both new cars and surrounding architecture. |
-| [MIGA](public/assets/costa-miga-corner.stage-prefab.json) | The bakery shell, food and coffee counter, gallery and two independent terrace sets. |
-| [Casa Lumbre](public/assets/costa-lumbre.stage-prefab.json) | The shell, open stair, music room, kitchen with dining area, bedroom with study and bathroom. |
-| [Casa Lumbre with grounds](public/assets/costa-lumbre-lot.stage-prefab.json) | The six house parts plus a waterfront garden, two avenue tiles, a parked car, trees, a light and a bay backdrop. |
-| [Paseo del Sol](public/assets/costa-paseo.stage-prefab.json) | 30 editable placements, including Casa Mirador, a ceramics atelier with a work loft, Ola apartments, a café, three vehicles, street furniture, palms and gardens. |
-| [Parada 07](public/assets/costa-parada.stage-prefab.json) | 14 parts with the furnished Ola building, bus shelter, bicycle, street figs, charging point and crossing. |
-| [Casa Mirador](public/assets/costa-mirador.stage-prefab.json) | Shell plus six movable furniture suites. Also available as [one furnished GLB](public/assets/costa-villa.glb). |
+| [Casa Senda](docs/downloads.md#costa-trazo-prefab) | Two levels, open stair and 50 independently placed modules. |
+| [Kiri](docs/downloads.md#costa-kiri-prefab) | Garden house with 37 placements, a planted roof, a soaking bath and an open courtyard. |
+| [Patio Sur](docs/downloads.md#costa-patio-prefab) | Mixed-use district with 82 placements, including an apartment, reading room, design studio and cargo cycle hub. |
+| [Alto](docs/downloads.md#costa-alto-prefab) | Hillside villa with a fitted kitchen, bedroom, bath, pool and outdoor grill. |
+| [Alto exploded](docs/downloads.md#costa-alto-stack-prefab) | The same 39 placements arranged into seven layers. |
+| [Nido](docs/downloads.md#costa-nido-prefab) | Apartment with 33 placements, one bedroom, a living room, a kitchen, a bathroom and a planted loggia. |
+| [Nido kitchen](docs/downloads.md#costa-nido-cook-prefab) | Four modules span 4.65 m with a shared counter height of 0.91 m. |
+| [Nido bathroom](docs/downloads.md#costa-nido-wash-prefab) | Four separate fixtures include a walk-in shower and heated towel rail. |
+| [Cruce del Sol](docs/downloads.md#costa-sol-prefab) | 24 placements with a commercial corner, signalized crossing, bus stop, plazas, both new cars and surrounding architecture. |
+| [MIGA](docs/downloads.md#costa-miga-corner-prefab) | The bakery shell, food and coffee counter, gallery and two independent terrace sets. |
+| [Casa Lumbre](docs/downloads.md#costa-lumbre-prefab) | The shell, open stair, music room, kitchen with dining area, bedroom with study and bathroom. |
+| [Casa Lumbre with grounds](docs/downloads.md#costa-lumbre-lot-prefab) | The six house parts plus a waterfront garden, two avenue tiles, a parked car, trees, a light and a bay backdrop. |
+| [Paseo del Sol](docs/downloads.md#costa-paseo-prefab) | 30 editable placements, including Casa Mirador, a ceramics atelier with a work loft, Ola apartments, a café, three vehicles, street furniture, palms and gardens. |
+| [Parada 07](docs/downloads.md#costa-parada-prefab) | 14 parts with the furnished Ola building, bus shelter, bicycle, street figs, charging point and crossing. |
+| [Casa Mirador](docs/downloads.md#costa-mirador-prefab) | Shell plus six movable furniture suites. Also available as [one furnished GLB](public/assets/costa-villa.glb). |
 
 In the Casa Mirador preview, choose **Cutaway** to hide the roof or use the interior camera buttons. The roof is a named assembly in the GLB. The apartment block has a furnished café, balconies and a rooftop terrace. Its residential floors are exterior sets. The models are static. Light fixtures use emissive surfaces, so add lights in your renderer for illumination.
 
@@ -84,6 +86,7 @@ Import any GLB through Stage 3D → Add object → Import GLB. Models are Y-up, 
 
 ```sh
 bun install --frozen-lockfile
+# Optional when editing model recipes
 bun run generate
 bun run dev -- --host 127.0.0.1 --port 4190
 # in another terminal, with Chromium installed:

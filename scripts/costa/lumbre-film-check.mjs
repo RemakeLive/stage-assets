@@ -1,7 +1,9 @@
+import {ensureDownloads} from '../downloads.mjs'
 import {chromium} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
+await ensureDownloads()
 const sol=process.argv.includes('--sol')
 const flat=process.argv.includes('--nido')
 const alto=process.argv.includes('--alto')
@@ -55,7 +57,7 @@ try {
   const page=await browser.newPage({viewport:{width:640,height:360}})
   await page.setContent('<body style="margin:0"><video style="width:640px;height:360px" muted></video>')
   const data=async p=>(await readFile(p)).toString('base64')
-  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile(alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'))
+  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile(alameda?'test-results/alameda/alameda-camera.stage.json':'dist/assets/costa-'+slug+'.stage.json'))
   const bytes=await readFile(output)
   checkTrack(bytes,duration+offset*1000/24)
   const meta=await page.evaluate(async b=>{

@@ -1,3 +1,4 @@
+import {stageDownloads} from './scripts/vite-downloads.mjs'
 import {defineConfig} from 'vite'
 import vize from '@vizejs/vite-plugin'
 import {portable} from './scripts/costa/trazo-portable.mjs'
@@ -14,4 +15,4 @@ const editor={
     })
   },
 }
-export default defineConfig({base:'./',plugins:[vize(),editor]})
+export default defineConfig({base:'./',plugins:[vize(),editor,stageDownloads]})

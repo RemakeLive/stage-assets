@@ -1,12 +1,12 @@
 # Patio Sur
 
-[![Five-storey residence, studio and courtyard](view-district.webp)](../../public/assets/costa-patio-lite.stage.json)
+[![Five-storey residence, studio and courtyard](view-district.webp)](../downloads.md#costa-patio-lite-tour)
 
 A 56 × 43 m mixed-use block in metres. The two wings frame a public plaza. Cross the avenue, visit a design studio, then walk from the residential entrance through an open sliding door into the garden apartment. All models and textures are original CC0 assets. The embedded Stage Characters component retains its MIT notice.
 
-- **Rehearse** with the [light project](../../public/assets/costa-patio-lite.stage.json). The fixed district is batched, with the moving car, driver, wheels, surrounding buildings, lights and camera cuts still separate.
-- **Edit** the [full Stage document](../../public/assets/costa-patio.stage.json) to move individual placements. Use **Open document** in Stage 3D.
-- **Build** with the [82-part prefab](../../public/assets/costa-patio.stage-prefab.json). Use **Add object → Import structure** in a blank scene. The stationary car occupies one placement. The surrounding streets and lights belong to the tour.
+- **Rehearse** with the [light project](../downloads.md#costa-patio-lite-tour). The fixed district is batched, with the moving car, driver, wheels, surrounding buildings, lights and camera cuts still separate.
+- **Edit** the [full Stage document](../downloads.md#costa-patio-tour) to move individual placements. Use **Open document** in Stage 3D.
+- **Build** with the [82-part prefab](../downloads.md#costa-patio-prefab). Use **Add object → Import structure** in a blank scene. The stationary car occupies one placement. The surrounding streets and lights belong to the tour.
 - **Present** using the [Spanish placement guide](../../scripts/costa/patio-guide.md), [floor plan](plan.png) and [twelve-frame contact sheet](contact.png).
 
 ## Public route and interiors

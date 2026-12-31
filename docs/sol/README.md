@@ -1,8 +1,8 @@
 # Cruce del Sol
 
-[![The MIGA commercial corner](../../public/assets/costa-sol.webp)](../../public/assets/costa-sol.stage.json)
+[![The MIGA commercial corner](../../public/assets/costa-sol.webp)](../downloads.md#costa-sol-tour)
 
-In **Stage 3D → Open document**, choose the [18-second street project](../../public/assets/costa-sol.stage.json). Seven camera moves share a 48 × 40 m intersection, the furnished bakery, an open terrace, glazed bus stop, two original cars, planted plazas and four residential buildings. A separate ring of background streets extends the set to 110 × 110 m. The bakery is the walkable interior. Portal apartments and the distant blocks are exterior sets.
+In **Stage 3D → Open document**, choose the [18-second street project](../downloads.md#costa-sol-tour). Seven camera moves share a 48 × 40 m intersection, the furnished bakery, an open terrace, glazed bus stop, two original cars, planted plazas and four residential buildings. A separate ring of background streets extends the set to 110 × 110 m. The bakery is the walkable interior. Portal apartments and the distant blocks are exterior sets.
 
 [![Eight frames from the offline Stage timeline](contact.png)](contact.png)
 
@@ -12,9 +12,9 @@ In **Stage 3D → Open document**, choose the [18-second street project](../../p
 | --- | --- | ---: | ---: | ---: |
 | [Distant block](../../public/assets/costa-sol-distant.glb) | Import GLB | 49,294 | 3,373,528 | 3,373,528 |
 | [Medium block](../../public/assets/costa-sol-medium.glb) | Import GLB | 92,322 | 6,339,104 | 6,339,104 |
-| [MIGA corner](../../public/assets/costa-miga-corner.stage-prefab.json) | Import structure | 67,976 | 4,312,484 | 3,638,300 |
-| [Editable block](../../public/assets/costa-sol.stage-prefab.json) | Import structure | 410,529 | 21,218,258 | 21,104,168 |
-| [Camera tour](../../public/assets/costa-sol.stage.json) | Open document | 413,641 | 28,397,003 | 21,273,708 |
+| [MIGA corner](../downloads.md#costa-miga-corner-prefab) | Import structure | 67,976 | 4,312,484 | 3,638,300 |
+| [Editable block](../downloads.md#costa-sol-prefab) | Import structure | 410,529 | 21,218,258 | 21,104,168 |
+| [Camera tour](../downloads.md#costa-sol-tour) | Open document | 413,641 | 28,397,003 | 21,273,708 |
 
 **Explore the block** starts at medium detail. For low-memory editing, use the distant GLB to plan sightlines and replace it with the detailed structure before close-ups. Both static versions fit the same frame at [0, 0, 0]. They use a baked material palette and simplified geometry, including a closed dark cabin in the lightweight wagon. **Inside MIGA** loads the four-part café alone. For vehicle close-ups use the individual [Savia roadster](../../public/assets/costa-savia.glb) and [Marea touring wagon](../../public/assets/costa-marea.glb).
 

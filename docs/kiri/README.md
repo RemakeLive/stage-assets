@@ -4,9 +4,9 @@
 
 This one-storey house surrounds a 4 × 4 m garden. A pair of paper screens opens onto a steam-bent circular window. The route branches west to a dining table and a recessed display alcove, east to a bedroom and a cypress soaking bath. The planted roof lifts clear of the maple.
 
-- Open the [light rehearsal](../../public/assets/costa-kiri-lite.stage.json) in Stage 3D to try all ten shots. The 26-second project retains the sliding doors, six lights, moving groups and cameras.
-- Open the [detailed project](../../public/assets/costa-kiri.stage.json) to adjust individual components or shoot the close-ups. The garden, floor, living area, bath, bedroom, walls, roof and two sliding leaves occupy nine editable groups. Remove **Colinas** to change the background.
-- In a blank scene, import the [37-part structure](../../public/assets/costa-kiri.stage-prefab.json). The assembly is settled and the entrance is open.
+- Open the [light rehearsal](../downloads.md#costa-kiri-lite-tour) in Stage 3D to try all ten shots. The 26-second project retains the sliding doors, six lights, moving groups and cameras.
+- Open the [detailed project](../downloads.md#costa-kiri-tour) to adjust individual components or shoot the close-ups. The garden, floor, living area, bath, bedroom, walls, roof and two sliding leaves occupy nine editable groups. Remove **Colinas** to change the background.
+- In a blank scene, import the [37-part structure](../downloads.md#costa-kiri-prefab). The assembly is settled and the entrance is open.
 - See the [Spanish guide](../../scripts/costa/kiri-guide.md), [concept plan](plan.png), [contact sheet](contact.png) and [1920 × 1080 comparison](comparison.png).
 
 The 15 × 11 m wall envelope sits on a 24 × 21 m site. The roof garden is a visual planting layer with no pedestrian access. Water, ripples and rain chains are static geometry. The assembly motion and clearances illustrate the scene. They carry no engineering, code or accessibility certification.

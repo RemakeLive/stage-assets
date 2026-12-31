@@ -1,8 +1,10 @@
+import {ensureDownloads} from '../downloads.mjs'
 import {chromium} from '@playwright/test'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 // Optional, isolated muxer. See docs/lumbre. No server or encoder service.
 import {pathToFileURL} from 'node:url'
+await ensureDownloads()
 const sol=process.argv.includes('--sol')
 const flat=process.argv.includes('--nido')
 const alto=process.argv.includes('--alto')
@@ -15,7 +17,7 @@ const offset=intro.reduce((sum,shot)=>sum+shot.frames,0)
 const slug=alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
 const output=alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
-const path=alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'
+const path=alameda?'test-results/alameda/alameda-camera.stage.json':'dist/assets/costa-'+slug+'.stage.json'
 const duration=JSON.parse(await readFile(path)).scenes[0].duration
 const width=1280,height=720,frameRate=24,count=duration*frameRate/1000+offset
 const out=output
