@@ -80,6 +80,8 @@ try {
       await testTour(project,dir)
     }
   }
+  if(hanami==='--hanami-pond')
+    await testTour({id:'hanami-pond-tour',file:'hanami-pond.stage.json'},'test-results/pond/')
   for(const project of designs||alameda?[]:projects){
     if(hanami){
       if(!project.id.startsWith('hanami-')||hanami!=='--hanami'&&project.id!==hanami.slice(2)+'-tour')continue

@@ -67,3 +67,40 @@ Change the phenology module to author a different regional calendar. The default
 The silent review film samples the WebGL camera tour with extra time around flowering and a small date overlay. Stage and the interactive editor use uniform calendar time. Use the film on a device that cannot comfortably render the interactive garden.
 
 Original geometry, procedural textures and garden animation are CC0 1.0. Code is MIT. Three.js and the embedded Stage adapter retain their notices.
+
+## Koi pond
+
+Choose **Koi pond** in the gallery or the calendar's Camera list. Press **Play** or scrub a day, switch to **Voxel** and try **Reverse**. The camera tour looks down at the eastern pool from 12 to 16.6 seconds. The garden has three koi, one carp and one goldfish on the outer path there, two smaller fantails inside it and three fish west of the bridge. The species, scales, path equations and seasonal pace live in [school.mjs](../../scripts/hanami/school.mjs).
+
+![Native light spring walk with the new koi pond](pond.webp)
+![Matching block fish in the calendar's Light renderer](pond-voxel.webp)
+
+The clock drives a choreographed loop. The fish do not run a collision or ecological simulation. Tests sample both swept silhouettes 3,601 times against the shoreline, bridge corridor, bed and other fish. Lilies and petals remain at the surface. The browser blends two body shapes per fish, phases the light on the scales and uses a translucent reflection in High. Light skips the reflection pass. The browser renders ten extra mesh draws before shadows and reflections.
+
+**Year · Stage** retains a botanical garden with ten independently editable groups. Each carries a body and a pivoted tail. Stage interpolates 100 ms transform keys and holds the last millisecond to avoid spinning through a full revolution at the seam. The continuous body wave, voxel toggle, moving highlights and reflection pass belong to the WebGL calendar. This works without any engine or shader API change.
+
+### Reproduce in a clean checkout
+
+Run the following from the repository root with Node 24 and Bun 1.4.4.
+
+```sh
+bun install --frozen-lockfile
+bun run test
+bun run build
+bun run pond:light
+```
+
+The full offline calendar is in `dist/recipes/year.html`. For an editable spring walk, open `test-results/pond/hanami-pond.stage.json` in Stage 3D and scrub to 12.4 seconds. The lighter 22 s project has no shader pack. Its fish tracks loop, but it is a montage. Camera, tree and petal positions cut at restart. Its generator exports `makePond()` in [pond-stage.mjs](../../scripts/hanami/pond-stage.mjs) for a future API pin. It checks the 32 MiB JSON and 12 MiB gzip limits of the data-only project format. Existing light, voxel, camera and breeze downloads retain their original hashes.
+
+In the extracted Year kit, use `source/` and run `bun install`, `bun run build`, then `bun run pond:light`. The following browser and Stage checks require the full repository.
+
+With the built gallery served at `CATALOG_URL` and the Stage 3D scene editor at `STAGE_URL`, set `CHROMIUM` to the Chromium executable. Use the Khronos validator setup in the Costa guide and run these checks.
+
+```sh
+node scripts/hanami/pond-browser-test.mjs
+node scripts/hanami/year-browser-test.mjs
+node scripts/hanami/year-stage-test.mjs
+node scripts/costa/stage-test.mjs --tour --hanami-pond --play 11330 12450 13300
+```
+
+Fish geometry, pigments and motion are original CC0 1.0 content. Code is MIT.

@@ -294,8 +294,9 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <section v-if="showParks" class="hanami" aria-label="Hanami park">
   <a href="./recipes/year.html" aria-label="Open annual garden"><img :src="base+'hanami-year.webp'" alt="The same footbridge seen through cherry blossom, summer leaves and autumn foliage"></a>
   <div><p class="eyebrow">HANAMI / BOTANICAL + VOXEL</p><h2>A year in the park</h2>
-    <p>Scrub through bloom, summer growth and falling leaves. Pick a cluster, change the climate or export a tree with separate layers.</p>
+    <p>Scrub through bloom, summer growth and falling leaves. Watch koi swim under the lily pads, pick a cluster or export a tree with separate layers.</p>
     <a class="nursery" href="./recipes/year.html">Explore the year →</a>
+    <a class="grow" href="./recipes/year.html#pond">Koi pond →</a>
     <a class="grow" href="./recipes/breeze.html" aria-label="Open animated park">Spring breeze →</a>
     <a class="grow" href="./recipes/hanami.html">Grow a tree →</a>
     <button @click="style='All';query='hanami-'">Browse kit ↓</button>

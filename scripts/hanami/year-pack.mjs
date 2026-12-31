@@ -71,16 +71,18 @@ for(const species of ['sakura','pine','oak']){
 add('placements.json',JSON.stringify({trees,columns:['joint','x','y','z','azimuth','radius','lift']},null,2))
 add('example-plan.json',JSON.stringify({...settings(),day:316,climate:{latitude:38,warmth:-1,shift:12},
   trees:{'tree-14':{offset:6,flowers:false,removed:['natural/leaves/37']}}},null,2))
-for(const file of ['year-data.mjs','year-page.mjs','year-view.mjs','year-stage.mjs','year.html','phenology.test.mjs','year.test.mjs'])
+for(const file of ['pond-stage.mjs','year-data.mjs','year-page.mjs','year-view.mjs','year-stage.mjs','year.html','phenology.test.mjs','year.test.mjs'])
   await include('scripts/hanami/'+file)
 const {dependencies:{three},devDependencies:{vite}}=JSON.parse(await readFile('package.json'))
 add('source/package.json',JSON.stringify({private:true,type:'module',
   scripts:{build:'node scripts/hanami/year-stage.mjs --catalog && node scripts/hanami/year-page.mjs',
+    'pond:light':'node scripts/hanami/pond-stage.mjs',
     test:'node --test scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs'},dependencies:{three,vite}},null,2)+'\n')
 add('source/public/assets/catalog.json',await readFile('public/assets/catalog.json'))
 for(const {entry,glb} of (await walkModels({onlyCamera:true})).values())
   add('source/public/assets/'+entry.model,glb)
 for(const file of ['LICENSE','ASSET-LICENSE.md'])add(file,await readFile(file))
+for(const image of ['pond.webp','pond-voxel.webp'])add(image,await readFile('docs/hanami/'+image))
 add('README.md',await readFile('docs/hanami/year.md'))
 add('source/docs/hanami/phenology.md',await readFile('docs/hanami/phenology.md'))
 add('SHA256SUMS',[...files].map(([path,b])=>sha256(b)+'  '+path+'\n').join(''))
@@ -95,7 +97,7 @@ for(const [path,data] of files){
 }
 if(verify){
   const cwd=root+'source'
-  for(const args of [['scripts/hanami/year-stage.mjs','--catalog'],['scripts/hanami/year-page.mjs'],
+  for(const args of [['scripts/hanami/pond-stage.mjs'],['scripts/hanami/year-stage.mjs','--catalog'],['scripts/hanami/year-page.mjs'],
     ['scripts/hanami/year-stage.mjs','--plan','../example-plan.json'],
     ['--test','scripts/hanami/phenology.test.mjs','scripts/hanami/year.test.mjs']])
     execFileSync(process.execPath,args,{cwd,stdio:'inherit'})
