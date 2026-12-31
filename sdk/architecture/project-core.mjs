@@ -1,8 +1,5 @@
-import {bakeRooms} from '../../scripts/costa/bake-rooms.mjs'
-import {solCars} from '../../scripts/costa/sol-cars.mjs'
-import {street,vehicle} from '../../scripts/costa/trazo-street.mjs'
-import {hills} from '../../scripts/costa/kiri-hills.mjs'
-import adapter from '../../scripts/costa/stage-adapter.json' with {type:'json'}
+import {bakeRooms} from '../shared/bake-rooms.mjs'
+import adapter from '../shared/stage-adapter.json' with {type:'json'}
 const {source,url,license}=adapter
 const zero=[0,0,0],unit=[1,1,1]
 const MiB=1024*1024
@@ -15,8 +12,7 @@ export async function assemble(plan,{lite=false,readModel,variant,camera=false},
   const urban=recipe.setting==='street'
   // Keep the geometry that fills the camera. The camera version still uses material
   // batches and the normal LOD for the rear shell and off-camera rooms.
-  const hero=new Set(['entrance','loggia','flight','canopy','costa-kiri-acer','costa-kiri-cocoon',
-    'costa-nido-bed','costa-nido-sofa','costa-nido-sink','costa-nido-range','costa-kiri-tokonoma'])
+  const hero=plan.context?.hero
   const objects=[],shots=[],models=new Map()
   let cursor=0,bytes=0
   for(const {ms,from,end,to,fov,focus=to} of recipe.shots){
@@ -35,7 +31,7 @@ export async function assemble(plan,{lite=false,readModel,variant,camera=false},
       continue
     }
     const [id,label,category,build,anchor]=definition
-    const compact=root=>bakeRooms(root,new Map([[ref,build]]),[[ref,0,0,0]],()=>label,!(camera&&hero.has(ref)))
+    const compact=root=>bakeRooms(root,new Map([[ref,build]]),[[ref,0,0,0]],()=>label,!(camera&&hero?.has(ref)))
     models.set(ref,await generateAsset([id,label,category,compact,anchor]))
   }
   const transforms=plan.placements([...models.values()].map(m=>m.entry))
@@ -55,16 +51,9 @@ export async function assemble(plan,{lite=false,readModel,variant,camera=false},
       append(o,models.get(item.ref).glb)
     }
   }
-  if(urban){
-    const setting=await generateAsset(['alameda-street','Alameda','Landscape',street,{height:0}])
-    const car=await generateAsset(solCars.find(d=>d[0]===vehicle.id))
-    append({kind:'model',id:'street',name:'Alameda',position:setting.entry.placement,
-      rotation:zero,scale:unit},setting.glb)
-    append({kind:'model',id:'savia',name:car.entry.name,position:vehicle.position,
-      rotation:vehicle.rotation,scale:unit},car.glb)
-  }else if(items.some(i=>i.ref==='costa-kiri-site'&&i.at.every(v=>v===0)&&!i.yaw)){
-    const context=await generateAsset(['trazo-context','Colinas','Landscape',hills,{height:0}])
-    append({kind:'model',id:'hills',name:'Colinas',position:context.entry.placement,rotation:zero,scale:unit},context.glb)
+  for(const {id,definition,position,rotation=zero} of plan.context?.surroundings?.(plan)??[]){
+    const {entry,glb}=await generateAsset(definition)
+    append({kind:'model',id,name:entry.name,position:position??entry.placement,rotation,scale:unit},glb)
   }
   for(const [i,{at:position,color,intensity}] of recipe.lights.entries())
     objects.push({id:'light-'+i,name:'Lamp '+(i+1),kind:'light',color,position,intensity})

@@ -11,6 +11,7 @@ export async function kiriSource(files,trazo=false){
     starter:'node sdk/architecture/cli.mjs public/recipes/starter.json studio',
   }:{build:'node scripts/costa/kiri-rebuild.mjs'},
     dependencies:{three:manifest.dependencies.three}}
+  if(trazo)pkg.imports={'#architecture-library':manifest.imports['#architecture-library']}
   files.set('source/package.json',Buffer.from(JSON.stringify(pkg,null,2)+'\n'))
   async function include(path){
     if(files.has('source/'+path))return
@@ -22,6 +23,7 @@ export async function kiriSource(files,trazo=false){
       await include(posix.join(posix.dirname(path),spec))
   }
   if(trazo){
+    await include(pkg.imports['#architecture-library'].slice(2))
     await include('sdk/architecture/cli.mjs')
     await include('sdk/architecture/recipe.schema.json')
     await include('sdk/architecture/assembly.mjs')
@@ -32,6 +34,6 @@ export async function kiriSource(files,trazo=false){
     await include('sdk/architecture/terrace.mjs')
     files.set('source/sdk/architecture/README.md',await readFile('sdk/architecture/README.md'))
   }else await include('scripts/costa/kiri-rebuild.mjs')
-  await include('scripts/costa/stage-adapter.json')
+  await include('sdk/shared/stage-adapter.json')
   files.set('source/LICENSE',await readFile('LICENSE'))
 }

@@ -3,7 +3,7 @@ import {sha256} from './export.mjs'
 
 // Stage compares the component source byte-for-byte before allowing export.
 // Use the same MIT adapter as its own document factory, with attribution.
-const {source,url,license}=JSON.parse(await readFile(new URL('./stage-adapter.json',import.meta.url)))
+const {source,url,license}=JSON.parse(await readFile(new URL('../../sdk/shared/stage-adapter.json',import.meta.url)))
 
 const cuts=[
   ['costa-paseo-medium',[-10,4.6,12],[-6,2.8,10],[0,1.95,-10],37],

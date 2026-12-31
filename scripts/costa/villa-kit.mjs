@@ -1,12 +1,10 @@
 // Casa Mirador · one Three.js unit = one metre, front faces +Z.
 import * as T from 'three'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {finish,glass,lamp,group,mesh,insetBox as box,cyl,beam} from '../../sdk/shared/geometry.mjs'
+export {group,mesh,box,cyl,beam}
 
-const surface = (name, color, tag, roughness = .78, metalness = 0, extra = {}) => {
-  const material = new T.MeshStandardMaterial({ name, color, roughness, metalness, ...extra })
-  if (tag) material.userData.surface = tag
-  return material
-}
+const surface=(name,color,tag,roughness=.78,metalness=0,extra)=>
+  finish(name,color,roughness,metalness,tag,extra)
 export const m = {
   wall: surface('Chalk limewash', 0xf7edde, 'concrete'),
   shell: surface('Oyster cast concrete', 0xe3d7c3, 'concrete'),
@@ -20,10 +18,9 @@ export const m = {
   dark: surface('Shadow reveal', 0x302a27, null, .56),
   frame: surface('Anodized bronze', 0x483b30, null, .38, .58),
   brass: surface('Satin brass', 0xd09858, null, .34, .66),
-  glass: surface('Low iron glazing', 0x9ccbd5, null, .14, .18,
-    { transparent: true, opacity: .125, side: T.DoubleSide, depthWrite: false }),
+  glass,
   mirror: surface('Silver mirror', 0xa9c4c4, null, .16, .53),
-  lamp: surface('Warm opal', 0xffefd1, null, .35, 0, { emissive: 0xffd89c, emissiveIntensity: .92 }),
+  lamp,
   bone: surface('Glazed porcelain', 0xfff7e8, null, .22),
   clay: surface('Oxide clay', 0xb55b42),
   umber: surface('Burnished saffron', 0xe2a048),
@@ -38,29 +35,6 @@ export const m = {
   blue: surface('Indigo cotton', 0x36585b, 'linen'),
 }
 export const pi = Math.PI
-export function group(parent, name, x=0, y=0, z=0, yaw=0) {
-  const g = new T.Group()
-  g.name = name
-  g.position.set(x,y,z)
-  g.rotation.y = yaw
-  parent.add(g)
-  return g
-}
-export function mesh(g, mat, geometry, x, y, z) {
-  const o = new T.Mesh(geometry, mat)
-  o.position.set(x,y,z)
-  g.add(o)
-  return o
-}
-export function box(g, mat, x,y,z, w,h,d, bevel=0) {
-  const geo = bevel
-    ? new RoundedBoxGeometry(w,h,d,1,Math.min(w*.49,h*.49,d*.49,bevel))
-    : new T.BoxGeometry(w,h,d)
-  return mesh(g,mat,geo,x,y,z)
-}
-export function cyl(g, mat, x,y,z, r,h, rt=r,n=16) {
-  return mesh(g,mat,new T.CylinderGeometry(rt,r,h,n),x,y,z)
-}
 export function lathe(g, mat, x,y,z, profile,n=20) {
   const geo=new T.LatheGeometry(profile.map(([r,h])=>new T.Vector2(r,h)),n)
   // A profile meeting the axis needs only one triangle per sector at the pole.
@@ -73,13 +47,6 @@ export function lathe(g, mat, x,y,z, profile,n=20) {
   geo.setIndex(faces)
   geo.normalizeNormals()
   return mesh(g,mat,geo,x,y,z)
-}
-export function beam(g, mat, start, end, r, rt=r, n=8) {
-  const a = new T.Vector3(...start), b = new T.Vector3(...end)
-  const c = a.clone().lerp(b,.5)
-  const o = cyl(g,mat,c.x,c.y,c.z,r,a.distanceTo(b),rt,n)
-  o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize())
-  return o
 }
 export function curve(g, mat, points, radius=.009, segments=12, closed=false) {
   const path = new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)), closed)

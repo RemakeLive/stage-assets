@@ -1,7 +1,6 @@
 import {deflateSync} from 'node:zlib'
-const table=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0})
-const crc=b=>{let n=0xffffffff;for(const x of b)n=table[(n^x)&255]^(n>>>8);return (n^0xffffffff)>>>0}
-export function chunk(type,data){const name=Buffer.from(type),h=Buffer.alloc(8),c=Buffer.alloc(4);h.writeUInt32BE(data.length);name.copy(h,4);c.writeUInt32BE(crc(Buffer.concat([name,data])));return Buffer.concat([h,data,c])}
+import {chunk} from '../sdk/shared/png.mjs'
+export {chunk}
 function pixelTexture(name){
  const w=16,raw=Buffer.alloc((w*3+1)*w),seed=[...name].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);const rand=(x,y)=>{const n=Math.sin(x*127.1+y*311.7+seed*.001)*43758.5453;return n-Math.floor(n)}
  for(let y=0;y<w;y++)for(let x=0;x<w;x++){

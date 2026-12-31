@@ -5,7 +5,7 @@ import {compact} from './kiri.mjs'
 import {layers} from './kiri-plan.mjs'
 import {placements} from './sol-plan.mjs'
 import {kiriShots} from '../../src/kiri-views.js'
-const {source,url,license}=JSON.parse(await readFile(new URL('./stage-adapter.json',import.meta.url)))
+const {source,url,license}=JSON.parse(await readFile(new URL('../../sdk/shared/stage-adapter.json',import.meta.url)))
 const zero=[0,0,0],unit=[1,1,1]
 const key=(at,position,interpolation)=>({at,position,rotation:zero,scale:unit,interpolation})
 

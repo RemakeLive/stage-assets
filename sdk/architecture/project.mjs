@@ -1,5 +1,5 @@
 import {readFile,writeFile} from 'node:fs/promises'
-import {sha256,generateAsset} from '../../scripts/costa/export.mjs'
+import {sha256,generateAsset} from '../shared/export.mjs'
 import {assemble} from './project-core.mjs'
 
 export async function project(plan,options={}){

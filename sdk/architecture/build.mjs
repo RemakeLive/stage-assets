@@ -1,8 +1,8 @@
 import {mkdir,writeFile} from 'node:fs/promises'
 import {resolve,sep} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {generateAsset} from '../../scripts/costa/export.mjs'
-import {writePrefab} from '../../scripts/costa/prefab.mjs'
+import {generateAsset} from '../shared/export.mjs'
+import {writePrefab} from '../shared/prefab.mjs'
 import {compile} from './index.mjs'
 import {checkPlacement} from './placement.mjs'
 import {saveProject} from './project.mjs'
@@ -20,7 +20,7 @@ export async function build(recipe,output,options={}){
     const bounds={}
     let bytes=0
     for(const def of used){
-      const model=await generateAsset(def)
+      const model=await generateAsset(def,plan.context?.style)
       const {entry}=model
       bytes+=entry.bytes
       if(bytes>32*1024*1024)throw Error('Stage placement limit exceeded')
@@ -36,7 +36,7 @@ export async function build(recipe,output,options={}){
       const placed=placements(rows).reduce((sum,p)=>sum+rows.find(r=>r.id===p.asset).bytes,0)
       if(placed>32*1024*1024)throw Error('Stage placement limit exceeded')
     }
-    const {entry,glb}=measured.get(def)??await generateAsset(def)
+    const {entry,glb}=measured.get(def)??await generateAsset(def,plan.context?.style)
     measured.delete(def)
     if(entry.bytes>8*1024*1024)throw Error(entry.id+' exceeds the 8 MiB GLB limit')
     await writeFile(new URL(entry.model,dir),glb)

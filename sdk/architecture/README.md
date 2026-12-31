@@ -41,7 +41,25 @@ const result=await build(input,'clay',{variant:'clay'})
 console.log(result.projects,library.map(def=>def[0]))
 ```
 
-`compile` checks the closed [version 1 schema](recipe.schema.json), verifies references, catches intersecting wall bays and stair proportions, resolves the active variant and computes world transforms. It does not mutate your recipe. Pass a custom `library` array in the options only from trusted application code. Each entry is `[id, label, category, build, {height:0}]`. The builder fills a Three.js group with static single-material meshes, using metres and Y up. It receives `(group, detail)` with detail omitted for full, `true` for rehearsal and `'distant'` for skyline. Use unique `costa-` IDs and the same survey frame at every detail level. JSON cannot import code or external materials.
+`compile` checks the closed [version 1 schema](recipe.schema.json), verifies references, catches intersecting wall bays and stair proportions, resolves the active variant and computes world transforms. It does not mutate your recipe. Pass a custom `library` array in the options only from trusted application code. Each entry is `[id, label, category, build, {height:0}]`. The builder fills a Three.js group with static single-material meshes, using metres and Y up. It receives `(group, detail)` with detail omitted for full, `true` for rehearsal and `'distant'` for skyline. Use unique IDs and the same survey frame at every detail level. JSON cannot import code or external materials.
+
+## Reuse without the collection
+
+Copy the complete `sdk/` directory to a new project and install `three@0.184.0`. The same CLI and programmatic API can build parametric walls, floors, roofs, stairs and rails with no catalog. The default furniture list is empty outside a configured package. Version 1 keeps the `costa-` prefix for generated module IDs so existing layouts and timelines still match.
+
+For a new library, register a builder for each referenced part. For example, a room item can use `{"id":"stand","ref":"plinth","at":[1,0,0]}`. Pass the library explicitly when compiling or writing the kit.
+
+```js
+import {box,finish} from './sdk/shared/geometry.mjs'
+const plinth = root => box(root,finish('Clay',0xbd835c),0,.5,0,.5,1,.5)
+const options = {library:[['plinth','Pedestal','Furniture',plinth,{height:0}]]}
+const plan = compile(input,options)
+await build(input,'gallery',options)
+```
+
+For a project-wide default, map `#architecture-library` in your application's `package.json` imports to a local module exporting a `library` array. This repository and its portable source kits use that binding to preserve the original furniture presets. A custom library replaces the default. A provider can also export `context` for its own style label, camera-detail selection and surrounding models. The browser worker uses the pure `compile` function in `compile.mjs` with the same injected library and context. Recipes cannot select or import JavaScript modules.
+
+Run `node --test sdk/architecture/standalone.test.mjs` to exercise a clean copy with only Three.js, a floor and an independently authored plinth.
 
 ## Coordinates and parts
 
