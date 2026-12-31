@@ -6,6 +6,7 @@ const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
 document.body.append(renderer.domElement)
 const scene=new T.Scene(), camera=new T.PerspectiveCamera()
 const rig=studio(renderer,scene,2048)
+const references=new Map()
 let model
 window.capture=async (id,options={})=>{
  if(model){scene.remove(model);release(model)}
@@ -14,6 +15,7 @@ window.capture=async (id,options={})=>{
  camera.fov=fov
  camera.aspect=width/height
  model=options.prefab?await loadPrefab("./assets/"+id+".stage-prefab.json"):(await new GLTFLoader().loadAsync('./assets/'+id+'.glb')).scene
+ if(options.position)model.position.fromArray(options.position)
  if(options.cutaway)model.getObjectByName('Roof_and_lighting').visible=false
  if(options.cargo){
    model.getObjectByName('CargoDoorL').rotation.y=-1.73
@@ -30,30 +32,50 @@ window.capture=async (id,options={})=>{
 
 // Warm render cost including GPU completion. One-pixel readback synchronizes
 // software and hardware drivers. This intentionally excludes the first draw.
-window.measureOrbit=async(id,prefab=false)=>{
+window.measureOrbit=async(id,prefab=false,track=null)=>{
  const width=640,height=360,frames=60
  const start=performance.now()
- await window.capture(id,{prefab,width,height})
+ await window.capture(id,{prefab,width,height,...track})
  const firstCaptureMs=performance.now()-start
  const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info')
  const pixel=new Uint8Array(4),times=[]
  const center=new T.Box3().setFromObject(model,true).getCenter(new T.Vector3())
  const offset=camera.position.clone().sub(center),axis=new T.Vector3(0,1,0)
+ const samples=[]
  let calls=0,triangles=0
  for(let i=0;i<frames;i++) {
    const t=performance.now()
-   camera.position.copy(offset).applyAxisAngle(axis,i*2*Math.PI/frames).add(center)
-   camera.lookAt(center)
+   if(track){
+     camera.position.fromArray(track.eye).lerp(new T.Vector3(...track.end),i/(frames-1))
+     camera.lookAt(...track.target)
+   }else{
+     camera.position.copy(offset).applyAxisAngle(axis,i*2*Math.PI/frames).add(center)
+     camera.lookAt(center)
+   }
    renderer.render(scene,camera)
    gl.readPixels(width/2,height/2,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
    if(gl.isContextLost())throw Error('WebGL context lost')
    times.push(performance.now()-t)
    calls+=renderer.info.render.calls
    triangles+=renderer.info.render.triangles
+   if(track&&[0,30,59].includes(i)){
+     const canvas=document.createElement('canvas')
+     canvas.width=width
+     canvas.height=height
+     const ctx=canvas.getContext('2d')
+     ctx.drawImage(renderer.domElement,0,0)
+     const pixels=ctx.getImageData(0,0,width,height).data
+     if(prefab)references.set(i,pixels)
+     const ref=references.get(i)
+     let sum=0
+     for(let j=0;j<pixels.length;j++)if(j%4!==3)sum+=Math.abs(pixels[j]-ref[j])
+     samples.push({frame:i,meanRgbError:+(sum/(width*height*3)).toFixed(3),
+       png:canvas.toDataURL().split(',')[1]})
+   }
    if(i%10===9)await new Promise(r=>setTimeout(r,0))
  }
  times.sort((a,b)=>a-b)
- return {id,width,height,frames,gpu:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'unavailable',
+ return {id,width,height,frames,samples,gpu:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'unavailable',
    firstCaptureMs:Math.round(firstCaptureMs),medianMs:times[29],p95Ms:times[56],
    meanCalls:Math.round(calls/frames),meanTriangles:Math.round(triangles/frames)}
 }

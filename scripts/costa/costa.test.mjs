@@ -7,14 +7,17 @@ import {street} from './street.mjs'
 import {villa} from './villa.mjs'
 import {urban} from './urban.mjs'
 import {cars} from './cars.mjs'
+import {district} from './district.mjs'
 
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street]
+const definitions=[...villa,...urban,...cars,...street,...district]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,90),scenes.slice(0,2)])),
+    'c18acde03aaffbda14c8947a68fa9b78d58b2e6134bb9699c9bc1622dee063f8')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -24,12 +27,28 @@ test('regeneration matches the shipped GLB bytes, dimensions and material draws'
     assert.deepEqual(entry,rows[i])
   }
 })
+test('static levels restore the editable street frame and reduce submission cost',()=>{
+  const levels=rows.filter(a=>a.lod?.source==='costa-paseo')
+  assert.deepEqual(levels.map(a=>a.lod.level),['medium','distant'])
+  for(const [i,a] of levels.entries()){
+    assert.ok(a.draws<=[16,8][i])
+    assert.ok(a.bytes<[7,3][i]*1024*1024)
+    assert.ok(Math.abs(a.lod.position[0])<.25)
+    assert.deepEqual(a.lod.position.slice(1),[0,-6])
+    assert.equal(a.size[2],30)
+  }
+})
 function accessor(json,bin,i) {
   const a=json.accessors[i],v=json.bufferViews[a.bufferView]
-  const Ctor={5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType]
+  const Ctor={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType]
   const components={SCALAR:1,VEC2:2,VEC3:3}[a.type]
-  assert.ok(Ctor&&components&&(!v.byteStride||v.byteStride===components*Ctor.BYTES_PER_ELEMENT))
-  const data=new Ctor(bin.buffer,bin.byteOffset+(v.byteOffset??0)+(a.byteOffset??0),a.count*components)
+  assert.ok(Ctor&&components)
+  const step=v.byteStride?v.byteStride/Ctor.BYTES_PER_ELEMENT:components
+  assert.ok(Number.isInteger(step)&&step>=components)
+  const count=step*(a.count-1)+components
+  assert.ok((a.byteOffset??0)+count*Ctor.BYTES_PER_ELEMENT<=v.byteLength)
+  const raw=new Ctor(bin.buffer,bin.byteOffset+(v.byteOffset??0)+(a.byteOffset??0),count)
+  const data=step===components?raw:raw.filter((_,i)=>i%step<components)
   assert.ok(data.every(Number.isFinite))
   return data
 }
@@ -68,6 +87,11 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
         const pos=accessor(j,bin,p.attributes.POSITION)
         const norm=accessor(j,bin,p.attributes.NORMAL)
         const uv=accessor(j,bin,p.attributes.TEXCOORD_0)
+        if(row.lod){
+          const color=p.attributes.COLOR_0
+          assert.equal(j.accessors[color].normalized,true)
+          assert.equal(accessor(j,bin,color).length,pos.length)
+        }
         const indices=accessor(j,bin,p.indices)
         assert.equal(pos.length,norm.length)
         assert.equal(uv.length*3,pos.length*2)

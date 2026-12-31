@@ -9,6 +9,8 @@ const showFeature=computed(()=>featured.value && !query.value && category.value=
 let setView=()=>{}
 const base=import.meta.env.BASE_URL+'assets/'
 const items=ref([]),query=ref(''),category=ref('All'),style=ref('All'),selected=ref(null),canvas=ref(null),error=ref(''),loading=ref(false)
+const quality=ref('medium')
+const level=computed(()=>items.value.find(a=>a.lod?.source===selected.value?.id && a.lod?.level===quality.value))
 const styles=computed(()=>['All',...new Set(items.value.map(x=>x.style))])
 const categories=computed(()=>['All',...new Set(items.value.filter(x=>style.value==='All'||x.style===style.value).map(x=>x.category))])
 watch(style,()=>{category.value='All'})
@@ -36,13 +38,17 @@ async function preview(asset){
     const {studio,fit}=studioTools
     release=studioTools.release
     scene=new T.Scene();renderer=new T.WebGLRenderer({canvas:canvas.value,antialias:true})
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
+    renderer.setPixelRatio(Math.min(devicePixelRatio,asset.id===featured.value?.id?1:2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
     const camera=new T.PerspectiveCamera(36,1,.01,100)
     if(asset.style===costa)rig=studio(renderer,scene)
     else {const hemi=new T.HemisphereLight('#fcf5e9','#83978f',2.4),sun=new T.DirectionalLight('#fff0ce',3.0);sun.position.set(4,7,5);scene.add(hemi,sun)}
     // Exercise the same single-file path that users download.
     let document,gltf
-    if(!asset.model&&asset.prefab){
+    const variant=level.value
+    if(variant){
+      gltf=await new GLTFLoader().loadAsync(base+variant.model)
+      gltf.scene.position.fromArray(variant.lod.position)
+    }else if(!asset.model&&asset.prefab){
       const {loadPrefab}=await import('./prefab.js')
       if(current!==revision)return
       gltf={scene:await loadPrefab(base+asset.prefab,abort.signal)}
@@ -113,7 +119,7 @@ async function preview(asset){
   }catch(e){if(current===revision){dispose();dispose=()=>{};error.value='Interactive preview is unavailable. You can still download the file.'}}
   finally{if(current===revision)loading.value=false}
 }
-watch(selected,preview,{flush:'post'})
+watch([selected,quality],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
 onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
@@ -133,8 +139,14 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <div class="grid"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
 <p v-if="filtered.length===0" class="empty">{{error||'No matching assets.'}}</p></main>
 <footer><span>Models <b>CC0 1.0</b> · Code MIT</span><a :href="base+'catalog.json'">Catalog JSON <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
-<div v-if="selected" class="backdrop" @click.self="selected=null"><section class="dialog" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / {{selected.style}}</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div v-if="tours[selected.id] && !loading && !error" class="tour">
+<div v-if="selected" class="backdrop" @click.self="selected=null"><section class="dialog" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / {{selected.style}}</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas" :key="quality"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div v-if="tours[selected.id] && !loading && !error" class="tour">
   <button @click="setView()">Overview</button>
   <button v-for="shot in tours[selected.id]" :key="shot[0]" @click="setView(shot)">{{shot[0]}}</button>
-</div><div class="details"><div><b>{{selected.triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
+</div>
+<div v-if="selected.id===featured?.id" class="tour quality" role="group" aria-label="Preview quality">
+  <span>Detail</span>
+  <button v-for="q in ['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q">{{q}}</button>
+  <a v-if="level" :href="base+level.model" :download="level.model">Static GLB · {{bytes(level.bytes)}} ↓</a>
+</div>
+<div class="details"><div><b>{{(level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
 </template>

@@ -84,7 +84,7 @@ export function batch(root) {
   }
   return model
 }
-export async function generateAsset([id,name,category,build]) {
+export async function generateAsset([id,name,category,build,level]) {
   const g=new T.Group()
   g.name=name
   build(g)
@@ -98,5 +98,6 @@ export async function generateAsset([id,name,category,build]) {
   const glb=embedSurfaces(Buffer.from(await new GLTFExporter().parseAsync(model,{binary:true})))
   const entry={id,name,category,style,unit:'meter',metersPerUnit:1,license:'CC0-1.0',
     model:id+'.glb',preview:id+'.webp',bytes:glb.length,triangles,draws,size,sha256:sha256(glb)}
+  if(level)entry.lod={source:"costa-paseo",level,position:[center.x,bounds.min.y,center.z].map(x=>+x.toFixed(6))}
   return {entry,glb}
 }

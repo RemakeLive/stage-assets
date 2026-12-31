@@ -7,7 +7,7 @@ function place(slug,x,y,z,yaw=0,s=1) {
 }
 // The grade at the top of a street tile is shared with the forecourt and
 // the last tread of the garden. The villa sits on the lower lawn.
-const paseo=[
+export const paseo=[
   place('garden',0,0,-12),place('villa',0,.196,-12),
   place('plaza',20,0,-12),place('ola',20,.25,-10.44),
   place('plaza',-20,0,-12),place('ola-cafe',-23.68,.25,-8.08),place('bruma',-13.81,.25,-8.65),

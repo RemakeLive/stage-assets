@@ -2,7 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {generateAsset,style} from './export.mjs'
 const dir=new URL('../../public/assets/',import.meta.url)
 const args=process.argv.slice(2)
-const packs=args.length?args:['villa','urban','cars','street']
+const packs=args.length?args:['villa','urban','cars','street','district']
 const rows=[]
 for(const pack of packs) {
   const definitions=(await import('./'+pack+'.mjs'))[pack]

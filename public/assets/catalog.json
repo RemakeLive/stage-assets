@@ -1743,6 +1743,64 @@
         18
       ],
       "sha256": "6d1cabed86e10c535bbaadc65b42d3fd7c23bcf6d6c00fd999feac8bf1cafb63"
+    },
+    {
+      "id": "costa-paseo-medium",
+      "name": "Paseo · medium",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-paseo-medium.glb",
+      "preview": "costa-paseo-medium.webp",
+      "bytes": 5952236,
+      "triangles": 109240,
+      "draws": 15,
+      "size": [
+        62.649,
+        20.383,
+        30
+      ],
+      "sha256": "3cca7d0abccf47a6a14e1b1c1a7258ff95838d0619a301cd84da8bb25e476bf6",
+      "lod": {
+        "source": "costa-paseo",
+        "level": "medium",
+        "position": [
+          0.001611,
+          0,
+          -6
+        ]
+      }
+    },
+    {
+      "id": "costa-paseo-distant",
+      "name": "Paseo · distant",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-paseo-distant.glb",
+      "preview": "costa-paseo-distant.webp",
+      "bytes": 2644012,
+      "triangles": 40127,
+      "draws": 6,
+      "size": [
+        62.369,
+        20.383,
+        30
+      ],
+      "sha256": "eff6ff02af595963199d587dd4efcfeccd1160ee5245e2bcfc872c4e7c6b6ff3",
+      "lod": {
+        "source": "costa-paseo",
+        "level": "distant",
+        "position": [
+          -0.159294,
+          0,
+          -6
+        ]
+      }
     }
   ],
   "scenes": [

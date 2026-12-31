@@ -33,6 +33,14 @@ try {
   await button('Explore in 3D').click()
   await ready()
   for(const name of ['Overview','Ola','Avenue','Mirador'])await button(name).click()
+  for(const q of ['medium','distant','high','medium']){
+    await button(q).click()
+    await ready()
+    assert.equal(await button(q).getAttribute('aria-pressed'),'true')
+    const link=page.getByRole('link',{name:/Static GLB/})
+    if(q==='high')assert.equal(await link.count(),0)
+    else assert.equal(await link.getAttribute('download'),'costa-paseo-'+q+'.glb')
+  }
   const download=page.waitForEvent('download')
   await page.getByRole('link',{name:'Editable Stage prefab ↓'}).click()
   assert.equal((await download).suggestedFilename(),'costa-paseo.stage-prefab.json')
@@ -53,6 +61,10 @@ try {
   }
   await page.setViewportSize({width:390,height:844})
   await fit()
+  await button('Explore in 3D').click()
+  await ready()
+  await fit()
+  await close()
   await button('Vehicles').click()
   assert.equal(await page.locator('article').count(),costa.filter(x=>x.category==='Vehicles').length)
   await button('Preview Brasa crossover').click()

@@ -17,3 +17,7 @@
 .tour button:hover,.tour button:focus{background:#244d40;color:white}
 .download{flex-shrink:0}
 @media(max-width:760px){.feature{grid-template-columns:1fr}.feature>div{padding:20px}.feature-image img{aspect-ratio:2/1}.feature p:not(.eyebrow){margin-bottom:12px}.dialog{min-width:0}.backdrop{grid-template-columns:minmax(0,1fr);padding:10px}.card{overflow-wrap:anywhere}}
+.quality{align-items:center;color:#42615c;font-size:13px}
+.quality span{margin-right:6px}
+.quality button[aria-pressed=true]{background:#244d40;color:white}
+.quality a{margin-left:7px;text-decoration:underline;text-underline-offset:3px}
