@@ -41,3 +41,13 @@ A prefab is a versioned JSON document with a name, a map of embedded GLBs keyed 
 The voxel collection uses one unit per full block, with a 2-block-tall doorway, 3-block-wide village paths, full stepped roofs, and terrain-level origins. Original procedural 16×16 pixel textures are embedded with nearest sampling. Buildings have actual window/opening geometry and selected interiors; no Minecraft game assets, textures or structure files are included. Architecture is independently built, informed by the [Plains village reference](https://minecraft.wiki/w/Village/Structure/Blueprints/Plains), not a block-for-block extraction.
 
 For scenes combining voxel assets with Stage's five-unit legacy rigs, set each actor's height to 1.85 units (or the desired character height). Existing low-poly models remain unchanged.
+
+### Reusable voxel compositions (experimental)
+
+15 block-style assets export both their unchanged static GLB and a `.stage-voxels.json` build plan, including 3 original farming presets: animal enclosure, irrigated cane rows and glass greenhouse. These are illustrative build layouts, not verified Minecraft game-mechanics tutorials. No official textures, extracted structures or proprietary game assets are bundled.
+
+The version 1 plan records stable piece IDs, center positions, dimensions, material keys, and a ground-centered block coordinate system. The source recipe is captured **before** material merging, preserving actual slabs, stairs, panes and furniture. Pieces are deterministically ordered from their bottom face upward; array order breaks ties. Catalog entries include the plan's SHA-256 and piece count. Compose by transform, not by copying meshes. The existing scene prefab and GLB contracts remain unchanged.
+
+In the gallery, choose a compatible asset, scrub Construction, or press Play build. Download the plan alongside its GLB. `sdk/voxel-composition.mjs` validates and calculates absolute-time reveal counts, while `sdk/three-voxel-reveal.mjs` reuses the exact GLB material maps in one instanced batch per material. Backward scrubbing is deterministic and requires no per-frame geometry allocation. Renderers can share the data contract without importing Three.js. Stage Engine's native document importer is a separate integration step; this experimental catalog does not claim that importing a plan into existing Stage builds already works.
+
+Next tutorial coverage: biome-specific houses, specialized crop and mob farm layouts, storage, transport, and step annotations. Each build should have independent original geometry, versioned mechanics instructions where applicable, and an evidence-backed game-version test before being advertised as a working farm.
