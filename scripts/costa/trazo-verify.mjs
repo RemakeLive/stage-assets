@@ -1,0 +1,45 @@
+// Run the shipped sources in a new directory. Only Three from the pinned
+// local installation is linked into this temporary standalone project.
+import {unzipSync} from 'three/addons/libs/fflate.module.js'
+import {readFile,writeFile,mkdir,mkdtemp,symlink} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {resolve,dirname,join} from 'node:path'
+import {execFile} from 'node:child_process'
+import {promisify} from 'node:util'
+import assert from 'node:assert/strict'
+import {sha256} from './export.mjs'
+const root=await mkdtemp(join(tmpdir(),'trazo-'))
+const files=unzipSync(await readFile('dist-pack/Trazo.zip'))
+const kit=key=>{
+  const file=files['Trazo/'+key]
+  assert.ok(file,key)
+  return Buffer.from(file)
+}
+const index=kit('Index.html').toString()
+for(const [,key] of index.matchAll(/(?:src|href)="([^"]+)"/g))kit(key)
+for(const [key,value] of Object.entries(files)){
+  if(!key.startsWith('Trazo/source/'))continue
+  const path=resolve(root,key.slice('Trazo/source/'.length))
+  assert.ok(path.startsWith(root+'/'))
+  await mkdir(dirname(path),{recursive:true})
+  await writeFile(path,value)
+}
+await mkdir(join(root,'node_modules'))
+await symlink(resolve('node_modules/three'),join(root,'node_modules/three'),'dir')
+const {scripts}=JSON.parse(kit('source/package.json'))
+const read=key=>readFile(join(root,key))
+for(const [script,dir] of [['build','output'],['clay','clay'],['starter','studio']]){
+  const [, ...args]=scripts[script].split(' ')
+  await promisify(execFile)(process.execPath,args,{cwd:root})
+  const manifest=JSON.parse(await read(dir+'/manifest.json'))
+  const {models,projects,prefab}=manifest
+  for(const row of [...models,...projects,prefab]){
+    const key=row.file??row.prefab??row.model
+    const hash=sha256(await read(dir+'/'+key))
+    assert.equal(hash,row.sha256)
+    if(script==='build'||key==='costa-trazo-clay.stage.json')
+      assert.equal(hash,sha256(kit(row.file?key:'assets/'+key)),key)
+  }
+  console.log(script,models.length,'GLBs, prefab and',projects.length,'projects reproduced')
+}
+console.log('Verified standalone archive',Object.keys(files).length,'entries',root)

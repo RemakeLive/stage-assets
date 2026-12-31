@@ -1,5 +1,9 @@
 # Costa · guía para grabar en Stage 3D
 
+## Trazo · Casa Senda
+
+Abre `costa-trazo-lite.stage.json` para ensayar el montaje de 47 piezas con el jardín fijo. Compara la fachada con `costa-trazo-clay.stage.json` en el segundo 39. Usa `Trazo.html` para editar la receta y consulta `Trazo.md` para las instrucciones del kit independiente.
+
 ## Kiri
 
 Para ensayar el montaje, abre `costa-kiri-lite.stage.json`. El proyecto `costa-kiri.stage.json` separa las 37 piezas de la casa. Consulta `Kiri.md`, `Kiri.png` y `Kiri-Planta.png`.

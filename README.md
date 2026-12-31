@@ -6,7 +6,11 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ### Costa / Architecture
 
-154 original CC0 models in metres.
+175 original CC0 models in metres.
+
+[![Casa Senda · timber and stone under a butterfly roof](public/assets/costa-trazo.webp)](docs/trazo/README.md)
+
+**Trazo** builds an editable two-storey house from a [JSON recipe](public/recipes/trazo.json). Open the [light project](public/assets/costa-trazo-lite.stage.json) to see 47 pieces settle in 40.5 seconds. Compare the [Clay variant](public/assets/costa-trazo-clay.stage.json) at the same time. Use **Edit plan** to change the layout in the gallery and **Build in steps** to save a partial prefab. The [JavaScript SDK](sdk/architecture/README.md), [English video guide](scripts/costa/trazo-guide.md) and [matched views](docs/trazo/README.md) cover rebuilding, editing and performance.
 
 [![Kiri courtyard through its circular cedar window](public/assets/costa-kiri.webp)](docs/kiri/README.md)
 
@@ -44,6 +48,7 @@ Choose **Explore in 3D** for the medium street preview. Switch to **high** for t
 
 | Structure | Contents |
 | --- | --- |
+| [Casa Senda](public/assets/costa-trazo.stage-prefab.json) | Two levels, open stair and 50 independently placed modules. |
 | [Kiri](public/assets/costa-kiri.stage-prefab.json) | Garden house with 37 placements, a planted roof, a soaking bath and an open courtyard. |
 | [Patio Sur](public/assets/costa-patio.stage-prefab.json) | Mixed-use district with 82 placements, including an apartment, reading room, design studio and cargo cycle hub. |
 | [Alto](public/assets/costa-alto.stage-prefab.json) | Hillside villa with a fitted kitchen, bedroom, bath, pool and outdoor grill. |
