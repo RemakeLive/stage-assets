@@ -3,8 +3,7 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
 
-export function checkHouse(document,accessor){
-  const scene=document.scenes[0],{objects,shots}=scene.layers[0].props
+export function survey(objects,accessor){
   const geometry=[]
   for(const item of objects){
     if(item.kind!=='model')continue
@@ -57,6 +56,12 @@ export function checkHouse(document,accessor){
       assert.ok(contact(x+dx,y,z+dz),'Floor missing at '+[x,y,z])
 
   }
+  return {clear,contact,floor}
+}
+
+export function checkHouse(document,accessor){
+  const {objects,shots}=document.scenes[0].layers[0].props
+  const {clear,floor}=survey(objects,accessor)
   clear('Threshold',[-.63,.03,3.26],[.63,2.11,10.4])
   clear('Ground hall',[-2.06,.04,3.11],[2.13,2.06,4.13])
   clear('Terrace door',[-1.7,.05,-5.45],[-.7,2.1,-3.35])
@@ -78,6 +83,10 @@ export function checkHouse(document,accessor){
   for(const z of [-4.89,-4.51,-4.11])floor(-1.2,0,z)
   for(const z of [-.49,.12,.78])floor(2.06,3.24,z)
   for(const z of [3.82,4.5,4.74,4.8,5.58])floor(-3.52,3.24,z)
+  checkCameras(shots,clear)
+}
+
+export function checkCameras(shots,clear){
   for(let i=0;i<shots.length;i+=2){
     const a=shots[i],b=shots[i+1]
     // At near=.1 m cover the corners of a 16:9 frustum plus a small margin.

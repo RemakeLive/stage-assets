@@ -1,3 +1,4 @@
+import {placements,cafeParts} from './sol-plan.mjs'
 import {readFile,writeFile} from 'node:fs/promises'
 import {villaPlacements} from './villa.mjs'
 import {sha256} from './export.mjs'
@@ -58,6 +59,8 @@ export async function writeScenes(dir,rows) {
     ['costa-parada','Parada 07 · Ola',parada],
     ['costa-lumbre','Casa Lumbre · editable rooms',houseParts(rows)],
     ['costa-lumbre-lot','Casa Lumbre · street to garden',propertyParts(rows)],
+    ['costa-miga-corner','MIGA · furnished café',placements(rows,cafeParts)],
+    ['costa-sol','Cruce del Sol',placements(rows)],
   ]) {
     const assets={},objects=[]
     let placementBytes=0,triangles=0

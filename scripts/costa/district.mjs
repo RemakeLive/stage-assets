@@ -42,7 +42,7 @@ function feather(g,crown){
 }
 
 // A folded, scalloped strip replaces the hundreds of individual pinnae.
-function grove(g,far,src) {
+export function grove(g,far,src) {
   const rng=seed(498)
   beam(g,trunk,[0,0,0],[.09,2.4,.12],.234,.148,7)
   beam(g,trunk,[.09,2.4,.12],[.26,4.31,0],.151,.224,7)
@@ -151,7 +151,7 @@ function cluster(geo,step) {
   return reduced
 }
 
-function simplify(o,asset,far) {
+export function simplify(o,asset,far) {
   const geo=o.geometry,p=geo.parameters
   geo.computeBoundingBox()
   const ext=geo.boundingBox.getSize(new T.Vector3())

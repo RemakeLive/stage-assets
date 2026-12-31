@@ -14,13 +14,15 @@ import {bay} from './bay.mjs'
 import {tourData} from './tour.mjs'
 import {lumbre} from './lumbre.mjs'
 import {houseData} from './lumbre-project.mjs'
-import {checkHouse} from './lumbre-check.mjs'
+import {sol} from './sol.mjs'
+import {streetData} from './sol-project.mjs'
+import {checkHouse,checkCameras,survey} from './lumbre-check.mjs'
 import {district} from './district.mjs'
 
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
@@ -28,6 +30,8 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
     'c18acde03aaffbda14c8947a68fa9b78d58b2e6134bb9699c9bc1622dee063f8')
   assert.equal(sha256(JSON.stringify([assets.slice(0,106),scenes.slice(0,3),projects.slice(0,1)])),
     '9aa0fad9490336b86e5cef8b8a6910eda2c099da14675333ec13952a9ee8733d')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,113),scenes.slice(0,5),projects.slice(0,2)])),
+    '6dc49b07f8f7f283885e3b79ed8511364e295830cc8e9ef3bc1a908d4d0cfec1')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -142,7 +146,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -266,4 +270,93 @@ test('Casa Lumbre room placements, route clearances and camera sweeps',async()=>
     glb:(await asset(compact.model)).toString('base64')}
   scene.layers[0].props.objects=[model,...objects.slice(6)]
   checkHouse(project,accessor)
+})
+
+test('Sol project keeps the rolling wagon, native placements and timed cuts',async()=>{
+  const {entry,data}=await streetData(new URL('../../public/assets/',import.meta.url),rows)
+  assert.deepEqual(entry,projects[2])
+  assert.equal(sha256(await asset(entry.file)),entry.sha256)
+  const project=JSON.parse(data),scene=project.scenes[0],{objects,shots}=scene.layers[0].props
+  assert.equal(scene.duration,18000)
+  assert.equal(shots.length,14)
+  assert.deepEqual(shots.filter(s=>s.cut).map(s=>s.at),[3500,6500,8500,10750,13500,15500])
+  assert.ok(objects.length<2048)
+  const block=JSON.parse(await asset('costa-sol.stage-prefab.json'))
+  const wagon=objects.find(o=>o.id==='marea')
+  for(const [i,part] of block.objects.entries()){
+    const record=part.asset==='costa-marea'?wagon:objects.find(o=>o.id==='sol-'+i)
+    for(const k of ['position','rotation','scale'])assert.deepEqual(record[k],part[k])
+    if(record!==wagon)assert.equal(record.glb,block.assets[part.asset])
+  }
+  let total=0
+  for(const o of objects.filter(o=>o.kind==='model')){
+    const glb=Buffer.from(o.glb,'base64')
+    assert.ok(o.glb.length<=12*1024*1024&&glb.length<=8*1024*1024)
+    total+=glb.length
+    if(!o.parent)continue
+    assert.equal(o.parent,wagon.id)
+    const j=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
+    assert.ok(j.meshes.length)
+    assert.ok([...j.buffers,...j.images??[]].every(r=>!r.uri))
+  }
+  assert.ok(total<32*1024*1024)
+  assert.equal(wagon.kind,'group')
+  assert.deepEqual(wagon.rotation,[0,90,0])
+  const [start,finish]=wagon.keys
+  const distance=finish.position[0]-start.position[0]
+  close(distance,38.5)
+  assert.equal(finish.at,11000)
+  const wheels=objects.filter(o=>o.parent===wagon.id&&o.keys)
+  assert.equal(wheels.length,4)
+  for(const wheel of wheels){
+    const [x,r,z]=wheel.position
+    close(Math.abs(x),.799)
+    close(Math.abs(z),1.431)
+    close(r,.341)
+    close(wheel.keys[1].rotation[0]*Math.PI/180*r,distance)
+    assert.equal(wheel.keys[1].at,finish.at)
+  }
+  // Check the camera against the moving vehicle envelope at output cadence.
+  const car=rows.find(a=>a.id==='costa-marea')
+  for(let i=0;i<shots.length;i+=2){
+    const a=shots[i],b=shots[i+1]
+    for(let t=a.at;t<=b.at;t+=1000/24){
+      const p=(t-a.at)/(b.at-a.at),k=p*p*(3-2*p)
+      const eye=a.from.map((v,i)=>v+k*(b.from[i]-v))
+      const [x,y,z]=wagon.position
+      assert.ok(Math.abs(eye[0]-x-distance*Math.min(1,t/finish.at))>car.size[2]/2+.25||
+        Math.abs(eye[2]-z)>car.size[0]/2+.25||eye[1]>y+car.size[1]+.25)
+    }
+  }
+})
+
+test('Sol crossings, ramps, café entrance, café stair and cameras at all levels',async()=>{
+  const project=JSON.parse(await asset('costa-sol.stage.json'))
+  const {objects,shots}=project.scenes[0].layers[0].props
+  const compact=rows.filter(a=>a.lod?.source==='costa-sol')
+  assert.deepEqual(compact.map(a=>a.lod.level),['medium','distant'])
+  for(const [i,a] of compact.entries()){
+    assert.ok(a.bytes<[7,4][i]*1024*1024)
+    assert.ok(a.draws<=[45,10][i])
+    assert.deepEqual(a.lod.position,[0,0,0])
+  }
+  for(const row of [null,...compact]){
+    const parts=row?[{kind:'model',name:row.name,glb:(await asset(row.model)).toString('base64'),
+      position:row.lod.position,rotation:[0,0,0],scale:[1,1,1]}]:objects.filter(o=>!o.parent)
+    const {clear,floor,contact}=survey(parts,accessor)
+    for(const sign of [-1,1])for(const lateral of [5.41,5.73,6.05]){
+      for(const q of [-6.1,-5.4,-5.1,-4.7,-4.3,-3.82,-3.53,-3.35,-2,-1,0,1,2,3.35,3.53,3.82,4.3,4.7,5.1,5.4,6.1]){
+        const y=.1+Math.min(.15,Math.max(0,Math.abs(q)-3.5)/12)
+        assert.ok(contact(q,y,sign*lateral)&&contact(sign*lateral,y,q),'Crossing '+[q,y,sign*lateral])
+      }
+    }
+    clear('Bakery door',[-15.98,.291,-12.56],[-14.52,2.31,-4.58])
+    for(const z of [-4.77,-6.46,-6.54,-8.03,-9.51,-9.84,-11.37,-12.31])floor(-15.25,z< -9.75?.254:.25,z)
+    for(let i=0;i<20;i++){
+      const x=-15.25-5.219,z=-13.75+2.565-i*.27,y=.254+.187*(i+1)
+      floor(x,y,z)
+      clear('Gallery stair '+i,[x-.4,y+.012,z-.122],[x+.4,y+2.02,z+.122])
+    }
+    checkCameras(shots,clear)
+  }
 })

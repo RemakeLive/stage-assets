@@ -2260,6 +2260,304 @@
           0
         ]
       }
+    },
+    {
+      "id": "costa-miga",
+      "name": "MIGA · corner café",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-miga.glb",
+      "preview": "costa-miga.webp",
+      "bytes": 1335336,
+      "triangles": 21068,
+      "draws": 48,
+      "size": [
+        13.579,
+        8.252,
+        9.58
+      ],
+      "sha256": "f41a066f82062a7a433ac056ec0212a3a24346aa886739515eca0db2177d39c8",
+      "placement": [
+        0.02565,
+        -0.15,
+        0.026146
+      ]
+    },
+    {
+      "id": "costa-miga-bakery",
+      "name": "MIGA · bakery and coffee bar",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-miga-bakery.glb",
+      "preview": "costa-miga-bakery.webp",
+      "bytes": 1493004,
+      "triangles": 33436,
+      "draws": 60,
+      "size": [
+        9.582,
+        3.54,
+        6.548
+      ],
+      "sha256": "caf65b156a7526c01d46d670086617159a92693aa35f8a2c48dccb0101f2ce0d",
+      "placement": [
+        0.94425,
+        0,
+        -0.539492
+      ]
+    },
+    {
+      "id": "costa-cruce",
+      "name": "Sol · four-way crossing",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-cruce.glb",
+      "preview": "costa-cruce.webp",
+      "bytes": 1437012,
+      "triangles": 30166,
+      "draws": 17,
+      "size": [
+        48,
+        0.252,
+        40
+      ],
+      "sha256": "5e8bf9791906e7da9d900af321556bac4c6ca4d8400d648032a93fc83d8bc6ab",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-cruce-signals",
+      "name": "Sol · signals and avenue lights",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-cruce-signals.glb",
+      "preview": "costa-cruce-signals.webp",
+      "bytes": 1442076,
+      "triangles": 32731,
+      "draws": 26,
+      "size": [
+        42.088,
+        6.091,
+        34.088
+      ],
+      "sha256": "f34d9e760ba0037cf72ce1071a26e42481d40805e9151d13a0bcb2f92e16a590",
+      "placement": [
+        0,
+        0.25,
+        0
+      ]
+    },
+    {
+      "id": "costa-mesa",
+      "name": "Miga · parasol terrace",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-mesa.glb",
+      "preview": "costa-mesa.webp",
+      "bytes": 404980,
+      "triangles": 6736,
+      "draws": 22,
+      "size": [
+        2.889,
+        2.831,
+        2.319
+      ],
+      "sha256": "f20157aaa3b339b175509f589a2178a289d6b2ee94105dc7c3dcdf52dcccfd0d",
+      "placement": [
+        0.004814,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-portal",
+      "name": "Portal · loggia apartments",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-portal.glb",
+      "preview": "costa-portal.webp",
+      "bytes": 727564,
+      "triangles": 8388,
+      "draws": 52,
+      "size": [
+        8.105,
+        14.497,
+        9.61
+      ],
+      "sha256": "95631602bda171da3f6b61591cc731d65a1efb5068cfecca0760c62f45a27220",
+      "placement": [
+        0,
+        0,
+        0.535
+      ]
+    },
+    {
+      "id": "costa-alameda",
+      "name": "Alameda · corner plazas",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alameda.glb",
+      "preview": "costa-alameda.webp",
+      "bytes": 1436660,
+      "triangles": 24556,
+      "draws": 53,
+      "size": [
+        48,
+        1.418,
+        40
+      ],
+      "sha256": "4770c396b0c80ef7fea9016cd8a52532ed31115115df0444c70e8255046617d6",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-horizonte",
+      "name": "Horizonte · city backdrop",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-horizonte.glb",
+      "preview": "costa-horizonte.webp",
+      "bytes": 3072212,
+      "triangles": 38968,
+      "draws": 22,
+      "size": [
+        110,
+        18.005,
+        110
+      ],
+      "sha256": "4165cca18e8ac5960996e0b6d2413efaf7cbd6240872960eeced1357c193bd83",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-savia",
+      "name": "Savia roadster",
+      "category": "Vehicles",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-savia.glb",
+      "preview": "costa-savia.webp",
+      "bytes": 1158468,
+      "triangles": 35516,
+      "draws": 27,
+      "size": [
+        2.186,
+        1.311,
+        4.322
+      ],
+      "sha256": "ae20a85662fb26712df9abe3ee288976d6a93500a0ad7f91dcc5d75102a04f4d"
+    },
+    {
+      "id": "costa-marea",
+      "name": "Marea touring wagon",
+      "category": "Vehicles",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-marea.glb",
+      "preview": "costa-marea.webp",
+      "bytes": 1054528,
+      "triangles": 31776,
+      "draws": 27,
+      "size": [
+        2.186,
+        1.582,
+        5.032
+      ],
+      "sha256": "a52ef375b4f6d6beaebd340dfc331eb078d1ef8ebd1814388a1135ea533c84f6"
+    },
+    {
+      "id": "costa-sol-medium",
+      "name": "Cruce del Sol · medium",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-sol-medium.glb",
+      "preview": "costa-sol-medium.webp",
+      "bytes": 5662628,
+      "triangles": 76146,
+      "draws": 37,
+      "size": [
+        110,
+        18.005,
+        110
+      ],
+      "sha256": "ce954604d95558e982f443f347eac2304af3e8e147a824364220ff163d4904ed",
+      "lod": {
+        "source": "costa-sol",
+        "level": "medium",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "costa-sol-distant",
+      "name": "Cruce del Sol · distant",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-sol-distant.glb",
+      "preview": "costa-sol-distant.webp",
+      "bytes": 3373528,
+      "triangles": 49294,
+      "draws": 6,
+      "size": [
+        110,
+        18.005,
+        110
+      ],
+      "sha256": "4b869ecf5039b057ae29b9d604548ad5d508d69ed65326b439059e5875de95db",
+      "lod": {
+        "source": "costa-sol",
+        "level": "distant",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
     }
   ],
   "scenes": [
@@ -2312,6 +2610,26 @@
       "placementBytes": 12066736,
       "triangles": 256779,
       "sha256": "ac32222cdde0557185e06c24a1a5caa868681287560dd0adc95a56f73bde554d"
+    },
+    {
+      "id": "costa-miga-corner",
+      "name": "MIGA · furnished café",
+      "prefab": "costa-miga-corner.stage-prefab.json",
+      "parts": 4,
+      "bytes": 4312484,
+      "placementBytes": 3638300,
+      "triangles": 67976,
+      "sha256": "1f00fd360c0eda363fcf7df9d5e8e7e0f00c7008e847a702c35ec741298a3d18"
+    },
+    {
+      "id": "costa-sol",
+      "name": "Cruce del Sol",
+      "prefab": "costa-sol.stage-prefab.json",
+      "parts": 24,
+      "bytes": 21218258,
+      "placementBytes": 21104168,
+      "triangles": 410529,
+      "sha256": "a7d3c36e17d841febb114da794a81cba13ac4ee69d9193f1874330be6e7faa14"
     }
   ],
   "projects": [
@@ -2332,6 +2650,15 @@
       "shots": 10,
       "bytes": 16111083,
       "sha256": "7d00f6a52d9eff4b43db73cd4c398c38b77eedb68eac741aaa4a3d707fdefe84"
+    },
+    {
+      "id": "costa-sol-tour",
+      "name": "Cruce del Sol",
+      "file": "costa-sol.stage.json",
+      "duration": 18000,
+      "shots": 7,
+      "bytes": 28397003,
+      "sha256": "12b9daf6386e27819c3c1837544c89bf627e1ee97fa00b0e3ead6f33fd91764b"
     }
   ]
 }
