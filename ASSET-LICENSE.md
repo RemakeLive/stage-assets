@@ -6,4 +6,4 @@ All original Hanami, Spring breeze and A year in the park tree and garden geomet
 
 Source code remains MIT. The editor screenshot illustrates interoperability with [Stage Engine](https://github.com/RemakeLive/stage-engine).
 
-Original Coast Studio recipes, generated geometry, vertex colours and rendered scene previews are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/legalcode). The SDK and editor source remain MIT licensed.
+Original Coast Studio and Shorelines recipes, generated geometry, procedural textures, vertex colours, camera paths and rendered scene previews are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/legalcode). The SDK and editor source remain MIT licensed.

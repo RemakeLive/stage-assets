@@ -65,19 +65,23 @@ controls.addEventListener('change', () => (dirty = true))
 $('home').onclick = home
 
 function play(value) {
+  if (value && time >= 60) time = 0
   playing = value
   epoch = performance.now() - time * 1000
-  $('play').textContent = value ? 'Pause' : 'Play'
+  $('play').textContent = value ? 'Pause' : time >= 60 ? 'Replay' : 'Play'
 }
 $('time').oninput = () => {
-  play(false)
   time = Number($('time').value)
+  play(false)
   dirty = true
 }
 $('play').onclick = () => play(!playing)
 function render(now) {
   if (playing || dirty) {
-    if (playing) time = ((now - epoch) / 1000 + 60) % 60
+    if (playing) {
+      time = Math.min(60, Math.max(0, (now - epoch) / 1000))
+      if (time === 60) play(false)
+    }
     $('time').value = time
     $('clock').textContent = time.toFixed(2) + 's'
     coast.seek(time)
@@ -250,6 +254,7 @@ $('export').onclick = async () => {
   }
 }
 if (location.protocol === 'file:') $('offline').hidden = true
+if (location.protocol === 'file:') $('cinema').hidden = true
 const query = new URLSearchParams(location.search)
 select(query.get('preset'))
 play(!query.has('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches)

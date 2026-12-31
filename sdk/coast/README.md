@@ -2,6 +2,8 @@
 
 Open **Coast Studio** in the gallery after `bun run dev` or `bun run build`. The standalone page at `dist/recipes/coast.html` contains the renderer, the presets, MIT notices and the GLB exporter. Save it with **Offline editor**. It needs a WebGL 2 browser and makes no external asset requests. The main gallery loads no coast meshes.
 
+For a full landscape with animated breakers, wet sand and depth-based refraction, open [Cinematic beaches](cinema/README.md).
+
 [![Contact sheet of all presets at 2.5 seconds](previews.webp)](previews.webp)
 
 ## Authoring a coast
@@ -59,7 +61,7 @@ Each tile spans X from −12 to +12 m and Z from −10 to +10 m. Y points up, me
 - `recipe(input)` fills omitted root keys from Sol and validates version 1, a uint32 seed, a level in [−0.75, 0.75] m and names from `fluids`, `beaches`, `shapes` and `styles`. The recipe accepts only known fields. Build a new instance when changing settings.
 - Optionally override the named shape with **one** of two profiles. `shore: [-3, 1, 4, 0]` supplies 2–64 evenly spaced Z samples between −9 and 9 m across X. Land lies on the negative Z side. `outline` supplies 3–64 XZ pairs within the footprint. The polygon closes automatically and uses the even-odd rule with land inside. Fine details below the grid spacing can disappear. Extreme levels may leave a dry tile.
 - `properties` overrides any subset of `amplitude` (0–0.28 m), `wavelength` (1–10 m), `speed` (0–4 m/s), `current` (−4 to +4 m/s toward positive Z), `viscosity` and `turbidity` (0–1), and the six-digit hex colours `shallow`, `deep` and `foam`.
-- `seek(seconds)` accepts finite signed seconds up to 10 million in magnitude. It updates vertex heights, normals, foam, tint and opacity from absolute time. Scrubbing backwards and offline frame stepping require no warm-up. Studio playback wraps at 60 seconds with a cut. Byte reproducibility is tested within one runtime and dependency set.
+- `seek(seconds)` accepts finite signed seconds up to 10 million in magnitude. It updates vertex heights, normals, foam, tint and opacity from absolute time. Scrubbing backwards and offline frame stepping require no warm-up. Studio playback holds the last frame at 60 seconds until you choose Replay or seek. Byte reproducibility is tested within one runtime and dependency set.
 
 ### Rendering limits and budgets
 

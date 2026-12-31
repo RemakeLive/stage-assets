@@ -2,11 +2,14 @@
 import { readFile } from 'node:fs/promises'
 import { build } from 'vite'
 
-const path = 'recipes/coast.html'
+const pages = [
+  ['recipes/coast.html', 'scripts/coast', 'studio'],
+  ['recipes/beaches.html', 'scripts/coast/cinema', 'viewer'],
+]
 
-async function portable() {
+async function portable(dir, entry) {
   const [page, license, three, result] = await Promise.all([
-    readFile('scripts/coast/index.html', 'utf8'),
+    readFile(dir + '/index.html', 'utf8'),
     readFile('LICENSE', 'utf8'),
     readFile('node_modules/three/LICENSE', 'utf8'),
     build({
@@ -16,7 +19,7 @@ async function portable() {
       build: {
         write: false,
         target: 'es2022',
-        lib: { entry: 'scripts/coast/studio.mjs', formats: ['iife'], name: 'CoastStudio' },
+        lib: { entry: dir + '/' + entry + '.mjs', formats: ['iife'], name: 'CoastStudio' },
       },
     }),
   ])
@@ -38,16 +41,18 @@ async function portable() {
 export const coast = {
   name: 'coast-studio',
   configureServer(server) {
-    server.middlewares.use('/' + path, async (req, res, next) => {
-      try {
-        res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.end(await portable())
-      } catch (e) {
-        next(e)
-      }
-    })
+    for (const [path, dir, entry] of pages)
+      server.middlewares.use('/' + path, async (req, res, next) => {
+        try {
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(await portable(dir, entry))
+        } catch (e) {
+          next(e)
+        }
+      })
   },
   async generateBundle() {
-    this.emitFile({ type: 'asset', fileName: path, source: await portable() })
+    for (const [path, dir, entry] of pages)
+      this.emitFile({ type: 'asset', fileName: path, source: await portable(dir, entry) })
   },
 }
