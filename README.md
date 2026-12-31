@@ -4,6 +4,8 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 [Build the self-contained Stage downloads](docs/downloads.md) with `bun run build`. The gallery and offline kits keep the same filenames.
 
+[Publish an editable project](docs/project-api.md) through the versioned Stage 3D catalog.
+
 ## Collections
 
 ### Costa / Architecture

@@ -18,6 +18,13 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run test
       - run: bun run build
+      - name: Read the pinned spring walk from this repository
+        run: |
+          rev=20894cae81d0bb86d22687b95fb58c61450297d4
+          git fetch --no-tags --depth=1 origin "$rev"
+          mkdir .hanami
+          git archive "$rev" scripts sdk public/assets/catalog.json 'public/assets/hanami-*.glb' public/assets/hanami-park.webp | tar -x -C .hanami
+      - run: bun run build:api
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
