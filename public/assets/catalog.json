@@ -2511,15 +2511,15 @@
       "license": "CC0-1.0",
       "model": "costa-sol-medium.glb",
       "preview": "costa-sol-medium.webp",
-      "bytes": 5662628,
-      "triangles": 76146,
+      "bytes": 6339104,
+      "triangles": 92322,
       "draws": 37,
       "size": [
         110,
         18.005,
         110
       ],
-      "sha256": "ce954604d95558e982f443f347eac2304af3e8e147a824364220ff163d4904ed",
+      "sha256": "3435b81f745f344dfcef74316e846619c53e2991aba8b7db2de26e7f863f8c25",
       "lod": {
         "source": "costa-sol",
         "level": "medium",

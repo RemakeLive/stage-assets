@@ -26,7 +26,7 @@ function tree(g){
 function blocks(root,far){
   const survey=group(root,'Survey')
   const custom={
-    'miga':lightCafe,'cruce':lightRoad,'savia':lightSavia,'marea':lightMarea,
+    'miga':g=>lightCafe(g,far),'cruce':lightRoad,'savia':lightSavia,'marea':lightMarea,
     'mesa':g=>terrace(g,true),'alameda':g=>squares(g,true),'portal':g=>portal(g,true),
     'horizonte':g=>perimeter(g,far,true),
   }
@@ -78,7 +78,10 @@ function blocks(root,far){
     obj.traverse(o=>{
       if(!o.isMesh)return
       const original=o.geometry
-      const reduced=['shelter','bench','cycle'].includes(slug)?simplify(o,'costa-'+slug,far):original
+      // The thin-tube filter removes the bicycle's frame and the route
+      // number. Keep these coherent assemblies intact at the medium stop.
+      const simplifyPart=slug==='bench'||(slug==='shelter'&&(far||o.parent.name!=='Route totem'))
+      const reduced=simplifyPart?simplify(o,'costa-'+slug,far):original
       if(!reduced)return
       const geo=reduced.clone()
       // Simplified foliage can leave unused vertices without normals.

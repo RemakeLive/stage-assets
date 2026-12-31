@@ -38,7 +38,7 @@ function crescent(g,x,y,z,yaw){
   geo.computeVertexNormals()
   mesh(roll,croissant,geo,0,0,0)
 }
-function vitrine(g,compact){
+function vitrine(g,compact,far){
   // Four trays under a low glass top, pastries spilling toward the viewer.
   const stand=group(g,'Bread case',-2.4,0,-1.022)
   box(stand,m.walnut,0,.718,0,2.81,.056,.869)
@@ -53,13 +53,13 @@ function vitrine(g,compact){
   for(let j=0;j<4;j++){
     const tray=group(stand,'Serving board',(j-1.5)*.683,0,0)
     box(tray,m.timber,0,.767,0,.662,.042,.752)
-    if(!compact){
+    if(!far){
       for(const x of [-.312,.312])box(tray,m.oak,x,.824,-.018,.029,.095,.702)
       box(tray,m.bone,0,.835,.346,.137,.091,.009).rotation.x=-.38
       for(let i=0;i<3;i++)box(tray,ink,0,.856-i*.017,.346+i*.007,i?.076:.103,.006,.005)
     }
-    if(compact||j===0||j===2) {
-      for(let k=0;k<(compact?2:6);k++){
+    if(far||j===0||j===2) {
+      for(let k=0;k<(far?2:6);k++){
         const dz=.217*(Math.floor(k/2)-1)
         loaf(tray,(k%2-.5)*.296,.789,dz,compact,k+j)
       }
@@ -106,15 +106,15 @@ function espresso(g) {
   cyl(grinder,steel,0,.644,0,.14,.021)
   cyl(grinder,copper,0,.262,.164,.026,.092,.047)
 }
-function counter(g,compact){
+function counter(g,compact,far){
   box(g,ink,-1.05,.344,-1.046,5.422,.688,.757)
   box(g,green,-1.05,.388,-1.038,5.551,.616,.886)
-  if(!compact)for(let i=0;i<38;i++)for(let j=0;j<2;j++)
+  if(!far)for(let i=0;i<38;i++)for(let j=0;j<2;j++)
     box(g,i%4===j?green:olive,-1.05+(i-18.5)*.145,.246+j*.29,-.584,.139,.283,.032)
   for(const y of [.104,.676])box(g,copper,-1.05,y,-.588,5.579,.042,.069)
   box(g,m.walnut,.406,.791,-1.026,2.616,.215,.884)
   box(g,m.tile,.406,.915,-1.026,2.684,.069,.95,compact?0:.021)
-  vitrine(g,compact)
+  vitrine(g,compact,far)
   box(g,ink,-.373,1.035,-1.013,.123,.182,.135)
   box(g,ink,-.373,1.171,-1.013,.405,.27,.047,compact?0:.018).rotation.x=.34
   if(compact){
@@ -298,8 +298,8 @@ function seating(g,compact){
     if(!wall)chair(bistro,0,-.673,-.079,compact)
   }
 }
-export function bakery(g,compact=false) {
-  counter(group(g,'Pastry case and bar'),compact)
+export function bakery(g,compact=false,far=false) {
+  counter(group(g,'Pastry case and bar'),compact,far)
   bakehouse(group(g,'Bakehouse'),compact)
   seating(group(g,'Bistro'),compact)
   const pots=group(g,'Clay planters')

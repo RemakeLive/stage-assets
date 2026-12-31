@@ -345,6 +345,14 @@ test('Sol crossings, ramps, café entrance, café stair and cameras at all level
     const parts=row?[{kind:'model',name:row.name,glb:(await asset(row.model)).toString('base64'),
       position:row.lod.position,rotation:[0,0,0],scale:[1,1,1]}]:objects.filter(o=>!o.parent)
     const {clear,floor,contact}=survey(parts,accessor)
+    if(row?.lod.level!=='distant'){
+      // The medium filter once stripped the frame and left two wheels.
+      // Probe both tubes of the centered commuter at the same X/Z.
+      for(const y of [.701,.991])assert.ok(contact(-17.7375,y,-5.93),'Bicycle tube at '+y)
+      for(const [x,z] of [[-2.524,2.547],[4.49,-.458]]){
+        assert.ok(contact(-15.25+x,.254+3.74+.7605,-13.75+z),'Gallery table')
+      }
+    }
     for(const sign of [-1,1])for(const lateral of [5.41,5.73,6.05]){
       for(const q of [-6.1,-5.4,-5.1,-4.7,-4.3,-3.82,-3.53,-3.35,-2,-1,0,1,2,3.35,3.53,3.82,4.3,4.7,5.1,5.4,6.1]){
         const y=.1+Math.min(.15,Math.max(0,Math.abs(q)-3.5)/12)

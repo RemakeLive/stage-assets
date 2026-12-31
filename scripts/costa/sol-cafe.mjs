@@ -161,7 +161,8 @@ function arcade(g,mat,x,z,yaw,w,n,compact) {
   }
   box(bays,mat,0,.072,.145,w,.138,.069)
 }
-function upper(g,compact) {
+const tables=[[-2.524,2.547],[-.453,2.547],[1.618,2.547],[3.689,2.547],[4.49,1.287],[4.49,-.458],[4.49,-2.203]]
+function upper(g,compact,far) {
   plate(g,m.timber,0,.2,.067,compact,true)
   box(g,m.wall,-5.92,1.51,0,.16,3.02,7.84)
   if(compact)box(g,m.wall,0,1.51,-3.92,12,3.02,.16)
@@ -177,6 +178,20 @@ function upper(g,compact) {
   if(compact){
     box(g,m.walnut,.51,.284,3.286,7.833,.568,.52)
     box(g,m.moss,.51,.713,3.521,7.833,.526,.108)
+    if(!far){
+      box(g,m.walnut,5.322,.284,-.372,.52,.568,5.372)
+      box(g,m.moss,5.584,.713,-.372,.108,.526,5.372)
+      for(const [x,z] of tables){
+        cyl(g,green,x,.049,z,.206,.098,.148,8)
+        cyl(g,copper,x,.375,z,.051,.688,.036,6)
+        cyl(g,m.stone,x,.73,z,.429,.061,.429,12)
+      }
+      for(const x of [-3.41,-.41,2.59]){
+        box(g,m.walnut,x,1.55,-2.548,.154,3.1,.157)
+        box(g,m.walnut,x,2.922,0,.143,.213,7.609)
+        for(const z of [-2.04,.03,2.11])cyl(g,m.lamp,x,2.773,z,.136,.098,.136,8)
+      }
+    }
     return
   }
   // True window openings on the back wall.
@@ -205,7 +220,7 @@ function upper(g,compact) {
     box(banquette,m.moss,0,.713,.262,w,.526,.108,.027)
   }
   // Fixed café tables share the two window benches.
-  for(const [x,z] of [[-2.524,2.547],[-.453,2.547],[1.618,2.547],[3.689,2.547],[4.49,1.287],[4.49,-.458],[4.49,-2.203]]){
+  for(const [x,z] of tables){
     cyl(g,green,x,.049,z,.206,.098,.148)
     cyl(g,copper,x,.375,z,.051,.688,.036)
     cyl(g,m.stone,x,.73,z,.429,.061,.429,28)
@@ -324,16 +339,16 @@ function roof(g,compact) {
     }
   }
 }
-function building(g,compact) {
+function building(g,compact,far) {
   ground(group(g,'Miga shopfront'),compact)
   stairs(group(g,'Gallery stair'),compact)
   awning(group(g,'Miga signage'),compact)
-  upper(group(g,'Limestone arcade',0,3.74),compact)
+  upper(group(g,'Limestone arcade',0,3.74),compact,far)
   roof(group(g,'Copper roof'),compact)
 }
-export function lightCafe(g) {
-  building(g,true)
-  bakery(g,true)
+export function lightCafe(g,far) {
+  building(g,true,far)
+  bakery(g,true,far)
 }
 export const solCafe=[
   ['costa-miga','MIGA · corner café','Buildings',g=>building(g,false)],
