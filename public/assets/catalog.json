@@ -4403,6 +4403,564 @@
           3.5
         ]
       }
+    },
+    {
+      "id": "costa-kiri-floor",
+      "name": "Kiri · courtyard floor cassette",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-floor.glb",
+      "preview": "costa-kiri-floor.webp",
+      "bytes": 422472,
+      "triangles": 4800,
+      "draws": 8,
+      "size": [
+        15.02,
+        0.26,
+        11.02
+      ],
+      "sha256": "8f139e62cfa6ecde7facc035ed72c67ef59391ada79d1e564172f9a3e5b5f9c0",
+      "placement": [
+        0,
+        -0.26,
+        0
+      ]
+    },
+    {
+      "id": "costa-kiri-walls",
+      "name": "Kiri · screened elevations",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-walls.glb",
+      "preview": "costa-kiri-walls.webp",
+      "bytes": 666520,
+      "triangles": 7836,
+      "draws": 38,
+      "size": [
+        15.138,
+        2.8,
+        11.232
+      ],
+      "sha256": "c03f37cb0368e64b1f6a8b345c9176764fbc74e7c40c3958fd14a07fcdb422ad",
+      "placement": [
+        0,
+        0,
+        0.046891
+      ]
+    },
+    {
+      "id": "costa-kiri-glass",
+      "name": "Kiri · garden corner glazing",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-glass.glb",
+      "preview": "costa-kiri-glass.webp",
+      "bytes": 81956,
+      "triangles": 324,
+      "draws": 15,
+      "size": [
+        4.128,
+        2.8,
+        4.119
+      ],
+      "sha256": "b69259447f2ee2c1894fafc09bd4ac232af7fdca13cb551f5357bbcb52660037",
+      "placement": [
+        0,
+        0,
+        -0.00475
+      ]
+    },
+    {
+      "id": "costa-kiri-rooms",
+      "name": "Kiri · private sliding partitions",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-rooms.glb",
+      "preview": "costa-kiri-rooms.webp",
+      "bytes": 143880,
+      "triangles": 840,
+      "draws": 7,
+      "size": [
+        4.33,
+        2.8,
+        10.68
+      ],
+      "sha256": "13b56cc30da53681b25a0caa292202f261657050bb4ca32457a9e62dc6a9ded7",
+      "placement": [
+        5.175,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-kiri-moon",
+      "name": "Kiri · circular garden window",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-moon.glb",
+      "preview": "costa-kiri-moon.webp",
+      "bytes": 219156,
+      "triangles": 5500,
+      "draws": 8,
+      "size": [
+        4,
+        2.8,
+        0.33
+      ],
+      "sha256": "cb778dad2ddc3893e2d6b06188baad1f4bc8c8c181ce8043c7a8f01bdec0ee90",
+      "placement": [
+        0,
+        0,
+        0.066
+      ]
+    },
+    {
+      "id": "costa-kiri-rail",
+      "name": "Kiri · twin shoji track",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-rail.glb",
+      "preview": "costa-kiri-rail.webp",
+      "bytes": 110044,
+      "triangles": 636,
+      "draws": 4,
+      "size": [
+        4.06,
+        2.8,
+        0.186
+      ],
+      "sha256": "68c2ba08482b9495e7a7932d809f84a4dd94fb64002197a601b00ae07a9a7614",
+      "placement": [
+        0,
+        0,
+        0.008
+      ]
+    },
+    {
+      "id": "costa-kiri-shoji",
+      "name": "Kiri · sliding kozo leaf",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-shoji.glb",
+      "preview": "costa-kiri-shoji.webp",
+      "bytes": 151508,
+      "triangles": 1452,
+      "draws": 6,
+      "size": [
+        1,
+        2.42,
+        0.061
+      ],
+      "sha256": "e37ad6976552c82bedbc9463bb07e752c379c3b3ee8058de059e0841467eda22",
+      "placement": [
+        0,
+        0,
+        0.0025
+      ]
+    },
+    {
+      "id": "costa-kiri-cocoon",
+      "name": "Kiri · split bamboo lantern",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-cocoon.glb",
+      "preview": "costa-kiri-cocoon.webp",
+      "bytes": 178960,
+      "triangles": 4848,
+      "draws": 5,
+      "size": [
+        0.578,
+        0.912,
+        0.578
+      ],
+      "sha256": "2a6c65591029a12ebf6eda9e39d4a64420f37d6f5e8ea45051f3de2d94d8611e",
+      "placement": [
+        0,
+        1.888,
+        0
+      ]
+    },
+    {
+      "id": "costa-kiri-linings",
+      "name": "Kiri · cypress and celadon linings",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-linings.glb",
+      "preview": "costa-kiri-linings.webp",
+      "bytes": 407584,
+      "triangles": 4382,
+      "draws": 15,
+      "size": [
+        14.584,
+        2.8,
+        10.277
+      ],
+      "sha256": "01eab3fbf37355bd7e19c8e78f41485bc75f0a74baf0008548884835a15ee30e",
+      "placement": [
+        0.048,
+        0,
+        -0.2035
+      ]
+    },
+    {
+      "id": "costa-kiri-acer",
+      "name": "Kiri · scarlet Japanese maple",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-acer.glb",
+      "preview": "costa-kiri-acer.webp",
+      "bytes": 1185412,
+      "triangles": 29584,
+      "draws": 10,
+      "size": [
+        3.572,
+        4.224,
+        3.681
+      ],
+      "sha256": "08f1db805286156587fc4aa2aaa99ea1fd46e68dcd2768f7a3851fcf5264af6b",
+      "placement": [
+        0.182007,
+        -0.079908,
+        0.033538
+      ]
+    },
+    {
+      "id": "costa-kiri-court",
+      "name": "Kiri · inner moss garden",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-court.glb",
+      "preview": "costa-kiri-court.webp",
+      "bytes": 709968,
+      "triangles": 7057,
+      "draws": 22,
+      "size": [
+        4,
+        1.013,
+        4
+      ],
+      "sha256": "7474ec030322709ffee47b3f5babf0f01d0bd2d2c51266ce89b319ee35c9b2f9",
+      "placement": [
+        0,
+        -0.26,
+        0
+      ]
+    },
+    {
+      "id": "costa-kiri-site",
+      "name": "Kiri · lantern walk and stepping stones",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-site.glb",
+      "preview": "costa-kiri-site.webp",
+      "bytes": 955472,
+      "triangles": 14216,
+      "draws": 33,
+      "size": [
+        24,
+        1.593,
+        21
+      ],
+      "sha256": "116a8c1991141c91439f90cec936b61c96122020eda3bee728325f3e5f1b4a00",
+      "placement": [
+        0,
+        -0.608,
+        0
+      ]
+    },
+    {
+      "id": "costa-kiri-screen",
+      "name": "Kiri · cedar screens and trained pines",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-screen.glb",
+      "preview": "costa-kiri-screen.webp",
+      "bytes": 628092,
+      "triangles": 11004,
+      "draws": 8,
+      "size": [
+        23.872,
+        4.074,
+        19.903
+      ],
+      "sha256": "1e52f777ce5e7279c2c1a7fa6f35ecddee37fafa6388bc86443aee34fd455fa7",
+      "placement": [
+        0,
+        -0.28155,
+        -0.452467
+      ]
+    },
+    {
+      "id": "costa-kiri-basin",
+      "name": "Kiri · stone water basin",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-basin.glb",
+      "preview": "costa-kiri-basin.webp",
+      "bytes": 211140,
+      "triangles": 2896,
+      "draws": 11,
+      "size": [
+        1.402,
+        0.842,
+        1.438
+      ],
+      "sha256": "f4ff37bfa312265bc31656403016615770160acc22512e8518e8cb97e0bc1129",
+      "placement": [
+        0.013788,
+        0,
+        -0.008676
+      ]
+    },
+    {
+      "id": "costa-kiri-ofuro",
+      "name": "Kiri · hinoki soaking bath",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-ofuro.glb",
+      "preview": "costa-kiri-ofuro.webp",
+      "bytes": 463588,
+      "triangles": 12186,
+      "draws": 25,
+      "size": [
+        2.119,
+        1.005,
+        1.362
+      ],
+      "sha256": "5e5e5cb6b12029835b9340517bd2be06d4b091b56d278007861b911adf58d5b5",
+      "placement": [
+        -0.147617,
+        0,
+        0.182
+      ]
+    },
+    {
+      "id": "costa-kiri-wash",
+      "name": "Kiri · bathing ritual",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-wash.glb",
+      "preview": "costa-kiri-wash.webp",
+      "bytes": 497540,
+      "triangles": 11696,
+      "draws": 33,
+      "size": [
+        3.4,
+        2.166,
+        1.996
+      ],
+      "sha256": "9750b9e8e1cfa52364070251e3ed6286976543741974527b26076723fa481d16",
+      "placement": [
+        -0.120897,
+        0,
+        0.333257
+      ]
+    },
+    {
+      "id": "costa-kiri-tokonoma",
+      "name": "Kiri · illuminated tokonoma",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-tokonoma.glb",
+      "preview": "costa-kiri-tokonoma.webp",
+      "bytes": 671952,
+      "triangles": 13696,
+      "draws": 33,
+      "size": [
+        2.4,
+        2.728,
+        0.498
+      ],
+      "sha256": "32e716dfbe671b7fb9389bfa0d660efd903fbf1b4e970d247bf2713eae4567a0",
+      "placement": [
+        0,
+        0,
+        0.249
+      ]
+    },
+    {
+      "id": "costa-kiri-canopy",
+      "name": "Kiri · cedar lattice roof",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-canopy.glb",
+      "preview": "costa-kiri-canopy.webp",
+      "bytes": 858964,
+      "triangles": 11360,
+      "draws": 12,
+      "size": [
+        16.7,
+        0.473,
+        12.7
+      ],
+      "sha256": "2fe1364f6ee7a258b80b3fb6888c03867f6625e7dfede92c2e2df16eb54844f9",
+      "placement": [
+        0,
+        2.8,
+        0
+      ]
+    },
+    {
+      "id": "costa-kiri-sedum",
+      "name": "Kiri · planted roof garden",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-sedum.glb",
+      "preview": "costa-kiri-sedum.webp",
+      "bytes": 938028,
+      "triangles": 18168,
+      "draws": 10,
+      "size": [
+        16.123,
+        0.45,
+        12.128
+      ],
+      "sha256": "b0bb93d007bb6d688a3e8cf8003507f47175120dabb4cb49d56cc4bafdca9139",
+      "placement": [
+        0.002035,
+        2.980297,
+        -0.010047
+      ]
+    },
+    {
+      "id": "costa-kiri-rain",
+      "name": "Kiri · copper rain chains",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-rain.glb",
+      "preview": "costa-kiri-rain.webp",
+      "bytes": 337936,
+      "triangles": 10080,
+      "draws": 16,
+      "size": [
+        16.66,
+        3.265,
+        11.8
+      ],
+      "sha256": "48824a53757ab3ca4ebb9751871ca728a3b9db59b839e3b440d701b111baf6c7",
+      "placement": [
+        0,
+        -0.26,
+        0
+      ]
+    },
+    {
+      "id": "costa-kiri-medium",
+      "name": "Kiri · furnished courtyard house",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-medium.glb",
+      "preview": "costa-kiri-medium.webp",
+      "bytes": 3522132,
+      "triangles": 62092,
+      "draws": 39,
+      "size": [
+        24,
+        4.939,
+        21
+      ],
+      "sha256": "cbe3f1a77008509ce8209842e74667b8fb93ec014142f615bed8a412b321801b",
+      "lod": {
+        "source": "costa-kiri",
+        "level": "medium",
+        "position": [
+          0,
+          -0.608,
+          0
+        ]
+      }
+    },
+    {
+      "id": "costa-kiri-distant",
+      "name": "Kiri · garden silhouette",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-kiri-distant.glb",
+      "preview": "costa-kiri-distant.webp",
+      "bytes": 865256,
+      "triangles": 10076,
+      "draws": 17,
+      "size": [
+        24,
+        4.782,
+        21
+      ],
+      "sha256": "52664de006fe3d23bf7a946defec0a8e2fbe3ad03bd716a25e1145f503f1d474",
+      "lod": {
+        "source": "costa-kiri",
+        "level": "distant",
+        "position": [
+          0,
+          -0.608,
+          0
+        ]
+      }
     }
   ],
   "scenes": [
@@ -4535,6 +5093,16 @@
       "placementBytes": 23815812,
       "triangles": 413927,
       "sha256": "d9601cf68a9ac3d29d2c978047c46684c27ef59c853a7277fc59941dce28befe"
+    },
+    {
+      "id": "costa-kiri",
+      "name": "Kiri · garden house",
+      "prefab": "costa-kiri.stage-prefab.json",
+      "parts": 37,
+      "bytes": 19864009,
+      "placementBytes": 15492368,
+      "triangles": 294301,
+      "sha256": "6a6cf176900b1affeb858729ab20278464678e9ec636585883b34c4cd662b178"
     }
   ],
   "projects": [
@@ -4600,6 +5168,24 @@
       "shots": 12,
       "bytes": 10477354,
       "sha256": "1f45507192171a7fd9aeafcec5461d54601e8334e8cd4e28a2e34b5dd82410e2"
+    },
+    {
+      "id": "costa-kiri-tour",
+      "name": "Kiri",
+      "file": "costa-kiri.stage.json",
+      "duration": 26000,
+      "shots": 10,
+      "bytes": 20873174,
+      "sha256": "5c9850e502bd0f9cfa7bfd8e9e1ca8d5e20c728a5f8b5176ce72c6ddd4d5ff52"
+    },
+    {
+      "id": "costa-kiri-lite-tour",
+      "name": "Kiri · ensayo",
+      "file": "costa-kiri-lite.stage.json",
+      "duration": 26000,
+      "shots": 10,
+      "bytes": 6030156,
+      "sha256": "071f55f6d83c77f40b658e4f9663a1347e17c8f5dae5fd91c370c3c718b7d955"
     }
   ]
 }

@@ -1,10 +1,10 @@
+import {kiriPlan} from './kiri-plan.mjs'
 import {patioPlan} from './patio-plan.mjs'
 import {assembly} from './alto-plan.mjs'
 import {nidoPlan,nidoBathPlan,nidoKitchenPlan} from './nido-plan.mjs'
 import {placements,cafeParts} from './sol-plan.mjs'
-import {readFile,writeFile} from 'node:fs/promises'
+import {writePrefab} from './prefab.mjs'
 import {villaPlacements} from './villa.mjs'
-import {sha256} from './export.mjs'
 
 function place(slug,x,y,z,yaw=0,s=1) {
   return {asset:'costa-'+slug,position:[x,y,z],rotation:[0,yaw,0],scale:[s,s,s]}
@@ -70,23 +70,9 @@ export async function writeScenes(dir,rows) {
     ['costa-alto','Alto · mountain villa',assembly(rows)],
     ['costa-alto-stack','Alto · exploded assembly',assembly(rows,true)],
     ['costa-patio','Patio Sur · mixed-use district',placements(rows,patioPlan)],
+    ['costa-kiri','Kiri · garden house',placements(rows,kiriPlan)],
   ]) {
-    const assets={},objects=[]
-    let placementBytes=0,triangles=0
-    for(const part of parts) {
-      const row=index.get(part.asset)
-      if(!row) throw Error('Unknown scene asset '+part.asset)
-      assets[row.id]??=(await readFile(new URL(row.model,dir))).toString('base64')
-      placementBytes+=row.bytes
-      triangles+=row.triangles
-      objects.push({id:'part-'+objects.length,name:row.name,...part})
-    }
-    const prefab=id+'.stage-prefab.json'
-    const data=Buffer.from(JSON.stringify({version:1,name,assets,objects},null,2)+'\n')
-    if(placementBytes>32*1024*1024)throw Error('Stage placement budget exceeded')
-    await writeFile(new URL(prefab,dir),data)
-    scenes.push({id,name,prefab,parts:objects.length,bytes:data.length,placementBytes,triangles,sha256:sha256(data)})
-    console.log(name,objects.length,'parts',placementBytes,'placed bytes',data.length,'prefab bytes')
+    scenes.push(await writePrefab(dir,index,id,name,parts))
   }
   return scenes
 }

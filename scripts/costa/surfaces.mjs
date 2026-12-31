@@ -2,6 +2,7 @@
 import {deflateSync} from 'node:zlib'
 import {chunk} from '../pixel-glb.mjs'
 export const repeatMeters = {
+  washi:.61, sumi:1.37,
   canopy:14.3, gneiss:1.8, onyx:1.84, fired:.82, oak:1.5, walnut:1.25, concrete:2, stone:1.6, terrazzo:.72,
   grass:1.4, asphalt:1.8, water:2.9, rubber:.34, leather:.23, linen:.28,
 }
@@ -20,6 +21,16 @@ function noise(x,y,w,h=w) {
   return (1-b)*row(j)+b*row((j+1)%h)
 }
 const shades={
+  washi(u,v,r){
+    const pulp=noise(u,v,9,7)+.4*noise(u,v,19,23)
+    const strand=noise(u,v+.026*noise(u,v,5),6,82)
+    return .79+.125*pulp+.065*r+.058*strand-(strand<.21?.09:0)
+  },
+  sumi(u,v,r){
+    const ridge=noise(u+.023*noise(u,v,5),v,45,3)
+    const cracks=noise(u+.021*noise(u,v,8),v,76,6)
+    return .49+.48*ridge+.12*r-.21*Math.max(0,1-18*Math.abs(cracks-.5))
+  },
   canopy(u,v,r){
     const crown=noise(u,v,6,7)+.56*noise(u,v,12)+.38*noise(u,v,24)
     return .44+.42*crown+.12*r-.08*Math.cos(24*crown)

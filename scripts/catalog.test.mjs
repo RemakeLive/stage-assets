@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json','utf8'))
 const budgets={
+ 'costa-kiri-medium':90000,'costa-kiri-distant':22000,
  'costa-patio-medium':110000,'costa-patio-distant':30000,
  'costa-alto-medium':80000,'costa-alto-distant':50000,
  'costa-nido-flat':70000,

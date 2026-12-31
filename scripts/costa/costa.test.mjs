@@ -1,4 +1,8 @@
 import {facadePlan,elevations,refit} from '../../src/patio-bays.js'
+import {walk} from './kiri-check.mjs'
+import {kiriData} from './kiri-project.mjs'
+import {kiriPlan,layers} from './kiri-plan.mjs'
+import {kiri} from './kiri.mjs'
 import {patio} from './patio.mjs'
 import {patioData} from './patio-project.mjs'
 import {patioPlan} from './patio-plan.mjs'
@@ -33,7 +37,7 @@ import {district} from './district.mjs'
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto,...patio]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto,...patio,...kiri]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
@@ -49,6 +53,8 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
     '884e54ff3de3f0e69bcba77e1a913f342fa5afa19103b61f9d5f1594d305a9fb')
   assert.equal(sha256(JSON.stringify([assets.slice(0,168),scenes.slice(0,12),projects.slice(0,5)])),
     '9284e2a9e94378d92da3c96136addf7f99b12255fc61f4aa0535dad37ec3028a')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,198),scenes.slice(0,13),projects.slice(0,7)])),
+    '612348618cb98a1c0bf5c6fbddec194817cffd820c2297664b38ce6b126d4a7c')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -163,7 +169,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido','costa-alto','costa-alto-stack','costa-patio'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido','costa-alto','costa-alto-stack','costa-patio','costa-kiri'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -605,4 +611,66 @@ test('the Patio Sur rehearsal keeps the same camera cuts, rolling assemblies and
   const {clear}=survey(models.filter(o=>o.parent!=='marea'),accessor)
   checkCameras(lite.shots,clear)
   clear('Vacant road for moving car',[-21,.019,18.75],[23,1.574,20.98])
+})
+
+test('Kiri retains screen travel, clear routes, camera paths and bounded layer materials',async()=>{
+  const prefab=JSON.parse(await asset('costa-kiri.stage-prefab.json'))
+  const transforms=patioPlacements(rows,kiriPlan)
+  assert.deepEqual(prefab.objects.map(({name,id,...rest})=>rest),transforms)
+  assert.equal(transforms.length,37)
+  const [medium,distant]=rows.filter(a=>a.lod?.source==='costa-kiri')
+  assert.deepEqual(medium.lod.position,distant.lod.position)
+  assert.deepEqual(medium.lod.position,[0,-.608,0])
+  assert.ok(medium.bytes<3750000&&medium.draws<=42&&medium.triangles<67000)
+  assert.ok(distant.bytes<930000&&distant.draws<=20&&distant.triangles<12000)
+  const versions=[]
+  for(const [i,project] of projects.slice(7,9).entries()){
+    const {data,entry}=await kiriData(new URL('../../public/assets/',import.meta.url),rows,!!i)
+    assert.deepEqual(project,entry)
+    assert.equal(sha256(await asset(entry.file)),entry.sha256)
+    assert.equal(entry.duration,26000)
+    const props=JSON.parse(data).scenes[0].layers[0].props
+    versions.push(props)
+    const models=props.objects.filter(o=>o.kind==='model')
+    const groups=props.objects.filter(o=>o.kind==='group')
+    assert.equal(groups.length,layers.length)
+    assert.equal(models.length,[38,10][i])
+    let tris=0,draws=0,materials=0,textures=0,bytes=0
+    for(const [j,o] of models.entries()){
+      const raw=Buffer.from(o.glb,'base64')
+      const json=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)))
+      if(!i&&j<transforms.length){
+        for(const k of ['position','rotation','scale'])assert.deepEqual(o[k],transforms[j][k])
+        assert.equal(o.glb,prefab.assets[transforms[j].asset])
+      }
+      for(const mesh of json.meshes)for(const p of mesh.primitives){
+        draws++
+        tris+=json.accessors[p.indices].count/3
+      }
+      assert.ok(raw.length<3*1024*1024)
+      assert.ok(json.images.every(img=>!img.uri&&img.bufferView!=null))
+      materials+=json.materials.length
+      textures+=json.images.length
+      bytes+=raw.length
+    }
+    assert.ok(tris<[310000,71000][i]&&draws<[710,105][i])
+    assert.ok(materials<[420,100][i]&&textures<[250,115][i])
+    assert.ok(bytes<[16e6,4.8e6][i]&&data.length<[22e6,6.4e6][i])
+    assert.equal(groups[5].keys.at(-1).at,2375)
+    assert.equal(groups[6].keys.at(-1).at,4175)
+    for(const [j,leaf] of groups.slice(7).entries()){
+      assert.equal(leaf.parent,groups[5].id)
+      const pos=models.find(m=>m.parent===leaf.id).position
+      const sign=j*2-1
+      close(pos[0],sign*1.455)
+      close(pos[0]+leaf.keys[0].position[0],sign*.5)
+      assert.equal(leaf.keys.at(-1).at,6920)
+      assert.deepEqual(leaf.keys.at(-1).position,[0,0,0])
+    }
+    walk(props,accessor)
+  }
+  const [master,lite]=versions
+  const fixed=p=>p.objects.filter(o=>o.kind!=='model')
+  assert.deepEqual(fixed(master),fixed(lite))
+  for(const key of ['shots','atmosphere','lighting'])assert.deepEqual(master[key],lite[key])
 })
