@@ -3137,6 +3137,514 @@
           1.030098
         ]
       }
+    },
+    {
+      "id": "costa-alto-site",
+      "name": "Alto · hillside and outcrops",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-site.glb",
+      "preview": "costa-alto-site.webp",
+      "bytes": 570824,
+      "triangles": 7610,
+      "draws": 7,
+      "size": [
+        38,
+        10.272,
+        34
+      ],
+      "sha256": "4ab2b2727c8354acd741224a16efec911ac6a4e292e23e1a18b2a191440da75e",
+      "placement": [
+        0,
+        -6.45,
+        0
+      ]
+    },
+    {
+      "id": "costa-alto-retaining",
+      "name": "Alto · retaining walls and path",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-retaining.glb",
+      "preview": "costa-alto-retaining.webp",
+      "bytes": 636388,
+      "triangles": 10232,
+      "draws": 17,
+      "size": [
+        22.91,
+        5.986,
+        28.625
+      ],
+      "sha256": "52a294ceae6c7e6e1cc074be6778e456deadcc5b29e0d58177be0f72f0bc18c9",
+      "placement": [
+        0,
+        -4.758,
+        -2.68775
+      ]
+    },
+    {
+      "id": "costa-alto-piers",
+      "name": "Alto · pier grid and pool cradle",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-piers.glb",
+      "preview": "costa-alto-piers.webp",
+      "bytes": 168336,
+      "triangles": 2100,
+      "draws": 6,
+      "size": [
+        17.875,
+        3.106,
+        14.36
+      ],
+      "sha256": "e7b81837a51daacba4451e77ebede7f2b5ebd1fc1239bd4ead8becfed4bfc535",
+      "placement": [
+        -0.1275,
+        -3.355907,
+        2.925
+      ]
+    },
+    {
+      "id": "costa-alto-grove",
+      "name": "Alto · palm and heliconia garden",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-grove.glb",
+      "preview": "costa-alto-grove.webp",
+      "bytes": 1996548,
+      "triangles": 32826,
+      "draws": 17,
+      "size": [
+        32.826,
+        14.994,
+        31.497
+      ],
+      "sha256": "69fbcdb54760736c410fff0d94da82fa5374c40c746e8bdcd9d5b62ae5926a4b",
+      "placement": [
+        -0.435442,
+        -4.69685,
+        -0.874868
+      ]
+    },
+    {
+      "id": "costa-alto-floor",
+      "name": "Alto · slab and ash floor",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-floor.glb",
+      "preview": "costa-alto-floor.webp",
+      "bytes": 266780,
+      "triangles": 2976,
+      "draws": 10,
+      "size": [
+        14,
+        0.256,
+        8
+      ],
+      "sha256": "0ef0dd581eaadf5457658aec0aa4d95942bd14091e23dc888f1b0b33d46382b7",
+      "placement": [
+        0,
+        -0.25,
+        0
+      ]
+    },
+    {
+      "id": "costa-alto-walls",
+      "name": "Alto · stone and cedar enclosure",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-walls.glb",
+      "preview": "costa-alto-walls.webp",
+      "bytes": 747564,
+      "triangles": 9000,
+      "draws": 42,
+      "size": [
+        14.476,
+        5.443,
+        8.149
+      ],
+      "sha256": "add16201f60dabbe8e702e75f7bb71960ce42c5c34c61502e2b69e3d87b5e375",
+      "placement": [
+        0.008517,
+        0,
+        0.000441
+      ]
+    },
+    {
+      "id": "costa-alto-lights",
+      "name": "Alto · screened clerestories",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-lights.glb",
+      "preview": "costa-alto-lights.webp",
+      "bytes": 177296,
+      "triangles": 1928,
+      "draws": 8,
+      "size": [
+        13.84,
+        2.3,
+        8.219
+      ],
+      "sha256": "319917c369fdf7deb6cc586f4200f7222ff46bf0603664e78e4d725702929b5c",
+      "placement": [
+        0.012311,
+        3.17803,
+        0
+      ]
+    },
+    {
+      "id": "costa-alto-pivot",
+      "name": "Alto · cedar pivot entry",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-pivot.glb",
+      "preview": "costa-alto-pivot.webp",
+      "bytes": 86612,
+      "triangles": 716,
+      "draws": 7,
+      "size": [
+        1.621,
+        2.82,
+        1.503
+      ],
+      "sha256": "d8a3b779712285f60e27b69e09dff153be0bdb326e8059d1ba848bc0d8436d55",
+      "placement": [
+        -0.0105,
+        0,
+        0.63975
+      ]
+    },
+    {
+      "id": "costa-alto-frame",
+      "name": "Alto · glulam frame",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-frame.glb",
+      "preview": "costa-alto-frame.webp",
+      "bytes": 142972,
+      "triangles": 2736,
+      "draws": 4,
+      "size": [
+        14.017,
+        5.5,
+        8.056
+      ],
+      "sha256": "0741d50dd045e7c4c941fec54aa0329716ef4db168ea60cc3b99a24105f0ead4",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-alto-roof",
+      "name": "Alto · asymmetric standing seam roof",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-roof.glb",
+      "preview": "costa-alto-roof.webp",
+      "bytes": 534884,
+      "triangles": 7968,
+      "draws": 11,
+      "size": [
+        16.592,
+        3.238,
+        11.161
+      ],
+      "sha256": "638983ee903a330400ec35c124d7d22c68ce25e3e3fedf2d34914b55753a2e5c",
+      "placement": [
+        0,
+        2.675,
+        0.175
+      ]
+    },
+    {
+      "id": "costa-alto-rain",
+      "name": "Alto · box gutters and downpipes",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-rain.glb",
+      "preview": "costa-alto-rain.webp",
+      "bytes": 447440,
+      "triangles": 9624,
+      "draws": 8,
+      "size": [
+        16.947,
+        3.393,
+        11.066
+      ],
+      "sha256": "205354e0f93639274ff5b5df21b5468202312f348ed67e5adfa5ebc796d24ca2",
+      "placement": [
+        0,
+        -0.3,
+        0.175
+      ]
+    },
+    {
+      "id": "costa-alto-deck",
+      "name": "Alto · timber and stone terrace",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-deck.glb",
+      "preview": "costa-alto-deck.webp",
+      "bytes": 510548,
+      "triangles": 9900,
+      "draws": 14,
+      "size": [
+        18,
+        1.31,
+        6
+      ],
+      "sha256": "e3491f8b91b58fa7ccd47d207edae9aa589567109b7d3e5d35dc899d7c9a1597",
+      "placement": [
+        0,
+        -0.25,
+        7
+      ]
+    },
+    {
+      "id": "costa-alto-pool",
+      "name": "Alto · overflow plunge pool",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-pool.glb",
+      "preview": "costa-alto-pool.webp",
+      "bytes": 493068,
+      "triangles": 9598,
+      "draws": 13,
+      "size": [
+        7,
+        2.488,
+        3
+      ],
+      "sha256": "398dea69e51b52da2815e98c23ee268ed0d8ed9bba389a5d97b9714f78646021",
+      "placement": [
+        4.2,
+        -1.8,
+        7
+      ]
+    },
+    {
+      "id": "costa-alto-grill",
+      "name": "Alto · outdoor kitchen and bar",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-grill.glb",
+      "preview": "costa-alto-grill.webp",
+      "bytes": 708116,
+      "triangles": 15096,
+      "draws": 24,
+      "size": [
+        3.613,
+        1.733,
+        3.202
+      ],
+      "sha256": "ecbaaa9ceb1ed8e07730024466c67a85474311162724e7e7b4c4658609fcc49d",
+      "placement": [
+        -6.889671,
+        0,
+        7
+      ]
+    },
+    {
+      "id": "costa-alto-chaises",
+      "name": "Alto · poolside loungers",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-chaises.glb",
+      "preview": "costa-alto-chaises.webp",
+      "bytes": 413844,
+      "triangles": 6752,
+      "draws": 32,
+      "size": [
+        2.716,
+        0.92,
+        2.073
+      ],
+      "sha256": "498eb735365ffd0f40542b624db02417e366aa83a4c0f806176ca2a64aba79d5",
+      "placement": [
+        -2.257498,
+        0,
+        7.420551
+      ]
+    },
+    {
+      "id": "costa-alto-hearth",
+      "name": "Alto · electric stone hearth",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-hearth.glb",
+      "preview": "costa-alto-hearth.webp",
+      "bytes": 244808,
+      "triangles": 2891,
+      "draws": 18,
+      "size": [
+        3.23,
+        2.99,
+        0.68
+      ],
+      "sha256": "7639c5c6cd01f6c3b1e390d5d5d3e1d32bf7464b2c2b7fb2fb030a50fb9f0f7e",
+      "placement": [
+        0,
+        0,
+        0.34
+      ]
+    },
+    {
+      "id": "costa-alto-pendants",
+      "name": "Alto · woven pendant lighting",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-pendants.glb",
+      "preview": "costa-alto-pendants.webp",
+      "bytes": 351228,
+      "triangles": 8812,
+      "draws": 8,
+      "size": [
+        11.242,
+        3.508,
+        6.3
+      ],
+      "sha256": "177761ed7b4e8a647b00793915c1d2b430e778db453ae8b49de5533a2a2c72cd",
+      "placement": [
+        0.855,
+        1.428,
+        1.078
+      ]
+    },
+    {
+      "id": "costa-alto-valley",
+      "name": "Alto · mountain horizon",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-valley.glb",
+      "preview": "costa-alto-valley.webp",
+      "bytes": 1191156,
+      "triangles": 36556,
+      "draws": 2,
+      "size": [
+        248,
+        38.535,
+        243.967
+      ],
+      "sha256": "572dda3b7b0d858ed34cbd253e90821c3658c88657d85cae307837b3debd9510",
+      "placement": [
+        0,
+        -11.132282,
+        0
+      ]
+    },
+    {
+      "id": "costa-alto-medium",
+      "name": "Alto · furnished hillside villa",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-medium.glb",
+      "preview": "costa-alto-medium.webp",
+      "bytes": 3876940,
+      "triangles": 69431,
+      "draws": 76,
+      "size": [
+        38,
+        16.69,
+        34
+      ],
+      "sha256": "cf1041957a55d78af9837751687f5f255c6f546dcfc4b519c866731c7c80743c",
+      "lod": {
+        "source": "costa-alto",
+        "level": "medium",
+        "position": [
+          0,
+          -6.45,
+          0
+        ]
+      }
+    },
+    {
+      "id": "costa-alto-distant",
+      "name": "Alto · landscape silhouette",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-alto-distant.glb",
+      "preview": "costa-alto-distant.webp",
+      "bytes": 2523972,
+      "triangles": 42590,
+      "draws": 21,
+      "size": [
+        38,
+        16.69,
+        34
+      ],
+      "sha256": "9623b2697899d5aa520218d110d627a7dd506d4aa7499a8e36720d8f6175e673",
+      "lod": {
+        "source": "costa-alto",
+        "level": "distant",
+        "position": [
+          0,
+          -6.45,
+          0
+        ]
+      }
     }
   ],
   "scenes": [
@@ -3239,6 +3747,26 @@
       "placementBytes": 8940024,
       "triangles": 182457,
       "sha256": "75660b400e8a97e00f36a701fb1eea9042a709f549b019071176bcc1eb64fd52"
+    },
+    {
+      "id": "costa-alto",
+      "name": "Alto · mountain villa",
+      "prefab": "costa-alto.stage-prefab.json",
+      "parts": 39,
+      "bytes": 19021740,
+      "placementBytes": 14650548,
+      "triangles": 277833,
+      "sha256": "34018f4be1de7fb5c5847fdef3c887bd904aed26cd73be711181928a4df182be"
+    },
+    {
+      "id": "costa-alto-stack",
+      "name": "Alto · exploded assembly",
+      "prefab": "costa-alto-stack.stage-prefab.json",
+      "parts": 39,
+      "bytes": 19021839,
+      "placementBytes": 14650548,
+      "triangles": 277833,
+      "sha256": "c4230e42fe43ae257f403d6836e707a1fc070299ba2eae19504b931be1a22acf"
     }
   ],
   "projects": [
@@ -3277,6 +3805,15 @@
       "shots": 8,
       "bytes": 12696437,
       "sha256": "7aae13e6a23c850d6312988b1fd493d7cf7d1301f6a18a44627507673b2a13b1"
+    },
+    {
+      "id": "costa-alto-tour",
+      "name": "Alto",
+      "file": "costa-alto.stage.json",
+      "duration": 24000,
+      "shots": 9,
+      "bytes": 21169811,
+      "sha256": "ea17b9a782e42b9b68978ff22977bed9132456f0dbad05516109ebf6b5f5e300"
     }
   ]
 }

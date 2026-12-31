@@ -1,3 +1,7 @@
+import {assemble,assemblyDuration} from '../../src/alto-build.js'
+import {alto} from './alto.mjs'
+import {altoData} from './alto-project.mjs'
+import {assembly,phases} from './alto-plan.mjs'
 import {nido} from './nido.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -24,7 +28,7 @@ import {district} from './district.mjs'
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
@@ -36,6 +40,8 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
     '6dc49b07f8f7f283885e3b79ed8511364e295830cc8e9ef3bc1a908d4d0cfec1')
   assert.equal(sha256(JSON.stringify([assets.slice(0,125),scenes.slice(0,7),projects.slice(0,3)])),
     '6bfda402c059cc6d751047fa131f7e624cef8b67c9feaaf91af5a496bc174544')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,148),scenes.slice(0,10),projects.slice(0,4)])),
+    '884e54ff3de3f0e69bcba77e1a913f342fa5afa19103b61f9d5f1594d305a9fb')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -150,7 +156,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido','costa-alto','costa-alto-stack'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -398,7 +404,7 @@ test('Nido room modules match the document, levels and usable floor plan',async(
   }
   const flat=rows.find(a=>a.lod?.source==='costa-nido')
   assert.ok(flat.triangles<70000&&flat.bytes<4*1024*1024&&flat.draws<80)
-  assert.ok(flat.triangles<scenes.at(-1).triangles*.5)
+  assert.ok(flat.triangles<scenes.find(s=>s.id==='costa-nido').triangles*.5)
   const glb=(await asset(flat.model)).toString('base64')
   const compact=[{kind:'model',name:'Nido',glb,rotation:[0,0,0],scale:[1,1,1],position:flat.lod.position}]
   for(const parts of [modelRows,compact]){
@@ -416,5 +422,82 @@ test('Nido room modules match the document, levels and usable floor plan',async(
     }
     for(const z of [-3.7,-2.42,-1.27,0,1.52,2.61,3.35])floor(.12,0,z)
     assert.ok(contact(1.83,.006,-2.245))
+  }
+})
+
+test('Alto assembly poses, restored geometry, cameras and accessible thresholds',async()=>{
+  const {entry,data}=await altoData(new URL('../../public/assets/',import.meta.url),rows)
+  assert.deepEqual(entry,projects[4])
+  assert.equal(sha256(await asset(entry.file)),entry.sha256)
+  const {duration,layers:[{props:{objects,shots}}]}=JSON.parse(data).scenes[0]
+  assert.equal(duration,24000)
+  assert.equal(shots.length,18)
+  const built=JSON.parse(await asset('costa-alto.stage-prefab.json'))
+  const stack=JSON.parse(await asset('costa-alto-stack.stage-prefab.json'))
+  const strip=({asset,position,rotation,scale})=>({asset,position,rotation,scale})
+  assert.deepEqual(built.objects.map(strip),assembly(rows))
+  assert.deepEqual(stack.objects.map(strip),assembly(rows,true))
+  const models=objects.filter(o=>o.kind==='model')
+  assert.equal(models.length,built.objects.length+1)
+  assert.ok(models.reduce((n,o)=>n+Buffer.byteLength(o.glb,'base64'),0)<32*1024*1024)
+  const ui={children:stack.objects.map(p=>({userData:{assetId:p.asset},position:new T.Vector3(...p.position)}))}
+  const scrub=assemble(ui)
+  for(const t of [100,0,40,72,12,88,100]){
+    const at=t*assemblyDuration/100
+    assert.equal(scrub(t),phases.filter(([,lift,,end])=>lift>0&&at>=end).length)
+    let index=0
+    for(const [,lift,start,end,list] of phases){
+      const u=lift?T.MathUtils.smoothstep(at,start,end):1
+      for(const part of list){
+        assert.equal('costa-'+part[0],ui.children[index].userData.assetId)
+        close(ui.children[index].position.y,built.objects[index].position[1]+lift*(1-u))
+        index++
+      }
+    }
+  }
+  const groups=objects.filter(o=>o.kind==='group')
+  assert.equal(groups.length,7)
+  for(const [i,g] of groups.entries()){
+    const [,height,start,end,list]=phases[i]
+    assert.equal(models.filter(m=>m.parent===g.id).length,list.length+Number(i===0))
+    if(!i)continue
+    assert.deepEqual(g.keys.map(k=>k.at),[0,start,end])
+    assert.deepEqual(g.keys.map(k=>k.position),[[0,height,0],[0,height,0],[0,0,0]])
+    assert.ok(end<10000)
+  }
+  const parts=models.filter(m=>m.name!=='Alto · mountain horizon')
+  for(const [i,m] of parts.entries()){
+    const {keys}=groups.find(g=>g.id===m.parent)
+    const ref=built.objects[i],lift=keys?.[0].position[1]??0
+    assert.equal(m.glb,built.assets[ref.asset])
+    assert.equal(m.glb,stack.assets[ref.asset])
+    for(const k of ['position','rotation','scale'])assert.deepEqual(m[k],ref[k])
+    const [x,y,z]=m.position
+    ;[x,y+lift,z].forEach((v,k)=>close(stack.objects[i].position[k],v))
+  }
+  const [medium,distant]=rows.filter(a=>a.lod?.source==='costa-alto')
+  assert.ok(medium.bytes<5*1024*1024&&medium.draws<90&&medium.triangles<80000)
+  assert.ok(distant.bytes<3*1024*1024&&distant.draws<26&&distant.triangles<50000)
+  const compact={kind:'model',name:'Alto',position:medium.lod.position,scale:[1,1,1],rotation:[0,0,0],
+    glb:(await asset(medium.model)).toString('base64')}
+  for(const list of [models,[compact]]){
+    const {clear,floor,contact}=survey(list,accessor)
+    checkCameras(shots,clear)
+    for(let i=0;i<7;i++)floor(7.378-i*.3,-(i+1)*.195,6.287)
+    floor(4.3,-1.56,6.73)
+    for(const x of [1.46,4.195,6.93])floor(x,-1.8,7)
+    for(const x of [-6.67,0,6.67])floor(x,-.25,3.75)
+    clear('Entrance',[-3.388,.03,-11.5],[-2.495,2.16,-.37])
+    clear('Circulation',[-2.82,.03,-2.33],[.714,2.1,3.47])
+    for(const z of [-1.8,1.65]){
+      clear('Pocket door',[.57,.03,z-.468],[2.498,2.1,z+.468])
+      for(const x of [.675,1.298,1.512,1.78,2.021])floor(x,z<0&&x>1.5?.006:0,z+.053)
+    }
+    for(const x of [-4.95,-.8,4.2]){
+      clear('Deck threshold',[x-.49,.032,3.572],[x+.49,2.21,5.041])
+      for(const z of [3.662,3.819,3.998,4.257,4.832])floor(x,0,z)
+    }
+    for(const z of [-12,-8,-6.4,-5.02,-4.07])assert.ok(contact(-3,-.02,z))
+    for(const z of [-3.95,-3.74,-3.1,-.221,1.475,3.36])floor(-3,0,z)
   }
 })

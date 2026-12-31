@@ -2,7 +2,7 @@
 import {deflateSync} from 'node:zlib'
 import {chunk} from '../pixel-glb.mjs'
 export const repeatMeters = {
-  onyx:1.84, fired:.82, oak:1.5, walnut:1.25, concrete:2, stone:1.6, terrazzo:.72,
+  canopy:14.3, gneiss:1.8, onyx:1.84, fired:.82, oak:1.5, walnut:1.25, concrete:2, stone:1.6, terrazzo:.72,
   grass:1.4, asphalt:1.8, water:2.9, rubber:.34, leather:.23, linen:.28,
 }
 const width=128
@@ -20,6 +20,15 @@ function noise(x,y,w,h=w) {
   return (1-b)*row(j)+b*row((j+1)%h)
 }
 const shades={
+  canopy(u,v,r){
+    const crown=noise(u,v,6,7)+.56*noise(u,v,12)+.38*noise(u,v,24)
+    return .44+.42*crown+.12*r-.08*Math.cos(24*crown)
+  },
+  gneiss(u,v,r){
+    const flow=v+.09*noise(u,v,4,6)+.019*noise(u,v,17,23)
+    const stratum=Math.abs(Math.sin(Math.PI*(flow*12+noise(u,v,6,8))))
+    return .68+.19*noise(u,flow,7,38)+.11*r+.16*stratum-.19*Math.exp(-stratum*12)
+  },
   onyx(u,v,r){
     const vein=noise(u,v,4)+.11*noise(u,v,11)+.055*noise(u,v,27)
     const line=Math.abs(Math.sin(vein*10))

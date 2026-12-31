@@ -1,3 +1,4 @@
+import {assembly} from './alto-plan.mjs'
 import {nidoPlan,nidoBathPlan,nidoKitchenPlan} from './nido-plan.mjs'
 import {placements,cafeParts} from './sol-plan.mjs'
 import {readFile,writeFile} from 'node:fs/promises'
@@ -65,6 +66,8 @@ export async function writeScenes(dir,rows) {
     ['costa-nido-cook','Nido · kitchen wall',placements(rows,nidoKitchenPlan)],
     ['costa-nido-wash','Nido · washroom fixtures',placements(rows,nidoBathPlan)],
     ['costa-nido','Nido · furnished rooms',placements(rows,nidoPlan)],
+    ['costa-alto','Alto · mountain villa',assembly(rows)],
+    ['costa-alto-stack','Alto · exploded assembly',assembly(rows,true)],
   ]) {
     const assets={},objects=[]
     let placementBytes=0,triangles=0
