@@ -57,7 +57,7 @@ for(const [id,name,category,build,style='Village / Low poly'] of [...definitions
   let buffer=Buffer.from(await exporter.parseAsync(g,{binary:true,onlyVisible:true}));if(replaced.has(id))buffer=embedPixelTextures(buffer)
   await writeFile(new URL(id+'.glb',root),buffer)
   const composition=compositions.get(id);let voxelFields={}
-  if(composition){const file=id+'.stage-voxels.json';const data=JSON.stringify(composition)+'\n';await writeFile(new URL(file,root),data);voxelFields={composition:file,blocks:composition.pieces.length,compositionSha256:createHash('sha256').update(data).digest('hex')}}
+  if(composition){const file=id+'.stage-voxels.json';const data=JSON.stringify({...composition,glb:buffer.toString('base64')})+'\n';await writeFile(new URL(file,root),data);voxelFields={composition:file,blocks:composition.pieces.length,compositionSha256:createHash('sha256').update(data).digest('hex')}}
   rows.push({id,name,category,style,...voxelFields,...(style==='Voxel / Block world'?{unit:'block',metersPerUnit:1}:{}),license:'CC0-1.0',model:id+'.glb',preview:id+'.webp',bytes:buffer.length,triangles,size:size.toArray().map(n=>+n.toFixed(3)),sha256:createHash('sha256').update(buffer).digest('hex')})
 }
 await writeFile(new URL('catalog.json',root),JSON.stringify({version:1,assets:rows},null,2)+'\n')
