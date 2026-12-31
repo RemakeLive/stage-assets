@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message))
- await page.goto('http://127.0.0.1:4191/');await page.waitForFunction(n=>document.querySelectorAll('article').length===n,total)
+ await page.goto(process.env.CATALOG_URL??'http://127.0.0.1:4191/');await page.waitForFunction(n=>document.querySelectorAll('article').length===n,total)
  // A taller collection header can place the first lazy image below Chromium's preload range.
  const first=page.locator('article img').first()
  await first.scrollIntoViewIfNeeded()

@@ -5494,6 +5494,1894 @@
           0
         ]
       }
+    },
+    {
+      "id": "animal-koi",
+      "name": "Kohaku koi",
+      "category": "Fish",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-koi.glb",
+      "preview": "animal-koi.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.219,
+        0.179,
+        0.591
+      ],
+      "triangles": 1670,
+      "draws": 1,
+      "bytes": 263220,
+      "sha256": "061ba4dc064a50e699b5593fbdb31ab77bc8d548d89032dfa3c194f097e60175",
+      "species": "koi",
+      "direction": [
+        1.2,
+        0.74,
+        0.63
+      ],
+      "animation": "Swim"
+    },
+    {
+      "id": "animal-voxel-koi",
+      "name": "Kohaku koi · voxel",
+      "category": "Fish",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-koi.glb",
+      "preview": "animal-voxel-koi.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.166,
+        0.166,
+        0.59
+      ],
+      "triangles": 1304,
+      "draws": 1,
+      "bytes": 206072,
+      "sha256": "f0873aced06026c3a4ee172435e6fce1144d62ed2f6ddcd504968cf41fa726e3",
+      "species": "koi",
+      "direction": [
+        1.2,
+        0.74,
+        0.63
+      ],
+      "animation": "Swim"
+    },
+    {
+      "id": "animal-carp",
+      "name": "Common carp",
+      "category": "Fish",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-carp.glb",
+      "preview": "animal-carp.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.193,
+        0.157,
+        0.521
+      ],
+      "triangles": 1670,
+      "draws": 1,
+      "bytes": 263220,
+      "sha256": "311b10888f0b01320a1b2e0030c1c58ae64c89387575af79433fa9c30f0e0596",
+      "species": "carp",
+      "direction": [
+        1.2,
+        0.74,
+        0.63
+      ],
+      "animation": "Swim"
+    },
+    {
+      "id": "animal-voxel-carp",
+      "name": "Common carp · voxel",
+      "category": "Fish",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-carp.glb",
+      "preview": "animal-voxel-carp.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.146,
+        0.146,
+        0.52
+      ],
+      "triangles": 1304,
+      "draws": 1,
+      "bytes": 206080,
+      "sha256": "b0bf2b7ffc64244b8720be92275918c3fae004631404122a86ca33262e1b2ab3",
+      "species": "carp",
+      "direction": [
+        1.2,
+        0.74,
+        0.63
+      ],
+      "animation": "Swim"
+    },
+    {
+      "id": "animal-goldfish",
+      "name": "Fantail goldfish",
+      "category": "Fish",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-goldfish.glb",
+      "preview": "animal-goldfish.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.146,
+        0.13,
+        0.296
+      ],
+      "triangles": 1478,
+      "draws": 1,
+      "bytes": 233288,
+      "sha256": "1b13d6d51c029794c96df26c20c181c056c3d395a7d9b355246ac4bb7b3bb358",
+      "species": "goldfish",
+      "direction": [
+        1.2,
+        0.74,
+        0.63
+      ],
+      "animation": "Swim"
+    },
+    {
+      "id": "animal-voxel-goldfish",
+      "name": "Fantail goldfish · voxel",
+      "category": "Fish",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-goldfish.glb",
+      "preview": "animal-voxel-goldfish.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.111,
+        0.16,
+        0.295
+      ],
+      "triangles": 1628,
+      "draws": 1,
+      "bytes": 256620,
+      "sha256": "80639d10e72a8d0a7ed03c4183743e41ed6f00f6f08b624f7eec503adaae5d7f",
+      "species": "goldfish",
+      "direction": [
+        1.2,
+        0.74,
+        0.63
+      ],
+      "animation": "Swim"
+    },
+    {
+      "id": "animal-cat",
+      "name": "Cat",
+      "category": "Pets",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-cat.glb",
+      "preview": "animal-cat.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.21,
+        0.39,
+        0.506
+      ],
+      "triangles": 1556,
+      "draws": 7,
+      "bytes": 104816,
+      "sha256": "9172911b4c8cbd968e6b5a9916016fc49ba775ee48b89f330e100693457a1311",
+      "species": "cat",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-cat",
+      "name": "Cat · voxel",
+      "category": "Pets",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-cat.glb",
+      "preview": "animal-voxel-cat.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.21,
+        0.39,
+        0.51
+      ],
+      "triangles": 972,
+      "draws": 7,
+      "bytes": 63996,
+      "sha256": "c92b3eb07e04f1597dffff955957f5ae2f4bd473a284ad54893284709398316f",
+      "species": "cat",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.015
+    },
+    {
+      "id": "animal-dog",
+      "name": "Dog",
+      "category": "Pets",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-dog.glb",
+      "preview": "animal-dog.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.48,
+        0.624,
+        1.039
+      ],
+      "triangles": 1296,
+      "draws": 9,
+      "bytes": 90348,
+      "sha256": "ed740ee7c053b6b0fe7948ad2e2b7d5e87ce3402c84541d864ce5c2571af63ea",
+      "species": "dog",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-dog",
+      "name": "Dog · voxel",
+      "category": "Pets",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-dog.glb",
+      "preview": "animal-voxel-dog.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.48,
+        0.624,
+        1.032
+      ],
+      "triangles": 1224,
+      "draws": 9,
+      "bytes": 79404,
+      "sha256": "2cfcc032324109a232e2eef08977a2d411b31a86c06ce65dedcfb125c2609e29",
+      "species": "dog",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.024
+    },
+    {
+      "id": "animal-rabbit",
+      "name": "Rabbit",
+      "category": "Pets",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-rabbit.glb",
+      "preview": "animal-rabbit.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.187,
+        0.363,
+        0.327
+      ],
+      "triangles": 1124,
+      "draws": 9,
+      "bytes": 77408,
+      "sha256": "7e9e5db4f43c7218a5c3407c716e83ac4aa41e501a324ef64a84d48cb14be798",
+      "species": "rabbit",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-rabbit",
+      "name": "Rabbit · voxel",
+      "category": "Pets",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-rabbit.glb",
+      "preview": "animal-voxel-rabbit.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.198,
+        0.363,
+        0.33
+      ],
+      "triangles": 954,
+      "draws": 9,
+      "bytes": 64440,
+      "sha256": "5cc29242823afdaf40f45fc2adc9773ce055eec6aa8521fed934c5834aea7974",
+      "species": "rabbit",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.011
+    },
+    {
+      "id": "animal-pig",
+      "name": "Pig",
+      "category": "Farm",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-pig.glb",
+      "preview": "animal-pig.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.721,
+        0.851,
+        1.536
+      ],
+      "triangles": 1048,
+      "draws": 7,
+      "bytes": 71684,
+      "sha256": "46cb5b10877a78c777482a343dcef7b1e8da1624738f61b7f656a8f44170b15b",
+      "species": "pig",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-pig",
+      "name": "Pig · voxel",
+      "category": "Farm",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-pig.glb",
+      "preview": "animal-voxel-pig.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.666,
+        0.851,
+        1.554
+      ],
+      "triangles": 700,
+      "draws": 7,
+      "bytes": 47064,
+      "sha256": "c695094c9a73cb0766e8f0a9d36c9ce54e88ae5ca93574be02676f88108480db",
+      "species": "pig",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.037
+    },
+    {
+      "id": "animal-chicken",
+      "name": "Chicken (hen)",
+      "category": "Farm",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-chicken.glb",
+      "preview": "animal-chicken.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.272,
+        0.483,
+        0.51
+      ],
+      "triangles": 1120,
+      "draws": 7,
+      "bytes": 75988,
+      "sha256": "08c11c7bdb0dca9545eb378b930f366f106ddb0b944ed402ea286d0b6face0b3",
+      "species": "chicken",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-chicken",
+      "name": "Chicken (hen) · voxel",
+      "category": "Farm",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-chicken.glb",
+      "preview": "animal-voxel-chicken.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.272,
+        0.476,
+        0.493
+      ],
+      "triangles": 882,
+      "draws": 7,
+      "bytes": 58700,
+      "sha256": "2f83cb786426746541a7a88acb23909158e35c89b3b8249feafff5df6897e87a",
+      "species": "chicken",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.017
+    },
+    {
+      "id": "animal-cow",
+      "name": "Cow",
+      "category": "Farm",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-cow.glb",
+      "preview": "animal-cow.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        1.485,
+        1.76,
+        2.593
+      ],
+      "triangles": 1488,
+      "draws": 7,
+      "bytes": 98480,
+      "sha256": "79db5209c716f55f783bf7d9ba3dcd7aa284693306e903aaf6ba14558075f015",
+      "species": "cow",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-cow",
+      "name": "Cow · voxel",
+      "category": "Farm",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-cow.glb",
+      "preview": "animal-voxel-cow.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        1.54,
+        1.76,
+        2.585
+      ],
+      "triangles": 1264,
+      "draws": 7,
+      "bytes": 79156,
+      "sha256": "c1324681cb0a902d28fa0207bc90a2cf527968e25da01a14de77ac1dc95c9f2a",
+      "species": "cow",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.055
+    },
+    {
+      "id": "animal-sheep",
+      "name": "Sheep",
+      "category": "Farm",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-sheep.glb",
+      "preview": "animal-sheep.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.897,
+        0.994,
+        1.386
+      ],
+      "triangles": 1868,
+      "draws": 7,
+      "bytes": 121684,
+      "sha256": "e4725a092615ed7bbc816ecce0a0b399cb49ecac6dc7e0df655c42856d8e112e",
+      "species": "sheep",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-sheep",
+      "name": "Sheep · voxel",
+      "category": "Farm",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-sheep.glb",
+      "preview": "animal-voxel-sheep.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.858,
+        1.014,
+        1.404
+      ],
+      "triangles": 1142,
+      "draws": 7,
+      "bytes": 72864,
+      "sha256": "f55177441712739cc9baf260f27cd2799e01d34b285e333810432e80d6ec6839",
+      "species": "sheep",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.039
+    },
+    {
+      "id": "animal-goat",
+      "name": "Goat",
+      "category": "Farm",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-goat.glb",
+      "preview": "animal-goat.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.816,
+        1.19,
+        1.326
+      ],
+      "triangles": 1216,
+      "draws": 7,
+      "bytes": 84620,
+      "sha256": "b93ddb845f10011157e0eb8e796693ee23964aaa487ec4128a6d1fcced2a6cdf",
+      "species": "goat",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-goat",
+      "name": "Goat · voxel",
+      "category": "Farm",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-goat.glb",
+      "preview": "animal-voxel-goat.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.816,
+        1.19,
+        1.326
+      ],
+      "triangles": 1160,
+      "draws": 7,
+      "bytes": 74536,
+      "sha256": "d8ebc500cef633ad5e2d91a831633c0bace329e68cf52adaee4692fea47b0461",
+      "species": "goat",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.034
+    },
+    {
+      "id": "animal-horse",
+      "name": "Horse",
+      "category": "Farm",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-horse.glb",
+      "preview": "animal-horse.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.73,
+        2.2,
+        2.88
+      ],
+      "triangles": 1320,
+      "draws": 9,
+      "bytes": 92400,
+      "sha256": "18c255041e9c47d07c5c4f667b4b8c6e382d18e4b6112426860f4a9300e82a02",
+      "species": "horse",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-horse",
+      "name": "Horse · voxel",
+      "category": "Farm",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-horse.glb",
+      "preview": "animal-voxel-horse.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.7,
+        2.2,
+        2.9
+      ],
+      "triangles": 1398,
+      "draws": 9,
+      "bytes": 89352,
+      "sha256": "038bbdac00f1c830565f3c653f17306e3d8f90e051f521aa4e311763108c4386",
+      "species": "horse",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.05
+    },
+    {
+      "id": "animal-donkey",
+      "name": "Donkey",
+      "category": "Farm",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-donkey.glb",
+      "preview": "animal-donkey.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.51,
+        1.564,
+        1.907
+      ],
+      "triangles": 1392,
+      "draws": 9,
+      "bytes": 97528,
+      "sha256": "5ded2578a8438fc8422046157e9628f755605a8387ec46460b18bf926dc2c520",
+      "species": "donkey",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-donkey",
+      "name": "Donkey · voxel",
+      "category": "Farm",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-donkey.glb",
+      "preview": "animal-voxel-donkey.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.476,
+        1.564,
+        1.904
+      ],
+      "triangles": 1384,
+      "draws": 9,
+      "bytes": 88368,
+      "sha256": "824838de3020543e7ffd23c81628959fbaa611d9a861a7747a8c883113624258",
+      "species": "donkey",
+      "direction": [
+        1.21,
+        0.44,
+        1
+      ],
+      "voxelSize": 0.034
+    },
+    {
+      "id": "animal-deer",
+      "name": "Deer",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-deer.glb",
+      "preview": "animal-deer.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.535,
+        1.784,
+        1.475
+      ],
+      "triangles": 1510,
+      "draws": 8,
+      "bytes": 126752,
+      "sha256": "7d4a612c9cee6b88d4853da9550ddd1f87e3201d5a8ae9b4718fb16549e7094e",
+      "species": "deer",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-deer",
+      "name": "Deer · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-deer.glb",
+      "preview": "animal-voxel-deer.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.523,
+        1.78,
+        1.489
+      ],
+      "triangles": 1074,
+      "draws": 8,
+      "bytes": 75040,
+      "sha256": "8c227a4e41074eb1baac3eaaa28485d88b01615006bf59e221abbfd30c059d65",
+      "species": "deer",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-fox",
+      "name": "Fox",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-fox.glb",
+      "preview": "animal-fox.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.238,
+        0.604,
+        1.153
+      ],
+      "triangles": 1220,
+      "draws": 8,
+      "bytes": 101648,
+      "sha256": "976ddec06669edf62c82b7849a99f230bfc76b08c492fed18331a47acddfa18e",
+      "species": "fox",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-fox",
+      "name": "Fox · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-fox.glb",
+      "preview": "animal-voxel-fox.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.256,
+        0.601,
+        1.154
+      ],
+      "triangles": 672,
+      "draws": 8,
+      "bytes": 50408,
+      "sha256": "7262f9763673722f8538b867bd3c03f7d9202b1f10c7d73ecd9ba962b5f4f541",
+      "species": "fox",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-wolf",
+      "name": "Wolf",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-wolf.glb",
+      "preview": "animal-wolf.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.405,
+        1.038,
+        1.781
+      ],
+      "triangles": 1292,
+      "draws": 8,
+      "bytes": 111888,
+      "sha256": "77ba0228112684c5ee9a3a65abbe567b1d2d6d72dbbd926cbabc34b0f0572521",
+      "species": "wolf",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-wolf",
+      "name": "Wolf · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-wolf.glb",
+      "preview": "animal-voxel-wolf.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.435,
+        1.081,
+        1.785
+      ],
+      "triangles": 732,
+      "draws": 8,
+      "bytes": 54232,
+      "sha256": "b7e7e3fc266072bfa775bb7677865b9192a3bae00647d4d35233e390285eaf05",
+      "species": "wolf",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-bear",
+      "name": "Bear",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-bear.glb",
+      "preview": "animal-bear.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.94,
+        1.35,
+        2.408
+      ],
+      "triangles": 1228,
+      "draws": 7,
+      "bytes": 102776,
+      "sha256": "3f568eaea25177ce1384c745764e7d9f3d9b066aaffa87dbf6f45f912d7e5b6a",
+      "species": "bear",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-bear",
+      "name": "Bear · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-bear.glb",
+      "preview": "animal-voxel-bear.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.94,
+        1.39,
+        2.42
+      ],
+      "triangles": 600,
+      "draws": 7,
+      "bytes": 44868,
+      "sha256": "b0ca9b249f2f9bcd60559fa3383caf78b930912ddd7ab5f4b2353ab31229df27",
+      "species": "bear",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-squirrel",
+      "name": "Squirrel",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-squirrel.glb",
+      "preview": "animal-squirrel.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.162,
+        0.302,
+        0.337
+      ],
+      "triangles": 828,
+      "draws": 7,
+      "bytes": 73832,
+      "sha256": "101857ce34ec7cc848ffdbbe7aac38312531ef290b4520f5042c1f454c1bbf55",
+      "species": "squirrel",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-squirrel",
+      "name": "Squirrel · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-squirrel.glb",
+      "preview": "animal-voxel-squirrel.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.162,
+        0.29,
+        0.323
+      ],
+      "triangles": 468,
+      "draws": 7,
+      "bytes": 36748,
+      "sha256": "30951121289eabef57bad9542ed149a62a5d4318c0ccdccfa9e7ee6fd7cf5de4",
+      "species": "squirrel",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-raccoon",
+      "name": "Raccoon",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-raccoon.glb",
+      "preview": "animal-raccoon.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.26,
+        0.404,
+        0.945
+      ],
+      "triangles": 1228,
+      "draws": 7,
+      "bytes": 101652,
+      "sha256": "6afb29e650731c0c0bf953d27e521862257f5f506252876cf66ffb2d989c0bb9",
+      "species": "raccoon",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-raccoon",
+      "name": "Raccoon · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-raccoon.glb",
+      "preview": "animal-voxel-raccoon.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.264,
+        0.434,
+        0.943
+      ],
+      "triangles": 588,
+      "draws": 7,
+      "bytes": 44132,
+      "sha256": "35a522814ee36ad9f41218e823cd89bd40ada7fa392867bedfb6fee20c91d91a",
+      "species": "raccoon",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-hedgehog",
+      "name": "Hedgehog",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-hedgehog.glb",
+      "preview": "animal-hedgehog.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.156,
+        0.162,
+        0.293
+      ],
+      "triangles": 1308,
+      "draws": 6,
+      "bytes": 105552,
+      "sha256": "24e542ca9759c8c06f654ea355045f9d2b041de77d6fd82ed468b7d6af41e90d",
+      "species": "hedgehog",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-hedgehog",
+      "name": "Hedgehog · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-hedgehog.glb",
+      "preview": "animal-voxel-hedgehog.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.171,
+        0.158,
+        0.295
+      ],
+      "triangles": 972,
+      "draws": 6,
+      "bytes": 67032,
+      "sha256": "9ff72a4d4dc2194df0d4c95cedd20f87302a55de2e4f35c87bea67bbf832334f",
+      "species": "hedgehog",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-elephant",
+      "name": "Elephant",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-elephant.glb",
+      "preview": "animal-elephant.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        2.88,
+        3.01,
+        5.178
+      ],
+      "triangles": 1200,
+      "draws": 10,
+      "bytes": 104072,
+      "sha256": "3dbcf466311ab1bcd34ce9b671e4a1d7f1541e6c2052603b26a68ee64872a355",
+      "species": "elephant",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-elephant",
+      "name": "Elephant · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-elephant.glb",
+      "preview": "animal-voxel-elephant.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        3.38,
+        3.01,
+        5.05
+      ],
+      "triangles": 852,
+      "draws": 10,
+      "bytes": 63592,
+      "sha256": "882515fd8860eec4b378177c5aab56f7168fcc328031bd3e43082041d9857975",
+      "species": "elephant",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-giraffe",
+      "name": "Giraffe",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-giraffe.glb",
+      "preview": "animal-giraffe.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.961,
+        5.24,
+        3.369
+      ],
+      "triangles": 1738,
+      "draws": 8,
+      "bytes": 145164,
+      "sha256": "f2b1d7825ecd2e147c66b0242d98e80a5e60054e69136e8b236799aa0afce3a0",
+      "species": "giraffe",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-giraffe",
+      "name": "Giraffe · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-giraffe.glb",
+      "preview": "animal-voxel-giraffe.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.961,
+        5.25,
+        3.347
+      ],
+      "triangles": 1030,
+      "draws": 8,
+      "bytes": 71756,
+      "sha256": "3ebe4ca7f4579863b355dba3aa902a5b65281720a410f137fea0866cc711cc4e",
+      "species": "giraffe",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-zebra",
+      "name": "Zebra",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-zebra.glb",
+      "preview": "animal-zebra.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.7,
+        2.086,
+        2.307
+      ],
+      "triangles": 1704,
+      "draws": 8,
+      "bytes": 146720,
+      "sha256": "e16bfb34d71ef5968f9ad936d8803e990a6ec239b1be66e455ab684aedf92eb8",
+      "species": "zebra",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-zebra",
+      "name": "Zebra · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-zebra.glb",
+      "preview": "animal-voxel-zebra.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.698,
+        2.08,
+        2.292
+      ],
+      "triangles": 1032,
+      "draws": 8,
+      "bytes": 72752,
+      "sha256": "20a770242bbfcbbcde2ea9a7060686dad755591b9ea05d6fa8929757086d2b2c",
+      "species": "zebra",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-lion",
+      "name": "Lion",
+      "category": "Wildlife",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-lion.glb",
+      "preview": "animal-lion.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.86,
+        1.41,
+        2.667
+      ],
+      "triangles": 1328,
+      "draws": 7,
+      "bytes": 108016,
+      "sha256": "d5df6af87c8855067a84dbe4fc314c661b8840716a8284f6701ac57ed40a8bb8",
+      "species": "lion",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-lion",
+      "name": "Lion · voxel",
+      "category": "Wildlife",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-lion.glb",
+      "preview": "animal-voxel-lion.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.86,
+        1.41,
+        2.655
+      ],
+      "triangles": 768,
+      "draws": 7,
+      "bytes": 55308,
+      "sha256": "e2f7bae565db56c5e9566595eae153fb9f40ec11a3b86cd4abdc679e6261c563",
+      "species": "lion",
+      "direction": [
+        -1.25,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": "animal-duck",
+      "name": "Duck",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-duck.glb",
+      "preview": "animal-duck.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.236,
+        0.376,
+        0.58
+      ],
+      "triangles": 898,
+      "draws": 10,
+      "bytes": 82644,
+      "sha256": "b3c305b5976b0532ffb4aa09033febc1eb27eca3111c1deac10dcbdb8d3a7d22",
+      "species": "duck",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-voxel-duck",
+      "name": "Duck · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-duck.glb",
+      "preview": "animal-voxel-duck.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.23,
+        0.381,
+        0.58
+      ],
+      "triangles": 492,
+      "draws": 10,
+      "bytes": 41532,
+      "sha256": "8a0173cf6eb5f4fba6e0aa2ef2bd794cc5122a881a0f1f6904709c3c838fb720",
+      "species": "duck",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-goose",
+      "name": "Goose",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-goose.glb",
+      "preview": "animal-goose.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.37,
+        0.79,
+        0.96
+      ],
+      "triangles": 966,
+      "draws": 10,
+      "bytes": 84880,
+      "sha256": "fbf74ffb23089eded240d69d6b0308527aa9fb84739a629aef893d6ee0438353",
+      "species": "goose",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-voxel-goose",
+      "name": "Goose · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-goose.glb",
+      "preview": "animal-voxel-goose.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.36,
+        0.783,
+        0.96
+      ],
+      "triangles": 504,
+      "draws": 10,
+      "bytes": 42224,
+      "sha256": "70275ffb4962b68e603255d010062cf2610c1645137178b6fdf457196d7752c8",
+      "species": "goose",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-swan",
+      "name": "Swan",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-swan.glb",
+      "preview": "animal-swan.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.481,
+        1.147,
+        1.3
+      ],
+      "triangles": 962,
+      "draws": 10,
+      "bytes": 84648,
+      "sha256": "986db68ec2cd858fa80013bce73e28b4d5e02ae141e88bb4b1195efc15e720f4",
+      "species": "swan",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-voxel-swan",
+      "name": "Swan · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-swan.glb",
+      "preview": "animal-voxel-swan.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.468,
+        1.138,
+        1.3
+      ],
+      "triangles": 480,
+      "draws": 10,
+      "bytes": 40768,
+      "sha256": "76b3c2f1ad2be9f731b1c376a9e9b7159df5a2a41b94960810d219469954a97e",
+      "species": "swan",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-seagull",
+      "name": "Seagull",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-seagull.glb",
+      "preview": "animal-seagull.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.164,
+        0.29,
+        0.52
+      ],
+      "triangles": 836,
+      "draws": 10,
+      "bytes": 77092,
+      "sha256": "872fc365600ff33344f8d1dd9dba621c67738121bd5b6b341c82316a4212ebdf",
+      "species": "seagull",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-voxel-seagull",
+      "name": "Seagull · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-seagull.glb",
+      "preview": "animal-voxel-seagull.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.159,
+        0.285,
+        0.52
+      ],
+      "triangles": 444,
+      "draws": 10,
+      "bytes": 38568,
+      "sha256": "026db3bc5505bb03fae43c2bf41f63e9bd17cc008c77ac2424c4000aa612593b",
+      "species": "seagull",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-pigeon",
+      "name": "Pigeon",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-pigeon.glb",
+      "preview": "animal-pigeon.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.13,
+        0.239,
+        0.33
+      ],
+      "triangles": 1016,
+      "draws": 10,
+      "bytes": 86376,
+      "sha256": "d36b973be824e762d51a11de8e61895758cd53a4d7eab4affbac07e6ac908816",
+      "species": "pigeon",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-voxel-pigeon",
+      "name": "Pigeon · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-pigeon.glb",
+      "preview": "animal-voxel-pigeon.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.127,
+        0.236,
+        0.33
+      ],
+      "triangles": 744,
+      "draws": 10,
+      "bytes": 57188,
+      "sha256": "0e5ef55cc8c47f684ca2593fc106da1bd0e29cdf3bbf48aa9f6db9f434425f7c",
+      "species": "pigeon",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-sparrow",
+      "name": "Sparrow",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-sparrow.glb",
+      "preview": "animal-sparrow.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.066,
+        0.109,
+        0.15
+      ],
+      "triangles": 1096,
+      "draws": 10,
+      "bytes": 93164,
+      "sha256": "be496e29853f57f63ae9cb383e77453e8262c8913b4576c498c0012df609163c",
+      "species": "sparrow",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-voxel-sparrow",
+      "name": "Sparrow · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-sparrow.glb",
+      "preview": "animal-voxel-sparrow.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.064,
+        0.109,
+        0.15
+      ],
+      "triangles": 792,
+      "draws": 10,
+      "bytes": 60196,
+      "sha256": "acb272ffa272f473f0337c1bf7d14b89d1ca018cca1d02442c9c714329b8eaa8",
+      "species": "sparrow",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-crow",
+      "name": "Crow",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-crow.glb",
+      "preview": "animal-crow.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.157,
+        0.257,
+        0.47
+      ],
+      "triangles": 976,
+      "draws": 10,
+      "bytes": 82164,
+      "sha256": "15128586f688f58edcfaae57b783ad3db44b67663d1018fbdc15534a42ff2a83",
+      "species": "crow",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-voxel-crow",
+      "name": "Crow · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-crow.glb",
+      "preview": "animal-voxel-crow.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.152,
+        0.254,
+        0.47
+      ],
+      "triangles": 720,
+      "draws": 10,
+      "bytes": 55648,
+      "sha256": "1b084cdb1198509aecf242337ab3bc39787eba46a5c380400584b8ed8342f884",
+      "species": "crow",
+      "direction": [
+        1,
+        0.28,
+        0.57
+      ]
+    },
+    {
+      "id": "animal-owl",
+      "name": "Owl",
+      "category": "Birds",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-owl.glb",
+      "preview": "animal-owl.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.263,
+        0.43,
+        0.351
+      ],
+      "triangles": 1178,
+      "draws": 10,
+      "bytes": 102368,
+      "sha256": "f2b7a16ca53b113ec504e170dfef2f3eb123ca932271dd1e8f9dc508185e0ccc",
+      "species": "owl",
+      "direction": [
+        0.47,
+        0.31,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-owl",
+      "name": "Owl · voxel",
+      "category": "Birds",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-owl.glb",
+      "preview": "animal-voxel-owl.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.255,
+        0.43,
+        0.344
+      ],
+      "triangles": 960,
+      "draws": 10,
+      "bytes": 70604,
+      "sha256": "f12cf729d5da17da6ab77acc5dee268769da3223e48623d0a974bb5b4134d705",
+      "species": "owl",
+      "direction": [
+        0.47,
+        0.31,
+        1
+      ]
+    },
+    {
+      "id": "animal-turtle",
+      "name": "Turtle",
+      "category": "Pond life",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-turtle.glb",
+      "preview": "animal-turtle.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.198,
+        0.124,
+        0.31
+      ],
+      "triangles": 948,
+      "draws": 11,
+      "bytes": 86880,
+      "sha256": "b6d9bd7b43b7c7422344e3615cef4b36d11b453e75d8e92820eded6a0d52702c",
+      "species": "turtle",
+      "direction": [
+        1,
+        0.64,
+        0.91
+      ]
+    },
+    {
+      "id": "animal-voxel-turtle",
+      "name": "Turtle · voxel",
+      "category": "Pond life",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-turtle.glb",
+      "preview": "animal-voxel-turtle.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.193,
+        0.127,
+        0.31
+      ],
+      "triangles": 900,
+      "draws": 11,
+      "bytes": 68220,
+      "sha256": "60c20252b35912da7627c4f7809ea3dbd85f6f7591ffd8a2e58da62ab362d7a0",
+      "species": "turtle",
+      "direction": [
+        1,
+        0.64,
+        0.91
+      ]
+    },
+    {
+      "id": "animal-frog",
+      "name": "Frog",
+      "category": "Pond life",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-frog.glb",
+      "preview": "animal-frog.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.095,
+        0.059,
+        0.095
+      ],
+      "triangles": 1096,
+      "draws": 10,
+      "bytes": 104364,
+      "sha256": "d9ae20cac687e4c715b3444df1683a032b1c2e49e45e7cc7b970184f9dbbd312",
+      "species": "frog",
+      "direction": [
+        0.63,
+        0.59,
+        1
+      ]
+    },
+    {
+      "id": "animal-voxel-frog",
+      "name": "Frog · voxel",
+      "category": "Pond life",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-frog.glb",
+      "preview": "animal-voxel-frog.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.091,
+        0.057,
+        0.095
+      ],
+      "triangles": 936,
+      "draws": 10,
+      "bytes": 69400,
+      "sha256": "70f7c9631ef9610503f495779d1f012355d1bc48261117f427aa3fbe585a7be3",
+      "species": "frog",
+      "direction": [
+        0.63,
+        0.59,
+        1
+      ]
+    },
+    {
+      "id": "animal-dragonfly",
+      "name": "Dragonfly",
+      "category": "Insects",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-dragonfly.glb",
+      "preview": "animal-dragonfly.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.094,
+        0.014,
+        0.058
+      ],
+      "triangles": 1052,
+      "draws": 13,
+      "bytes": 90976,
+      "sha256": "64b6386b4dc6a2196a8805863fcb08a27809c9ee5d5629291d1e0fee06f8c455",
+      "species": "dragonfly",
+      "direction": [
+        0.65,
+        1,
+        0.37
+      ]
+    },
+    {
+      "id": "animal-voxel-dragonfly",
+      "name": "Dragonfly · voxel",
+      "category": "Insects",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-dragonfly.glb",
+      "preview": "animal-voxel-dragonfly.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.094,
+        0.015,
+        0.059
+      ],
+      "triangles": 1092,
+      "draws": 13,
+      "bytes": 82360,
+      "sha256": "e2c11705b8aa5332626e5dd564225c2e8af7e4d03c5d96ec67d7c0a2e04eb293",
+      "species": "dragonfly",
+      "direction": [
+        0.65,
+        1,
+        0.37
+      ]
+    },
+    {
+      "id": "animal-butterfly",
+      "name": "Butterfly",
+      "category": "Insects",
+      "style": "Fauna / Low poly",
+      "license": "CC0-1.0",
+      "model": "animal-butterfly.glb",
+      "preview": "animal-butterfly.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.1,
+        0.033,
+        0.064
+      ],
+      "triangles": 1324,
+      "draws": 13,
+      "bytes": 118336,
+      "sha256": "56f55e887be8bd276d469c5c1a3f7769b08f622d719ea43c31a0d4f16a0048cd",
+      "species": "butterfly",
+      "direction": [
+        0.21,
+        1,
+        0.53
+      ]
+    },
+    {
+      "id": "animal-voxel-butterfly",
+      "name": "Butterfly · voxel",
+      "category": "Insects",
+      "style": "Fauna / Voxel",
+      "license": "CC0-1.0",
+      "model": "animal-voxel-butterfly.glb",
+      "preview": "animal-voxel-butterfly.webp",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "size": [
+        0.1,
+        0.034,
+        0.06
+      ],
+      "triangles": 1524,
+      "draws": 13,
+      "bytes": 109120,
+      "sha256": "80ed91dc10ff10538c1f6856f989e790980a41b3d527f1c3e9e46f240501e729",
+      "species": "butterfly",
+      "direction": [
+        0.21,
+        1,
+        0.53
+      ]
     }
   ],
   "scenes": [

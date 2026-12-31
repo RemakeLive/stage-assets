@@ -16,7 +16,7 @@ const budgets={
  'costa-paseo-medium':120000,'costa-paseo-distant':50000,
 }
 test('unique, bounded and genuinely portable GLB assets with original previews',async()=>{
- assert.equal(catalog.version,1);assert.equal(new Set(catalog.assets.map(a=>a.id)).size,catalog.assets.length);assert.equal(catalog.assets.filter(a=>!a.id.startsWith('costa-')).length,66);assert.equal(new Set(catalog.assets.map(a=>a.style)).size,3)
+ assert.equal(catalog.version,1);assert.equal(new Set(catalog.assets.map(a=>a.id)).size,catalog.assets.length);assert.equal(catalog.assets.filter(a=>!a.id.startsWith('costa-')&&!a.id.startsWith('animal-')).length,66);assert.equal(new Set(catalog.assets.map(a=>a.style)).size,5)
  for(const a of catalog.assets){assert.equal(a.license,'CC0-1.0');assert.ok(a.triangles>0&&a.triangles<(budgets[a.id]??40000),a.id);const b=await readFile('public/assets/'+a.model);assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);assert.equal(b.readUInt32LE(0),0x46546c67);assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.length);const json=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());assert.ok(json.meshes.length);assert.ok((json.buffers??[]).every(x=>!x.uri));assert.ok((json.images??[]).every(x=>!x.uri));const preview=await readFile('public/assets/'+a.preview);assert.equal(preview.subarray(0,4).toString(),'RIFF');assert.equal(preview.subarray(8,12).toString(),'WEBP')}
 })
 

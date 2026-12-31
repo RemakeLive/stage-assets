@@ -84,3 +84,4 @@
   .construction .build-controls:has(#step-progress){grid-template-columns:1fr auto auto}
   .construction .build-controls:has(#step-progress) input{grid-row:2}
 }
+.fauna-link{display:inline-block;margin:8px 0;color:#246149;font-weight:650;text-decoration:underline;text-underline-offset:4px;font-size:15px}

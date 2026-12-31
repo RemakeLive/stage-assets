@@ -25,6 +25,7 @@ window.capture=async (id,options={})=>{
  }
  scene.add(model)
  const {center,span}=rig.light(model,options)
+ if(id.startsWith('animal-'))scene.background=new T.Color('#c6d8d2')
  if(options.valley||options.city){
    // Keep the distant horizon outside the house shadow frustum.
    const row=(await (await fetch('./assets/catalog.json')).json()).assets.find(a=>a.id===(options.city?'costa-patio-edge':'costa-alto-valley'))
