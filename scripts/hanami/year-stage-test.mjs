@@ -111,6 +111,9 @@ try{
   const winter=await snap(0,'winter')
   const bloom=await snap(7400,'bloom')
   await snap(11400,'summer')
+  const fish=await snap(13200,'pond')
+  assert.notEqual(fish,await snap(13800,'tail'))
+  assert.equal(fish,await snap(13200,'pond-reverse'))
   await snap(26300,'autumn')
   assert.equal(await snap(30000,'loop'),winter)
   assert.equal(await snap(7400,'reverse'),bloom)
@@ -124,6 +127,7 @@ try{
   await writeFile(dir+'year-resaved.stage.json',raw)
   await open(dir+'year-resaved.stage.json')
   assert.equal(await snap(7400,'reopen'),bloom)
+  assert.equal(await snap(13200,'pond-reopen'),fish)
   assert.deepEqual(errors,[])
   console.log('Offline play, seek, loop, export and reopen',raw.length,bloom)
 }finally{await browser.close()}

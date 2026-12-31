@@ -1,4 +1,5 @@
 // The rest wood and attachment graph are built once. Neither knows the date.
+import {bed} from './pond.mjs'
 import * as T from 'three'
 import {cameraDocument} from './walks.mjs'
 import {mkdir,writeFile} from 'node:fs/promises'
@@ -39,7 +40,7 @@ export async function stock(recipe){
 
 export async function buildYear(output='test-results/year'){
   const props=(await cameraDocument()).scenes[0].layers[0].props
-  const annual=await generateAsset(['hanami-ground','Four seasons','Landscape',g=>landscape(g,false),{height:0}])
+  const annual=await generateAsset(['hanami-ground','Four seasons','Landscape',g=>{landscape(g,false);bed(g)},{height:0}])
   const data={models:{},static:[],trees:[],stock:{},pixels:{}}
   for(const [i,[id,x,y,z,yaw,k]] of parkLayout.entries()){
     if(i<14){

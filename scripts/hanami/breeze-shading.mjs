@@ -56,7 +56,7 @@ export function animate(mesh,time,wind,{palette,stride=0,flowers=false,grass=fal
   }
 }
 
-export function water(mesh,clock,period=0){
+export function water(mesh,clock,period=0,clear=false){
   mesh.updateWorldMatrix(true,false)
   const geo=mesh.geometry.clone().applyMatrix4(mesh.matrixWorld)
   geo.translate(0,.18,0).rotateX(Math.PI/2)
@@ -87,7 +87,10 @@ export function water(mesh,clock,period=0){
       shader.fragmentShader=shader.fragmentShader.replace(match,(hz*Math.round(rate/hz)).toFixed(8)+'*seconds')
     }
   }
+  if(clear)shader.fragmentShader=shader.fragmentShader.replace('vec3(h+k),1.);',
+    'vec3(h+k),.23+.68*fresnel);')
   const pond=new Reflector(geo,{textureWidth:640,textureHeight:360,multisample:0,clipBias:.002,shader})
+  if(clear){pond.material.transparent=true;pond.material.depthWrite=false}
   pond.material.uniforms.seconds=clock
   pond.rotation.x=-Math.PI/2
   pond.position.y=-.18

@@ -1,5 +1,7 @@
 // Four seasons · editable Stage fallback. All source geometry and maps are
 // CC0 Hanami assets. Stage keys transforms but not individual GLB materials.
+import {bed} from './pond.mjs'
+import {addSchool} from './pond-keys.mjs'
 import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -329,7 +331,7 @@ export async function yearStage(plan=settings(),camera){
   const rows=[],sites=[]
   let ground
   const garden=await generateAsset(['hanami-garden','Hanami · water garden','Landscape',
-    g=>{landscape(g,false);ground=g},{height:0}])
+    g=>{landscape(g,false);bed(g);ground=g},{height:0}])
   for(const o of props.objects){
     if(o.parent==='petals')continue
     if(o.parent==='grove'){await plant(rows,o,sites,plan);continue}
@@ -342,6 +344,7 @@ export async function yearStage(plan=settings(),camera){
   }
   if(parkLayout.slice(14).some((_,i)=>plan.trees['tree-'+(i+14)]?.litter!==false))await carpet(rows,ground,plan)
   await airborne(rows,sites)
+  await addSchool(rows,duration)
   doc.name=layer.name='Hanami · A year in the park'
   scene.duration=duration
   props.objects=rows

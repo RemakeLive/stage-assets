@@ -31,7 +31,7 @@ function surface(root,n,rings,mat,point){
   geo.computeVertexNormals()
   mesh(root,mat,geo)
 }
-function bank(a){
+export function bank(a){
   const wave=1+.094*sin(3*a)+.068*cos(5*a)+.047*sin(8*a)+.037*cos(11*a)
   const x=8.18*cos(a)*wave+.69*cos(a)**2
   const z=3.31*sin(a)*(1+(wave-1)*min(1,abs(x)*.37))+.097*cos(a*8)

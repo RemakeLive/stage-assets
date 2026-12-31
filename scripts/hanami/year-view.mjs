@@ -1,3 +1,4 @@
+import {shoal} from './pond.mjs'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {loadGarden,grove} from './year-grove.mjs'
@@ -66,7 +67,9 @@ async function init(){
       if(name==='Moss lawn'||name.startsWith('grass')){annualGrass(mat);baseColors.push([mat,mat.color.clone()])}
     })
   }
-  const mirror=water(pond,time,duration)
+  const mirror=water(pond,time,duration,true)
+  pond.castShadow=false
+  const swim=shoal(scene)
   scene.add(mirror,hedge)
   const garden=grove(scene,data,loaded,time,power)
   let plan=settings(),light=false,playing=false,picking=false
@@ -109,9 +112,11 @@ async function init(){
     plan.day=wrap(day)
     const d=plan.day
     weatherAt(d)
+    swim(d/365,plan.style==='voxel')
     garden.draw(plan,light)
     if(view.value!=='free'){
-      const shot=view.value==='tour'?cameraAt(d/365*duration):matched
+      const shot=view.value==='pond'?{from:[5.27,2.93,2.37],to:[4.15,-.34,0],fov:47}:
+        view.value==='tour'?cameraAt(d/365*duration):matched
       camera.position.fromArray(shot.from)
       target.fromArray(shot.to)
       if(view.value==='focus'){
@@ -237,6 +242,7 @@ async function init(){
       hint('Saved '+name+' with '+rows.length+' attached layers.')
     }catch(e){hint(e.message)}
   }
+  if(location.hash==='#pond')view.value='pond'
   quality(innerWidth<800?'light':'fine')
   draw()
   window.year={draw,play,load,resize,quality,garden,renderer,camera,scene,plan:()=>plan}

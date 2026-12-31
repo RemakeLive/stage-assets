@@ -6526,13 +6526,13 @@
       "id": "hanami-year-tour",
       "name": "Hanami · A year in the park",
       "file": "hanami-year.stage.json",
-      "bytes": 41687780,
+      "bytes": 44287899,
       "duration": 30000,
-      "triangles": 459493,
-      "draws": 266,
-      "placementBytes": 29950364,
+      "triangles": 479505,
+      "draws": 288,
+      "placementBytes": 31485000,
       "shots": 6,
-      "sha256": "4d1a5061d9db97cc5f53cd56049bf7558692924a526b865d1d3f9dc817831e13"
+      "sha256": "3837ce3fbfb94ea027b18872e3810e9156a0c15745cb4fe89c6062b8922854f1"
     }
   ]
 }
