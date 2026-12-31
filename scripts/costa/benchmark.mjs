@@ -1,3 +1,4 @@
+import {patioShots} from '../../src/patio-views.js'
 import {altoShots} from '../../src/alto-views.js'
 import {nidoShots} from '../../src/nido-views.js'
 import {streetShots} from '../../src/sol-views.js'
@@ -17,24 +18,25 @@ try {
   const street=ids[0]==='--sol'
   const flat=ids[0]==='--nido'
   const alto=ids[0]==='--alto'
-  const compare=alto||flat||ids[0]==='--compare'||house||street
-  const source=alto?'costa-alto':flat?'costa-nido':street?'costa-sol':house?'costa-lumbre':'costa-paseo'
+  const patio=ids[0]==='--patio'
+  const compare=patio||alto||flat||ids[0]==='--compare'||house||street
+  const source=patio?'costa-patio':alto?'costa-alto':flat?'costa-nido':street?'costa-sol':house?'costa-lumbre':'costa-paseo'
   const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
   const levels=catalog.assets.filter(a=>a.lod?.source===source)
-  const moves=(alto?altoShots.slice(3):flat?nidoShots.filter(([name])=>!['Wardrobe','Loggia'].includes(name)):street?streetShots.filter(([name])=>name!=='Drive'):walkthrough.filter(([name])=>['Street','Salon','Kitchen','Dining','Suite','Bath'].includes(name)))
+  const moves=(patio?patioShots.filter(([name])=>['District','Avenue','Balconies','Court','Studio','Salon'].includes(name)):alto?altoShots.slice(3):flat?nidoShots.filter(([name])=>!['Wardrobe','Loggia'].includes(name)):street?streetShots.filter(([name])=>name!=='Drive'):walkthrough.filter(([name])=>['Street','Salon','Kitchen','Dining','Suite','Bath'].includes(name)))
     .map(([name,,eye,end,target,fov,focus])=>({name,eye,end,target:focus??target,fov}))
-  const track=alto||flat||house||street?{...moves[0],moves,samples:[5,15,25,35,45,55],sky:true,sunDirection:[-4,5,3]}:{eye:[-10,4.6,12],end:[-6,2.8,10],target:[0,1.95,-10],fov:37,sky:true,sunDirection:[-4,5,3]}
-  if(flat||alto)Object.assign(track,{interior:true,sunDirection:[-2,3,6]})
+  const track=patio||alto||flat||house||street?{...moves[0],moves,samples:[5,15,25,35,45,55],sky:true,sunDirection:[-4,5,3]}:{eye:[-10,4.6,12],end:[-6,2.8,10],target:[0,1.95,-10],fov:37,sky:true,sunDirection:[-4,5,3]}
+  if(patio||flat||alto)Object.assign(track,{interior:true,sunDirection:[-2,3,6]})
   for(const id of compare?[source,...levels.map(a=>a.id)]:ids.length?ids:['costa-nacar','costa-villa','costa-ola','costa-paseo']) {
     const position=levels.find(a=>a.id===id)?.lod.position
     const record=await page.evaluate(([id,path])=>window.measureOrbit(id,
-      ['costa-paseo','costa-mirador','costa-lumbre','costa-lumbre-lot','costa-sol','costa-nido','costa-alto'].includes(id),path),[id,compare?{...track,position}:null])
+      ['costa-paseo','costa-mirador','costa-lumbre','costa-lumbre-lot','costa-sol','costa-nido','costa-alto','costa-patio'].includes(id),path),[id,compare?{...track,position}:null])
     for(const sample of record.samples){
       await writeFile('test-results/'+id+'-'+sample.frame+'.png',Buffer.from(sample.png,'base64'))
       delete sample.png
     }
     console.log(record)
     results.push(record)
-    await writeFile(alto?'test-results/alto-comparison.json':flat?'test-results/nido-comparison.json':street?'test-results/sol-comparison.json':house?'test-results/lumbre-comparison.json':compare?'test-results/compare.json':'test-results/benchmark.json',JSON.stringify({browser:browser.version(),track:compare?track:undefined,results},null,2)+'\n')
+    await writeFile(patio?'test-results/patio-comparison.json':alto?'test-results/alto-comparison.json':flat?'test-results/nido-comparison.json':street?'test-results/sol-comparison.json':house?'test-results/lumbre-comparison.json':compare?'test-results/compare.json':'test-results/benchmark.json',JSON.stringify({browser:browser.version(),track:compare?track:undefined,results},null,2)+'\n')
   }
 }finally{await browser.close()}

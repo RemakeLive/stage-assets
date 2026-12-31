@@ -587,3 +587,22 @@ test('Patio Sur swaps each façade on both elevations without mutating the sourc
   assert.equal(variants.size,elevations.length)
   assert.equal(sha256(file),sha256(JSON.stringify(doc,null,2)+'\n'))
 })
+
+test('the Patio Sur rehearsal keeps the same camera cuts, rolling assemblies and lighting',async()=>{
+  const {entry,data}=await patioData(new URL('../../public/assets/',import.meta.url),rows,true)
+  assert.deepEqual(entry,projects[6])
+  assert.equal(sha256(await asset(entry.file)),entry.sha256)
+  const props=doc=>JSON.parse(doc).scenes[0].layers[0].props
+  const master=props(await asset(projects[5].file)),lite=props(data)
+  assert.ok(entry.bytes<11*1024*1024&&entry.bytes<projects[5].bytes/3)
+  for(const key of ['shots','lighting','atmosphere'])assert.deepEqual(lite[key],master[key])
+  const keep=o=>o.id==='marea'||o.parent==='marea'||o.kind==='light'
+  assert.deepEqual(lite.objects.filter(keep),master.objects.filter(keep))
+  const models=lite.objects.filter(o=>o.kind==='model')
+  assert.equal(models.length,8)
+  assert.ok(models.every(o=>Buffer.byteLength(o.glb,'base64')<8*1024*1024))
+  assert.equal(models.at(-1).glb,master.objects.filter(o=>o.kind==='model').at(-1).glb)
+  const {clear}=survey(models.filter(o=>o.parent!=='marea'),accessor)
+  checkCameras(lite.shots,clear)
+  clear('Vacant road for moving car',[-21,.019,18.75],[23,1.574,20.98])
+})

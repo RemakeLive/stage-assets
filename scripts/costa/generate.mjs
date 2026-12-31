@@ -23,6 +23,6 @@ if(!args.length) {
   const {writeTour}=await import('./tour.mjs')
   const {writeHouseTour}=await import('./lumbre-project.mjs')
   const {writeStreetTour}=await import('./sol-project.mjs')
-  catalog.projects=[await writeTour(dir,rows),await writeHouseTour(dir,rows),await writeStreetTour(dir,rows),await writeHouseTour(dir,rows,true),await writeAltoTour(dir,rows),await writePatioTour(dir,rows)]
+  catalog.projects=[await writeTour(dir,rows),await writeHouseTour(dir,rows),await writeStreetTour(dir,rows),await writeHouseTour(dir,rows,true),await writeAltoTour(dir,rows),await writePatioTour(dir,rows),await writePatioTour(dir,rows,true)]
   await writeFile(new URL('catalog.json',dir),JSON.stringify(catalog,null,2)+'\n')
 }

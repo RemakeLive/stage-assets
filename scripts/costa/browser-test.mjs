@@ -1,3 +1,4 @@
+import {elevations,refit} from '../../src/patio-bays.js'
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {actions,tours} from '../../src/views.js'
@@ -34,6 +35,83 @@ async function checkCatalog(){
   await page.locator('.house img').evaluate(e=>e.decode())
   await page.locator('.junction img').evaluate(e=>e.decode())
   await page.screenshot({path:'test-results/gallery.png'})
+  if(!process.argv.includes('--alto')){
+    await page.locator('.patio img').evaluate(el=>el.decode())
+    for(const [label,id] of [[/District project/,'costa-patio-tour'],[/Light project/,'costa-patio-lite-tour'],[/Original district/,'costa-patio']]){
+      const entry=[...catalog.scenes,...catalog.projects].find(row=>row.id===id)
+      const download=page.waitForEvent('download')
+      await page.locator('.patio').getByRole('link',{name:label}).click()
+      const handle=await download
+      assert.equal(handle.suggestedFilename(),entry.file??entry.prefab)
+      assert.equal(sha256(await readFile(await handle.path())),entry.sha256)
+    }
+    await button('Tour the district').click()
+    await ready()
+    for(const q of ['medium','distant','high']){
+      await button(q).click()
+      await ready()
+      await fit()
+      if(q==='distant')assert.equal(await button('Suite').count(),0)
+      const compare=new Set()
+      const views=tours[q==='high'?'costa-patio':'costa-patio-'+q]
+      for(const [label] of views){
+        await button(label).click()
+        const path='test-results/patio-'+q+'-'+label.replaceAll(' ','-')+'.png'
+        const png=await page.locator('canvas').screenshot({path})
+        assert.ok(png.length>12500,label)
+        compare.add(sha256(png))
+      }
+      assert.equal(compare.size,views.length)
+      if(q!=='high'){
+        const request=page.waitForEvent('download')
+        await page.getByRole('link',{name:/Static GLB/}).click()
+        const expected=costa.find(a=>a.id==='costa-patio-'+q)
+        assert.equal(sha256(await readFile(await (await request).path())),expected.sha256)
+      }
+    }
+    await close()
+    await button('Design façades').click()
+    await ready()
+    const doc=JSON.parse(await readFile('public/assets/costa-patio.stage-prefab.json'))
+    const images=new Set()
+    for(const i of [1,2,0]){
+      const [name]=elevations[i]
+      await button(name).click()
+      await ready()
+      assert.equal(await button(name).getAttribute('aria-pressed'),'true')
+      await button('Balconies').click()
+      images.add(sha256(await page.locator('canvas').screenshot({path:'test-results/patio-pattern-'+i+'.png'})))
+      if(i===0)continue
+      const request=page.waitForEvent('download')
+      await page.getByRole('link',{name:'Save '+name+' prefab ↓'}).click()
+      const file=await request
+      const bytes=await readFile(await file.path())
+      assert.equal(sha256(bytes),sha256(JSON.stringify(refit(doc,costa,i).prefab,null,2)+'\n'))
+      await file.saveAs('test-results/'+file.suggestedFilename())
+    }
+    assert.equal(images.size,elevations.length)
+    await close()
+    await button('Browse Patio Sur ↓').click()
+    assert.equal(await page.locator('article').count(),costa.filter(a=>a.id.startsWith('costa-patio')).length)
+    await button('Preview Patio Sur · cargo tricycle').click()
+    await ready()
+    await close()
+    await page.getByRole('textbox',{name:'Search assets'}).fill('')
+    await page.setViewportSize({width:390,height:844})
+    for(const [launch,label] of [['Preview Patio Sur','Model'],['Design façades','Terracotta']]){
+      await button(launch).click()
+      await ready()
+      await button(label).click()
+      await ready()
+      await fit()
+      await page.screenshot({path:'test-results/patio-mobile-'+label+'.png'})
+      await close()
+    }
+    await page.setViewportSize({width:1440,height:1000})
+    assert.deepEqual(errors,[])
+    console.log('Patio Sur browser checks passed')
+    if(process.argv.includes('--patio'))return
+  }
   await page.locator('.alto img').evaluate(e=>e.decode())
   for(const [label,id] of [[/Assembly project/,'costa-alto-tour'],[/Furnished villa/,'costa-alto'],
     [/Exploded layers/,'costa-alto-stack']]){

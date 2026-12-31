@@ -3,10 +3,10 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {release} from './studio.js'
 
 // Preview the same self-contained Stage structure that the download uses.
-export async function loadPrefab(url,signal) {
+export async function loadPrefab(url,signal,prepare=doc=>doc) {
   const response=await fetch(url,{signal})
   if(!response.ok)throw Error('Missing structure')
-  const {assets,objects}=await response.json()
+  const {assets,objects}=prepare(await response.json())
   const manager=new T.LoadingManager().setURLModifier(url=>{
     if(!/^(blob:|data:)/i.test(url))throw Error('External asset')
     return url

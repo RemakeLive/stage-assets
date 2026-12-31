@@ -24,6 +24,10 @@ recipes.set('marea',g=>{
   g.add(car)
 })
 const zones=new Map(precincts.flatMap(([zone,list])=>list.map(([id])=>[id,zone])))
+// A rolling wagon replaces the parked car in the lightweight Stage document.
+export function rehearsal(root){
+  bakeRooms(root,recipes,patioPlan.filter(([id])=>id!=='marea'),id=>zones.get(id))
+}
 function medium(root){
   bakeRooms(root,recipes,patioPlan,id=>zones.get(id))
 }

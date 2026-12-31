@@ -4591,6 +4591,15 @@
       "shots": 12,
       "bytes": 33825314,
       "sha256": "dfbcda17a50d2acb2de1a468ceb48fc0e5b2474c9da632cb4d5c22dd519c2974"
+    },
+    {
+      "id": "costa-patio-lite-tour",
+      "name": "Patio Sur · ensayo",
+      "file": "costa-patio-lite.stage.json",
+      "duration": 30000,
+      "shots": 12,
+      "bytes": 10477354,
+      "sha256": "1f45507192171a7fd9aeafcec5461d54601e8334e8cd4e28a2e34b5dd82410e2"
     }
   ]
 }

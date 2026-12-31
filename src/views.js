@@ -1,8 +1,15 @@
+import {patioViews} from './patio-views.js'
 import {altoViews,stackViews} from './alto-views.js'
 import {nidoViews} from './nido-views.js'
 import {streetViews} from './sol-views.js'
 import {lumbreViews} from './lumbre-views.js'
 export const views={
+  'costa-patio-court':[.15,2.21,1],
+  'costa-patio-stair':[1.2,.85,1],
+  'costa-patio-arcade':[1.9,.94,1],
+  'costa-patio-landing':[.01,1.74,1],
+  'costa-patio-library':[.277,1.477,1],
+  'costa-patio-maquette':[-1,1.21,1.5],
   'costa-alto-floor':[.31,2,1],
   'costa-alto-roof':[1.04,.77,1.5],
   'costa-alto-pool':[.52,1.23,1.74],
@@ -94,6 +101,9 @@ const raise=([x,y,z])=>[x,y+13.44,z]
 const plans=[['Ground plan'],['Upper plan']]
 const homeViews=[...lumbreViews.filter(v=>v[0]!=='Water garden'),...plans]
 export const tours={
+  'costa-patio':patioViews,
+  'costa-patio-medium':patioViews,
+  'costa-patio-distant':patioViews.filter(([name])=>['District','Avenue','Court','Balconies'].includes(name)),
   'costa-alto':altoViews,
   'costa-alto-medium':altoViews,
   'costa-alto-distant':altoViews.filter(([name])=>['Villa','Grill','Pool','Drainage'].includes(name)),

@@ -18,16 +18,21 @@ try {
   const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
   await ready()
   await page.context().setOffline(true)
-  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool',...scenes]
-  for(const item of process.argv.includes('--tour')?[]:cases) {
+  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc',...scenes]
+  const designs=process.argv.includes('--patio-edits')
+  const custom=['loggias','terracotta'].map(label=>({id:'patio-'+label,prefab:'costa-patio-'+label+'.stage-prefab.json'}))
+  for(const item of designs?custom:process.argv.includes('--tour')?[]:cases) {
     const prefab=typeof item!=='string'
     const file=prefab?item.prefab:item+'.glb',id=prefab?item.id:item
+    const source=(designs?'test-results/':'public/assets/')+file
+    const layout=prefab?JSON.parse(await readFile(source)):null
+    if(prefab&&!designs){assert.equal(item.name,layout.name);assert.equal(item.parts,layout.objects.length)}
     await button('Ejemplos').click()
     await button('Escena vacía').click()
     await ready()
     await button('Añadir objeto').click()
-    await page.getByLabel(prefab?'Importar estructura':'Importar GLB').setInputFiles('public/assets/'+file)
-    await button(prefab?item.name:file).waitFor()
+    await page.getByLabel(prefab?'Importar estructura':'Importar GLB').setInputFiles(source)
+    await button(prefab?layout.name:file).waitFor()
     await ready()
     await page.waitForTimeout(650)
     await page.screenshot({path:'test-results/stage-'+id+'.png'})
@@ -37,9 +42,9 @@ try {
     const raw=await readFile(await handle.path())
     const objects=JSON.parse(raw).scenes[0].layers[0].props.objects
     assert.ok(raw.length<64*1024*1024)
-    assert.equal(objects.length,prefab?item.parts+1:1)
+    assert.equal(objects.length,prefab?layout.objects.length+1:1)
     if(prefab) {
-      const doc=JSON.parse(await readFile('public/assets/'+file))
+      const doc=layout
       for(const [i,part] of doc.objects.entries()) {
         const row=objects[i+1]
         assert.equal(row.parent,objects[0].id)
@@ -50,11 +55,13 @@ try {
     console.log(file,'offline round trip',objects.length,'objects',raw.length,'bytes')
     assert.deepEqual(errors,[])
   }
-  for(const project of projects){
+  for(const project of designs?[]:projects){
     if(process.argv.includes('--sol')&&project.id!=='costa-sol-tour')continue
     if(process.argv.includes('--lumbre')&&project.id!=='costa-lumbre-tour')continue
     if(process.argv.includes('--nido')&&project.id!=='costa-nido-tour')continue
     if(process.argv.includes('--alto')&&project.id!=='costa-alto-tour')continue
+    if(process.argv.includes('--patio')&&project.id!=='costa-patio-tour')continue
+    if(process.argv.includes('--patio-lite')&&project.id!=='costa-patio-lite-tour')continue
     await testTour(project)
   }
   async function testTour(project){

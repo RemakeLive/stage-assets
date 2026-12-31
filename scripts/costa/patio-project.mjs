@@ -1,12 +1,13 @@
 import {readFile,writeFile} from 'node:fs/promises'
-import {sha256} from './export.mjs'
+import {sha256,generateAsset} from './export.mjs'
+import {rehearsal} from './patio.mjs'
 import {wagon} from './sol-project.mjs'
 import {precincts} from './patio-plan.mjs'
 import {placements} from './sol-plan.mjs'
 import {patioShots} from '../../src/patio-views.js'
 const {source,url,license}=JSON.parse(await readFile(new URL('./stage-adapter.json',import.meta.url)))
 
-export async function patioData(dir,rows){
+export async function patioData(dir,rows,compact=false){
   const objects=[],shots=[]
   let duration=0,serial=0
   for(const [,seconds,from,end,to,fov,focus=to] of patioShots){
@@ -14,7 +15,14 @@ export async function patioData(dir,rows){
     duration+=seconds*1000
     shots.push({at:duration-1,from:end,to:focus,fov})
   }
+  if(compact){
+    const name='Patio Sur · manzana'
+    const {entry,glb}=await generateAsset(['patio-set',name,'Buildings',rehearsal,{height:0}])
+    objects.push({id:'district',name,kind:'model',position:entry.placement,rotation:[0,0,0],
+      scale:[1,1,1],glb:glb.toString('base64')})
+  }
   for(const [i,[label,parts]] of [...precincts,['Entorno',[['patio-edge',0,0,0]]]].entries()){
+    if(compact&&!['Avenida','Entorno'].includes(label))continue
     const parent='zone-'+i
     if(label!=='Avenida')objects.push({kind:'group',id:parent,name:label,position:[0,0,0]})
     for(const {asset,...transform} of placements(rows,parts)){
@@ -35,18 +43,19 @@ export async function patioData(dir,rows){
   const props={actors:[],objects,shots,lighting:{fill:1.18,exposure:1.06},
     atmosphere:{sky:'#79a9c1',horizon:'#ffead4',fogColor:'#dce1d9',sunColor:'#ffe0b5',
       sunPower:2.62,fogNear:33,fogFar:73,floor:false}}
-  const name='Patio Sur'
+  const name=compact?'Patio Sur · ensayo':'Patio Sur'
+  const slug=compact?'costa-patio-lite':'costa-patio'
   const document={version:1,name,width:1920,height:1080,background:'#b6d3e5',
     components:{Characters:{source}},credits:{characters:{url,license}},
     scenes:[{id:'main',duration,start:'load',loop:true,layers:[
       {id:'characters',name,component:'Characters',props}]}]}
   const data=Buffer.from(JSON.stringify(document,null,2)+'\n')
   if(data.length>=64*1024*1024)throw Error('Stage project size exceeded')
-  return {entry:{id:'costa-patio-tour',name,file:'costa-patio.stage.json',
+  return {entry:{id:slug+'-tour',name,file:slug+'.stage.json',
     duration,shots:patioShots.length,bytes:data.length,sha256:sha256(data)},data}
 }
-export async function writePatioTour(dir,rows){
-  const {entry,data}=await patioData(dir,rows)
+export async function writePatioTour(dir,rows,compact=false){
+  const {entry,data}=await patioData(dir,rows,compact)
   await writeFile(new URL(entry.file,dir),data)
   console.log(entry.name,entry.duration,'ms',entry.bytes,'B')
   return entry

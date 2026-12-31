@@ -1,3 +1,4 @@
+import {section as cutWalls} from './section.js'
 import {loadPrefab} from './prefab.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -24,17 +25,18 @@ window.capture=async (id,options={})=>{
  }
  scene.add(model)
  const {center,span}=rig.light(model,options)
- if(options.valley){
+ if(options.valley||options.city){
    // Keep the distant horizon outside the house shadow frustum.
-   const row=(await (await fetch('./assets/catalog.json')).json()).assets.find(a=>a.id==='costa-alto-valley')
+   const row=(await (await fetch('./assets/catalog.json')).json()).assets.find(a=>a.id===(options.city?'costa-patio-edge':'costa-alto-valley'))
    backdrop=(await new GLTFLoader().loadAsync('./assets/'+row.model)).scene
    backdrop.position.fromArray(row.placement)
    scene.add(backdrop)
-   scene.fog=new T.Fog(0xdce1d9,23,84)
+   scene.fog=new T.Fog(0xdce1d9,options.city?34:23,84)
  }
  if(options.drawing){
-   const {height:extent,background}=options.drawing,h=extent/2,w=h*camera.aspect
-   const drawing=new T.OrthographicCamera(-w,w,h,-h,.01,200)
+   const {height:extent,background,near=.01}=options.drawing,h=extent/2,w=h*camera.aspect
+   const drawing=new T.OrthographicCamera(-w,w,h,-h,near,200)
+   if(options.drawing.caps)model.add(cutWalls(model))
    drawing.position.fromArray(eye)
    drawing.lookAt(...target)
    scene.background=new T.Color(background)
