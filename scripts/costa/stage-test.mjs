@@ -83,8 +83,14 @@ try {
   async function testTour(project,dir='public/assets/'){
     const file=dir+project.file
     const slug=project.id==='costa-tour'?'tour':project.id.slice(6,-5)
-    const scene=JSON.parse(await readFile(file)).scenes[0],props=scene.layers[0].props
+    const doc=JSON.parse(await readFile(file)),scene=doc.scenes[0],props=scene.layers[0].props
+    // Equal-duration projects have indistinguishable seek ranges. The file
+    // is read asynchronously, so the old renderer can still report ready.
+    const before=await page.locator('main canvas').elementHandle()
     await page.getByLabel('Abrir documento').setInputFiles(file)
+    await before.waitForElementState('hidden',{timeout:60000})
+    await before.dispose()
+    await page.waitForFunction(name=>document.querySelector('input[aria-label="Nombre de la escena"]')?.value===name,doc.name)
     const seek=page.getByLabel('Buscar en la escena')
     await page.locator('input[type=range][max="'+scene.duration+'"]').first().waitFor()
     await ready()
