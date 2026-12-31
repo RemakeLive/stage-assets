@@ -2,6 +2,10 @@
 
 All dimensions are metres. The ground pivot is the centre of the exact X/Z bounds at minimum Y. Front faces +Z. Stage structure files use XYZ Euler angles in degrees relative to the group that Stage creates on import.
 
+## Patio Sur
+
+The [district](../../docs/patio/README.md) comes with a [ground plan](../../docs/patio/plan.png), interchangeable façades, a [detailed project](../../public/assets/costa-patio.stage.json) and a [lighter rehearsal](../../public/assets/costa-patio-lite.stage.json). Use `node scripts/costa/pack.mjs --patio` to package 47 GLBs, three layout options, two projects, a local image index and [Spanish instructions](patio-guide.md). Run the Patio browser test before `node scripts/costa/nido-pack-test.mjs --patio` to compare the archive with the gallery downloads.
+
 ## Alto
 
 Open the [villa project](../../public/assets/costa-alto.stage.json) for the 24-second assembly and tour. The [assembly key](../../docs/alto/assembly.png) and [camera notes](../../docs/alto/README.md) cover the 39 placements, the mountain backdrop and the two static levels. Run `node scripts/costa/pack.mjs --alto` for a kit with a local index, 38 GLBs, two layouts, the project and the [Spanish guide](alto-guide.md). Verify the archive with `node scripts/costa/nido-pack-test.mjs --alto`.
@@ -38,7 +42,7 @@ Open [the 34-second house project](../../public/assets/costa-lumbre.stage.json) 
 
 ## Build and check
 
-To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, five Stage projects, Lumbre, Cruce, Nido and Alto contact sheets, the assembly key, thirteen 1080p stills and a [Spanish camera guide](LEEME.md).
+To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, seven Stage projects, Lumbre, Cruce, Nido, Alto and Patio Sur contact sheets, the assembly key, thirteen 1080p stills and a [Spanish camera guide](LEEME.md).
 
 Run from the repository root with Bun 1.4.4 and Node 24.22.3. The generator uses Three.js, indexed material batches and original periodic 128 × 128 PNG base colour and roughness maps. There are no external textures, models or decoding extensions.
 

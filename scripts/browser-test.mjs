@@ -5,7 +5,12 @@ import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message))
- await page.goto('http://127.0.0.1:4191/');await page.waitForFunction(n=>document.querySelectorAll('article').length===n,total);await page.locator('article').first().locator('img').evaluate(e=>e.decode())
+ await page.goto('http://127.0.0.1:4191/');await page.waitForFunction(n=>document.querySelectorAll('article').length===n,total)
+ // A taller collection header can place the first lazy image below Chromium's preload range.
+ const first=page.locator('article img').first()
+ await first.scrollIntoViewIfNeeded()
+ await first.evaluate(e=>e.decode())
+ await page.evaluate(()=>window.scrollTo(0,0))
  await page.screenshot({path:'/tmp/stage-assets-gallery.png',fullPage:true})
  await page.getByRole('combobox',{name:'Art style'}).selectOption('Voxel / Block world');assert.equal(await page.locator('article').count(),40);await page.screenshot({path:'/tmp/stage-assets-voxel.png',fullPage:true});await page.getByRole('combobox',{name:'Art style'}).selectOption('All');await page.getByRole('button',{name:'Nature',exact:true}).click();assert.equal(await page.locator('article').count(),12)
  await page.getByRole('textbox',{name:'Search assets'}).fill('Oak');assert.equal(await page.locator('article').count(),2)

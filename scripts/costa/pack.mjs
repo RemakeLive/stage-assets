@@ -4,13 +4,16 @@ import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {sha256,style} from './export.mjs'
 import {nidoIndex} from './nido-index.mjs'
+import {elevations,refit} from '../../src/patio-bays.js'
 
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const apartment=process.argv.includes('--nido')
 const alto=process.argv.includes('--alto')
-const prefix=alto?'costa-alto':apartment?'costa-nido':'costa-'
-const folder=alto?'Alto':apartment?'Nido':'Costa'
-const dependency=alto?new Set(Object.keys(JSON.parse(await readFile('public/assets/costa-alto.stage-prefab.json')).assets)):new Set(['costa-dining','costa-bay'])
+const patio=process.argv.includes('--patio')
+const prefix=patio?'costa-patio':alto?'costa-alto':apartment?'costa-nido':'costa-'
+const folder=patio?'Patio-Sur':alto?'Alto':apartment?'Nido':'Costa'
+const layout=alto||patio?JSON.parse(await readFile('public/assets/'+prefix+'.stage-prefab.json')):null
+const dependency=layout?new Set(Object.keys(layout.assets)):new Set(['costa-dining','costa-bay'])
 const assets=catalog.assets.filter(a=>a.style===style&&
   (a.id.startsWith(prefix)||dependency.has(a.id)))
 const scenes=catalog.scenes.filter(s=>s.id.startsWith(prefix))
@@ -22,13 +25,26 @@ async function add(path,key=path,expected){
   files.set(key,data)
 }
 await add('ASSET-LICENSE.md')
-if(!alto)await add('docs/nido/contact.png','Nido.png')
-if(!apartment){
+if(!alto&&!patio)await add('docs/nido/contact.png','Nido.png')
+if(!apartment&&!patio){
   await add('docs/alto/contact.png','Alto.png')
   await add('docs/alto/assembly.png','Montaje.png')
   await add('scripts/costa/alto-guide.md',alto?'LEEME.md':'Alto.md')
 }
-if(alto){
+if(!apartment&&!alto){
+  await add('docs/patio/contact.png','Patio-Sur.png')
+  await add('docs/patio/plan.png','Planta.png')
+  await add('scripts/costa/patio-guide.md',patio?'LEEME.md':'Patio-Sur.md')
+}
+if(patio){
+  await add('public/assets/costa-patio.webp','Patio-Sur.webp')
+  for(const i of [1,2]){
+    const {prefab}=refit(layout,assets,i)
+    const file='costa-patio-'+elevations[i][0].toLowerCase()+'.stage-prefab.json'
+    files.set('assets/'+file,Buffer.from(JSON.stringify(prefab,null,2)+'\n'))
+  }
+  files.set('Indice.html',nidoIndex(assets,scenes,projects[0],false,true))
+}else if(alto){
   await add('public/assets/costa-alto.webp','Alto.webp')
   files.set('Indice.html',nidoIndex(assets,scenes,projects[0],true))
 }else if(apartment){
@@ -47,7 +63,7 @@ for(const a of assets){
 }
 for(const p of projects)await add('public/assets/'+p.file,p.file,p.sha256)
 for(const s of scenes)await add('public/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
-if(!apartment&&!alto)for(const file of (await readdir('docs/costa')).sort()){
+if(!apartment&&!alto&&!patio)for(const file of (await readdir('docs/costa')).sort()){
   if(file.endsWith('.webp'))await add('docs/costa/'+file,'1080p/'+file)
 }
 files.set('assets/catalog.json',Buffer.from(JSON.stringify({version:1,assets,scenes,projects},null,2)+'\n'))

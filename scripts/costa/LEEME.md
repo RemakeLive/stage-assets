@@ -1,5 +1,9 @@
 # Costa · guía para grabar en Stage 3D
 
+## Patio Sur
+
+Abre `costa-patio-lite.stage.json` para ensayar el recorrido del barrio. Elige `costa-patio.stage.json` si quieres mover los muebles y cambiar la fachada. Consulta el plano `Planta.png`, las capturas `Patio-Sur.png` y la guía de colocación `Patio-Sur.md`.
+
 ## Alto
 
 Abre `costa-alto.stage.json` para mostrar cómo encajan la cimentación, el piso, los pórticos, los muebles, los cerramientos y la cubierta. Las seis capas móviles se asientan sobre la ladera en 9,42 s. El recorrido termina a los 24 s. Consulta `Montaje.png` para identificar los grupos y `Alto.md` para modificar los fotogramas clave.

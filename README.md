@@ -6,9 +6,13 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ### Costa / Architecture
 
+[![Patio Sur courtyard and balconies](public/assets/costa-patio.webp)](docs/patio/README.md)
+
+132 original CC0 models in metres. Open the [lightweight 30-second tour](public/assets/costa-patio-lite.stage.json) or the [editable project](public/assets/costa-patio.stage.json) in Stage 3D. In the gallery choose **Design façades** to compare three arrangements of 32 bays and download the matching prefab. [Ground plan](docs/patio/plan.png) · [Spanish placement guide](scripts/costa/patio-guide.md) · [Scene budgets and close-ups](docs/patio/README.md).
+
 [![Alto and its hillside terrace](public/assets/costa-alto.webp)](docs/alto/README.md)
 
-102 original CC0 models in metres. Open the [24-second Alto project](public/assets/costa-alto.stage.json) in Stage 3D to see the villa assemble and tour the rooms. In the gallery, try **Explore assembly** to scrub the six moving groups. See the [assembly key](docs/alto/assembly.png), the [Spanish guide](scripts/costa/alto-guide.md) and [rendering notes](docs/alto/README.md).
+Open the [24-second Alto project](public/assets/costa-alto.stage.json) in Stage 3D to see the villa assemble and tour the rooms. In the gallery, try **Explore assembly** to scrub the six moving groups. See the [assembly key](docs/alto/assembly.png), the [Spanish guide](scripts/costa/alto-guide.md) and [rendering notes](docs/alto/README.md).
 
 [![Nido living room and loggia](public/assets/costa-nido.webp)](docs/nido/README.md)
 
@@ -34,6 +38,7 @@ Choose **Explore in 3D** for the medium street preview. Switch to **high** for t
 
 | Structure | Contents |
 | --- | --- |
+| [Patio Sur](public/assets/costa-patio.stage-prefab.json) | Mixed-use district with 82 placements, including an apartment, reading room, design studio and cargo cycle hub. |
 | [Alto](public/assets/costa-alto.stage-prefab.json) | Hillside villa with a fitted kitchen, bedroom, bath, pool and outdoor grill. |
 | [Alto exploded](public/assets/costa-alto-stack.stage-prefab.json) | The same 39 placements arranged into seven layers. |
 | [Nido](public/assets/costa-nido.stage-prefab.json) | Apartment with 33 placements, one bedroom, a living room, a kitchen, a bathroom and a planted loggia. |

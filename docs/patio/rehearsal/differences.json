@@ -1,0 +1,126 @@
+{
+  "width": 640,
+  "height": 360,
+  "samples": [
+    {
+      "name": "District",
+      "at": 0,
+      "meanRgbError": 15.502
+    },
+    {
+      "name": "District",
+      "at": 2999,
+      "meanRgbError": 18.208
+    },
+    {
+      "name": "Avenue",
+      "at": 3000,
+      "meanRgbError": 12.091
+    },
+    {
+      "name": "Avenue",
+      "at": 5999,
+      "meanRgbError": 11.941
+    },
+    {
+      "name": "Cycles",
+      "at": 6000,
+      "meanRgbError": 13.574
+    },
+    {
+      "name": "Cycles",
+      "at": 7999,
+      "meanRgbError": 15.155
+    },
+    {
+      "name": "Studio",
+      "at": 8000,
+      "meanRgbError": 10.793
+    },
+    {
+      "name": "Studio",
+      "at": 9999,
+      "meanRgbError": 6.065
+    },
+    {
+      "name": "Model",
+      "at": 10000,
+      "meanRgbError": 12.304
+    },
+    {
+      "name": "Model",
+      "at": 11999,
+      "meanRgbError": 19.244
+    },
+    {
+      "name": "Balconies",
+      "at": 12000,
+      "meanRgbError": 30.919
+    },
+    {
+      "name": "Balconies",
+      "at": 13999,
+      "meanRgbError": 34.093
+    },
+    {
+      "name": "Books",
+      "at": 14000,
+      "meanRgbError": 23.207
+    },
+    {
+      "name": "Books",
+      "at": 15999,
+      "meanRgbError": 24.939
+    },
+    {
+      "name": "Court",
+      "at": 16000,
+      "meanRgbError": 17.886
+    },
+    {
+      "name": "Court",
+      "at": 18999,
+      "meanRgbError": 16.955
+    },
+    {
+      "name": "Lobby",
+      "at": 19000,
+      "meanRgbError": 20.951
+    },
+    {
+      "name": "Lobby",
+      "at": 21999,
+      "meanRgbError": 11.27
+    },
+    {
+      "name": "Flat",
+      "at": 22000,
+      "meanRgbError": 15.31
+    },
+    {
+      "name": "Flat",
+      "at": 24499,
+      "meanRgbError": 2.681
+    },
+    {
+      "name": "Salon",
+      "at": 24500,
+      "meanRgbError": 4.305
+    },
+    {
+      "name": "Salon",
+      "at": 26999,
+      "meanRgbError": 5.761
+    },
+    {
+      "name": "Suite",
+      "at": 27000,
+      "meanRgbError": 4.876
+    },
+    {
+      "name": "Suite",
+      "at": 29999,
+      "meanRgbError": 10.123
+    }
+  ]
+}
