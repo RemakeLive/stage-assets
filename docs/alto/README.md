@@ -54,6 +54,12 @@ The following 1920 × 1080 stills use the editable layout and mountain horizon i
 
 [![Serpentine wall and shower](view-spa.webp)](view-spa.webp)
 
+## Mobile gallery
+
+| Assembly slider | Compact villa |
+| --- | --- |
+| ![Rewind and play on mobile](mobile-assembly.png) | ![Inspect a detail on mobile](mobile-villa.png) |
+
 ## Reproduce
 
 Use the [Costa setup](../../scripts/costa/README.md) for the toolchain and local gallery servers. Both static versions reuse the coordinates of the editable structure. The distant recipe filters interior placements before batching. Run the offline Stage test before the contact sheet and movie checks. The Stage test depends on the local Stage editor built from [c34c5c13](https://github.com/RemakeLive/stage-engine/tree/c34c5c13c9d557a99dd20e88524ee84c2b099c23). For the optional local WebCodecs muxer and validator installation see [Lumbre](../lumbre/README.md) and [Cruce](../sol/README.md).
@@ -75,3 +81,34 @@ node scripts/costa/lumbre-film-check.mjs --alto
 node scripts/costa/pack.mjs --alto
 node scripts/costa/nido-pack-test.mjs --alto
 ```
+
+## Verification
+
+The production build and 19 tests passed. Regeneration preserved the original 148 models, ten Costa structures, four previous projects and the 60 files of the Nido archive byte for byte. Khronos glTF Validator 2.0.0-dev.3.10 reported zero errors or warnings across 174 distinct GLBs. These include 168 catalog entries and six embedded vehicle parts from Cruce del Sol.
+
+The gallery ran in Chromium at 1440 × 1000 and 390 × 844. The Stage editor imported and re-exported 22 GLBs, twelve structures and five projects with the network disabled after boot. The Alto re-export measured 21,169,833 bytes. The model bytes, transforms, keys, lighting, atmosphere and camera shots matched. The geometry tests cover entry and bedroom clearance, frames, walking surfaces, the seven pool steps and their base, and the camera paths. The slider tests reseek seven positions and compare the layer heights to the smooth Stage curves.
+
+The silent movie has one 1280 × 720 AVC track with 576 samples at 24 fps. At the 18 cut endpoints, the maximum mean RGB difference was 9.970 levels compared with independent Stage screenshots at 320 × 180. The reference movie has 14,303,971 bytes, SHA-256 `42db2db0de8bba75815a66de8fb0dae347904817d1768d463b9441bd6a8667c2`. Encoded output varies by codec and browser.
+
+## Matched views
+
+[Camera track and measurements](comparison/measurements.json) from Chromium 156.0.8078.79 on the cloud CPU using ANGLE SwiftShader. The test used 60 matching frames per level at 640 × 360 with ten frames on each of six camera moves. Each render waited for a one-pixel readback. The figures exclude loading, shader compilation, the optional valley and the Stage project's additional lights. Physical AMD hardware was unavailable for this test.
+
+| Villa | Mean submitted triangles | Mean draws | Median ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Editable | 210,966 | 465 | 666.6 | 960.5 |
+| Medium | 65,355 | 71 | 427.1 | 582.9 |
+| Distant | 45,449 | 23 | 366.8 | 533.5 |
+
+The furnished medium model used 85% fewer draw calls on average. Its median frame time was 36% lower. The distant model's median frame time was 45% lower. The images below compare the same views, including interior stress tests for the exterior-only level. Numbers are mean absolute RGB differences from the editable version on a scale of 0 to 255.
+
+| Editable | Medium | Distant |
+| --- | --- | --- |
+| ![Editable Pool](comparison/high-5.png) Pool | ![Medium Pool](comparison/medium-5.png) 8.504 | ![Distant Pool](comparison/distant-5.png) 11.556 |
+| ![Editable Drainage](comparison/high-15.png) Drainage | ![Medium Drainage](comparison/medium-15.png) 11.293 | ![Distant Drainage](comparison/distant-15.png) 11.493 |
+| ![Editable Kitchen](comparison/high-25.png) Kitchen | ![Medium Kitchen](comparison/medium-25.png) 5.937 | ![Distant Kitchen](comparison/distant-25.png) 23.673 |
+| ![Editable Hearth](comparison/high-35.png) Hearth | ![Medium Hearth](comparison/medium-35.png) 8.314 | ![Distant Hearth](comparison/distant-35.png) 36.131 |
+| ![Editable Suite](comparison/high-45.png) Suite | ![Medium Suite](comparison/medium-45.png) 6.934 | ![Distant Suite](comparison/distant-45.png) 20.187 |
+| ![Editable Villa](comparison/high-55.png) Villa | ![Medium Villa](comparison/medium-55.png) 7.843 | ![Distant Villa](comparison/distant-55.png) 8.429 |
+
+For a general view, both static versions retain the pool, the slope and the roof silhouette. Among the six medium samples the largest change occurs at the eave, where the fine screens and downpipe fittings are simplified. Use the editable layout for that detail. The distant model removes the kitchen and hearth. The gallery limits that level to exterior presets.
