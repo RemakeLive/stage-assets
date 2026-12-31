@@ -12,6 +12,7 @@ try {
   await page.waitForFunction(()=>typeof window.capture==='function')
   for(const a of rows){
     const opts={direction:views[a.id]}
+    if(a.lod?.source==='costa-alto')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-13,8,23],target:[0,.44,2.5],fov:43})
     if(a.id==='costa-nido-flat'||a.id==='costa-nido-shell')
       Object.assign(opts,{cutaway:true,direction:[.23,3.65,1],padding:1.04})
     if(a.id==='costa-ola-residence')Object.assign(opts,{cutaway:true,direction:[.3,3.33,1]})
@@ -44,5 +45,11 @@ try {
       sunDirection:[-2,3,6],width:1440,height:720,eye:[-.15,1.53,-.005],target:[-4.234,1.125,1.981],fov:51}))
     await writeFile('public/assets/costa-nido.webp',Buffer.from(image,'base64'))
   }
-  console.log('Rendered',rows.length+Number(showScene)+Number(showHouse)+Number(showBlock)+Number(showNido),'WebP previews')
+  const showAlto=!prefixes.length||prefixes.some(p=>'costa-alto'.startsWith(p))
+  if(showAlto){
+    const image=await page.evaluate(()=>window.capture('costa-alto',{valley:true,near:.6,prefab:true,sky:true,photo:true,interior:true,
+      sunDirection:[-3,4,6],width:1920,height:1080,eye:[-8.18,4.12,16.74],target:[0,1.54,3.48],fov:46}))
+    await writeFile('public/assets/costa-alto.webp',Buffer.from(image,'base64'))
+  }
+  console.log('Rendered',rows.length+Number(showScene)+Number(showHouse)+Number(showBlock)+Number(showNido)+Number(showAlto),'WebP previews')
 }finally{await browser.close()}

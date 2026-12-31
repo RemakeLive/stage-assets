@@ -28,11 +28,11 @@
 .stories .feature-image{aspect-ratio:2/1;width:100%}
 .stories section>div{align-self:stretch;padding:20px 25px 24px}
 .house{background:#ece3d6;color:#392d23}
-:is(.house,.junction,.nido) .eyebrow{color:#785739}
-:is(.house,.junction,.nido) h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em;margin:0}
-:is(.house,.junction,.nido) p:not(.eyebrow){font-size:14px;line-height:1.58;margin:10px 0 24px}
-:is(.house,.junction,.nido) .primary{border:none;font-size:14px;background:#603f28;color:#fff9f0}
-:is(.house,.junction,.nido) .browse,:is(.house,.junction,.nido) .extras a{color:#603f28}
+:is(.house,.junction,.nido,.alto) .eyebrow{color:#785739}
+:is(.house,.junction,.nido,.alto) h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em;margin:0}
+:is(.house,.junction,.nido,.alto) p:not(.eyebrow){font-size:14px;line-height:1.58;margin:10px 0 24px}
+:is(.house,.junction,.nido,.alto) .primary{border:none;font-size:14px;background:#603f28;color:#fff9f0}
+:is(.house,.junction,.nido,.alto) .browse,:is(.house,.junction,.nido,.alto) .extras a{color:#603f28}
 .stories .extras{line-height:1.6}
 @media(max-width:800px){.stories{grid-template-columns:1fr}.stories section>div{padding:18px}.stories .feature-image{max-height:330px}}
 
@@ -43,3 +43,20 @@
 .nido .eyebrow,.nido .browse,.nido .extras a{color:#175049}
 .nido .primary{background:#12463e;color:#fff}
 @media(min-width:801px){.stories .feature-image{aspect-ratio:2.5/1}}
+
+.alto{background:#e1e6ec;color:#1d3542}
+.alto .eyebrow,.alto .browse,.alto .extras a,.alto .extras button{color:#24475b}
+.alto .primary{background:#234457}
+@media(min-width:801px){
+  .stories .alto{grid-column:1/-1;grid-template-columns:1.42fr 1fr;grid-template-rows:auto}
+  .stories .alto .feature-image{aspect-ratio:auto;min-height:100%;height:100%}
+  .stories .alto .feature-image img{height:100%;object-fit:cover}
+  .stories .alto>div{align-self:center}
+}
+.construction .build-controls{grid-template-columns:auto auto 1fr;margin-top:10px;padding:10px 0}
+@media(max-width:600px){
+  .construction .viewport{height:min(42vh,350px)}
+  .construction .build-controls{grid-template-columns:1fr 1fr}
+  .construction .build-controls input{grid-column:1/-1}
+  .construction .build-play{font-size:14px;padding:8px}
+}

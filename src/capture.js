@@ -7,9 +7,10 @@ document.body.append(renderer.domElement)
 const scene=new T.Scene(), camera=new T.PerspectiveCamera()
 const rig=studio(renderer,scene,2048)
 const references=new Map()
-let model
+let model,backdrop
 window.capture=async (id,options={})=>{
  if(model){scene.remove(model);release(model)}
+ if(backdrop){scene.remove(backdrop);release(backdrop);backdrop=null;scene.fog=null}
  const {width=640,height=480,eye,target,fov=32,direction,padding,format='webp'}=options
  renderer.setSize(width,height)
  camera.fov=fov
@@ -23,8 +24,29 @@ window.capture=async (id,options={})=>{
  }
  scene.add(model)
  const {center,span}=rig.light(model,options)
+ if(options.valley){
+   // Keep the distant horizon outside the house shadow frustum.
+   const row=(await (await fetch('./assets/catalog.json')).json()).assets.find(a=>a.id==='costa-alto-valley')
+   backdrop=(await new GLTFLoader().loadAsync('./assets/'+row.model)).scene
+   backdrop.position.fromArray(row.placement)
+   scene.add(backdrop)
+   scene.fog=new T.Fog(0xdce1d9,23,84)
+ }
+ if(options.drawing){
+   const {height:extent,background}=options.drawing,h=extent/2,w=h*camera.aspect
+   const drawing=new T.OrthographicCamera(-w,w,h,-h,.01,200)
+   drawing.position.fromArray(eye)
+   drawing.lookAt(...target)
+   scene.background=new T.Color(background)
+   const shadow=scene.children.find(node=>node.material?.isShadowMaterial)
+   shadow.visible=false
+   renderer.render(scene,drawing)
+   shadow.visible=true
+   return renderer.domElement.toDataURL().split(',')[1]
+ }
  fit(camera,model,center,span,direction,padding)
  if(eye){camera.position.fromArray(eye);camera.lookAt(...target)}
+ if(options.near){camera.near=options.near;camera.updateProjectionMatrix()}
  renderer.render(scene,camera)
  const surface=options.photo?await photograph(renderer,scene,camera,width,height):renderer.domElement
  return surface.toDataURL('image/'+format,.93).split(',')[1]

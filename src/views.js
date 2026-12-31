@@ -1,7 +1,14 @@
+import {altoViews,stackViews} from './alto-views.js'
 import {nidoViews} from './nido-views.js'
 import {streetViews} from './sol-views.js'
 import {lumbreViews} from './lumbre-views.js'
 export const views={
+  'costa-alto-floor':[.31,2,1],
+  'costa-alto-roof':[1.04,.77,1.5],
+  'costa-alto-pool':[.52,1.23,1.74],
+  'costa-alto-deck':[.54,1.32,1.57],
+  'costa-alto-grill':[1.46,.89,1.03],
+  'costa-alto-pivot':[-.74,.47,1.45],
   'costa-nido-shell':[.17,.56,1.7],
   'costa-nido-flat':[.24,.51,1.75],
   'costa-nido-shower':[-1.4,.88,1.86],
@@ -66,6 +73,7 @@ export const views={
   'costa-study':[-1.6,.67,.83],
 }
 export const actions={
+  'costa-alto-pivot':['Alto_pivot','rotation','y',0,-Math.PI/2],
   'costa-nido-basin':['Mirror_door','rotation','y',0,-1.306],
   'costa-nido-oven':['OvenDoor','rotation','x',0,1.47],
   'costa-nido-fridge':['FridgeLeft','rotation','y',0,-1.52],
@@ -86,6 +94,10 @@ const raise=([x,y,z])=>[x,y+13.44,z]
 const plans=[['Ground plan'],['Upper plan']]
 const homeViews=[...lumbreViews.filter(v=>v[0]!=='Water garden'),...plans]
 export const tours={
+  'costa-alto':altoViews,
+  'costa-alto-medium':altoViews,
+  'costa-alto-distant':altoViews.filter(([name])=>['Villa','Grill','Pool','Drainage'].includes(name)),
+  'costa-alto-stack':stackViews,
   'costa-nido':nidoViews,
   'costa-nido-flat':nidoViews,
   'costa-nido-shell':[['Ground plan'],['Cutaway']],

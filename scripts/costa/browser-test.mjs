@@ -8,7 +8,7 @@ const costa=catalog.assets.filter(a=>a.style==='Costa / Architecture')
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
  '--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 await mkdir('test-results',{recursive:true})
-try {
+async function checkCatalog(){
   const page=await browser.newPage({viewport:{width:1440,height:1000}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
@@ -34,6 +34,76 @@ try {
   await page.locator('.house img').evaluate(e=>e.decode())
   await page.locator('.junction img').evaluate(e=>e.decode())
   await page.screenshot({path:'test-results/gallery.png'})
+  await page.locator('.alto img').evaluate(e=>e.decode())
+  for(const [label,id] of [[/Assembly project/,'costa-alto-tour'],[/Furnished villa/,'costa-alto'],
+    [/Exploded layers/,'costa-alto-stack']]){
+    const expected=[...catalog.scenes,...catalog.projects].find(x=>x.id===id)
+    const request=page.waitForEvent('download')
+    await page.locator('.alto').getByRole('link',{name:label}).click()
+    const handle=await request
+    assert.equal(handle.suggestedFilename(),expected.file??expected.prefab)
+    assert.equal(sha256(await readFile(await handle.path())),expected.sha256)
+  }
+  await button('Explore assembly').click()
+  await ready()
+  const assembly=page.locator('#assembly-progress')
+  await page.locator('canvas').screenshot({path:'test-results/alto-stack.png'})
+  await button('Play assembly').click()
+  await button('Pause').click()
+  for(const [t,n] of [[40,2],[100,6],[0,0]]){
+    await assembly.fill(String(t))
+    await page.getByText('Assembly · '+n+' / 6').waitFor()
+    await page.locator('canvas').screenshot({path:'test-results/alto-build-'+t+'.png'})
+  }
+  for(const [label] of tours['costa-alto-stack'])await button(label).click()
+  await fit()
+  await close()
+  await button('Tour the villa').click()
+  await ready()
+  for(const quality of ['medium','distant','high']){
+    await button(quality).click()
+    await ready()
+    await fit()
+    if(quality==='distant')assert.equal(await button('Suite').count(),0)
+    const frames=new Set()
+    for(const [label] of tours[quality==='high'?'costa-alto':'costa-alto-'+quality]){
+      await button(label).click()
+      const path='test-results/alto-'+quality+'-'+label.replaceAll(' ','-')+'.png'
+      const png=await page.locator('canvas').screenshot({path})
+      assert.ok(png.length>15000,label)
+      frames.add(sha256(png))
+    }
+    assert.equal(frames.size,quality==='distant'?4:9)
+    if(quality!=='high'){
+      const request=page.waitForEvent('download')
+      await page.getByRole('link',{name:/Static GLB/}).click()
+      const expected=costa.find(a=>a.id==='costa-alto-'+quality)
+      assert.equal(sha256(await readFile(await (await request).path())),expected.sha256)
+    }
+  }
+  await close()
+  await button('Browse Alto ↓').click()
+  assert.equal(await page.locator('article').count(),costa.filter(a=>a.id.startsWith('costa-alto')).length)
+  await button('Preview Alto · cedar pivot entry').click()
+  await ready()
+  await button('Open').click()
+  await close()
+  await page.getByRole('textbox',{name:'Search assets'}).fill('')
+  await page.setViewportSize({width:390,height:844})
+  for(const [name,label] of [['Preview Alto','Grill'],['Explore assembly','Layers']]){
+    await button(name).click()
+    await ready()
+    await button(label).click()
+    await fit()
+    await page.screenshot({path:'test-results/alto-mobile-'+label+'.png'})
+    await close()
+  }
+  await page.setViewportSize({width:1440,height:1000})
+  if(process.argv.includes('--alto')){
+    assert.deepEqual(errors,[])
+    console.log('Alto browser checks passed')
+    return
+  }
   await page.locator('.nido img').evaluate(e=>e.decode())
   for(const [label,id] of [[/Apartment project/,'costa-nido-tour'],[/Editable apartment/,'costa-nido'],
     [/Kitchen wall/,'costa-nido-cook'],[/Bath fittings/,'costa-nido-wash']]){
@@ -242,4 +312,5 @@ try {
   await close()
   assert.deepEqual(errors,[])
   console.log('Costa browser checks passed',costa.length,'cards, camera presets, prefab download, reopens, mobile')
-}finally{await browser.close()}
+}
+try{await checkCatalog()}finally{await browser.close()}

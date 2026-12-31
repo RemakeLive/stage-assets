@@ -5,8 +5,9 @@ import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 const sol=process.argv.includes('--sol')
 const flat=process.argv.includes('--nido')
-const slug=flat?'nido':sol?'sol':'lumbre'
-const output=flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const alto=process.argv.includes('--alto')
+const slug=alto?'alto':flat?'nido':sol?'sol':'lumbre'
+const output=alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
 const path='public/assets/costa-'+slug+'.stage.json'
 const duration=JSON.parse(await readFile(path)).scenes[0].duration
