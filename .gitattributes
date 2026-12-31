@@ -1,0 +1,10 @@
+# Portable JSON, templates and recipes have byte-level release hashes.
+* text=auto eol=lf
+*.glb binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.wasm binary
+*.mp4 binary
