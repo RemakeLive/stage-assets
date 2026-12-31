@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import {captureComposition} from './voxel-composition.mjs'
 
 // All full blocks are 1 × 1 × 1. Fractions are deliberate stairs/slabs,
 // panes, shutters, furniture or fences. The architecture is authored here,
@@ -80,13 +81,29 @@ function market(g){
 }
 function well(g){for(let x=0;x<5;x++)for(let z=0;z<5;z++){if(x===0||x===4||z===0||z===4)cell(g,'stone',x,0,z);else wall(g,'water',x,0,z,1,.55,1)}for(const x of [0,4])for(const z of [0,4])box(g,'log',x+.5,2,z+.5,.35,2,.35);wall(g,'roof',-.5,3, -.5,6,.5,6);wall(g,'roof',.5,3.5,.5,4,.5,4);wall(g,'roof',1.5,4,1.5,2,.5,2)}
 function tree(g,pine=false){const h=pine?5:4;for(let y=0;y<h;y++)cell(g,'log',0,y,0);for(let y=h-2;y<=h+1;y++){const r=pine?Math.max(0,h-y):y===h+1?1:2;for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++)if(!(x===0&&z===0&&y<h)&&Math.abs(x)+Math.abs(z)<=r*1.6)cell(g,'leaf',x,y,z)}}
+// Original tutorial-ready layouts. Geometry only: no claim of live game mechanics.
+function animalPen(g){
+ for(let x=0;x<9;x++)for(let z=0;z<7;z++)wall(g,'soil',x,0,z,1,.25,1)
+ for(let x=0;x<9;x++)for(const z of [0,6]){if(z===6&&x===4)continue;wall(g,'log',x+.35,.25,z+.35,.3,1.3,.3);for(const y of [.55,1.1])wall(g,'oak',x,.25+y,z+.4,1,.15,.2)}
+ for(let z=1;z<6;z++)for(const x of [0,8]){wall(g,'log',x+.35,.25,z+.35,.3,1.3,.3);for(const y of [.55,1.1])wall(g,'oak',x+.4,.25+y,z,.2,.15,1)}
+ wall(g,'hay',1,.25,1,2,1,1);wall(g,'water',6,.25,1,2,.25,1);wall(g,'oak',6,.5,1,2,.1,.15)
+}
+function caneFarm(g){
+ for(let x=0;x<11;x++)for(let z=0;z<7;z++){if(z===3){wall(g,'water',x,0,z,1,.85,1);continue}cell(g,'soil',x,0,z);if(z===2||z===4){for(let y=0;y<3;y++)wall(g,'leaf',x+.25,1+y,z+.25,.5,1,.5)}}
+ for(let x=0;x<11;x++)wall(g,'stone',x,0,7,1,.4,1)
+}
+function greenhouse(g){
+ for(let x=0;x<9;x++)for(let z=0;z<7;z++){cell(g,'stone',x,0,z);if(x>0&&x<8&&z>0&&z<6&&x!==4){wall(g,'soil',x,1,z,1,.3,1);wall(g,'leaf',x+.25,1.3,z+.25,.5,.45,.5)}}
+ for(let x=0;x<9;x++)for(let z=0;z<7;z++){if(x!==0&&x!==8&&z!==0&&z!==6)continue;if(x===4&&z===6)continue;for(let y=1;y<4;y++){if((x%4===0&&z%3===0)||y===3)cell(g,'log',x,y,z);else wall(g,'glass',x+.1,y,z+.1,.8,1,.8)}}
+ doorway(g,4,6);for(let x=0;x<9;x++)for(let z=0;z<7;z++){const y=4+Math.min(x,8-x)*.5;wall(g,x%4===0?'log':'glass',x,y,z,1,.4,1)}
+}
 function merge(g){
  const byMaterial=new Map();g.updateMatrixWorld(true)
  for(const o of g.children){const geometry=o.geometry.clone();geometry.applyMatrix4(o.matrix);const arr=byMaterial.get(o.material)??[];arr.push(geometry);byMaterial.set(o.material,arr)}
  g.clear();for(const [m,geos] of byMaterial){const merged=mergeGeometries(geos);geos.forEach(x=>x.dispose());g.add(new T.Mesh(merged,m))}
 }
-export function architecturePack(){
- const p=(id,name,category,fn)=>['voxel-'+id,name,category,g=>{fn(g);merge(g)},'Voxel / Block world']
+export function architecturePack(onComposition=()=>{}){
+ const p=(id,name,category,fn)=>['voxel-'+id,name,category,g=>{fn(g);onComposition(captureComposition(g,'voxel-'+id,name));merge(g)},'Voxel / Block world']
  return [
   p('cottage','Plains cottage','Buildings',g=>buildHouse(g)),p('lodge','Plains lodge','Buildings',g=>buildHouse(g,{w:7,d:6,wallHeight:5,twoFloor:true,chimney:true})),
   p('tower','Stone watchtower','Buildings',tower),p('market','Market stall','Buildings',market),p('well','Village well','Village',well),
@@ -94,6 +111,6 @@ export function architecturePack(){
   p('smithy','Blacksmith workshop','Buildings',g=>buildHouse(g,{w:7,d:5,chimney:true,workshop:true})),
   p('farm','Irrigated wheat farm','Terrain',farm),p('meeting','Bell meeting point','Village',meeting),
   p('library','Village library','Buildings',g=>{buildHouse(g,{w:7,d:7});for(let y=1;y<4;y++)for(let z=2;z<5;z++){wall(g,'log',1,y,z,1,.15,1);for(let i=0;i<4;i++)box(g,['cloth','leaf','gold','glass'][i],1.5,y+.48,z+.14+i*.22,.68,.65,.16)}}),
-  p('chapel','Stone chapel','Buildings',g=>{buildHouse(g,{w:5,d:7,wallHeight:4});for(let x=1;x<4;x++)for(let z=1;z<4;z++)if(x===1||x===3||z===1||z===3)for(let y=6;y<10;y++)cell(g,'stone',x,y,z);wall(g,'stone',.5,10,.5,4,.5,4);wall(g,'roof',1,10.5,1,3,.5,3);wall(g,'roof',1.5,11,1.5,2,.5,2);wall(g,'roof',2,11.5,2,1,.5,1)})
+  p('animal-pen','Animal enclosure','Farms',animalPen),p('cane-farm','Irrigated cane rows','Farms',caneFarm),p('greenhouse','Glass greenhouse','Farms',greenhouse),p('chapel','Stone chapel','Buildings',g=>{buildHouse(g,{w:5,d:7,wallHeight:4});for(let x=1;x<4;x++)for(let z=1;z<4;z++)if(x===1||x===3||z===1||z===3)for(let y=6;y<10;y++)cell(g,'stone',x,y,z);wall(g,'stone',.5,10,.5,4,.5,4);wall(g,'roof',1,10.5,1,3,.5,3);wall(g,'roof',1.5,11,1.5,2,.5,2);wall(g,'roof',2,11.5,2,1,.5,1)})
  ]
 }
