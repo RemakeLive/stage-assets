@@ -34,6 +34,36 @@ try{
   assert.equal(image,await seek(88))
   await p.selectOption('#style','voxel')
   await p.selectOption('#quality','light')
+  // Compare only the fish contribution, keeping all other uniforms and
+  // transforms at the same time. A visible mesh behind opaque water fails.
+  for(const style of ['natural','voxel'])for(const tier of ['fine','light']){
+    await p.selectOption('#style',style)
+    await p.selectOption('#quality',tier)
+    const changed=await p.evaluate(()=>{
+      const {draw,renderer,scene,camera}=window.year
+      draw(88)
+      const gl=renderer.getContext()
+      const read=()=>{
+        const data=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4)
+        gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,data)
+        return data
+      }
+      const a=read()
+      for(const mesh of scene.children)if(mesh.name.startsWith('School-'))mesh.visible=false
+      renderer.render(scene,camera)
+      const b=read()
+      draw(88)
+      const c=read()
+      let pixels=0
+      for(let i=0;i<a.length;i+=4){
+        if(a[i]!==c[i]||a[i+1]!==c[i+1]||a[i+2]!==c[i+2])throw Error('Replay changed')
+        if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>30)pixels++
+      }
+      return pixels
+    })
+    console.log(style,tier,changed,'visible fish pixels')
+    assert.ok(changed>300)
+  }
   await p.setViewportSize({width:390,height:840})
   const blocks=await seek(88,'blocks')
   assert.notEqual(image,blocks)

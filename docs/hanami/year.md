@@ -70,7 +70,7 @@ Original geometry, procedural textures and garden animation are CC0 1.0. Code is
 
 ## Koi pond
 
-Choose **Koi pond** in the gallery or the calendar's Camera list. Press **Play** or scrub a day, switch to **Voxel** and try **Reverse**. The camera tour looks down at the eastern pool from 12 to 16.6 seconds. The garden has five koi and carp on the outer path there, two smaller fantails inside it and three fish west of the bridge. The species, scales, path equations and seasonal pace live in [school.mjs](../../scripts/hanami/school.mjs).
+Choose **Koi pond** in the gallery or the calendar's Camera list. Press **Play** or scrub a day, switch to **Voxel** and try **Reverse**. The camera tour looks down at the eastern pool from 12 to 16.6 seconds. The garden has three koi, one carp and one goldfish on the outer path there, two smaller fantails inside it and three fish west of the bridge. The species, scales, path equations and seasonal pace live in [school.mjs](../../scripts/hanami/school.mjs).
 
 ![Native light spring walk with the new koi pond](pond.webp)
 ![Matching block fish in the calendar's Light renderer](pond-voxel.webp)
@@ -90,7 +90,9 @@ bun run build
 bun run pond:light
 ```
 
-The full offline calendar is in `dist/recipes/year.html`. For an editable spring walk, open `test-results/pond/hanami-pond.stage.json` in Stage 3D and scrub to 12.4 seconds. The lighter 22 s project has no shader pack. Its generator exports `makePond()` in [pond-stage.mjs](../../scripts/hanami/pond-stage.mjs) for a future API pin. It checks the 32 MiB JSON and 12 MiB gzip limits of the data-only project format. Existing light, voxel, camera and breeze downloads retain their original hashes.
+The full offline calendar is in `dist/recipes/year.html`. For an editable spring walk, open `test-results/pond/hanami-pond.stage.json` in Stage 3D and scrub to 12.4 seconds. The lighter 22 s project has no shader pack. Its fish tracks loop, but it is a montage. Camera, tree and petal positions cut at restart. Its generator exports `makePond()` in [pond-stage.mjs](../../scripts/hanami/pond-stage.mjs) for a future API pin. It checks the 32 MiB JSON and 12 MiB gzip limits of the data-only project format. Existing light, voxel, camera and breeze downloads retain their original hashes.
+
+In the extracted Year kit, use `source/` and run `bun install`, `bun run build`, then `bun run pond:light`. The following browser and Stage checks require the full repository.
 
 With the built gallery served at `CATALOG_URL` and the Stage 3D scene editor at `STAGE_URL`, set `CHROMIUM` to the Chromium executable. Use the Khronos validator setup in the Costa guide and run these checks.
 
