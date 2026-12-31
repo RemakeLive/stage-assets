@@ -1,4 +1,12 @@
+import {lumbreViews} from './lumbre-views.js'
 export const views={
+  'costa-lumbre-shell':[-.81,.48,1.55],
+  'costa-lumbre-home':[-.81,.48,1.55],
+  'costa-lumbre-court':[.72,1.25,1],
+  'costa-lumbre-suite':[1.47,.84,.4],
+  'costa-lumbre-salon':[1.24,.81,1.55],
+  'costa-lumbre-kitchen':[-1.44,.89,1.6],
+  'costa-lumbre-spa':[-1.42,1,1.6],
   'costa-stair':[1.57,.44,1.86],
   'costa-rail':[.86,.54,1.5],
   'costa-window':[1.05,.42,1.65],
@@ -42,7 +50,13 @@ const residence=[
   ['Suite',[-2.382,1.94,3.898],[-4.725,1.439,.517],64],
 ]
 const raise=([x,y,z])=>[x,y+13.44,z]
+const plans=[['Ground plan'],['Upper plan']]
+const homeViews=[...lumbreViews.filter(v=>v[0]!=='Water garden'),...plans]
 export const tours={
+  'costa-lumbre':homeViews,
+  'costa-lumbre-home':homeViews,
+  'costa-lumbre-lot':[...lumbreViews,...plans],
+  'costa-lumbre-shell':[['Cutaway'],...homeViews.filter(v=>['Stair','Threshold'].includes(v[0])),...plans],
   ...Object.fromEntries(Object.keys(actions).map(id=>[id,[['Open']]])),
   'costa-parada':[
     ['Stop 07',[-7.39,1.84,3.7],[-3.09,1.38,-5.1],41],

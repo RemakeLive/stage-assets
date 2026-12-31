@@ -2,7 +2,9 @@
 import {computed,onMounted,onBeforeUnmount,ref,watch,nextTick} from 'vue'
 import {views,tours,actions} from './views.js'
 const scenes=ref([])
-const tour=ref(null)
+const tour=ref(null),walkthrough=ref(null)
+const residence=computed(()=>scenes.value.find(x=>x.id==='costa-lumbre'))
+const lot=computed(()=>scenes.value.find(x=>x.id==='costa-lumbre-lot'))
 const parada=computed(()=>scenes.value.find(x=>x.id==='costa-parada'))
 const featured=computed(()=>scenes.value.find(x=>x.id==='costa-paseo'))
 const editable=computed(()=>scenes.value.find(x=>x.id==='costa-mirador'))
@@ -31,16 +33,16 @@ async function preview(asset){
   if(current!==revision)return
   if(!canvas.value){loading.value=false;error.value="Preview surface was not mounted.";return}
   let renderer,controls,observer,frame=0,model,reveal
-  let scene,rig
+  let scene,rig,backdrop
   const abort=new AbortController()
   let release=()=>{}
-  dispose=()=>{setView=()=>{};abort.abort();cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();reveal?.dispose();release(model);rig?.dispose();renderer?.dispose()}
+  dispose=()=>{setView=()=>{};abort.abort();cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();reveal?.dispose();release(model);release(backdrop);rig?.dispose();renderer?.dispose()}
   try{
     const [T,{GLTFLoader},{OrbitControls},studioTools]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js'),import('./studio.js')]);if(current!==revision)return
     const {studio,fit}=studioTools
     release=studioTools.release
     scene=new T.Scene();renderer=new T.WebGLRenderer({canvas:canvas.value,antialias:true})
-    renderer.setPixelRatio(Math.min(devicePixelRatio,asset.id===featured.value?.id?1:2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
+    renderer.setPixelRatio(Math.min(devicePixelRatio,asset.prefab?1:2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
     const camera=new T.PerspectiveCamera(36,1,.01,100)
     if(asset.style===costa)rig=studio(renderer,scene)
     else {const hemi=new T.HemisphereLight('#fcf5e9','#83978f',2.4),sun=new T.DirectionalLight('#fff0ce',3.0);sun.position.set(4,7,5);scene.add(hemi,sun)}
@@ -70,6 +72,13 @@ async function preview(asset){
     }else gltf=await new GLTFLoader().loadAsync(base+asset.model)
     if(current!==revision){release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
+    if(asset.id==='costa-lumbre-home')model.position.fromArray(asset.lod.position)
+    if(asset.id==='costa-lumbre-shell')model.position.fromArray(asset.placement)
+    if(asset.id==='costa-lumbre-lot'){
+      // The 180 m seascape should not determine framing or shadow resolution.
+      backdrop=model.children.find(o=>o.userData.assetId==='costa-bay')
+      if(backdrop)scene.add(backdrop)
+    }
     if(asset.composition){
       const {createVoxelReveal}=await import('../sdk/three-voxel-reveal.mjs');if(current!==revision)return
       reveal=createVoxelReveal(document,model);scene.add(reveal.object);model.visible=false
@@ -81,9 +90,11 @@ async function preview(asset){
     controls=new OrbitControls(camera,canvas.value)
     controls.maxDistance=span*9
     controls.enableDamping=true
-    let dirty=true
+    let dirty=true,activeView=!asset.model?tours[asset.id]?.[0]:null
+    const plan=new T.OrthographicCamera()
     controls.addEventListener('change',()=>dirty=true)
     setView=shot=>{
+      activeView=shot
       const roof=model.getObjectByName("Roof_and_lighting")
       if(roof){roof.visible=shot?.[0]!=="Cutaway";renderer.shadowMap.needsUpdate=true}
       const preset=shot?.[0]
@@ -101,17 +112,34 @@ async function preview(asset){
         model.updateMatrixWorld(true)
         renderer.shadowMap.needsUpdate=true
       }
-      camera.fov=36
-      const angle=preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:views[asset.id]
-      fit(camera,model,center,span,angle)
-      controls.target.copy(center)
-      if(shot?.[1]){
+      // A horizontal near plane cuts the building 1.5 m above the
+      // finished floor. Orthographic zoom leaves the cut height unchanged.
+      const section=preset==='Ground plan'||preset==='Upper plan'
+      controls.enableRotate=!section
+      controls.object=section?plan:camera
+      if(section){
+        const half=Math.max(6.62,7.06/camera.aspect)
+        const top=preset==='Upper plan'?4.74:1.5
+        Object.assign(plan,{left:-half*camera.aspect,right:half*camera.aspect,
+          top:half,bottom:-half,near:20-top,far:21,zoom:1})
+        plan.position.set(0,20,.0001)
+        controls.target.set(0,0,0)
+        plan.lookAt(controls.target)
+        plan.updateProjectionMatrix()
+      }else if(shot?.[1]){
         const [,eye,target,fov]=shot
+        camera.near=Math.max(.001,span*.0005)
+        camera.far=Math.max(100,span*14)
         camera.fov=Math.min(98,fov*Math.max(1,1.36/camera.aspect))
         camera.position.fromArray(eye)
         controls.target.fromArray(target)
         camera.lookAt(controls.target)
         camera.updateProjectionMatrix()
+      }else{
+        camera.fov=36
+        const angle=preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:views[asset.id]
+        fit(camera,model,center,span,angle)
+        controls.target.copy(center)
       }
       controls.update()
       dirty=true
@@ -121,23 +149,36 @@ async function preview(asset){
       if(!box?.width||!box.height)return
       renderer.setSize(box.width,box.height,false)
       camera.aspect=box.width/box.height
-      setView(!asset.model?tours[asset.id]?.[0]:null)
+      setView(activeView)
     }
     observer=new ResizeObserver(resize);observer.observe(canvas.value);resize()
-    const loop=()=>{if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/40);setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}controls.update();if(dirty||reveal){renderer.render(scene,camera);dirty=false}frame=requestAnimationFrame(loop)};loop()
+    const loop=()=>{if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/40);setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}controls.update();if(dirty||reveal){renderer.render(scene,controls.object);dirty=false}frame=requestAnimationFrame(loop)};loop()
   }catch(e){if(current===revision){dispose();dispose=()=>{};error.value='Interactive preview is unavailable. You can still download the file.'}}
   finally{if(current===revision)loading.value=false}
 }
 watch([selected,quality],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
-onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
 function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
 </script>
 <template>
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
 <main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{styles.length-1}} COLLECTIONS</span><b>{{styles.slice(1).map(s=>s.split(' / ')[0]).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
-<section v-if="showFeature" class="feature">
+<div v-if="showFeature" class="stories">
+<section v-if="walkthrough && residence && lot" class="house">
+  <button class="feature-image" @click="quality='medium';selected=residence" aria-label="Preview Casa Lumbre"><img :src="base+'costa-lumbre.webp'" alt="Casa Lumbre and its timber balcony from the avenue"></button>
+  <div><p class="eyebrow">COSTA / RESIDENCE</p><h2>Casa Lumbre</h2>
+    <p>Step inside a two-storey home. Follow the oak stair to the suite, inspect the music room or walk out to the water garden.</p>
+    <button class="primary" @click="quality='medium';selected=residence">Tour the house</button>
+    <button class="browse" @click="selected=lot">Full property</button>
+    <div class="extras">
+      <a :href="base+walkthrough.file" :download="walkthrough.file">House project · {{walkthrough.duration/1000}}s · {{bytes(walkthrough.bytes)}} ↓</a>
+      <a :href="base+residence.prefab" :download="residence.prefab">Editable rooms ↓</a>
+    </div>
+  </div>
+</section>
+<section class="feature">
   <button class="feature-image" @click="selected=featured" aria-label="Preview Paseo del Sol"><img :src="base+'costa-paseo.webp'" alt="Casa Mirador and its palm-lined avenue"></button>
   <div><p class="eyebrow">COSTA / ARCHITECTURE</p><h2>Paseo del Sol</h2>
   <p>Explore a furnished home, a ceramics studio and a corner café along a coastal avenue. Open {{featured.parts}} editable parts in Stage 3D.</p>
@@ -148,6 +189,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
     <button v-if="parada" @click="selected=parada">Explore Parada 07</button>
   </div></div>
 </section>
+</div>
 <div class="toolbar"><label class="search"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.7"/><path d="M10 10l5 5"/></svg><input v-model="query" placeholder="Search assets" aria-label="Search assets"></label><label class="style-select"><select v-model="style" aria-label="Art style"><option v-for="s in styles" :key="s" :value="s">{{s==='All'?'All styles':s}}</option></select></label><div class="filters"><button v-for="c in categories" :key="c" :class="{active:category===c}" @click="category=c">{{c}}</button></div><small>{{filtered.length}} results</small></div>
 <div class="grid"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
 <p v-if="filtered.length===0" class="empty">{{error||'No matching assets.'}}</p></main>
@@ -156,9 +198,9 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button @click="setView()">Overview</button>
   <button v-for="shot in tours[selected.id]" :key="shot[0]" @click="setView(shot)">{{shot[0]}}</button>
 </div>
-<div v-if="selected.id===featured?.id" class="tour quality" role="group" aria-label="Preview quality">
+<div v-if="selected.id===featured?.id || selected.id===residence?.id" class="tour quality" role="group" aria-label="Preview quality">
   <span>Detail</span>
-  <button v-for="q in ['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q">{{q}}</button>
+  <button v-for="q in selected.id===residence?.id?['high','medium']:['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q">{{q}}</button>
   <a v-if="level" :href="base+level.model" :download="level.model">Static GLB · {{bytes(level.bytes)}} ↓</a>
 </div>
 <div class="details"><div><b>{{(level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>

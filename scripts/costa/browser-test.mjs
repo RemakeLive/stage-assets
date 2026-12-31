@@ -1,6 +1,6 @@
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {actions} from '../../src/views.js'
+import {actions,tours} from '../../src/views.js'
 import {sha256} from './export.mjs'
 import {chromium} from '@playwright/test'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
@@ -31,7 +31,50 @@ try {
   await button('Browse Costa ↓').click()
   assert.equal(await page.locator('article').count(),costa.length)
   await page.locator('.feature img').evaluate(e=>e.decode())
+  await page.locator('.house img').evaluate(e=>e.decode())
   await page.screenshot({path:'test-results/gallery.png'})
+  const houseTour=page.waitForEvent('download')
+  await page.getByRole('link',{name:/House project/}).click()
+  const project=catalog.projects.find(p=>p.id==='costa-lumbre-tour')
+  assert.equal((await houseTour).suggestedFilename(),project.file)
+  assert.equal(sha256(await readFile(await (await houseTour).path())),project.sha256)
+  const rooms=page.waitForEvent('download')
+  await page.locator('.house').getByRole('link',{name:/Editable rooms/}).click()
+  assert.equal((await rooms).suggestedFilename(),'costa-lumbre.stage-prefab.json')
+  await button('Tour the house').click()
+  await ready()
+  for(const q of ['medium','high']){
+    await button(q).click()
+    await ready()
+    assert.equal(await button(q).getAttribute('aria-pressed'),'true')
+    const link=page.getByRole('link',{name:/Static GLB/})
+    if(q==='high')assert.equal(await link.count(),0)
+    else assert.equal(await link.getAttribute('download'),'costa-lumbre-home.glb')
+    const plans=[]
+    for(const [name] of tours['costa-lumbre']){
+      await button(name).click()
+      if(name.endsWith('plan')){
+        const path='test-results/'+q+'-'+name.split(' ')[0]+'.png'
+        const frame=await page.locator('canvas').screenshot({path})
+        assert.ok(frame.length>15000)
+        plans.push(sha256(frame))
+      }
+    }
+    assert.equal(new Set(plans).size,2)
+    await button('Salon').click()
+    await fit()
+  }
+  await close()
+  await button('Full property').click()
+  await ready()
+  await button('Water garden').click()
+  await page.screenshot({path:'test-results/garden.png'})
+  await button('Overview').click()
+  await close()
+  await button('Preview Casa Lumbre').click()
+  await ready()
+  assert.equal(await button('medium').getAttribute('aria-pressed'),'true')
+  await close()
   await button('Explore in 3D').click()
   await ready()
   for(const name of ['Overview','Ola','Avenue','Mirador'])await button(name).click()
@@ -79,6 +122,12 @@ try {
   }
   await page.setViewportSize({width:390,height:844})
   await fit()
+  await button('Tour the house').click()
+  await ready()
+  await button('Kitchen').click()
+  await fit()
+  await page.screenshot({path:'test-results/mobile-house.png'})
+  await close()
   await button('Explore in 3D').click()
   await ready()
   await fit()

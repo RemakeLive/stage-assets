@@ -62,6 +62,7 @@ export function checkHouse(document,accessor){
   clear('Terrace door',[-1.7,.05,-5.45],[-.7,2.1,-3.35])
   clear('Landing and room doors',[-1.84,3.28,-4.02],[1.95,5.34,-3.04])
   clear('Bathroom door',[1.59,3.28,-.7],[2.53,5.34,.93])
+  clear('Bedroom balcony',[-4.06,3.28,3.68],[-2.99,5.34,5.66])
   for(const x of [-.38,0,.38]){
     for(const z of [11.1,10.15,9.9,8.78,7.33,6.47,5.52,5.381,4.93,4.33,3.18])
       floor(x,-Math.max(0,Math.min(.18,.04*(z-5.5))),z)
@@ -76,6 +77,7 @@ export function checkHouse(document,accessor){
   for(const x of [-1.71,-1.02,-.65,.65,1.02,1.75])floor(x,3.24,-3.53)
   for(const z of [-4.89,-4.51,-4.11])floor(-1.2,0,z)
   for(const z of [-.49,.12,.78])floor(2.06,3.24,z)
+  for(const z of [3.82,4.5,4.74,4.8,5.58])floor(-3.52,3.24,z)
   for(let i=0;i<shots.length;i+=2){
     const a=shots[i],b=shots[i+1]
     // At near=.1 m cover the corners of a 16:9 frustum plus a small margin.

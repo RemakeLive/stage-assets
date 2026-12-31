@@ -46,8 +46,14 @@ window.measureOrbit=async(id,prefab=false,track=null)=>{
  for(let i=0;i<frames;i++) {
    const t=performance.now()
    if(track){
-     camera.position.fromArray(track.eye).lerp(new T.Vector3(...track.end),i/(frames-1))
-     camera.lookAt(...track.target)
+     const span=frames/(track.moves?.length??1)
+     const move=track.moves?.[Math.floor(i/span)]??track
+     if(camera.fov!==move.fov){
+       camera.fov=move.fov
+       camera.updateProjectionMatrix()
+     }
+     camera.position.fromArray(move.eye).lerp(new T.Vector3(...move.end),(i%span)/(span-1))
+     camera.lookAt(...move.target)
    }else{
      camera.position.copy(offset).applyAxisAngle(axis,i*2*Math.PI/frames).add(center)
      camera.lookAt(center)
@@ -58,7 +64,7 @@ window.measureOrbit=async(id,prefab=false,track=null)=>{
    times.push(performance.now()-t)
    calls+=renderer.info.render.calls
    triangles+=renderer.info.render.triangles
-   if(track&&[0,30,59].includes(i)){
+   if(track&&(track.samples??[0,30,59]).includes(i)){
      const canvas=document.createElement('canvas')
      canvas.width=width
      canvas.height=height

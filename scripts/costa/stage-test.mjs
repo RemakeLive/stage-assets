@@ -3,7 +3,7 @@ import {readFile,mkdir} from 'node:fs/promises'
 import {sha256} from './export.mjs'
 import assert from 'node:assert/strict'
 
-const {scenes}=JSON.parse(await readFile('public/assets/catalog.json','utf8'))
+const {scenes,projects}=JSON.parse(await readFile('public/assets/catalog.json','utf8'))
 const url=process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
@@ -18,7 +18,7 @@ try {
   const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
   await ready()
   await page.context().setOffline(true)
-  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished',...scenes]
+  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home',...scenes]
   for(const item of process.argv.includes('--tour')?[]:cases) {
     const prefab=typeof item!=='string'
     const file=prefab?item.prefab:item+'.glb',id=prefab?item.id:item
@@ -50,30 +50,38 @@ try {
     console.log(file,'offline round trip',objects.length,'objects',raw.length,'bytes')
     assert.deepEqual(errors,[])
   }
-  const file='public/assets/costa-tour.stage.json'
-  const scene=JSON.parse(await readFile(file)).scenes[0],props=scene.layers[0].props
-  await page.getByLabel('Abrir documento').setInputFiles(file)
-  const seek=page.getByLabel('Buscar en la escena')
-  await page.locator('input[type=range][max="'+scene.duration+'"]').first().waitFor()
-  await ready()
-  const frames=new Set()
-  const times=process.argv.length>3?process.argv.slice(3).map(Number):props.shots.map(s=>s.at)
-  for(const time of times){
-    await seek.fill(String(time))
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
-    const shot=await page.locator('main canvas').screenshot({path:'test-results/tour-'+time+'.png'})
-    assert.ok(shot.length>15000,'Empty shot at '+time)
-    frames.add(sha256(shot))
-    console.log(time,shot.length,'B')
+  for(const project of projects){
+    if(process.argv.includes('--lumbre')&&project.id!=='costa-lumbre-tour')continue
+    await testTour(project)
   }
-  assert.equal(frames.size,times.length)
-  const download=page.waitForEvent('download',{timeout:60000})
-  await button('Exportar Stage').click()
-  const raw=await readFile(await (await download).path())
-  const saved=JSON.parse(raw).scenes[0],out=saved.layers[0].props
-  assert.ok(raw.length<64*1024*1024)
-  assert.equal(saved.duration,scene.duration)
-  for(const key of ['objects','shots','atmosphere','lighting'])assert.equal(sha256(JSON.stringify(out[key])),sha256(JSON.stringify(props[key])),key)
-  assert.deepEqual(errors,[])
-  console.log('Tour offline import, seek and export',raw.length,'B')
+  async function testTour(project){
+    const file='public/assets/'+project.file
+    const slug=project.id==='costa-tour'?'tour':'lumbre'
+    const scene=JSON.parse(await readFile(file)).scenes[0],props=scene.layers[0].props
+    await page.getByLabel('Abrir documento').setInputFiles(file)
+    const seek=page.getByLabel('Buscar en la escena')
+    await page.locator('input[type=range][max="'+scene.duration+'"]').first().waitFor()
+    await ready()
+    const frames=new Set()
+    const selected=process.argv.slice(2).filter(t=>/^\d+$/.test(t)).map(Number)
+    const times=selected.length?selected:props.shots.map(s=>s.at)
+    for(const time of times){
+      await seek.fill(String(time))
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+      const shot=await page.locator('main canvas').screenshot({path:'test-results/'+slug+'-'+time+'.png'})
+      assert.ok(shot.length>15000,'Empty shot at '+time)
+      frames.add(sha256(shot))
+      console.log(time,shot.length,'B')
+    }
+    assert.equal(frames.size,times.length)
+    const download=page.waitForEvent('download',{timeout:60000})
+    await button('Exportar Stage').click()
+    const raw=await readFile(await (await download).path())
+    const saved=JSON.parse(raw).scenes[0],out=saved.layers[0].props
+    assert.ok(raw.length<64*1024*1024)
+    assert.equal(saved.duration,scene.duration)
+    for(const key of ['objects','shots','atmosphere','lighting'])assert.equal(sha256(JSON.stringify(out[key])),sha256(JSON.stringify(props[key])),key)
+    assert.deepEqual(errors,[])
+    console.log(project.id,'offline import, seek and export',raw.length,'B')
+  }
 }finally{await browser.close()}

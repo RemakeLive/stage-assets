@@ -25,6 +25,7 @@ export async function loadPrefab(url,signal) {
       item.rotation.set(...part.rotation.map(T.MathUtils.degToRad))
       item.scale.fromArray(part.scale)
       item.name=part.name
+      item.userData.assetId=part.asset
       model.add(item)
     }
     return model

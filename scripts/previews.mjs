@@ -13,7 +13,7 @@ try {
   for(const a of rows){
     const opts={direction:views[a.id]}
     if(a.id==='costa-ola-residence')Object.assign(opts,{cutaway:true,direction:[.3,3.33,1]})
-    if(a.lod)Object.assign(opts,{sky:true,position:a.lod.position,eye:[-22,13,31],target:[0,5,-7],fov:44})
+    if(a.lod?.source==='costa-paseo')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-22,13,31],target:[0,5,-7],fov:44})
     const data=await page.evaluate(([id,opts])=>window.capture(id,opts),[a.id,opts])
     await writeFile('public/assets/'+a.preview,Buffer.from(data,'base64'))
     console.log(a.id)
@@ -23,5 +23,11 @@ try {
     const data=await page.evaluate(()=>window.capture('costa-paseo',{prefab:true,sky:true,photo:true,sunDirection:[-4,5,3],width:1440,height:680,eye:[-10,4.6,12],target:[0,1.95,-10],fov:37}))
     await writeFile('public/assets/costa-paseo.webp',Buffer.from(data,'base64'))
   }
-  console.log('Rendered',rows.length+Number(showScene),'WebP previews')
+  const showHouse=!prefixes.length||prefixes.some(p=>'costa-lumbre'.startsWith(p))
+  if(showHouse){
+    const image=await page.evaluate(()=>window.capture('costa-lumbre-lot',{prefab:true,sky:true,photo:true,
+      sunDirection:[-4,5,3],width:1440,height:720,eye:[-6.6,1.75,19.4],target:[0,3.09,.8],fov:39}))
+    await writeFile('public/assets/costa-lumbre.webp',Buffer.from(image,'base64'))
+  }
+  console.log('Rendered',rows.length+Number(showScene)+Number(showHouse),'WebP previews')
 }finally{await browser.close()}
