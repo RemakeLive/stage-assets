@@ -1,3 +1,4 @@
+import {nidoPlan,nidoBathPlan,nidoKitchenPlan} from './nido-plan.mjs'
 import {placements,cafeParts} from './sol-plan.mjs'
 import {readFile,writeFile} from 'node:fs/promises'
 import {villaPlacements} from './villa.mjs'
@@ -61,6 +62,9 @@ export async function writeScenes(dir,rows) {
     ['costa-lumbre-lot','Casa Lumbre · street to garden',propertyParts(rows)],
     ['costa-miga-corner','MIGA · furnished café',placements(rows,cafeParts)],
     ['costa-sol','Cruce del Sol',placements(rows)],
+    ['costa-nido-cook','Nido · kitchen wall',placements(rows,nidoKitchenPlan)],
+    ['costa-nido-wash','Nido · washroom fixtures',placements(rows,nidoBathPlan)],
+    ['costa-nido','Nido · furnished rooms',placements(rows,nidoPlan)],
   ]) {
     const assets={},objects=[]
     let placementBytes=0,triangles=0

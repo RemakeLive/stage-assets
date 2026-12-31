@@ -1,3 +1,4 @@
+import {nido} from './nido.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
@@ -23,7 +24,7 @@ import {district} from './district.mjs'
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
@@ -33,6 +34,8 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
     '9aa0fad9490336b86e5cef8b8a6910eda2c099da14675333ec13952a9ee8733d')
   assert.equal(sha256(JSON.stringify([assets.slice(0,113),scenes.slice(0,5),projects.slice(0,2)])),
     '6dc49b07f8f7f283885e3b79ed8511364e295830cc8e9ef3bc1a908d4d0cfec1')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,125),scenes.slice(0,7),projects.slice(0,3)])),
+    '6bfda402c059cc6d751047fa131f7e624cef8b67c9feaaf91af5a496bc174544')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -147,7 +150,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -371,5 +374,47 @@ test('Sol crossings, ramps, café entrance, café stair and cameras at all level
       const view={at,from,to,fov}
       checkCameras([view,view],clear)
     }
+  }
+})
+
+test('Nido room modules match the document, levels and usable floor plan',async()=>{
+  const {entry,data}=await houseData(new URL('../../public/assets/',import.meta.url),rows,true)
+  assert.deepEqual(entry,projects[3])
+  assert.equal(sha256(await asset(entry.file)),entry.sha256)
+  const doc=JSON.parse(data)
+  const {duration,layers:[{props:{objects,shots}}]}=doc.scenes[0]
+  assert.equal(duration,22000)
+  assert.equal(shots.length,16)
+  assert.deepEqual(shots.filter(s=>s.cut).map(s=>s.at),[3000,6000,8500,11500,13500,16500,18500])
+  const unit=JSON.parse(await asset('costa-nido.stage-prefab.json'))
+  const modelRows=objects.filter(o=>o.kind==='model')
+  assert.equal(modelRows.length,unit.objects.length+1)
+  assert.equal(objects.filter(o=>o.kind==='light').length,6)
+  assert.ok(modelRows.reduce((sum,o)=>sum+Buffer.byteLength(o.glb,'base64'),0)<32*1024*1024)
+  for(const [i,p] of unit.objects.entries()){
+    const model=modelRows[i]
+    assert.equal(model.glb,unit.assets[p.asset])
+    for(const key of ['position','rotation','scale'])assert.deepEqual(model[key],p[key])
+  }
+  const flat=rows.find(a=>a.lod?.source==='costa-nido')
+  assert.ok(flat.triangles<70000&&flat.bytes<4*1024*1024&&flat.draws<80)
+  assert.ok(flat.triangles<scenes.at(-1).triangles*.5)
+  const glb=(await asset(flat.model)).toString('base64')
+  const compact=[{kind:'model',name:'Nido',glb,rotation:[0,0,0],scale:[1,1,1],position:flat.lod.position}]
+  for(const parts of [modelRows,compact]){
+    const {floor,clear,contact}=survey(parts,accessor)
+    checkCameras(shots,clear)
+    clear('Entry to lounge',[-.51,.036,-3.87],[.412,2.098,3.48])
+    clear('Kitchen aisle',[-4.87,.031,-3.217],[-.487,2.018,-2.281])
+    for(const z of [-2.06,1.59]){
+      clear('Open sliding door',[-.33,.03,z-.483],[1.67,2.17,z+.483])
+      for(const x of [-.17,.48,.8,.936,1.093,1.47])floor(x,z<0&&x>1?.006:0,z)
+    }
+    for(const x of [-2.6,3.15]){
+      clear('Loggia',[x-.491,.036,3.456],[x+.491,2.203,5.756])
+      for(const z of [3.6,4.084,4.234,4.745,5.709])floor(x,z>4.14?-.007:0,z)
+    }
+    for(const z of [-3.7,-2.42,-1.27,0,1.52,2.61,3.35])floor(.12,0,z)
+    assert.ok(contact(1.83,.006,-2.245))
   }
 })
