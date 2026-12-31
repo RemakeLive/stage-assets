@@ -3645,6 +3645,764 @@
           0
         ]
       }
+    },
+    {
+      "id": "costa-patio-court",
+      "name": "Patio Sur · limestone courtyard",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-court.glb",
+      "preview": "costa-patio-court.webp",
+      "bytes": 215404,
+      "triangles": 2614,
+      "draws": 12,
+      "size": [
+        56,
+        0.306,
+        29.9
+      ],
+      "sha256": "79e8d12eedab8430d4bfb7565f68ac8953fdaf2b92a0e941f9e59cb355bcd009",
+      "placement": [
+        0,
+        -0.299,
+        -3.05
+      ]
+    },
+    {
+      "id": "costa-patio-crossing",
+      "name": "Patio Sur · avenue crossing",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-crossing.glb",
+      "preview": "costa-patio-crossing.webp",
+      "bytes": 389232,
+      "triangles": 5448,
+      "draws": 22,
+      "size": [
+        56,
+        0.304,
+        13.1
+      ],
+      "sha256": "58ae132e2802a939d5a1f2b36262bebae57953102ec305c2b16505ef81639df4",
+      "placement": [
+        0,
+        -0.302,
+        18.45
+      ]
+    },
+    {
+      "id": "costa-patio-jacaranda",
+      "name": "Patio Sur · flowering jacaranda and seat",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-jacaranda.glb",
+      "preview": "costa-patio-jacaranda.webp",
+      "bytes": 319020,
+      "triangles": 5399,
+      "draws": 19,
+      "size": [
+        4.365,
+        5.378,
+        4.504
+      ],
+      "sha256": "fdabe588c9248ace900610f7d191fab8d7ef055766097e9f879a87856df481bf",
+      "placement": [
+        -0.103339,
+        0,
+        -0.097205
+      ]
+    },
+    {
+      "id": "costa-patio-rill",
+      "name": "Patio Sur · cascade fountain",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-rill.glb",
+      "preview": "costa-patio-rill.webp",
+      "bytes": 434444,
+      "triangles": 8468,
+      "draws": 11,
+      "size": [
+        3.274,
+        1.58,
+        3.274
+      ],
+      "sha256": "44c4473c36982e92f901b3db8d5b4ac2407ab39fcdb3116346b2e311867a5b85",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-patio-bed",
+      "name": "Patio Sur · clipped corner garden",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-bed.glb",
+      "preview": "costa-patio-bed.webp",
+      "bytes": 158504,
+      "triangles": 2117,
+      "draws": 11,
+      "size": [
+        3.951,
+        1.794,
+        2.122
+      ],
+      "sha256": "d75f317f06c8a2a0e046607ed4efb5f1d549c5c674440e05326c5d47af06337b",
+      "placement": [
+        0,
+        0,
+        0.201235
+      ]
+    },
+    {
+      "id": "costa-patio-lamps",
+      "name": "Patio Sur · lantern walk",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-lamps.glb",
+      "preview": "costa-patio-lamps.webp",
+      "bytes": 500472,
+      "triangles": 10808,
+      "draws": 13,
+      "size": [
+        49.822,
+        3.729,
+        33.132
+      ],
+      "sha256": "a6d2bc56647e13c16f3f0d67e30f7bb48f4978c5737a4c2734fb12ea80758a8b",
+      "placement": [
+        0,
+        0,
+        7.285
+      ]
+    },
+    {
+      "id": "costa-patio-residence",
+      "name": "Patio Sur · residential shell",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-residence.glb",
+      "preview": "costa-patio-residence.webp",
+      "bytes": 763988,
+      "triangles": 11022,
+      "draws": 10,
+      "size": [
+        24.619,
+        13.01,
+        12.309
+      ],
+      "sha256": "f42ca407ec68ae71a4611b073c86344c8804324fd9f74f6884c2110d025657ac",
+      "placement": [
+        0,
+        3.79,
+        -8.15475
+      ]
+    },
+    {
+      "id": "costa-patio-landing",
+      "name": "Patio Sur · apartment gallery",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-landing.glb",
+      "preview": "costa-patio-landing.webp",
+      "bytes": 528368,
+      "triangles": 7208,
+      "draws": 36,
+      "size": [
+        23.6,
+        2.99,
+        8.352
+      ],
+      "sha256": "4683f7b24bd3199b9532a6b41ec1bbaad08043b4e698fc13ce812206cbc812a5",
+      "placement": [
+        0,
+        4,
+        -9.624
+      ]
+    },
+    {
+      "id": "costa-patio-club",
+      "name": "Patio Sur · rooftop garden",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-club.glb",
+      "preview": "costa-patio-club.webp",
+      "bytes": 595816,
+      "triangles": 8780,
+      "draws": 19,
+      "size": [
+        24.407,
+        3.276,
+        13.507
+      ],
+      "sha256": "88361b8329abafe1ba120d51564d5ad945b7aaa70725aca49172e14215075d35",
+      "placement": [
+        0,
+        16.5615,
+        -7.282
+      ]
+    },
+    {
+      "id": "costa-patio-arc",
+      "name": "Patio Sur · rounded balcony",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-arc.glb",
+      "preview": "costa-patio-arc.webp",
+      "bytes": 99104,
+      "triangles": 1224,
+      "draws": 12,
+      "size": [
+        4,
+        3.198,
+        2.267
+      ],
+      "sha256": "4927d6d68a51b09f1566a69950255abc91c62f6f1487f16240ee1e747d3ee06c",
+      "placement": [
+        0,
+        -0.208,
+        0.2575
+      ]
+    },
+    {
+      "id": "costa-patio-veil",
+      "name": "Patio Sur · louvered terrace",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-veil.glb",
+      "preview": "costa-patio-veil.webp",
+      "bytes": 97244,
+      "triangles": 1018,
+      "draws": 13,
+      "size": [
+        4,
+        3.199,
+        2.196
+      ],
+      "sha256": "858cce0bf23bf668f6e5232a3345a87e4fe53fa98114dabd8aa6094890109473",
+      "placement": [
+        0,
+        -0.208,
+        0.222
+      ]
+    },
+    {
+      "id": "costa-patio-niche",
+      "name": "Patio Sur · terracotta flower window",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-niche.glb",
+      "preview": "costa-patio-niche.webp",
+      "bytes": 99192,
+      "triangles": 1074,
+      "draws": 12,
+      "size": [
+        4,
+        3.2,
+        1.613
+      ],
+      "sha256": "3009df5b79cedbaa156ceb89761eff18d3e60121be8b8d81365590a1edbfae5f",
+      "placement": [
+        0,
+        -0.2095,
+        -0.0695
+      ]
+    },
+    {
+      "id": "costa-patio-winter",
+      "name": "Patio Sur · winter garden",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-winter.glb",
+      "preview": "costa-patio-winter.webp",
+      "bytes": 94860,
+      "triangles": 1162,
+      "draws": 14,
+      "size": [
+        4,
+        3.198,
+        1.801
+      ],
+      "sha256": "0514c0905a31374a3c568a73699cbb195c5ea9ad38299cfcf9425c3679bc1ee1",
+      "placement": [
+        0,
+        -0.208,
+        0.02475
+      ]
+    },
+    {
+      "id": "costa-patio-arcade",
+      "name": "Patio Sur · west shopping wing",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-arcade.glb",
+      "preview": "costa-patio-arcade.webp",
+      "bytes": 833076,
+      "triangles": 12332,
+      "draws": 17,
+      "size": [
+        11.781,
+        12.979,
+        17.318
+      ],
+      "sha256": "88d6674d01686d6ef03589bca1def191cd3d467801a7eba2e16db6c56b595d8c",
+      "placement": [
+        -19.419,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-patio-portal",
+      "name": "Patio Sur · radial fanlight entrance",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-portal.glb",
+      "preview": "costa-patio-portal.webp",
+      "bytes": 268136,
+      "triangles": 3952,
+      "draws": 10,
+      "size": [
+        8,
+        3.79,
+        1.385
+      ],
+      "sha256": "495d4632252ca830f1fdb85fcefc2478598410a059a82dd883341ab1d30f8bb4",
+      "placement": [
+        0,
+        0,
+        0.57275
+      ]
+    },
+    {
+      "id": "costa-patio-bay",
+      "name": "Patio Sur · glazed fanlight bay",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-bay.glb",
+      "preview": "costa-patio-bay.webp",
+      "bytes": 241532,
+      "triangles": 3356,
+      "draws": 10,
+      "size": [
+        8,
+        3.79,
+        0.625
+      ],
+      "sha256": "1638eee00f308b0caef1b03616d1a1a335847c40ffbbc9be5d48688562c1f247",
+      "placement": [
+        0,
+        0,
+        0.1925
+      ]
+    },
+    {
+      "id": "costa-patio-podium",
+      "name": "Patio Sur · lobby and garden flat",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-podium.glb",
+      "preview": "costa-patio-podium.webp",
+      "bytes": 420032,
+      "triangles": 5349,
+      "draws": 19,
+      "size": [
+        24,
+        3.99,
+        12
+      ],
+      "sha256": "d44f4272f0a56ba7fd6f057d15bf18f28e009a0fead487244f2dbabc21059805",
+      "placement": [
+        0,
+        -0.2,
+        -8
+      ]
+    },
+    {
+      "id": "costa-patio-stair",
+      "name": "Patio Sur · brass return stair",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-stair.glb",
+      "preview": "costa-patio-stair.webp",
+      "bytes": 162728,
+      "triangles": 1524,
+      "draws": 6,
+      "size": [
+        3.008,
+        5.092,
+        6.057
+      ],
+      "sha256": "49183f7207fd6559ec09afa7de386b4fdfae254ff0f3b25aee00148bbac6a897",
+      "placement": [
+        -2.299,
+        0.000667,
+        -10.7715
+      ]
+    },
+    {
+      "id": "costa-patio-lift",
+      "name": "Patio Sur · lift lobby",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-lift.glb",
+      "preview": "costa-patio-lift.webp",
+      "bytes": 69172,
+      "triangles": 464,
+      "draws": 7,
+      "size": [
+        4.4,
+        3.79,
+        3.891
+      ],
+      "sha256": "4e762052ea1df8e021e8803083c47ff525c9851fd71c0485c682257eea3d8302",
+      "placement": [
+        1.71,
+        0,
+        -11.85475
+      ]
+    },
+    {
+      "id": "costa-patio-post",
+      "name": "Patio Sur · concierge and lanterns",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-post.glb",
+      "preview": "costa-patio-post.webp",
+      "bytes": 590684,
+      "triangles": 11529,
+      "draws": 20,
+      "size": [
+        7.806,
+        3.79,
+        4.654
+      ],
+      "sha256": "912cff6e84f7ec33c7c19cd9def00d2161faf2acfbe70b3afefdeb5c8f780827",
+      "placement": [
+        0.01125,
+        0,
+        -4.853
+      ]
+    },
+    {
+      "id": "costa-patio-library",
+      "name": "Patio Sur · reading salon",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-library.glb",
+      "preview": "costa-patio-library.webp",
+      "bytes": 1805632,
+      "triangles": 29621,
+      "draws": 17,
+      "size": [
+        7.648,
+        3.79,
+        8.363
+      ],
+      "sha256": "77f1c1dbd9c796209f7866da4a927d76b56ca18a0bd2aa7f9921081277bd259a",
+      "placement": [
+        -7.95925,
+        0,
+        -9.57925
+      ]
+    },
+    {
+      "id": "costa-patio-atelier",
+      "name": "Patio Sur · Forma studio",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-atelier.glb",
+      "preview": "costa-patio-atelier.webp",
+      "bytes": 1242596,
+      "triangles": 17332,
+      "draws": 29,
+      "size": [
+        16,
+        9.219,
+        10
+      ],
+      "sha256": "e3c2dd36fb7daef00b5a36c374c9c87e132a9d544f88a6571fac414429f57894",
+      "placement": [
+        0,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "id": "costa-patio-materials",
+      "name": "Patio Sur · material library",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-materials.glb",
+      "preview": "costa-patio-materials.webp",
+      "bytes": 387452,
+      "triangles": 3972,
+      "draws": 43,
+      "size": [
+        7.79,
+        3.146,
+        4.757
+      ],
+      "sha256": "7a5b13e31498eacf0b7f0e6188678a8fb6af02e104f82d158995161d604754ea",
+      "placement": [
+        3.3145,
+        0,
+        -2.351197
+      ]
+    },
+    {
+      "id": "costa-patio-desks",
+      "name": "Patio Sur · drawing office",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-desks.glb",
+      "preview": "costa-patio-desks.webp",
+      "bytes": 613140,
+      "triangles": 9200,
+      "draws": 44,
+      "size": [
+        7.355,
+        2.733,
+        5.944
+      ],
+      "sha256": "6d510d3e39f1974aaf32732e807217b4d7dbf28c201d79fff2c39d7d37e10a8d",
+      "placement": [
+        -4.0645,
+        0,
+        0.867
+      ]
+    },
+    {
+      "id": "costa-patio-maquette",
+      "name": "Patio Sur · contour model",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-maquette.glb",
+      "preview": "costa-patio-maquette.webp",
+      "bytes": 393200,
+      "triangles": 5028,
+      "draws": 15,
+      "size": [
+        2.352,
+        1.433,
+        1.624
+      ],
+      "sha256": "c4de0d6fbd5cb8b73b4bf1652c9c7499a27af46ae6b06f4ca558c36d03062aca",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-patio-dock",
+      "name": "Patio Sur · cycle station",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-dock.glb",
+      "preview": "costa-patio-dock.webp",
+      "bytes": 333920,
+      "triangles": 5240,
+      "draws": 20,
+      "size": [
+        6.854,
+        2.674,
+        3.11
+      ],
+      "sha256": "4c0cf16bf5bced58bb316a6504020baaeb8cf38e759c45611c906bb1cfb10553",
+      "placement": [
+        0,
+        0,
+        -0.05125
+      ]
+    },
+    {
+      "id": "costa-patio-carga",
+      "name": "Patio Sur · cargo tricycle",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-carga.glb",
+      "preview": "costa-patio-carga.webp",
+      "bytes": 473288,
+      "triangles": 10088,
+      "draws": 40,
+      "size": [
+        2.442,
+        1.061,
+        1.037
+      ],
+      "sha256": "b822b7e4d666e5fdc6661eb49dbc8b3ab87460e03ed09470e98cec14052a6690",
+      "placement": [
+        -0.02425,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-patio-edge",
+      "name": "Patio Sur · connecting streets",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-edge.glb",
+      "preview": "costa-patio-edge.webp",
+      "bytes": 1329780,
+      "triangles": 18312,
+      "draws": 11,
+      "size": [
+        128,
+        21.831,
+        107
+      ],
+      "sha256": "3900a40b6202b789ebee7f6005fbed38eb51dda81cf17c823dbe1725886e0ad8",
+      "placement": [
+        0,
+        -0.3,
+        3.5
+      ]
+    },
+    {
+      "id": "costa-patio-medium",
+      "name": "Patio Sur · furnished district",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-medium.glb",
+      "preview": "costa-patio-medium.webp",
+      "bytes": 5365180,
+      "triangles": 89184,
+      "draws": 67,
+      "size": [
+        56,
+        20.184,
+        43
+      ],
+      "sha256": "f0136362ffd434c5aff5fcd888254e17066762067f7864b94fe81578a18e161e",
+      "lod": {
+        "source": "costa-patio",
+        "level": "medium",
+        "position": [
+          0,
+          -0.302,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "costa-patio-distant",
+      "name": "Patio Sur · distant district",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-patio-distant.glb",
+      "preview": "costa-patio-distant.webp",
+      "bytes": 1348928,
+      "triangles": 17592,
+      "draws": 15,
+      "size": [
+        56,
+        20.118,
+        43
+      ],
+      "sha256": "c04332fa1616ce2400898881f1c4e542abd7f2dc23e1bb5f4aba99f9552f05b4",
+      "lod": {
+        "source": "costa-patio",
+        "level": "distant",
+        "position": [
+          0,
+          -0.302,
+          3.5
+        ]
+      }
     }
   ],
   "scenes": [
@@ -3767,6 +4525,16 @@
       "placementBytes": 14650548,
       "triangles": 277833,
       "sha256": "c4230e42fe43ae257f403d6836e707a1fc070299ba2eae19504b931be1a22acf"
+    },
+    {
+      "id": "costa-patio",
+      "name": "Patio Sur · mixed-use district",
+      "prefab": "costa-patio.stage-prefab.json",
+      "parts": 82,
+      "bytes": 24924995,
+      "placementBytes": 23815812,
+      "triangles": 413927,
+      "sha256": "d9601cf68a9ac3d29d2c978047c46684c27ef59c853a7277fc59941dce28befe"
     }
   ],
   "projects": [
@@ -3814,6 +4582,15 @@
       "shots": 9,
       "bytes": 21169811,
       "sha256": "ea17b9a782e42b9b68978ff22977bed9132456f0dbad05516109ebf6b5f5e300"
+    },
+    {
+      "id": "costa-patio-tour",
+      "name": "Patio Sur",
+      "file": "costa-patio.stage.json",
+      "duration": 30000,
+      "shots": 12,
+      "bytes": 33825314,
+      "sha256": "dfbcda17a50d2acb2de1a468ceb48fc0e5b2474c9da632cb4d5c22dd519c2974"
     }
   ]
 }

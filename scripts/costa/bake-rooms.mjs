@@ -2,7 +2,7 @@ import * as T from 'three'
 import {group} from './villa-kit.mjs'
 import {finish} from './street-kit.mjs'
 
-export function bakeRooms(root,recipes,plan,zoneFor){
+export function bakeRooms(root,recipes,plan,zoneFor,lite=true){
   const palette=new Map(),rooms=new Map()
   function finishFor(m){
     const glow=m.emissive.getHex()!==0
@@ -21,7 +21,7 @@ export function bakeRooms(root,recipes,plan,zoneFor){
   for(const [slug,x,y,z,yaw=0] of plan){
     const zone=zoneFor(slug,x,y,z)
     const src=new T.Group()
-    recipes.get(slug)(src,true)
+    recipes.get(slug)(src,lite)
     src.position.set(x,y,z)
     src.rotation.y=yaw*Math.PI/180
     src.updateMatrixWorld(true)

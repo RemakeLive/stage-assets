@@ -1,3 +1,8 @@
+import {facadePlan,elevations,refit} from '../../src/patio-bays.js'
+import {patio} from './patio.mjs'
+import {patioData} from './patio-project.mjs'
+import {patioPlan} from './patio-plan.mjs'
+import {placements as patioPlacements} from './sol-plan.mjs'
 import {assemble,assemblyDuration} from '../../src/alto-build.js'
 import {alto} from './alto.mjs'
 import {altoData} from './alto-project.mjs'
@@ -28,7 +33,7 @@ import {district} from './district.mjs'
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto,...patio]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
@@ -42,6 +47,8 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
     '6bfda402c059cc6d751047fa131f7e624cef8b67c9feaaf91af5a496bc174544')
   assert.equal(sha256(JSON.stringify([assets.slice(0,148),scenes.slice(0,10),projects.slice(0,4)])),
     '884e54ff3de3f0e69bcba77e1a913f342fa5afa19103b61f9d5f1594d305a9fb')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,168),scenes.slice(0,12),projects.slice(0,5)])),
+    '9284e2a9e94378d92da3c96136addf7f99b12255fc61f4aa0535dad37ec3028a')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -156,7 +163,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido','costa-alto','costa-alto-stack'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido','costa-alto','costa-alto-stack','costa-patio'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -500,4 +507,83 @@ test('Alto assembly poses, restored geometry, cameras and accessible thresholds'
     for(const z of [-12,-8,-6.4,-5.02,-4.07])assert.ok(contact(-3,-.02,z))
     for(const z of [-3.95,-3.74,-3.1,-.221,1.475,3.36])floor(-3,0,z)
   }
+})
+
+test('Patio Sur reproduces every zone, all 24 risers and a step-free route to the flat',async()=>{
+  const {entry,data}=await patioData(new URL('../../public/assets/',import.meta.url),rows)
+  assert.deepEqual(entry,projects[5])
+  assert.equal(sha256(await asset(entry.file)),entry.sha256)
+  const {duration,layers:[{props:{objects,shots}}]}=JSON.parse(data).scenes[0]
+  assert.equal(duration,30000)
+  assert.equal(shots.length,24)
+  const prefab=JSON.parse(await asset('costa-patio.stage-prefab.json'))
+  const strip=({asset,position,rotation,scale})=>({asset,position,rotation,scale})
+  assert.deepEqual(prefab.objects.map(strip),patioPlacements(rows,patioPlan))
+  const models=objects.filter(o=>o.kind==='model')
+  const pieces=models.filter(o=>o.parent!=='marea')
+  assert.equal(pieces.length,prefab.objects.length) // Backdrop replaces static car
+  assert.equal(models.length,pieces.length+6)
+  assert.equal(new Set(objects.map(o=>o.id)).size,objects.length)
+  assert.ok(models.reduce((n,o)=>n+Buffer.byteLength(o.glb,'base64'),0)<32*1024*1024)
+  for(const [i,m] of pieces.slice(0,-1).entries()){
+    const ref=prefab.objects[i]
+    assert.equal(m.glb,prefab.assets[ref.asset])
+    for(const k of ['position','rotation','scale'])assert.deepEqual(m[k],ref[k])
+  }
+  const car=objects.find(o=>o.id==='marea')
+  assert.deepEqual(car.keys.map(k=>k.position),[[-18.15,-.14,19.87],[20.35,-.14,19.87]])
+  assert.equal(car.keys[1].at,11000)
+  const [medium,distant]=rows.filter(a=>a.lod?.source==='costa-patio')
+  assert.ok(medium.bytes<7*1024*1024&&medium.draws<85&&medium.triangles<110000)
+  assert.ok(distant.bytes<2*1024*1024&&distant.draws<22&&distant.triangles<30000)
+  const compact={kind:'model',name:'Patio',position:medium.lod.position,scale:[1,1,1],rotation:[0,0,0],
+    glb:(await asset(medium.model)).toString('base64')}
+  for(const list of [pieces,[compact]]){
+    const {clear,floor}=survey(list,accessor)
+    checkCameras(shots,clear)
+    clear('Plaza and lobby',[-.82,.036,-7.566],[.82,2.101,24.803])
+    clear('Apartment entry',[0,.031,-7.483],[10.632,2.103,-6.517])
+    clear('Studio',[.641,.038,1.49],[17.01,2.04,2.51])
+    clear('Reading room',[-8.62,.036,-5.119],[-7.38,2.103,.548])
+    for(const x of [6.3,10.11]){
+      clear('Room opening',[x-.472,.038,-10.648],[x+.472,2.112,-6.89])
+      for(const z of [-7.081,-8.61,-8.87,-9.212,-10.217])floor(x,z<-8.97&&x<8?.006:0,z)
+    }
+    for(const z of [-6.947,-2.11,-1.98,1.902,3.104,5.178,7.47,9.564,11.9,12.5,13.486,14,14.61,18,22,22.5,23.4,24.5])
+      floor(.478,-Math.min(.14,Math.max(0,(6.1-Math.abs(18-z))/15)),z)
+    for(const x of [1.07,3.836,4,4.143,5.544,8.412,10.506])floor(x,0,-7.01)
+    for(const x of [12.41,14.92,15.15,15.6,16.42])floor(x,0,2)
+    for(const side of [-1,1]){
+      const x=-2.275+side*.765
+      for(let i=0;i<11;i++){
+        const z=-7.965-i*.33,y=(side<0?i+1:23-i)/6
+        floor(x,y,z)
+        clear('Stair '+i,[x-.526,y+.018,z-.135],[x+.526,y+2.13,z+.135])
+      }
+      floor(x,2,-11.856)
+    }
+    floor(-1.503,4,-7.677)
+    clear('Open landing',[-2.027,4.051,-7.913],[-.979,6.128,-6.372])
+  }
+})
+
+test('Patio Sur swaps each façade on both elevations without mutating the source',async()=>{
+  const file=await asset('costa-patio.stage-prefab.json'),doc=JSON.parse(file)
+  const bays=new Set(facadePlan(0).map(([id])=>'costa-'+id))
+  const variants=new Set()
+  for(const i of elevations.keys()){
+    const {prefab,triangles,bytes}=refit(doc,rows,i)
+    if(i===0)assert.deepEqual(prefab,doc)
+    const actual=prefab.objects.filter(p=>bays.has(p.asset))
+    assert.equal(actual.length,32)
+    const plan=facadePlan(i)
+    assert.deepEqual(actual.map(({asset,position,rotation,scale})=>({asset,position,rotation,scale})),
+      patioPlacements(rows,plan))
+    assert.equal(bytes,prefab.objects.reduce((n,o)=>n+Buffer.byteLength(prefab.assets[o.asset],'base64'),0))
+    assert.equal(triangles,prefab.objects.reduce((n,o)=>n+rows.find(a=>a.id===o.asset).triangles,0))
+    assert.equal(prefab.assets,doc.assets)
+    variants.add(JSON.stringify(actual))
+  }
+  assert.equal(variants.size,elevations.length)
+  assert.equal(sha256(file),sha256(JSON.stringify(doc,null,2)+'\n'))
 })

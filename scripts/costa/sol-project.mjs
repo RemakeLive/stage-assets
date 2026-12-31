@@ -16,7 +16,7 @@ function motion(position,rotation,finish,turn){
 
 // Stage animates object transforms. Split the wagon at its real axle pivots
 // before GLB serialization so each wheel rolls in the chassis coordinate frame.
-async function wagon(objects,placement,row){
+export async function wagon(objects,placement,row){
   const src=new T.Group()
   solCars.find(([id])=>id===row.id)[3](src)
   const body=batch(src)
