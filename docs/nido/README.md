@@ -6,6 +6,18 @@ Open the [Stage document](../../public/assets/costa-nido.stage.json) for a 22-se
 
 [![Eight real Stage shots](contact.png)](contact.png)
 
+## Interior studies
+
+These six 1920 × 1080 stills come from the same editable GLBs in the catalog renderer. The sky, low sun and screen-space contact shadows differ from the Stage lighting above. Each photograph links to the full-size image.
+
+| Living and dining | Kitchen |
+| --- | --- |
+| [![Bouclé, oak and stone](room-sofa.webp)](room-sofa.webp) | [![Petrol joinery and fittings](room-joinery.webp)](room-joinery.webp) |
+| **Walk-in shower** | **Bedroom** |
+| [![Shower controls and heated towel rail](room-shower.webp)](room-shower.webp) | [![Upholstered bed and open wardrobe](room-textiles.webp)](room-textiles.webp) |
+| **Washbasin** | **Loggia** |
+| [![Wall tap, soap and vase](room-vanity.webp)](room-vanity.webp) | [![Breeze blocks and planted guard](room-loggia.webp)](room-loggia.webp) |
+
 ## Choose a starting point
 
 | File | Stage command | Triangles | File bytes | Placed GLB bytes |
@@ -73,3 +85,33 @@ Extract `Nido.zip` and open `Indice.html`. Its 25 models consist of the 22 new p
 [![Nido image index](kit.png)](kit.png)
 
 The managed Chromium environment blocked direct file URLs. The test served the in-memory ZIP on loopback and checked all images, layout and links offline. It then checked two downloads against the catalog hashes on loopback. The test failed if it saw a request to another origin. The full web catalog also has a [mobile preview](mobile.png).
+
+## Verification
+
+The production build and all 18 automated checks passed. Regeneration preserved 125 original models, seven Costa structures and the previous three Stage documents. Khronos glTF Validator 2.0.0-dev.3.10 reported zero errors or warnings across 154 distinct GLBs, including 148 catalog entries and six embedded vehicle parts from Cruce del Sol.
+
+The built gallery was tested in Chromium at 1440 × 1000 and 390 × 844. The isolated Stage editor imported and re-exported 17 GLBs, ten structures and four projects with the network disabled after boot. The Nido re-export measured 12,696,459 bytes. Model bytes, transforms, lighting, atmosphere and camera shots matched. The geometry checks cover the kitchen aisle, both sliding doorways, both thresholds to the loggia, floor levels and camera clearances.
+
+The silent movie uses one 1280 × 720 AVC track with 528 samples at 24 fps. The maximum difference between the 16 decoded cut endpoints and the offline Stage screenshots was 4.221 mean RGB levels after resizing to 320 × 180. The reference movie contains 13,121,184 bytes with SHA-256 `c1a0064ad45bb87e0f5b284bb81c116fb804608ebeabeb6572cc4bdc4c6bae0d`. Encoded output varies with browser and codec.
+
+## Matched camera measurements
+
+[Full track and measurements](comparison/measurements.json) from Chromium 156.0.8078.79 on the cloud CPU using ANGLE SwiftShader. The test used 60 matching frames per level at 640 × 360, ten on each camera move. Each render waited for a one-pixel readback. Frame timings exclude initial loading and shader compilation. AMD hardware performance remains unmeasured.
+
+| Apartment | Mean submitted triangles | Mean draws | Median ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Editable | 59,780 | 155 | 355.3 | 552.6 |
+| Compact | 30,443 | 36 | 250.1 | 396.0 |
+
+Mean draws were 77% lower in the compact version. Median frame time was 30% lower. The independent catalog viewer supplies lighting for this comparison. The Stage movie uses the high-detail objects and six authored lights. The numbers beside the compact views are mean absolute RGB differences on the 0–255 scale.
+
+| Editable | Compact |
+| --- | --- |
+| ![Editable Salon](comparison/high-5.png) Salon | ![Compact Salon](comparison/medium-5.png) 2.475 |
+| ![Editable Kitchen](comparison/high-15.png) Kitchen | ![Compact Kitchen](comparison/medium-15.png) 2.986 |
+| ![Editable Counter](comparison/high-25.png) Counter | ![Compact Counter](comparison/medium-25.png) 7.270 |
+| ![Editable Suite](comparison/high-35.png) Suite | ![Compact Suite](comparison/medium-35.png) 6.489 |
+| ![Editable Bath](comparison/high-45.png) Bath | ![Compact Bath](comparison/medium-45.png) 5.897 |
+| ![Editable Basin](comparison/high-55.png) Basin | ![Compact Basin](comparison/medium-55.png) 8.703 |
+
+For close-ups, use the editable set to retain the individual tiles and grout lines, ribbed drainboard and small hardware. The largest difference among the six samples is at the washbasin (8.703).
