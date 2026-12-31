@@ -32,7 +32,7 @@ for(const row of assets.filter(selected)){
     model(entry,glb)
   }
 }
-for(const row of projects.filter(selected)){
+for(const row of projects.filter(p=>selected(p)&&p.id!=='hanami-breeze-tour')){
   const bytes=await readFile(dir+row.file)
   assert.equal(sha256(bytes),row.sha256)
   manifest.projects.push(row)

@@ -10,6 +10,8 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 Choose **Grow a tree** in the catalog to create a cherry, pine or oak, change its seed and season and download a textured GLB. The [Hanami guide](docs/hanami/README.md) covers 14 original tree presets, nine park modules, wind, petal trails, shader ZIPs and the [light](public/assets/hanami-light.stage.json), [botanical](public/assets/hanami-camera.stage.json) and [voxel](public/assets/hanami-voxel.stage.json) Stage projects.
 
+Select **Play park** for [Spring breeze](docs/hanami/breeze.md). Compare the wind controls, inspect the pond and open the [editable Stage document](public/assets/hanami-breeze.stage.json). The [matched views](docs/hanami/breeze-comparison.webp) show the original, the Stage animation and the standalone WebGL player.
+
 [Compare the trees](docs/hanami/trees.webp) · [Compare the walks](docs/hanami/park.webp) · [Rebuild and verify](docs/hanami/review.md)
 
 ### Costa / Architecture

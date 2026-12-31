@@ -6509,6 +6509,18 @@
       "placementBytes": 12379688,
       "shots": 6,
       "sha256": "daf64f5df292e874b7b35f4fa9946ed37ed50a87b1c2286d0d8d737ac02e9546"
+    },
+    {
+      "id": "hanami-breeze-tour",
+      "name": "Hanami · Spring breeze",
+      "file": "hanami-breeze.stage.json",
+      "bytes": 46206498,
+      "duration": 22000,
+      "triangles": 382546,
+      "draws": 349,
+      "placementBytes": 31528272,
+      "shots": 6,
+      "sha256": "c4e0b596b45575a6521678e3e45df79461ff27bfaa99de605ec9e1647d3dc3db"
     }
   ]
 }

@@ -20,15 +20,13 @@ export const trees=[false,true].flatMap(voxel=>presets.map(([id,name,seed,height
   recipe:{species:id.split('-')[0],voxel,seed,height,season:'spring',branching:1,fullness:1,...options}
 })))
 
-function attach(raw,tiles,voxel){
+export function attach(raw,tiles,voxel){
   const b=new Uint8Array(raw),length=new DataView(raw).getUint32(12,true)
   const json=JSON.parse(new TextDecoder().decode(b.subarray(20,20+length)))
   const parts=[b.subarray(28+length)]
   let size=parts[0].length
   const texture=new Map()
-  for(const m of json.materials){
-    const key=m.extras?.tile
-    if(!key)continue
+  function textureIndex(key){
     const png=tiles[key]
     if(!(png instanceof Uint8Array))throw Error('Missing PNG '+key)
     if(!texture.has(key)){
@@ -40,7 +38,13 @@ function attach(raw,tiles,voxel){
       json.samplers??=[{magFilter:voxel?9728:9729,minFilter:voxel?9728:9987,wrapS:10497,wrapT:10497}]
       texture.set(key,(json.textures??=[]).push({source,sampler:0})-1)
     }
-    m.pbrMetallicRoughness.baseColorTexture={index:texture.get(key)}
+    return texture.get(key)
+  }
+  for(const m of json.materials){
+    const {tile,normalTile,roughTile}=m.extras??{}
+    if(tile)m.pbrMetallicRoughness.baseColorTexture={index:textureIndex(tile)}
+    if(roughTile)m.pbrMetallicRoughness.metallicRoughnessTexture={index:textureIndex(roughTile)}
+    if(normalTile)m.normalTexture={index:textureIndex(normalTile),scale:.74}
   }
   json.buffers[0].byteLength=size
   const encoded=new TextEncoder().encode(JSON.stringify(json))

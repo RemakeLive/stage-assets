@@ -100,3 +100,4 @@
 @media(max-width:870px){.hanami{grid-template-columns:1fr}.hanami>a{min-height:0;aspect-ratio:2/1}}
 .hanami .effects{font-size:13px;margin-top:14px}
 .hanami .effects span{font-weight:600}
+.hanami .grow{display:inline-block;color:#672a40;font-weight:600;font-size:14px;padding:12px 0;margin-left:14px}

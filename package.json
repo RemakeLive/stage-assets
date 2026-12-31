@@ -5,12 +5,13 @@
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
-    "generate": "node scripts/generate.mjs && node scripts/structures.mjs && node scripts/costa/generate.mjs && node scripts/hanami/generate.mjs && node scripts/hanami/shaders.mjs",
-    "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs && node scripts/hanami/portable.mjs",
+    "generate": "node scripts/generate.mjs && node scripts/structures.mjs && node scripts/costa/generate.mjs && node scripts/hanami/generate.mjs && node scripts/hanami/shaders.mjs && node scripts/hanami/breeze.mjs",
+    "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs && node scripts/hanami/portable.mjs && node scripts/hanami/breeze-page.mjs",
     "dev": "vite",
+    "pack:breeze": "node scripts/hanami/breeze-pack.mjs",
     "pack:hanami": "node scripts/hanami/pack.mjs",
     "pack:costa": "node scripts/costa/pack.mjs",
-    "test": "node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/hanami/hanami.test.mjs"
+    "test": "node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/hanami/hanami.test.mjs scripts/hanami/breeze.test.mjs"
   },
   "dependencies": {
     "three": "0.184.0",

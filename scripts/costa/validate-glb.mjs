@@ -48,4 +48,8 @@ if(process.argv.includes('--alameda')){
       if(o.glb)await validate(Buffer.from(o.glb,'base64'),p.file+'/'+o.id)
   }
 }
+if(process.argv.includes('--breeze')){
+  const {models}=JSON.parse(await readFile('test-results/breeze/scene.json'))
+  for(const [name,glb] of Object.entries(models))await validate(Buffer.from(glb,'base64'),name)
+}
 console.log('Khronos',validator.version(),checked.size,'unique GLBs, zero errors or warnings')

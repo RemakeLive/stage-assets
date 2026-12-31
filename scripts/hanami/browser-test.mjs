@@ -106,5 +106,5 @@ try{
   await width()
   await shot('nursery')
   assert.deepEqual(errors,[])
-  console.log('Three project downloads, both catalogs and offline editor passed desktop and phone layouts')
+  console.log('Four project downloads, both catalogs and offline editor passed desktop and phone layouts')
 }finally{await browser.close()}

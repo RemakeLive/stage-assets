@@ -12,11 +12,12 @@ const trazo=process.argv.includes('--trazo')
 const alameda=process.argv.includes('--alameda')
 const intro=alameda?JSON.parse(await readFile('test-results/alameda/intro.json')):[]
 const offset=intro.reduce((sum,shot)=>sum+shot.frames,0)
-const hanami=process.argv.includes('--hanami')
-const slug=hanami?'hanami-camera':alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
-const output=hanami?'dist-pack/Hanami.mp4':alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const garden=process.argv.includes('--breeze')
+const hanami=garden||process.argv.includes('--hanami')
+const slug=garden?'breeze':hanami?'hanami-camera':alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
+const output=garden?'dist-pack/Breeze.mp4':hanami?'dist-pack/Hanami.mp4':alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
-const path=hanami?'public/assets/hanami-camera.stage.json':alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'
+const path=garden?'public/assets/hanami-breeze.stage.json':hanami?'public/assets/hanami-camera.stage.json':alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'
 const duration=JSON.parse(await readFile(path)).scenes[0].duration
 const width=1280,height=720,frameRate=24,count=duration*frameRate/1000+offset
 const out=output
@@ -36,15 +37,23 @@ try{
     mux.addVideoChunkRaw(Buffer.from(data,'base64'),type,time,duration,meta)
     if(++sent%24===0)console.log(sent,'frames',new Date().toISOString())
   })
-  await page.goto(process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene')
-  const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
-  await ready()
-  await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
-  await page.context().setOffline(true)
-  await page.getByLabel('Abrir documento').setInputFiles(path)
-  await page.locator('input[type=range][max="'+duration+'"]').first().waitFor()
-  await ready()
-  await page.waitForFunction(()=>document.querySelector('main canvas').width===1280)
+  if(garden){
+    const url='http://127.0.0.1:4191/recipes/breeze.html'
+    await page.route(url,r=>r.fulfill({path:'dist/recipes/breeze.html',contentType:'text/html'}))
+    await page.goto(url)
+    await page.context().setOffline(true)
+    await page.waitForFunction(()=>!!window.park,null,{timeout:60000})
+  }else{
+    await page.goto(process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene')
+    const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
+    await ready()
+    await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
+    await page.context().setOffline(true)
+    await page.getByLabel('Abrir documento').setInputFiles(path)
+    await page.locator('input[type=range][max="'+duration+'"]').first().waitFor()
+    await ready()
+    await page.waitForFunction(()=>document.querySelector('main canvas').width===1280)
+  }
   console.log('Rendering',count,new Date().toISOString())
   for(const shot of intro)shot.png=(await readFile('test-results/alameda/'+shot.id+'.png')).toString('base64')
   await page.evaluate(async({width,height,frameRate,count,offset,intro})=>{
@@ -93,6 +102,11 @@ try{
       }
     }
     for(let i=offset;i<count;i++){
+      if(window.park){
+        window.park.draw(Math.round(stamp(i-offset)/1000)/1000)
+        await encode(canvas,i)
+        continue
+      }
       bar.value=String(Math.round(stamp(i-offset)/1000))
       bar.dispatchEvent(new Event('input',{bubbles:true}))
       await wait()

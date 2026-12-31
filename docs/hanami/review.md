@@ -1,5 +1,7 @@
 # Reviewing Hanami
 
+For the newer interactive and editable park see [Spring breeze](breeze.md) and its [separate measurements](breeze-review.md).
+
 [Usage and budgets](README.md) · [Trees and close-ups](trees.webp) · [Stage camera comparison](park.webp)
 
 ![Tree nursery open on the 6.5 metre Yoshino](nursery.webp)
