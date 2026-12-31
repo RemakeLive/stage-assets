@@ -1,3 +1,4 @@
+import {timeline} from '../../sdk/architecture/assembly.mjs'
 import {kiriFile,kiriOptions,configureKiri} from '../../src/kiri-layout.js'
 import {elevations,refit} from '../../src/patio-bays.js'
 import {readFile,mkdir} from 'node:fs/promises'
@@ -36,6 +37,79 @@ async function checkCatalog(){
   await page.locator('.house img').evaluate(e=>e.decode())
   await page.locator('.junction img').evaluate(e=>e.decode())
   await page.screenshot({path:'test-results/gallery.png'})
+  if(!process.argv.slice(2).length||process.argv.includes('--trazo')){
+    const card=page.locator('.trazo')
+    await card.locator('img').evaluate(el=>el.decode())
+    const recipe=JSON.parse(await readFile('public/recipes/trazo.json'))
+    const prefab=JSON.parse(await readFile('public/assets/costa-trazo.stage-prefab.json'))
+    const sequence=timeline(recipe,prefab)
+    const links=card.locator('a[download]')
+    assert.equal(await links.count(),4)
+    for(const [i,file] of [...catalog.projects.slice(9,12).map(p=>'assets/'+p.file),'recipes/trazo.json'].entries()){
+      const wait=page.waitForEvent('download')
+      await links.nth(i).click()
+      const handle=await wait
+      assert.equal(handle.suggestedFilename(),file.split('/')[1])
+      assert.equal(sha256(await readFile(await handle.path())),sha256(await readFile('public/'+file)))
+    }
+    await card.getByRole('link',{name:/Edit plan/}).click()
+    await page.getByText(/50 placements · 47 steps/).waitFor()
+    await page.goBack()
+    await button('Tour Casa Senda').click()
+    await ready()
+    for(const q of ['medium','distant','high']){
+      await button(q).click()
+      await ready()
+      await fit()
+      const view=tours[q==='high'?'costa-trazo':'costa-trazo-'+q]
+      if(q==='distant')assert.equal(await button('Bath').count(),0)
+      const hashes=new Set()
+      for(const [label] of view){
+        await button(label).click()
+        const png=await page.locator('canvas').screenshot({path:'test-results/trazo-'+q+'-'+label.replaceAll(' ','-')+'.png'})
+        assert.ok(png.length>20000)
+        hashes.add(sha256(png))
+      }
+      assert.equal(hashes.size,view.length)
+    }
+    const bar=page.locator('#step-progress')
+    await button('Play steps').click()
+    await button('Pause').click()
+    for(const percent of [50,100,0,50]){
+      await bar.fill(String(percent))
+      const ms=percent*sequence.duration/100,n=sequence.count(ms)
+      await page.getByText('Step '+n+' / 47',{exact:true}).waitFor()
+      const wait=page.waitForEvent('download')
+      await button('Save step ↓').click()
+      const handle=await wait
+      const path='test-results/costa-trazo-step-'+n+'.stage-prefab.json'
+      await handle.saveAs(path)
+      const actual=JSON.parse(await readFile(path))
+      assert.equal(sha256(JSON.stringify(actual)),sha256(JSON.stringify(sequence.snapshot(ms))))
+      assert.equal(actual.objects.length,n+3)
+    }
+    await close()
+    await button('Browse kit ↓').click()
+    assert.equal(await page.locator('article').count(),costa.filter(a=>a.id.startsWith('costa-trazo')).length)
+    await button('Preview Casa Senda · flight').click()
+    await ready()
+    await close()
+    await page.getByRole('textbox',{name:'Search assets'}).fill('')
+    await page.setViewportSize({width:390,height:844})
+    for(const [btn,label] of [['Preview Casa Senda','Living'],['Build in steps','Upper plan']]){
+      await button(btn).click()
+      await ready()
+      await button(label).click()
+      await ready()
+      await fit()
+      await page.screenshot({path:'test-results/trazo-mobile-'+label.replace(' ','-')+'.png'})
+      await close()
+    }
+    await page.setViewportSize({width:1440,height:1000})
+    assert.deepEqual(errors,[])
+    console.log('Trazo browser checks passed')
+    if(process.argv.includes('--trazo'))return
+  }
   if(!process.argv.includes('--alto')&&!process.argv.includes('--patio')){
     await page.locator('.kiri img').evaluate(el=>el.decode())
     for(const [label,id] of [[/Kiri project/,'costa-kiri-tour'],[/Rehearsal/,'costa-kiri-lite-tour'],[/Furnished house/,'costa-kiri']]){

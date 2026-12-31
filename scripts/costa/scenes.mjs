@@ -1,3 +1,4 @@
+import {senda} from './trazo.mjs'
 import {kiriPlan} from './kiri-plan.mjs'
 import {patioPlan} from './patio-plan.mjs'
 import {assembly} from './alto-plan.mjs'
@@ -71,6 +72,7 @@ export async function writeScenes(dir,rows) {
     ['costa-alto-stack','Alto · exploded assembly',assembly(rows,true)],
     ['costa-patio','Patio Sur · mixed-use district',placements(rows,patioPlan)],
     ['costa-kiri','Kiri · garden house',placements(rows,kiriPlan)],
+    [senda.id,senda.name,senda.placements(rows)],
   ]) {
     scenes.push(await writePrefab(dir,index,id,name,parts))
   }

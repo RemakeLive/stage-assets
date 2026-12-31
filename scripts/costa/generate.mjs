@@ -1,3 +1,5 @@
+import {editor} from './trazo-editor.mjs'
+import {writeTrazoTour} from './trazo.mjs'
 import {writeKiriTour} from './kiri-project.mjs'
 import {writePatioTour} from './patio-project.mjs'
 import {writeAltoTour} from './alto-project.mjs'
@@ -5,7 +7,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {generateAsset,style} from './export.mjs'
 const dir=new URL('../../public/assets/',import.meta.url)
 const args=process.argv.slice(2)
-const packs=args.length?args:['villa','urban','cars','street','district','modules','transit','apartment','bay','lumbre','sol','nido','alto','patio','kiri']
+const packs=args.length?args:['villa','urban','cars','street','district','modules','transit','apartment','bay','lumbre','sol','nido','alto','patio','kiri','trazo']
 const rows=[]
 for(const pack of packs) {
   const definitions=(await import('./'+pack+'.mjs'))[pack]
@@ -24,6 +26,7 @@ if(!args.length) {
   const {writeTour}=await import('./tour.mjs')
   const {writeHouseTour}=await import('./lumbre-project.mjs')
   const {writeStreetTour}=await import('./sol-project.mjs')
-  catalog.projects=[await writeTour(dir,rows),await writeHouseTour(dir,rows),await writeStreetTour(dir,rows),await writeHouseTour(dir,rows,true),await writeAltoTour(dir,rows),await writePatioTour(dir,rows),await writePatioTour(dir,rows,true),await writeKiriTour(dir,rows),await writeKiriTour(dir,rows,true)]
+  catalog.projects=[await writeTour(dir,rows),await writeHouseTour(dir,rows),await writeStreetTour(dir,rows),await writeHouseTour(dir,rows,true),await writeAltoTour(dir,rows),await writePatioTour(dir,rows),await writePatioTour(dir,rows,true),await writeKiriTour(dir,rows),await writeKiriTour(dir,rows,true),await writeTrazoTour(dir,rows),await writeTrazoTour(dir,rows,true),await writeTrazoTour(dir,rows,true,'clay')]
+  await writeFile(new URL('../recipes/trazo-editor.html',dir),editor(rows))
   await writeFile(new URL('catalog.json',dir),JSON.stringify(catalog,null,2)+'\n')
 }

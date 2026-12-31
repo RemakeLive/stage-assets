@@ -28,11 +28,11 @@
 .stories .feature-image{aspect-ratio:2/1;width:100%}
 .stories section>div{align-self:stretch;padding:20px 25px 24px}
 .house{background:#ece3d6;color:#392d23}
-:is(.house,.junction,.nido,.alto,.patio,.kiri) .eyebrow{color:#785739}
-:is(.house,.junction,.nido,.alto,.patio,.kiri) h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em;margin:0}
-:is(.house,.junction,.nido,.alto,.patio,.kiri) p:not(.eyebrow){font-size:14px;line-height:1.58;margin:10px 0 24px}
-:is(.house,.junction,.nido,.alto,.patio,.kiri) .primary{border:none;font-size:14px;background:#603f28;color:#fff9f0}
-:is(.house,.junction,.nido,.alto,.patio,.kiri) .browse,:is(.house,.junction,.nido,.alto,.patio,.kiri) .extras a{color:#603f28}
+:is(.house,.junction,.nido,.alto,.patio,.kiri,.trazo) .eyebrow{color:#785739}
+:is(.house,.junction,.nido,.alto,.patio,.kiri,.trazo) h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em;margin:0}
+:is(.house,.junction,.nido,.alto,.patio,.kiri,.trazo) p:not(.eyebrow){font-size:14px;line-height:1.58;margin:10px 0 24px}
+:is(.house,.junction,.nido,.alto,.patio,.kiri,.trazo) .primary{border:none;font-size:14px;background:#603f28;color:#fff9f0}
+:is(.house,.junction,.nido,.alto,.patio,.kiri,.trazo) .browse,:is(.house,.junction,.nido,.alto,.patio,.kiri,.trazo) .extras a{color:#603f28}
 .stories .extras{line-height:1.6}
 @media(max-width:800px){.stories{grid-template-columns:1fr}.stories section>div{padding:18px}.stories .feature-image{max-height:330px}}
 
@@ -48,10 +48,10 @@
 .alto .eyebrow,.alto .browse,.alto .extras a,.alto .extras button{color:#24475b}
 .alto .primary{background:#234457}
 @media(min-width:801px){
-  .stories :is(.alto,.patio,.kiri){grid-column:1/-1;grid-template-columns:1.42fr 1fr;grid-template-rows:auto}
-  .stories :is(.alto,.patio,.kiri) .feature-image{aspect-ratio:auto;min-height:100%;height:100%}
-  .stories :is(.alto,.patio,.kiri) .feature-image img{height:100%;object-fit:cover}
-  .stories :is(.alto,.patio,.kiri)>div{align-self:center}
+  .stories :is(.alto,.patio,.kiri,.trazo){grid-column:1/-1;grid-template-columns:1.42fr 1fr;grid-template-rows:auto}
+  .stories :is(.alto,.patio,.kiri,.trazo) .feature-image{aspect-ratio:auto;min-height:100%;height:100%}
+  .stories :is(.alto,.patio,.kiri,.trazo) .feature-image img{height:100%;object-fit:cover}
+  .stories :is(.alto,.patio,.kiri,.trazo)>div{align-self:center}
 }
 .construction .build-controls{grid-template-columns:auto auto 1fr;margin-top:10px;padding:10px 0}
 @media(max-width:600px){
@@ -60,6 +60,10 @@
   .construction .build-controls input{grid-column:1/-1}
   .construction .build-play{font-size:14px;padding:8px}
 }
+.trazo{background:#e2e9e6;color:#163332}
+.trazo .primary{background:#184847}
+.trazo .eyebrow,.trazo .browse,.trazo .extras a{color:#204c45}
+.construction .build-controls button{white-space:nowrap}
 .kiri{background:#ebe8dc;color:#30261e}
 .kiri .eyebrow,.kiri .browse,.kiri .extras a{color:#783620}
 .kiri .primary{background:#74311d;color:#fff}
@@ -71,4 +75,12 @@
   .courtyard:has([aria-label="Kiri layers"]) .viewport{height:clamp(186px,calc(94dvh - 522px),314px)}
   .courtyard .tour button{padding:7px 9px}
   .courtyard .details{padding:12px 0}
+}
+.trazo .extras button{color:#204c45}
+@media(min-width:761px){
+  .construction .build-controls:has(#step-progress){grid-template-columns:auto auto minmax(80px,1fr) auto}
+}
+@media(max-width:760px){
+  .construction .build-controls:has(#step-progress){grid-template-columns:1fr auto auto}
+  .construction .build-controls:has(#step-progress) input{grid-row:2}
 }

@@ -36,7 +36,7 @@ window.capture=async (id,options={})=>{
  if(options.drawing){
    const {height:extent,background,near=.01}=options.drawing,h=extent/2,w=h*camera.aspect
    const drawing=new T.OrthographicCamera(-w,w,h,-h,near,200)
-   if(options.drawing.caps)model.add(cutWalls(model))
+   if(options.drawing.caps)model.add(cutWalls(model,options.drawing.cut))
    drawing.position.fromArray(eye)
    drawing.lookAt(...target)
    scene.background=new T.Color(background)

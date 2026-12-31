@@ -7,8 +7,9 @@ const flat=process.argv.includes('--nido')
 const alto=process.argv.includes('--alto')
 const patio=process.argv.includes('--patio')
 const kiri=process.argv.includes('--kiri')
-const slug=kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
-const output=kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const trazo=process.argv.includes('--trazo')
+const slug=trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
+const output=trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 // The local WebCodecs muxer writes a single, unfragmented AVC track.
 // Check its actual sample timing as well as the browser's decoded duration.
 function oneBox(parent,type){
@@ -63,7 +64,7 @@ try {
   assert.deepEqual(meta.slice(0,2),[1280,720])
   assert.ok(Math.abs(meta[2]-duration/1000)<.02)
   for(const [i,{at:t}] of shots.entries()){
-    const stamp=kiri||patio?'frame-'+Math.round(Math.floor(t*24/1000)*1000/24):t
+    const stamp=trazo||kiri||patio?'frame-'+Math.round(Math.floor(t*24/1000)*1000/24):t
     const error=await page.evaluate(async([t,img,i])=>{
       const v=document.querySelector('video')
       const c=document.createElement('canvas')

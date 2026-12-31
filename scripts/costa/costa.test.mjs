@@ -1,3 +1,7 @@
+import {recipe,senda,trazo} from './trazo.mjs'
+import {checkSenda} from './trazo-check.mjs'
+import {compile} from '../../sdk/architecture/index.mjs'
+import {project as exportProject} from '../../sdk/architecture/project.mjs'
 import {facadePlan,elevations,refit} from '../../src/patio-bays.js'
 import {walk} from './kiri-check.mjs'
 import {kiriData} from './kiri-project.mjs'
@@ -37,7 +41,7 @@ import {district} from './district.mjs'
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
 const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto,...patio,...kiri]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay,...lumbre,...sol,...nido,...alto,...patio,...kiri,...trazo]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
@@ -55,6 +59,8 @@ test('the original 66 catalog entries are unchanged and Costa has one entry per 
     '9284e2a9e94378d92da3c96136addf7f99b12255fc61f4aa0535dad37ec3028a')
   assert.equal(sha256(JSON.stringify([assets.slice(0,198),scenes.slice(0,13),projects.slice(0,7)])),
     '612348618cb98a1c0bf5c6fbddec194817cffd820c2297664b38ce6b126d4a7c')
+  assert.equal(sha256(JSON.stringify([assets.slice(0,220),scenes.slice(0,14),projects.slice(0,9)])),
+    '36fdde923292f775ea8787031ccc8c7ebf6224aa6be8322051e65176665b5cf4')
   assert.deepEqual(rows.map(a=>a.id),definitions.map(([id])=>id))
   assert.equal(assets.length,66+definitions.length)
 })
@@ -169,7 +175,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido','costa-alto','costa-alto-stack','costa-patio','costa-kiri'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada','costa-lumbre','costa-lumbre-lot','costa-miga-corner','costa-sol','costa-nido-cook','costa-nido-wash','costa-nido','costa-alto','costa-alto-stack','costa-patio','costa-kiri','costa-trazo'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -673,4 +679,99 @@ test('Kiri retains screen travel, clear routes, camera paths and bounded layer m
   const fixed=p=>p.objects.filter(o=>o.kind!=='model')
   assert.deepEqual(fixed(master),fixed(lite))
   for(const key of ['shots','atmosphere','lighting'])assert.deepEqual(master[key],lite[key])
+})
+
+test('Trazo · reject broken recipes before geometry generation',()=>{
+  for(const edit of [
+    d=>d.version=2,d=>d.parts.flight.steps=13,d=>d.parts.deck.void.z=5,d=>d.name=42,
+    d=>d.parts.west.openings[0].width=-1,d=>d.parts.entrance.openings[1].sill=.1,
+    d=>d.parts.entrance.openings[0].x=0,d=>d.parts.loggia.openings[1].width=1.7,
+    d=>d.parts.loggia.openings[0].height=3,d=>d.parts.loggia.openings[0].kind='link',
+    d=>d.parts.north.depth=NaN,d=>d.colors.timber='url(wood)',d=>d.parts.north.path='../custom',
+    d=>d.assembly.order.push('plinth'),d=>d.assembly.step=1000,d=>d.assembly.order.push('not-here'),
+    d=>d.rooms[0].items[1].id='path',d=>d.rooms[0].items[0].ref='unresolved',
+    d=>d.rooms[1].origin.pop(),d=>d.rooms[0].items[0].at[1]=Infinity,
+    d=>d.shots[0].end=d.shots[0].to,d=>d.variants[0].move[0].id='missing',
+  ]){
+    const copy=structuredClone(recipe)
+    edit(copy)
+    assert.throws(()=>compile(copy),TypeError,String(edit))
+  }
+  assert.throws(()=>compile(recipe,{variant:'missing'}),/unknown/)
+  const copy=structuredClone(recipe)
+  const kitchen=copy.rooms.find(r=>r.id==='kitchen')
+  kitchen.origin=[1,4,2]
+  kitchen.yaw=90
+  const rotated=compile(copy).items.find(i=>i.id==='sink')
+  assert.deepEqual(rotated.at,[-2.043,4,2.544])
+  assert.equal(rotated.yaw,90)
+  assert.equal(recipe.parts.canopy.style,'butterfly')
+})
+
+test('Trazo · exact GLB anchors, matched timelines, 47 separate motions, clear house and stairs',async()=>{
+  const [medium,distant]=rows.filter(a=>a.lod?.source===senda.id)
+  assert.deepEqual(medium.size,distant.size)
+  assert.deepEqual(medium.lod.position,distant.lod.position)
+  assert.ok(medium.draws<=28&&distant.draws<=15&&medium.bytes<4500000&&distant.bytes<510000)
+  const prefab=JSON.parse(await asset('costa-trazo.stage-prefab.json'))
+  assert.deepEqual(prefab.objects.map(({name,id,...t})=>t),senda.placements(rows))
+  const clay=compile(recipe,{variant:'clay'})
+  assert.equal(clay.recipe.parts.canopy.style,'flat')
+  assert.notDeepEqual(clay.recipe.colors,senda.recipe.colors)
+  assert.deepEqual(clay.items.find(i=>i.id==='sofa').at,[-4.2,0,4.97])
+  const projectsForHouse=projects.filter(p=>p.id.startsWith(senda.id+'-'))
+  assert.equal(projectsForHouse.length,3)
+  let shots
+  for(const [index,metadata] of projectsForHouse.entries()){
+    const plan=index===2?clay:senda
+    const {entry,data}=await exportProject(plan,{lite:index>0,variant:index===2?'clay':undefined})
+    assert.deepEqual(metadata,entry)
+    assert.equal(sha256(await asset(entry.file)),entry.sha256)
+    assert.ok(entry.bytes<(index?9600000:24000000))
+    const scene=JSON.parse(data).scenes[0],props=scene.layers[0].props
+    shots??=props.shots
+    assert.deepEqual(props.shots,shots)
+    assert.equal(scene.duration,40500)
+    const motions=props.objects.filter(o=>o.keys).sort((a,b)=>a.keys[1].at-b.keys[1].at)
+    assert.deepEqual(motions.map(o=>o.id.slice(6)),recipe.assembly.order)
+    assert.equal(motions.length,47)
+    for(const [n,item] of motions.entries()){
+      const [before,lift,final]=item.keys
+      assert.equal(before.interpolation,'hold')
+      assert.equal(lift.at,500+350*n)
+      assert.equal(final.at,lift.at+349)
+      assert.deepEqual(final.position,item.position)
+      assert.deepEqual(final.rotation,item.rotation)
+      assert.ok(props.objects.some(g=>g.kind==='group'&&g.id===item.parent))
+    }
+    checkSenda(props,accessor)
+  }
+})
+
+import {timeline} from '../../sdk/architecture/assembly.mjs'
+import {editor} from './trazo-editor.mjs'
+test('Trazo · standalone form, starter and deterministic partial exports',async()=>{
+  const source=await readFile('public/recipes/trazo-editor.html','utf8')
+  assert.equal(sha256(source),sha256(editor(rows)))
+  const starter=compile(JSON.parse(await readFile('public/recipes/starter.json')))
+  assert.equal(starter.items.length,7)
+  assert.equal(starter.duration,8000)
+  const prefab=JSON.parse(await asset('costa-trazo.stage-prefab.json'))
+  const sequence=timeline(recipe,prefab)
+  const model={children:prefab.objects.map(()=>({position:{}}))}
+  assert.equal(sequence.duration,16950)
+  for(const [ms,count] of [[0,0],[500,0],[849,1],[16950,47],[8475,22],[849,1],[16950,47]]){
+    assert.equal(sequence.seek(model,ms),count)
+    const snapshot=sequence.snapshot(ms)
+    assert.equal(snapshot.objects.length,count+3)
+    assert.deepEqual(new Set(Object.keys(snapshot.assets)),new Set(snapshot.objects.map(o=>o.asset)))
+    for(const obj of snapshot.objects){
+      const node=model.children[prefab.objects.indexOf(obj)]
+      if(node.visible!==undefined){
+        assert.equal(node.visible,true)
+        close(node.position.y,obj.position[1])
+      }
+    }
+  }
+  assert.throws(()=>timeline(recipe,{objects:[]}),/counts/)
 })

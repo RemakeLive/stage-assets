@@ -23,10 +23,11 @@ try {
   if(stills)await page.addStyleTag({content:'.scene-stage .viewport{width:1920px!important;height:1080px!important}'})
   else if(frames24)await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
   await page.context().setOffline(true)
-  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc','costa-kiri-medium','costa-kiri-distant','costa-kiri-shoji','costa-kiri-ofuro','costa-kiri-acer','costa-kiri-moon',...scenes]
+  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc','costa-kiri-medium','costa-kiri-distant','costa-kiri-shoji','costa-kiri-ofuro','costa-kiri-acer','costa-kiri-moon','costa-trazo-medium','costa-trazo-distant','costa-trazo-flight','costa-trazo-entrance',...scenes]
   const kiri=process.argv.includes('--kiri-edits')
-  const designs=kiri||process.argv.includes('--patio-edits')
-  const custom=kiri?[1,2,3].map(i=>({id:'kiri-'+i,prefab:kiriFile(i)})):['loggias','terracotta'].map(label=>({id:'patio-'+label,prefab:'costa-patio-'+label+'.stage-prefab.json'}))
+  const steps=process.argv.includes('--trazo-edits')
+  const designs=steps||kiri||process.argv.includes('--patio-edits')
+  const custom=steps?[0,22,47].map(n=>({id:'trazo-step-'+n,prefab:'costa-trazo-step-'+n+'.stage-prefab.json'})):kiri?[1,2,3].map(i=>({id:'kiri-'+i,prefab:kiriFile(i)})):['loggias','terracotta'].map(label=>({id:'patio-'+label,prefab:'costa-patio-'+label+'.stage-prefab.json'}))
   for(const item of designs?custom:process.argv.includes('--tour')?[]:cases) {
     const prefab=typeof item!=='string'
     const file=prefab?item.prefab:item+'.glb',id=prefab?item.id:item
@@ -61,6 +62,11 @@ try {
     console.log(file,'offline round trip',objects.length,'objects',raw.length,'bytes')
     assert.deepEqual(errors,[])
   }
+  if(steps){
+    const dir='test-results/trazo-starter/'
+    const starter=JSON.parse(await readFile(dir+'manifest.json'))
+    for(const project of starter.projects)await testTour(project,dir)
+  }
   for(const project of designs?[]:projects){
     if(process.argv.includes('--sol')&&project.id!=='costa-sol-tour')continue
     if(process.argv.includes('--lumbre')&&project.id!=='costa-lumbre-tour')continue
@@ -70,10 +76,12 @@ try {
     if(process.argv.includes('--patio-lite')&&project.id!=='costa-patio-lite-tour')continue
     if(process.argv.includes('--kiri')&&project.id!=='costa-kiri-tour')continue
     if(process.argv.includes('--kiri-lite')&&project.id!=='costa-kiri-lite-tour')continue
+    const filter=process.argv.find(v=>v.startsWith('--trazo'))
+    if(filter&&project.id!=='costa-'+filter.slice(2)+'-tour')continue
     await testTour(project)
   }
-  async function testTour(project){
-    const file='public/assets/'+project.file
+  async function testTour(project,dir='public/assets/'){
+    const file=dir+project.file
     const slug=project.id==='costa-tour'?'tour':project.id.slice(6,-5)
     const scene=JSON.parse(await readFile(file)).scenes[0],props=scene.layers[0].props
     await page.getByLabel('Abrir documento').setInputFiles(file)

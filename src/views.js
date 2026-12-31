@@ -1,3 +1,4 @@
+import {trazoViews} from './trazo-views.js'
 import {kiriViews} from './kiri-views.js'
 import {patioViews} from './patio-views.js'
 import {altoViews,stackViews} from './alto-views.js'
@@ -106,6 +107,9 @@ const raise=([x,y,z])=>[x,y+13.44,z]
 const plans=[['Ground plan'],['Upper plan']]
 const homeViews=[...lumbreViews.filter(v=>v[0]!=='Water garden'),...plans]
 export const tours={
+  'costa-trazo':trazoViews,
+  'costa-trazo-medium':trazoViews,
+  'costa-trazo-distant':trazoViews.slice(0,2),
   'costa-kiri':kiriViews,
   'costa-kiri-medium':kiriViews,
   'costa-kiri-distant':kiriViews.filter(([name])=>['House','Canopy'].includes(name)),

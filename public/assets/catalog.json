@@ -4961,6 +4961,539 @@
           0
         ]
       }
+    },
+    {
+      "id": "costa-trazo-plinth",
+      "name": "Casa Senda · plinth",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-plinth.glb",
+      "preview": "costa-trazo-plinth.webp",
+      "bytes": 300528,
+      "triangles": 2684,
+      "draws": 3,
+      "size": [
+        15,
+        0.26,
+        11
+      ],
+      "sha256": "edba73f04c5645630121bf3a72fe551254b84f3332b264331a4f357f1e005c57",
+      "placement": [
+        0,
+        -0.26,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-north",
+      "name": "Casa Senda · north",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-north.glb",
+      "preview": "costa-trazo-north.webp",
+      "bytes": 313940,
+      "triangles": 3200,
+      "draws": 8,
+      "size": [
+        15,
+        3,
+        0.18
+      ],
+      "sha256": "0fd98f33dba6b6542add39ec42790ce39639276282cc5c016f8a2e8add1ea029",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-west",
+      "name": "Casa Senda · west",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-west.glb",
+      "preview": "costa-trazo-west.webp",
+      "bytes": 278816,
+      "triangles": 2736,
+      "draws": 8,
+      "size": [
+        10.64,
+        3,
+        0.18
+      ],
+      "sha256": "6d1e2c5e26f99992b4d71fabfb68af316021ea0b57ecefb6d718e72455f36621",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-east",
+      "name": "Casa Senda · east",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-east.glb",
+      "preview": "costa-trazo-east.webp",
+      "bytes": 266064,
+      "triangles": 2560,
+      "draws": 8,
+      "size": [
+        10.64,
+        3,
+        0.18
+      ],
+      "sha256": "b47992237388b6b2202c8cb8ad4b56a0bf8033051cfbf05f99d8cd454b2d14cb",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-entrance",
+      "name": "Casa Senda · entrance",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-entrance.glb",
+      "preview": "costa-trazo-entrance.webp",
+      "bytes": 423640,
+      "triangles": 4788,
+      "draws": 9,
+      "size": [
+        15,
+        3,
+        0.921
+      ],
+      "sha256": "c28d0a75d73d1ca42469661651b87edd4098e9cebad4d53df7ddcece2d007cff",
+      "placement": [
+        0,
+        0,
+        0.3705
+      ]
+    },
+    {
+      "id": "costa-trazo-flight",
+      "name": "Casa Senda · flight",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-flight.glb",
+      "preview": "costa-trazo-flight.webp",
+      "bytes": 600872,
+      "triangles": 8972,
+      "draws": 16,
+      "size": [
+        1.42,
+        4.15,
+        4.93
+      ],
+      "sha256": "0fd28e0054f6cf68010c8a8d7c62986517812dc0f8844d191edb6b77a023ebea",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-deck",
+      "name": "Casa Senda · deck",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-deck.glb",
+      "preview": "costa-trazo-deck.webp",
+      "bytes": 418028,
+      "triangles": 3766,
+      "draws": 5,
+      "size": [
+        15,
+        0.2,
+        11
+      ],
+      "sha256": "55dbe33abfac57ea29c9c7c43b9ea57053c7639f162bf04f042f31afe42b9406",
+      "placement": [
+        0,
+        -0.2,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-guard",
+      "name": "Casa Senda · guard",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-guard.glb",
+      "preview": "costa-trazo-guard.webp",
+      "bytes": 192120,
+      "triangles": 2968,
+      "draws": 5,
+      "size": [
+        4.93,
+        1.08,
+        0.067
+      ],
+      "sha256": "8a0f2138965e98750d00218ed17b79f0ba6d6ba0dabd9da39fba3fe5950659de",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-return",
+      "name": "Casa Senda · return",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-return.glb",
+      "preview": "costa-trazo-return.webp",
+      "bytes": 113396,
+      "triangles": 1372,
+      "draws": 5,
+      "size": [
+        1.62,
+        1.08,
+        0.067
+      ],
+      "sha256": "0b24c66e32d89a455e5c49b38249558755f67f6968e1f5af5a1f157bd443f9c1",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-ridge",
+      "name": "Casa Senda · ridge",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-ridge.glb",
+      "preview": "costa-trazo-ridge.webp",
+      "bytes": 323664,
+      "triangles": 3324,
+      "draws": 8,
+      "size": [
+        15,
+        2.8,
+        0.18
+      ],
+      "sha256": "e178c08e7734dcc38d0e6b4a88e767c25240faa2cb74902072dd487791f82388",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-sunrise",
+      "name": "Casa Senda · sunrise",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-sunrise.glb",
+      "preview": "costa-trazo-sunrise.webp",
+      "bytes": 238076,
+      "triangles": 2208,
+      "draws": 8,
+      "size": [
+        8.74,
+        2.8,
+        0.18
+      ],
+      "sha256": "c91a9deb3e13bd773a0bb484c5f57da4a3c3009d05d205a030489b4a813c0d78",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-sunset",
+      "name": "Casa Senda · sunset",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-sunset.glb",
+      "preview": "costa-trazo-sunset.webp",
+      "bytes": 205196,
+      "triangles": 1728,
+      "draws": 8,
+      "size": [
+        8.74,
+        2.8,
+        0.18
+      ],
+      "sha256": "8e732cf090e2c42d0410165fca74f31a38e8fc6e1485d4dd9310d7c1d116105f",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-bedroom",
+      "name": "Casa Senda · bedroom",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-bedroom.glb",
+      "preview": "costa-trazo-bedroom.webp",
+      "bytes": 65596,
+      "triangles": 180,
+      "draws": 4,
+      "size": [
+        8.74,
+        2.8,
+        0.18
+      ],
+      "sha256": "b6300f5b98265d6ec6d86cf45d474e42c865253c26675ede769725c596288f80",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-spa",
+      "name": "Casa Senda · spa",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-spa.glb",
+      "preview": "costa-trazo-spa.webp",
+      "bytes": 101756,
+      "triangles": 600,
+      "draws": 3,
+      "size": [
+        5.32,
+        2.8,
+        0.18
+      ],
+      "sha256": "7256aec1bce5fdd98649ebd1ff95463841d7003908a61a4a9f96b982e07789bc",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-backdrop",
+      "name": "Casa Senda · backdrop",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-backdrop.glb",
+      "preview": "costa-trazo-backdrop.webp",
+      "bytes": 58848,
+      "triangles": 84,
+      "draws": 4,
+      "size": [
+        3.8,
+        2.8,
+        0.18
+      ],
+      "sha256": "5a9afb0b4a2b2f6859c01686f5eefcfacfb4b1076bfd6fd2b3ae19b2dfd5886d",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-loggia",
+      "name": "Casa Senda · loggia",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-loggia.glb",
+      "preview": "costa-trazo-loggia.webp",
+      "bytes": 325132,
+      "triangles": 3432,
+      "draws": 8,
+      "size": [
+        15,
+        2.8,
+        0.18
+      ],
+      "sha256": "da8f72328309aa20cb1f13ee203e9fbf549673270fe10c288541901b9af05a06",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-balcony",
+      "name": "Casa Senda · balcony",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-balcony.glb",
+      "preview": "costa-trazo-balcony.webp",
+      "bytes": 280796,
+      "triangles": 3548,
+      "draws": 4,
+      "size": [
+        14.92,
+        1.08,
+        0.066
+      ],
+      "sha256": "25c939cd3747f96c7ca200a27c822d4cadada6c602ae66c9802500931bb0fb09",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-side",
+      "name": "Casa Senda · side",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-side.glb",
+      "preview": "costa-trazo-side.webp",
+      "bytes": 113400,
+      "triangles": 1372,
+      "draws": 5,
+      "size": [
+        1.868,
+        1.08,
+        0.067
+      ],
+      "sha256": "06a54bd1ad4264b2c1ddd064198a02b9e5086493e464fc8853ed6cb2427c6cac",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-canopy",
+      "name": "Casa Senda · canopy",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-canopy.glb",
+      "preview": "costa-trazo-canopy.webp",
+      "bytes": 659944,
+      "triangles": 8588,
+      "draws": 7,
+      "size": [
+        17.22,
+        0.912,
+        11.32
+      ],
+      "sha256": "9556aa1e2a8cf4c292bffa0d9f3d6f1c0b85af0b9a0cd1e20ab3c294cff58208",
+      "placement": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "costa-trazo-medium",
+      "name": "Casa Senda · medium",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-medium.glb",
+      "preview": "costa-trazo-medium.webp",
+      "bytes": 4239748,
+      "triangles": 78251,
+      "draws": 26,
+      "size": [
+        24,
+        7.52,
+        21
+      ],
+      "sha256": "29830a07a7ae3e505a3d60d5e622a50bfd15d14019f483bbb0c80c53f0aeaed7",
+      "lod": {
+        "source": "costa-trazo",
+        "level": "medium",
+        "position": [
+          0,
+          -0.608,
+          0
+        ]
+      }
+    },
+    {
+      "id": "costa-trazo-distant",
+      "name": "Casa Senda · distant",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-trazo-distant.glb",
+      "preview": "costa-trazo-distant.webp",
+      "bytes": 467960,
+      "triangles": 4748,
+      "draws": 13,
+      "size": [
+        24,
+        7.52,
+        21
+      ],
+      "sha256": "6ecd072b083655416f2a1ee4a1f8a608ff1a506888df579572bff2d6026327a3",
+      "lod": {
+        "source": "costa-trazo",
+        "level": "distant",
+        "position": [
+          0,
+          -0.608,
+          0
+        ]
+      }
     }
   ],
   "scenes": [
@@ -5103,6 +5636,16 @@
       "placementBytes": 15492368,
       "triangles": 294301,
       "sha256": "6a6cf176900b1affeb858729ab20278464678e9ec636585883b34c4cd662b178"
+    },
+    {
+      "id": "costa-trazo",
+      "name": "Casa Senda",
+      "prefab": "costa-trazo.stage-prefab.json",
+      "parts": 50,
+      "bytes": 21053737,
+      "placementBytes": 17505956,
+      "triangles": 330127,
+      "sha256": "b8c0988b7486b08f5e66ac06c1a1870f58c170fd65528fb83c032e1f720beed8"
     }
   ],
   "projects": [
@@ -5186,6 +5729,33 @@
       "shots": 10,
       "bytes": 6030156,
       "sha256": "071f55f6d83c77f40b658e4f9663a1347e17c8f5dae5fd91c370c3c718b7d955"
+    },
+    {
+      "id": "costa-trazo-tour",
+      "name": "Casa Senda",
+      "file": "costa-trazo.stage.json",
+      "duration": 40500,
+      "shots": 13,
+      "bytes": 23636078,
+      "sha256": "3ea0e269bee4885e55701aa1ef03a1b4ba6aea01817a69f3ab2ef6170e519109"
+    },
+    {
+      "id": "costa-trazo-lite-tour",
+      "name": "Casa Senda · study",
+      "file": "costa-trazo-lite.stage.json",
+      "duration": 40500,
+      "shots": 13,
+      "bytes": 9223533,
+      "sha256": "e15de9ad7a4eac5fbf57128fe2c925d81a963f1448665f6ccda023c8c650de31"
+    },
+    {
+      "id": "costa-trazo-clay-tour",
+      "name": "Casa Senda · Clay · study",
+      "file": "costa-trazo-clay.stage.json",
+      "duration": 40500,
+      "shots": 13,
+      "bytes": 9215745,
+      "sha256": "59842cd5d51741efdbf3bd5de613a0581fd4e386b9af7588a81fa92a9970a27a"
     }
   ]
 }
