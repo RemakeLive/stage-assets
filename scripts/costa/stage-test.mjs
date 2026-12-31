@@ -30,6 +30,7 @@ try {
   const cases=hanami?['hanami-sakura','hanami-pine','hanami-oak','hanami-voxel-sakura','hanami-voxel-pine','hanami-voxel-oak']:['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc','costa-kiri-medium','costa-kiri-distant','costa-kiri-shoji','costa-kiri-ofuro','costa-kiri-acer','costa-kiri-moon','costa-trazo-medium','costa-trazo-distant','costa-trazo-flight','costa-trazo-entrance',...scenes]
   const kiri=process.argv.includes('--kiri-edits')
   const steps=process.argv.includes('--trazo-edits')
+  const alameda=process.argv.includes('--alameda')
   const designs=steps||kiri||process.argv.includes('--patio-edits')
   const custom=steps?[0,22,47].map(n=>({id:'trazo-step-'+n,prefab:'costa-trazo-step-'+n+'.stage-prefab.json'})):kiri?[1,2,3].map(i=>({id:'kiri-'+i,prefab:kiriFile(i)})):['loggias','terracotta'].map(label=>({id:'patio-'+label,prefab:'costa-patio-'+label+'.stage-prefab.json'}))
   for(const item of designs?custom:process.argv.includes('--tour')?[]:cases) {
@@ -71,7 +72,6 @@ try {
     const starter=JSON.parse(await readFile(dir+'manifest.json'))
     for(const project of starter.projects)await testTour(project,dir)
   }
-  const alameda=process.argv.includes('--alameda')
   if(alameda){
     const dir='test-results/alameda/'
     const manifest=JSON.parse(await readFile(dir+'manifest.json'))
