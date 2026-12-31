@@ -22,7 +22,7 @@ export function encodeProject({id, title, description, data, expected}) {
   assert.equal(scenes[0].start,'load')
   assert.equal(scenes[0].loop,true)
   const [{duration, layers}] = scenes
-  assert(Number.isInteger(duration) && duration > 0 && duration <= 3600000)
+  assert(Number.isInteger(duration) && duration >= 16 && duration <= 3600000)
   assert.equal(layers.length, 1)
   const [{component, props}] = layers
   assert.equal(component, 'Characters')
@@ -31,6 +31,15 @@ export function encodeProject({id, title, description, data, expected}) {
   assert(Array.isArray(props.actors) && !props.actors.length)
   assert(Array.isArray(props.shots) && props.shots.length && props.shots.length <= 1024)
   assert(Array.isArray(props.objects) && props.objects.length && props.objects.length <= 2048)
+  const vector = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite)
+  for (const shot of props.shots) {
+    assert(Number.isFinite(shot.at) && shot.at >= 0 && shot.at <= duration && vector(shot.from) && vector(shot.to))
+  }
+  const ids = new Set()
+  for (const object of props.objects) {
+    assert(text(object.id) && !ids.has(object.id) && text(object.kind))
+    ids.add(object.id)
+  }
   const source = Buffer.from(JSON.stringify({version:1, name, width, height, background, duration, props}))
   const body = gzipSync(source, {level: 9})
   assert(body.length <= 12 * 1024 ** 2 && source.length <= 32 * 1024 ** 2)
