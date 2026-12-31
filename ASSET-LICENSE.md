@@ -1,6 +1,6 @@
 All original .glb and .webp files in public/assets, the Costa .stage-prefab.json layouts with their embedded materials and textures, and the rendered .webp stills in docs/costa are dedicated to the public domain under CC0 1.0 Universal. See https://creativecommons.org/publicdomain/zero/1.0/legalcode for the full legal text.
 
-Original layouts, camera paths and embedded GLBs in all Costa tours, plus the original scenes, plans and rendered images in docs/lumbre, docs/sol, docs/nido, docs/alto, docs/patio, docs/kiri and docs/trazo, plus the original JSON recipes in public/recipes, are CC0 1.0. The shared Stage Characters adapter is MIT licensed. The source URL and copyright notice accompany the component in [stage-adapter.json](scripts/costa/stage-adapter.json) and the project credits.
+Original layouts, camera paths and embedded GLBs in all Costa tours, plus the original scenes, plans and rendered images in docs/lumbre, docs/sol, docs/nido, docs/alto, docs/patio, docs/kiri and docs/trazo, plus the original JSON recipes in public/recipes, are CC0 1.0. The shared Stage Characters adapter is MIT licensed. The source URL and copyright notice accompany the component in [stage-adapter.json](sdk/shared/stage-adapter.json) and the project credits.
 
 All original Hanami, Spring breeze and A year in the park tree and garden geometry, textures, placements, animations and garden renders (including the models in Breeze-Source.zip and Hanami-Year-Kit.zip) are CC0 1.0. The Three.js library and the Stage component retain their own MIT notices.
 

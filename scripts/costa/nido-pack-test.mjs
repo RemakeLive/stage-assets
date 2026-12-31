@@ -1,3 +1,4 @@
+import {ensureDownloads} from '../downloads.mjs'
 // Use the archive alone, with a loopback origin for Chromium downloads.
 import {kiriFile} from '../../src/kiri-layout.js'
 import {execFileSync} from 'node:child_process'
@@ -9,13 +10,14 @@ import assert from 'node:assert/strict'
 import {chromium} from '@playwright/test'
 import {sha256} from './export.mjs'
 
+await ensureDownloads()
 await mkdir('test-results',{recursive:true})
 const alto=process.argv.includes('--alto')
 const patio=process.argv.includes('--patio')
 const kiri=process.argv.includes('--kiri')
 const folder=kiri?'Kiri':patio?'Patio-Sur':alto?'Alto':'Nido'
 const files=unzipSync(await readFile('dist-pack/'+folder+'.zip'))
-for(const name of Object.keys(files))assert.ok(/^(Kiri|Patio-Sur|Alto|Nido)\/(assets\/|source\/(scripts\/(costa\/)?|src\/)?)?[\w.-]+$/.test(name))
+for(const name of Object.keys(files))assert.ok(/^(Kiri|Patio-Sur|Alto|Nido)\/(assets\/|source\/(scripts\/(costa\/)?|sdk\/shared\/|src\/)?)?[\w.-]+$/.test(name))
 const catalog=JSON.parse(Buffer.from(files[folder+'/assets/catalog.json']))
 assert.equal(catalog.assets.length,kiri?35:patio?47:alto?38:25)
 assert.equal(catalog.scenes.length,kiri||patio?1:alto?2:3)
@@ -38,7 +40,7 @@ if(patio){
     assert.equal(sha256(variant),sha256(await readFile('test-results/'+name)))
   }
   // The six animated components are shared with the Marea street project.
-  const street=JSON.parse(await readFile('public/assets/costa-sol.stage.json'))
+  const street=JSON.parse(await readFile('dist/assets/costa-sol.stage.json'))
   const models=street.scenes[0].layers[0].props.objects.filter(o=>o.parent==='marea')
   assert.equal(models.length,6)
   for(const o of models)hashes.add(sha256(Buffer.from(o.glb,'base64')))

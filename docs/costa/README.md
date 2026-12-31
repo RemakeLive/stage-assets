@@ -28,7 +28,7 @@ The stills use the actual gallery GLBs and the editable street structure. [Camer
 
 Chromium loaded an isolated Stage Characters build at c34c5c13 and then switched offline. The street prefab expanded to a parent group plus 30 children, with a 26,177,887-byte exported project. The room layout produced eight rows and 4,993,250 bytes. The [round-trip test](../../scripts/costa/stage-test.mjs) also imported the standalone house, fastback and lounge. Every embedded model matched the input on export.
 
-The same editor imported the two street levels, the furnished tower, its standalone residence and Parada 07. The stop expanded to 15 rows and exported as 14,082,474 bytes. The [20-second tour](../../public/assets/costa-tour.stage.json) opened offline, exported as 19,576,837 bytes and preserved the model bytes, timed transforms, camera, atmosphere and lighting. These frames show the beginning and end of each of its five shots, taken directly from the Stage canvas.
+The same editor imported the two street levels, the furnished tower, its standalone residence and Parada 07. The stop expanded to 15 rows and exported as 14,082,474 bytes. The [20-second tour](../downloads.md#costa-tour-tour) opened offline, exported as 19,576,837 bytes and preserved the model bytes, timed transforms, camera, atmosphere and lighting. These frames show the beginning and end of each of its five shots, taken directly from the Stage canvas.
 
 ![Five pairs of frames captured from the offline Stage editor](tour-check.png)
 

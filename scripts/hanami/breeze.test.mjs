@@ -9,8 +9,8 @@ import {parkLayout} from './park.mjs'
 import {breeze,material,springs,emitter} from './wind.mjs'
 import {drift} from './drift.mjs'
 
-const file=p=>readFile('public/assets/'+p)
-const catalog=JSON.parse(await file('catalog.json'))
+const file=p=>readFile('dist/assets/'+p)
+const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const entry=catalog.projects.find(p=>p.id==='hanami-breeze-tour')
 const doc=JSON.parse(await file(entry.file)),props=doc.scenes[0].layers[0].props
 const {parts}=woodland({seed:105,height:3.3,fullness:.85})

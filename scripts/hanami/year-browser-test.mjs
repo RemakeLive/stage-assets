@@ -41,7 +41,7 @@ try{
   const html=await download('[download="Hanami-Year.html"]')
   assert.equal(sha256(html),sha256(await readFile('dist/recipes/year.html')))
   const project=await download('[download="hanami-year.stage.json"]')
-  assert.equal(sha256(project),sha256(await readFile('public/assets/hanami-year.stage.json')))
+  assert.equal(sha256(project),sha256(await readFile('dist/assets/hanami-year.stage.json')))
   await p.getByLabel('Open annual garden').click()
   await p.waitForFunction(()=>!!window.year)
   await p.context().setOffline(true)

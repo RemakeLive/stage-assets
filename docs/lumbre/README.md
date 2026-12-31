@@ -1,6 +1,6 @@
 # Casa Lumbre
 
-Open [the 34-second document](../../public/assets/costa-lumbre.stage.json) in Stage 3D. Select **Open document** and play the sequence. It carries all 15 model placements, the five warm point lights, the camera keys and the MIT Characters adapter. The camera cuts between ten moves in a single furnished set. The GLB assemblies are static.
+Open [the 34-second document](../downloads.md#costa-lumbre-tour) in Stage 3D. Select **Open document** and play the sequence. It carries all 15 model placements, the five warm point lights, the camera keys and the MIT Characters adapter. The camera cuts between ten moves in a single furnished set. The GLB assemblies are static.
 
 [![Ten frames from Stage 3D, arranged in timeline order](contact.png)](contact.png)
 
@@ -9,9 +9,9 @@ Open [the 34-second document](../../public/assets/costa-lumbre.stage.json) in St
 | File | Import action | Triangles | File bytes | Placed GLB bytes |
 | --- | --- | ---: | ---: | ---: |
 | [Compact house](../../public/assets/costa-lumbre-home.glb) | Import GLB | 82,647 | 4,518,632 | 4,518,632 |
-| [House with rooms](../../public/assets/costa-lumbre.stage-prefab.json) | Import structure | 134,847 | 8,407,195 | 6,303,816 |
-| [Street to garden](../../public/assets/costa-lumbre-lot.stage-prefab.json) | Import structure | 256,779 | 14,959,739 | 12,066,736 |
-| [Camera tour](../../public/assets/costa-lumbre.stage.json) | Open document | 256,779 | 16,111,083 | 12,066,736 |
+| [House with rooms](../downloads.md#costa-lumbre-prefab) | Import structure | 134,847 | 8,407,195 | 6,303,816 |
+| [Street to garden](../downloads.md#costa-lumbre-lot-prefab) | Import structure | 256,779 | 14,959,739 | 12,066,736 |
+| [Camera tour](../downloads.md#costa-lumbre-tour) | Open document | 256,779 | 16,111,083 | 12,066,736 |
 
 For lighter editing, start with the compact GLB. It shares a small palette across six groups so rooms outside the camera frustum can be culled separately. Angular samples are reduced on rounded fittings. Sub-7 cm hardware and small bevels are simplified. Use the individual room GLBs or the editable project for close shots. Switch manually between **medium** and **high** in **Tour the house**. Choose **Full property** to see the pool, trees, street, car and bay.
 

@@ -1,17 +1,20 @@
+import {ensureDownloads} from '../downloads.mjs'
 import {zipSync,unzipSync} from 'three/addons/libs/fflate.module.js'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {posix} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {sha256} from '../costa/export.mjs'
+import {walkModels} from './walks.mjs'
 import {buildBreeze} from './breeze.mjs'
 
-const dir='public/assets/'
+await ensureDownloads()
+const dir='dist/assets/'
 const files=new Map()
 const add=(path,data)=>files.set(path,Buffer.from(data))
 async function include(path){
   if(files.has('source/'+path))return
-  if(!/^scripts\/[a-z0-9./-]+\.(mjs|json|html)$/.test(path)||path.includes('..'))throw Error('Unexpected import '+path)
+  if(!/^(?:scripts|sdk)\/[a-z0-9./-]+\.(mjs|json|html)$/.test(path)||path.includes('..'))throw Error('Unexpected import '+path)
   const src=await readFile(path,'utf8')
   add('source/'+path,src)
   for(const [,spec] of src.matchAll(/\bfrom\s*['"](\.[^'"]+)['"]/g))
@@ -23,8 +26,9 @@ const {dependencies:{three},devDependencies:{vite}}=JSON.parse(await readFile('p
 add('source/package.json',JSON.stringify({private:true,type:'module',
   scripts:{build:'node scripts/hanami/breeze.mjs --controls && node scripts/hanami/breeze-page.mjs --reuse',
     test:'node --test scripts/hanami/breeze.test.mjs'},dependencies:{three,vite}},null,2)+'\n')
-for(const name of ['catalog.json','hanami-camera.stage.json'])
-  add('source/'+dir+name,await readFile(dir+name))
+add('source/public/assets/catalog.json',await readFile('public/assets/catalog.json'))
+for(const {entry,glb} of (await walkModels({onlyCamera:true})).values())
+  add('source/public/assets/'+entry.model,glb)
 const {entry,bytes}=await buildBreeze()
 assert.equal(sha256(await readFile(dir+entry.file)),sha256(bytes))
 const {models,rigs}=JSON.parse(await readFile('test-results/breeze/scene.json'))

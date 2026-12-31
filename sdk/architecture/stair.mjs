@@ -1,7 +1,7 @@
 // Trazo • CC0-1.0 assets • straight flight and level balustrades (metres). Local +X runs
 // uphill in the sections below. The completed stair faces world +Z.
 import * as T from 'three'
-import {group,mesh,box,cyl} from '../../scripts/costa/street-kit.mjs'
+import {group,mesh,box,cyl} from '../shared/geometry.mjs'
 
 const quarterTurn=Math.PI/2
 

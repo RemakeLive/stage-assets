@@ -4,7 +4,7 @@ import {createValidator} from '../../sdk/architecture/recipe-core.mjs'
 import {checkPlacement} from '../../sdk/architecture/placement.mjs'
 import {terrace} from '../../sdk/architecture/terrace.mjs'
 import {drawPlan} from './trazo-drawing.mjs'
-import {library} from '../../sdk/architecture/library.mjs'
+import {library} from './architecture-library.mjs'
 
 export function editor(rows){
   const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)))

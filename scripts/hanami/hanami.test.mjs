@@ -77,7 +77,7 @@ test('native park timelines and embedded GLB budgets match the three exported pr
   for(const [i,mode] of ['camera','light','voxel'].entries()){
     const {entry,data}=await makePark(models,mode)
     assert.deepEqual(entry,catalog.projects[12+i])
-    assert.equal(sha256(await read(entry.file)),entry.sha256)
+    assert.equal(sha256(await readFile('dist/assets/'+entry.file)),entry.sha256)
     const props=JSON.parse(data).scenes[0].layers[0].props
     const {glb,triangles,primitives}=inventory(props)
     assert.deepEqual([glb,triangles,primitives],[entry.placementBytes,entry.triangles,entry.draws])
@@ -109,7 +109,7 @@ test('portable final passes reproduce the embedded Stage shaders',async()=>{
     const pack=await read(name)
     assert.equal(sha256(pack),sha256(bytes))
     const fragment=new TextDecoder().decode(unzipSync(pack)['shaders/final.fsh'])
-    const doc=JSON.parse(await read(catalog.projects[i?14:12].file))
+    const doc=JSON.parse(await readFile('dist/assets/'+catalog.projects[i?14:12].file))
     assert.equal(doc.scenes[0].layers[0].props.shaderPack.fragment,fragment)
   }
 })

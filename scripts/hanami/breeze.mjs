@@ -12,7 +12,10 @@ import {drift} from './drift.mjs'
 import {breeze,springs,duration,emitter} from './wind.mjs'
 import {inventory} from '../costa/alameda-metrics.mjs'
 
-const dir='public/assets/'
+import {cameraDocument} from './walks.mjs'
+
+const dir='dist/assets/'
+const catalogFile='public/assets/catalog.json'
 const zero=[0,0,0],unit=[1,1,1],round=n=>+n.toFixed(5)
 const deg=r=>+(r*180/Math.PI).toFixed(3)
 async function encode(root){
@@ -34,9 +37,9 @@ function petal(){
     emissive:0x41161d,emissiveIntensity:.5}))
 }
 
-export async function buildBreeze({stage=true,output='test-results/breeze'}={}){
-  const catalog=JSON.parse(await readFile(dir+'catalog.json'))
-  const doc=JSON.parse(await readFile(dir+'hanami-camera.stage.json'))
+export async function buildBreeze({stage=true,output='test-results/breeze',camera,catalog}={}){
+  catalog??=JSON.parse(await readFile(catalogFile))
+  const doc=await cameraDocument(camera)
   const live={models:{},rigs:[],sources:[],tips:[],static:[],shots:[]}
   const mobile=new Map()
   const props=doc.scenes[0].layers[0].props,objects=props.objects
@@ -171,10 +174,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const stage=!process.argv.includes('--live')
   const result=await buildBreeze({stage})
   if(stage){
-    const catalog=JSON.parse(await readFile(dir+'catalog.json'))
+    const catalog=JSON.parse(await readFile(catalogFile))
     const index=catalog.projects.findIndex(p=>p.id===result.entry.id)
     if(index===-1)catalog.projects.push(result.entry)
     else catalog.projects[index]=result.entry
+    await mkdir(dir,{recursive:true})
     await writeFile(dir+result.entry.file,result.bytes)
     if(process.argv.includes('--controls')){
       const still=JSON.parse(result.bytes)
@@ -184,6 +188,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       for(const o of props.objects)delete o.keys
       await writeFile(dir+'still.stage.json',JSON.stringify(still))
     }
-    await writeFile(dir+'catalog.json',JSON.stringify(catalog,null,2)+'\n')
+    await writeFile(catalogFile,JSON.stringify(catalog,null,2)+'\n')
   }
 }

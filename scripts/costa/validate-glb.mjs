@@ -1,3 +1,4 @@
+import {ensureDownloads,assetURL} from '../downloads.mjs'
 // Optional Khronos cross-check. Install into test-results/validation as
 // documented in docs/sol. The gallery and the generators stay independent.
 import assert from 'node:assert/strict'
@@ -5,8 +6,9 @@ import {readFile} from 'node:fs/promises'
 import {createRequire} from 'node:module'
 import {sha256} from './export.mjs'
 
+await ensureDownloads()
 const validator=createRequire(new URL('../../test-results/validation/package.json',import.meta.url))('gltf-validator')
-const read=name=>readFile('public/assets/'+name)
+const read=name=>readFile(assetURL(name))
 const json=async name=>JSON.parse(await read(name))
 const {assets,scenes,projects}=await json('catalog.json')
 const checked=new Set()

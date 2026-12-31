@@ -1,6 +1,7 @@
 // The rest wood and attachment graph are built once. Neither knows the date.
 import * as T from 'three'
-import {readFile,mkdir,writeFile} from 'node:fs/promises'
+import {cameraDocument} from './walks.mjs'
+import {mkdir,writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {woodland,tiles} from './woodland.mjs'
@@ -37,7 +38,7 @@ export async function stock(recipe){
 }
 
 export async function buildYear(output='test-results/year'){
-  const props=JSON.parse(await readFile('public/assets/hanami-camera.stage.json')).scenes[0].layers[0].props
+  const props=(await cameraDocument()).scenes[0].layers[0].props
   const annual=await generateAsset(['hanami-ground','Four seasons','Landscape',g=>landscape(g,false),{height:0}])
   const data={models:{},static:[],trees:[],stock:{},pixels:{}}
   for(const [i,[id,x,y,z,yaw,k]] of parkLayout.entries()){

@@ -1,9 +1,10 @@
 import {mkdir,writeFile} from 'node:fs/promises'
 import {resolve,sep} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {generateAsset} from '../../scripts/costa/export.mjs'
-import {writePrefab} from '../../scripts/costa/prefab.mjs'
+import {generateAsset} from '../shared/export.mjs'
+import {writePrefab} from '../shared/prefab.mjs'
 import {compile} from './index.mjs'
+import {checkPlacement} from './placement.mjs'
 import {saveProject} from './project.mjs'
 
 // Use a separate output directory per design. Generate each referenced
@@ -12,6 +13,22 @@ export async function build(recipe,output,options={}){
   const plan=compile(recipe,options)
   const {id,name,definitions,used,placements}=plan
   const dir=pathToFileURL(resolve(output)+sep)
+  // Only library objects need measured bounds. Keep their GLBs until the
+  // caller accepts the plan, so a rejected layout never touches the output.
+  const measured=new Map()
+  if(options.onPlacement){
+    const bounds={}
+    let bytes=0
+    for(const def of used){
+      const model=await generateAsset(def,plan.context?.style)
+      const {entry}=model
+      bytes+=entry.bytes
+      if(bytes>32*1024*1024)throw Error('Stage placement limit exceeded')
+      bounds[entry.id]={size:entry.size,pivot:entry.placement??[0,0,0]}
+      measured.set(def,model)
+    }
+    await options.onPlacement(checkPlacement(plan,bounds))
+  }
   await mkdir(dir,{recursive:true})
   const rows=[]
   for(const def of [...used,...definitions]){
@@ -19,7 +36,8 @@ export async function build(recipe,output,options={}){
       const placed=placements(rows).reduce((sum,p)=>sum+rows.find(r=>r.id===p.asset).bytes,0)
       if(placed>32*1024*1024)throw Error('Stage placement limit exceeded')
     }
-    const {entry,glb}=await generateAsset(def)
+    const {entry,glb}=measured.get(def)??await generateAsset(def,plan.context?.style)
+    measured.delete(def)
     if(entry.bytes>8*1024*1024)throw Error(entry.id+' exceeds the 8 MiB GLB limit')
     await writeFile(new URL(entry.model,dir),glb)
     rows.push(entry)

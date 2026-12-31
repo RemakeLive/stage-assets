@@ -49,7 +49,7 @@ node scripts/hanami/year-stage.mjs --plan ../example-plan.json
 
 Open **test-results/year/custom.stage.json** in Stage. The example delays spring and hides one tree’s flowers. The exporter transfers latitude, temperature, global and individual offsets, wind and each tree’s flower, foliage and falling masks. Litter is shared by the grove and disappears when every tree’s litter switch is off. The timeline always starts on 1 January and uses botanical trees. The plan retains individual removals, buds, fruit, selected date, voxel style and frost for the browser editor. To carry a single removal into Stage as a static pose, use **Tree GLB** instead.
 
-The standard rebuild writes **dist/recipes/year.html** and **public/assets/hanami-year.stage.json**. See **source/docs/hanami/phenology.md** for the event windows, sources and assumptions. The input scene, catalog and source closure are included. Three.js and Vite are pinned. Use the included release checks before modifying the recipes. Intentional edits can change the release hashes.
+The standard rebuild writes **dist/recipes/year.html** and **dist/assets/hanami-year.stage.json**. See **source/docs/hanami/phenology.md** for the event windows, sources and assumptions. The included original GLBs, catalog, layout and camera code reconstruct the input scene. Three.js and Vite are pinned. Use the included release checks before modifying the recipes. Intentional edits can change the release hashes.
 
 ```js
 import {stock} from './scripts/hanami/year-data.mjs'

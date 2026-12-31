@@ -1,12 +1,14 @@
+import {ensureDownloads} from '../downloads.mjs'
 // Run after stage-test.mjs. Only use actual offline Stage captures.
 import {readFile,mkdir} from 'node:fs/promises'
 import {chromium} from '@playwright/test'
+await ensureDownloads()
 const sol=process.argv.includes('--sol')
 const flat=process.argv.includes('--nido')
 const alto=process.argv.includes('--alto')
 const patio=process.argv.includes('--patio')
 const slug=patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
-const {name:title,scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('public/assets/costa-'+slug+'.stage.json'))
+const {name:title,scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('dist/assets/costa-'+slug+'.stage.json'))
 const names=patio?['Barrio','Avenida','Movilidad','Estudio','Maqueta','Balcones','Lectura','Patio','Vestíbulo','Cocina','Sala','Dormitorio']:alto?['Despiece','Cimientos y losa','Pórticos','Cerramientos','Cubierta','Piscina','Canalón y bajante','Cocina','Hogar','Dormitorio','Terraza','Ladera']:flat?['Sala','Cocina','Grifería','Dormitorio','Vestidor','Baño','Lavabo','Terraza']:sol?['Cruce','Marea','Savia','Parada 07','Entrada','Café MIGA','Panadería','Arcada']:
   ['Fachada','Umbral','Sala de música','Tocadiscos','Cocina','Comedor','Escalera','Dormitorio','Baño','Jardín de agua']
 const indexes=patio?[0,3,5,7,8,10,12,14,17,19,20,23]:alto?[0,1,2,4,5,6,8,10,13,14,16,17]:flat?[0,3,4,7,8,10,12,15]:sol?[0,2,4,6,8,9,11,13]:names.map((_,i)=>i*2+Number([0,7].includes(i)))

@@ -1,8 +1,8 @@
 # Nido
 
-[![Living room and planted loggia](../../public/assets/costa-nido.webp)](../../public/assets/costa-nido.stage.json)
+[![Living room and planted loggia](../../public/assets/costa-nido.webp)](../downloads.md#costa-nido-tour)
 
-Open the [Stage document](../../public/assets/costa-nido.stage.json) for a 22-second tour. The apartment has a living and dining room with a fitted kitchen, a bedroom with open wardrobe and a separately accessible bathroom. Both living and sleeping areas open onto the same loggia. The six lights and the bay are independent Stage objects.
+Open the [Stage document](../downloads.md#costa-nido-tour) for a 22-second tour. The apartment has a living and dining room with a fitted kitchen, a bedroom with open wardrobe and a separately accessible bathroom. Both living and sleeping areas open onto the same loggia. The six lights and the bay are independent Stage objects.
 
 [![Eight real Stage shots](contact.png)](contact.png)
 
@@ -22,11 +22,11 @@ These six 1920 × 1080 stills come from the same editable GLBs in the catalog re
 
 | File | Stage command | Triangles | File bytes | Placed GLB bytes |
 | --- | --- | ---: | ---: | ---: |
-| [Kitchen wall](../../public/assets/costa-nido-cook.stage-prefab.json) | Import structure | 34,596 | 2,423,128 | 1,816,276 |
-| [Bathroom fixtures](../../public/assets/costa-nido-wash.stage-prefab.json) | Import structure | 34,300 | 1,903,481 | 1,426,528 |
-| [Apartment](../../public/assets/costa-nido.stage-prefab.json) | Import structure | 182,457 | 10,187,942 | 8,940,024 |
+| [Kitchen wall](../downloads.md#costa-nido-cook-prefab) | Import structure | 34,596 | 2,423,128 | 1,816,276 |
+| [Bathroom fixtures](../downloads.md#costa-nido-wash-prefab) | Import structure | 34,300 | 1,903,481 | 1,426,528 |
+| [Apartment](../downloads.md#costa-nido-prefab) | Import structure | 182,457 | 10,187,942 | 8,940,024 |
 | [Static apartment](../../public/assets/costa-nido-flat.glb) | Import GLB | 59,785 | 3,122,396 | 3,122,396 |
-| [Apartment with light and sea](../../public/assets/costa-nido.stage.json) | Open document | 187,699 | 12,696,437 | 9,498,876 |
+| [Apartment with light and sea](../downloads.md#costa-nido-tour) | Open document | 187,699 | 12,696,437 | 9,498,876 |
 
 The apartment structure has 33 placements. It includes the Mirador dining set. The document adds Bahía 4.12 m below the floor, six warm lights and a camera path. To work with a lighter scene, place the compact GLB at the group origin plus [0.00775, −0.293, 1.030098] metres. Hide it before switching to the editable parts in the same space.
 

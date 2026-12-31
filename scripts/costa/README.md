@@ -8,23 +8,23 @@ The [house](../../docs/kiri/README.md) has nine animated or editable groups, 37 
 
 ## Patio Sur
 
-The [district](../../docs/patio/README.md) comes with a [ground plan](../../docs/patio/plan.png), interchangeable façades, a [detailed project](../../public/assets/costa-patio.stage.json) and a [lighter rehearsal](../../public/assets/costa-patio-lite.stage.json). Use `node scripts/costa/pack.mjs --patio` to package 47 GLBs, three layout options, two projects, a local image index and [Spanish instructions](patio-guide.md). Run the Patio browser test before `node scripts/costa/nido-pack-test.mjs --patio` to compare the archive with the gallery downloads.
+The [district](../../docs/patio/README.md) comes with a [ground plan](../../docs/patio/plan.png), interchangeable façades, a [detailed project](../../docs/downloads.md#costa-patio-tour) and a [lighter rehearsal](../../docs/downloads.md#costa-patio-lite-tour). Use `node scripts/costa/pack.mjs --patio` to package 47 GLBs, three layout options, two projects, a local image index and [Spanish instructions](patio-guide.md). Run the Patio browser test before `node scripts/costa/nido-pack-test.mjs --patio` to compare the archive with the gallery downloads.
 
 ## Alto
 
-Open the [villa project](../../public/assets/costa-alto.stage.json) for the 24-second assembly and tour. The [assembly key](../../docs/alto/assembly.png) and [camera notes](../../docs/alto/README.md) cover the 39 placements, the mountain backdrop and the two static levels. Run `node scripts/costa/pack.mjs --alto` for a kit with a local index, 38 GLBs, two layouts, the project and the [Spanish guide](alto-guide.md). Verify the archive with `node scripts/costa/nido-pack-test.mjs --alto`.
+Open the [villa project](../../docs/downloads.md#costa-alto-tour) for the 24-second assembly and tour. The [assembly key](../../docs/alto/assembly.png) and [camera notes](../../docs/alto/README.md) cover the 39 placements, the mountain backdrop and the two static levels. Run `node scripts/costa/pack.mjs --alto` for a kit with a local index, 38 GLBs, two layouts, the project and the [Spanish guide](alto-guide.md). Verify the archive with `node scripts/costa/nido-pack-test.mjs --alto`.
 
 ## Nido
 
-The [22-second apartment](../../public/assets/costa-nido.stage.json) pairs 22 original parts with the Mirador dining set and Bahía. [Placement, preview and performance notes](../../docs/nido/README.md) cover the compact GLB, eight camera moves and verification. Run `node scripts/costa/pack.mjs --nido` for a self-contained kit with a local image index, 25 GLBs, three layouts, one project and a [Spanish assembly guide](nido-guide.md). Test that ZIP with `node scripts/costa/nido-pack-test.mjs`.
+The [22-second apartment](../../docs/downloads.md#costa-nido-tour) pairs 22 original parts with the Mirador dining set and Bahía. [Placement, preview and performance notes](../../docs/nido/README.md) cover the compact GLB, eight camera moves and verification. Run `node scripts/costa/pack.mjs --nido` for a self-contained kit with a local image index, 25 GLBs, three layouts, one project and a [Spanish assembly guide](nido-guide.md). Test that ZIP with `node scripts/costa/nido-pack-test.mjs`.
 
 ## Cruce del Sol
 
-The [18-second Stage document](../../public/assets/costa-sol.stage.json) drives Marea east before visiting a furnished corner bakery. Use the [placement and camera notes](../../docs/sol/README.md) to work with the four-part café, 24-part junction or either baked street.
+The [18-second Stage document](../../docs/downloads.md#costa-sol-tour) drives Marea east before visiting a furnished corner bakery. Use the [placement and camera notes](../../docs/sol/README.md) to work with the four-part café, 24-part junction or either baked street.
 
 ## Casa Lumbre
 
-Open [the 34-second house project](../../public/assets/costa-lumbre.stage.json) for ten linked views on one set. To build the house independently, use the six-part house or the 15-part property prefab. The compact GLB uses the same survey frame at its catalog `lod.position`. See the [camera and rendering notes](../../docs/lumbre/README.md).
+Open [the 34-second house project](../../docs/downloads.md#costa-lumbre-tour) for ten linked views on one set. To build the house independently, use the six-part house or the 15-part property prefab. The compact GLB uses the same survey frame at its catalog `lod.position`. See the [camera and rendering notes](../../docs/lumbre/README.md).
 
 ## Set dressing
 

@@ -15,7 +15,7 @@ test('unchanged previous catalog, reproducible year project and bounded GLBs',as
   assert.equal(sha256(JSON.stringify(prior,null,2)+'\n'),'a99bee2094b289ef3168ff0bf37587a71dde88454dce4f313826f52ebe2d457b')
   const {bytes,entry}=await yearStage()
   assert.deepEqual(entry,catalog.projects.at(-1))
-  assert.equal(sha256(await readFile('public/assets/'+entry.file)),sha256(bytes))
+  assert.equal(sha256(await readFile('dist/assets/'+entry.file)),sha256(bytes))
   const rows=JSON.parse(bytes).scenes[0].layers[0].props.objects
   assert.ok(entry.bytes<64*1024**2&&rows.length<=512)
   assert.ok(rows.filter(o=>o.glb).every(o=>Buffer.byteLength(o.glb,'base64')<=8*1024**2))
@@ -105,7 +105,7 @@ test('custom climate and tree masks survive native export, including shifted fli
   plan.trees['tree-14']={flowers:false,offset:15}
   plan.trees['tree-23']={offset:20,falling:false}
   const rows=b=>JSON.parse(b).scenes[0].layers[0].props.objects
-  const baseline=rows(await readFile('public/assets/hanami-year.stage.json'))
+  const baseline=rows(await readFile('dist/assets/hanami-year.stage.json'))
   const custom=rows((await yearStage(readPlan(plan,data))).bytes)
   assert.ok(baseline.some(o=>o.id.startsWith('planting-14-bloom-')))
   assert.ok(!custom.some(o=>o.id.startsWith('planting-14-bloom-')))

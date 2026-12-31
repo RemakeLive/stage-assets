@@ -1,5 +1,5 @@
 import {BufferGeometry,Float32BufferAttribute,Uint8BufferAttribute,Mesh} from 'three'
-import {box} from '../../scripts/costa/villa-kit.mjs'
+import {insetBox as box} from '../shared/geometry.mjs'
 
 // Clip each individual course, batten or core rectangle against the apertures.
 // A board crossing a window keeps its original module and joint position on

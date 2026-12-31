@@ -1,5 +1,5 @@
 import {Vector3,Euler,MathUtils} from 'three'
-import adapter from '../costa/stage-adapter.json' with {type:'json'}
+import adapter from '../../sdk/shared/stage-adapter.json' with {type:'json'}
 import {sha256} from '../costa/export.mjs'
 import {duration,flurry,round,trail} from './petals.mjs'
 import {grade} from './grade.mjs'

@@ -1,4 +1,4 @@
-import {group,box,cyl} from '../../scripts/costa/villa-kit.mjs'
+import {group,insetBox as box,cyl} from '../shared/geometry.mjs'
 
 // All units are metres. The lining runs the full wall depth. It has two
 // projecting cheeks and a bed for the rear frame, giving a deeper shadow

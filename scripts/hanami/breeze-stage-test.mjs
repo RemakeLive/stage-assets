@@ -1,3 +1,4 @@
+import {ensureDownloads} from '../downloads.mjs'
 // Capture the shipped Stage document through the unmodified 3D editor.
 import {measure} from './breeze-bench.mjs'
 import {chromium} from '@playwright/test'
@@ -5,9 +6,10 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {sha256} from '../costa/export.mjs'
 
+await ensureDownloads()
 const dir='test-results/breeze/'
 await mkdir(dir,{recursive:true})
-const source='public/assets/hanami-breeze.stage.json'
+const source='dist/assets/hanami-breeze.stage.json'
 const doc=JSON.parse(await readFile(source))
 const props=d=>d.scenes[0].layers[0].props
 const off=structuredClone(doc)
@@ -15,7 +17,7 @@ off.name='Breeze · still air control'
 props(off).objects=props(off).objects.filter(o=>o.parent!=='petals')
 for(const o of props(off).objects)delete o.keys
 await writeFile(dir+'still.stage.json',JSON.stringify(off))
-const before=JSON.parse(await readFile('public/assets/hanami-camera.stage.json'))
+const before=JSON.parse(await readFile('dist/assets/hanami-camera.stage.json'))
 // Keep the former geometry and animation. Only match its camera path.
 props(before).shots=props(doc).shots
 await writeFile(dir+'prior.stage.json',JSON.stringify(before))

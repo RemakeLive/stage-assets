@@ -11,7 +11,7 @@ const files=new Map(),manifest={models:[],projects:[]}
 const add=(path,data)=>files.set(path,Buffer.from(data))
 async function include(path){
   if(files.has('source/'+path))return
-  if(!/^scripts\/[a-z0-9/-]+\.(mjs|json)$/.test(path))throw Error('Unexpected import '+path)
+  if(!/^(?:scripts|sdk)\/[a-z0-9/-]+\.(mjs|json)$/.test(path))throw Error('Unexpected import '+path)
   const src=await readFile(path,'utf8')
   add('source/'+path,src)
   if(!path.endsWith('.json'))for(const [,spec] of src.matchAll(/\bfrom\s*['"](\.[^'"]+)['"]/g))
@@ -33,7 +33,7 @@ for(const row of assets.filter(selected)){
   }
 }
 for(const row of projects.filter(p=>selected(p)&&!['hanami-breeze-tour','hanami-year-tour'].includes(p.id))){
-  const bytes=await readFile(dir+row.file)
+  const bytes=await readFile('dist/assets/'+row.file)
   assert.equal(sha256(bytes),row.sha256)
   manifest.projects.push(row)
   add('parks/'+row.file,bytes)

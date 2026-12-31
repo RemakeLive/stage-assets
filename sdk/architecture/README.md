@@ -4,7 +4,7 @@ Trazo turns local JSON into grounded GLB modules, an editable prefab and Stage p
 
 ## Direct browser export
 
-The catalog's **Offline editor** is also included in the ZIP. Open it, select **Alameda**, set the upper balcony depth to 1.45 m and choose **Light** or **Camera → Build Stage**. Use **Save recipe** to keep the JSON source. The editor's placement checks cover approximate supports, wall crossings, openings and stair access. They use measured GLB bounds. The CLI enforces the recipe schema and assembly limits independently.
+The catalog's **Offline editor** is also included in the ZIP. Open it, select **Alameda**, set the upper balcony depth to 1.45 m and choose **Light** or **Camera → Build Stage**. Use **Save recipe** to keep the JSON source. The editor and CLI check approximate supports, wall crossings, openings and stair access using measured GLB bounds.
 
 The optional `setting` is `garden` by default. With `street`, the project adds a separate batched frontage and full Savia model instead of the hills. These two objects belong to the Stage project only. The model list, prefab and static LODs contain just the placed house kit. Call `project(compile(input),{lite:true,camera:true})` from `project.mjs` to preserve close-up geometry. Both editor modes use material batching. For a full export of all geometry use the CLI.
 
@@ -17,13 +17,18 @@ node sdk/architecture/cli.mjs --list
 node sdk/architecture/cli.mjs public/recipes/starter.json studio
 node sdk/architecture/cli.mjs public/recipes/trazo.json output
 node sdk/architecture/cli.mjs public/recipes/trazo.json clay --variant=clay
+node sdk/architecture/cli.mjs public/recipes/alameda.json alameda --strict
 ```
+
+The CLI reports placement issues on stderr with the severity, placement ID and reason. By default it continues exporting. Add `--strict` to stop with exit code 1 before writing any output when a placement error occurs, such as a sofa blocking an entrance. Approximate warnings remain advisory in both modes. Schema and assembly validation always apply.
 
 Use a separate folder for each design. Rebuilding replaces the matching files in that folder. Each output contains metre-scale GLBs, an editable `.stage-prefab.json`, detailed and light `.stage.json` projects, and `manifest.json` with anchors, sizes, draws and hashes. An unplaced part is not emitted. Furniture and landscape modules are regenerated from the existing Costa sources. Alternative finishes apply to generated construction only.
 
 The seven-piece `starter.json` leaves its floor fixed. Try changing `parts.back.openings[0].width` from 3.2 to 2.4, changing `parts.eaves.style` to `butterfly` or moving the origin of the lounge 0.25 m toward +Z. Both stone wings use a single definition. Keep their different yaws. Rebuild and open the light project with **Open document** in Stage 3D. Use **Import structure** for the prefab.
 
 ## Programmatic use
+
+Pass an optional `onPlacement(issues)` callback to `build` to inspect the resolved design before writing. Each issue has `id`, `level` and `message`. Throw from the callback to cancel the export. Without the callback, `build` keeps its original validation and export behaviour.
 
 ```js
 import {readFile} from 'node:fs/promises'
@@ -36,7 +41,25 @@ const result=await build(input,'clay',{variant:'clay'})
 console.log(result.projects,library.map(def=>def[0]))
 ```
 
-`compile` checks the closed [version 1 schema](recipe.schema.json), verifies references, catches intersecting wall bays and stair proportions, resolves the active variant and computes world transforms. It does not mutate your recipe. Pass a custom `library` array in the options only from trusted application code. Each entry is `[id, label, category, build, {height:0}]`. The builder fills a Three.js group with static single-material meshes, using metres and Y up. It receives `(group, detail)` with detail omitted for full, `true` for rehearsal and `'distant'` for skyline. Use unique `costa-` IDs and the same survey frame at every detail level. JSON cannot import code or external materials.
+`compile` checks the closed [version 1 schema](recipe.schema.json), verifies references, catches intersecting wall bays and stair proportions, resolves the active variant and computes world transforms. It does not mutate your recipe. Pass a custom `library` array in the options only from trusted application code. Each entry is `[id, label, category, build, {height:0}]`. The builder fills a Three.js group with static single-material meshes, using metres and Y up. It receives `(group, detail)` with detail omitted for full, `true` for rehearsal and `'distant'` for skyline. Use unique IDs and the same survey frame at every detail level. JSON cannot import code or external materials.
+
+## Reuse without the collection
+
+Copy the complete `sdk/` directory to a new project and install `three@0.184.0`. The same CLI and programmatic API can build parametric walls, floors, roofs, stairs and rails with no catalog. The default furniture list is empty outside a configured package. Version 1 keeps the `costa-` prefix for generated module IDs so existing layouts and timelines still match.
+
+For a new library, register a builder for each referenced part. For example, a room item can use `{"id":"stand","ref":"plinth","at":[1,0,0]}`. Pass the library explicitly when compiling or writing the kit.
+
+```js
+import {box,finish} from './sdk/shared/geometry.mjs'
+const plinth = root => box(root,finish('Clay',0xbd835c),0,.5,0,.5,1,.5)
+const options = {library:[['plinth','Pedestal','Furniture',plinth,{height:0}]]}
+const plan = compile(input,options)
+await build(input,'gallery',options)
+```
+
+For a project-wide default, map `#architecture-library` in your application's `package.json` imports to a local module exporting a `library` array. This repository and its portable source kits use that binding to preserve the original furniture presets. A custom library replaces the default. A provider can also export `context` for its own style label, camera-detail selection and surrounding models. The browser worker uses the pure `compile` function in `compile.mjs` with the same injected library and context. Recipes cannot select or import JavaScript modules.
+
+Run `node --test sdk/architecture/standalone.test.mjs` to exercise a clean copy with only Three.js, a floor and an independently authored plinth.
 
 ## Coordinates and parts
 

@@ -1,9 +1,11 @@
+import {ensureDownloads} from '../downloads.mjs'
 import {chromium} from '@playwright/test'
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {compareProjects} from './alameda-check.mjs'
 import {compile} from '../../sdk/architecture/index.mjs'
 
+await ensureDownloads()
 await mkdir('test-results',{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']})
 try{
@@ -102,7 +104,7 @@ try{
       return readFile(await file.path())
     }
     const out=await click()
-    const old=await readFile('public/assets/costa-trazo-lite.stage.json')
+    const old=await readFile('dist/assets/costa-trazo-lite.stage.json')
     console.log('Mobile Senda versus prior light project',compareProjects(out,old))
     await validate()
   }

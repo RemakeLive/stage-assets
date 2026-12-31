@@ -1,7 +1,7 @@
 // Trazo • original CC0-1.0 centreline wall system, metres, exterior toward local +Z.
 // The wall core, reveals and finish share the same rectangular cuts. A
 // passage is a raw opening, suitable for placing a separate pivot or gate.
-import {group} from '../../scripts/costa/villa-kit.mjs'
+import {group} from '../shared/geometry.mjs'
 import {envelope} from './wall-skin.mjs'
 import {joinery} from './wall-joinery.mjs'
 

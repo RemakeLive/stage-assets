@@ -40,7 +40,7 @@ try{
     await page.goto(new URL('recipes/breeze.html',base).href)
     await page.context().setOffline(true)
     await ready()
-    const doc=JSON.parse(await readFile('public/assets/hanami-breeze.stage.json'))
+    const doc=JSON.parse(await readFile('dist/assets/hanami-breeze.stage.json'))
     for(const {at} of doc.scenes[0].layers[0].props.shots){
       const ms=Math.round(Math.floor(at*24/1000)*1000/24)
       await snap(ms,'../breeze-frame-'+ms)

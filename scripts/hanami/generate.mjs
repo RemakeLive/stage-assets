@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import {collection} from './kit.mjs'
-import {makePark} from './project.mjs'
+import {writeWalks} from './walks.mjs'
 const dir=new URL('../../public/assets/',import.meta.url)
 const catalog=JSON.parse(await readFile(new URL('catalog.json',dir)))
 const treesOnly=process.argv.includes('--trees')
@@ -13,12 +13,7 @@ async function output(){
 }
 await output()
 if(!treesOnly){
-  const entries=[]
-  for(const mode of ['camera','light','voxel']){
-    const {data,entry}=await makePark(models,mode)
-    entries.push(entry)
-    await writeFile(new URL(entry.file,dir),data)
-  }
+  const entries=await writeWalks(new URL('../../dist/assets/',import.meta.url),models)
   const previous=a=>!a.id.startsWith('hanami-')
   catalog.assets=[...catalog.assets.filter(previous),...[...models.values()].map(v=>v.entry)]
   catalog.projects=[...catalog.projects.filter(previous),...entries,...catalog.projects.filter(a=>['hanami-breeze-tour','hanami-year-tour'].includes(a.id))]

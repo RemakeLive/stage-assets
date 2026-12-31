@@ -30,7 +30,7 @@ async function checkCatalog(){
   }
   const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
     [...document.querySelectorAll('.dialog')].every(d=>d.scrollWidth<=d.clientWidth)))
-  await page.goto('http://127.0.0.1:4191/')
+  await page.goto(process.env.CATALOG_URL??'http://127.0.0.1:4191/')
   await button('Browse Costa ↓').click()
   assert.equal(await page.locator('article').count(),costa.length)
   await page.locator('.feature img').evaluate(e=>e.decode())
@@ -41,7 +41,7 @@ async function checkCatalog(){
     const card=page.locator('.trazo')
     await card.locator('img').evaluate(el=>el.decode())
     const recipe=JSON.parse(await readFile('public/recipes/trazo.json'))
-    const prefab=JSON.parse(await readFile('public/assets/costa-trazo.stage-prefab.json'))
+    const prefab=JSON.parse(await readFile('dist/assets/costa-trazo.stage-prefab.json'))
     const sequence=timeline(recipe,prefab)
     const links=card.locator('a[download]')
     assert.equal(await links.count(),6)
@@ -50,7 +50,7 @@ async function checkCatalog(){
       await links.nth(i).click()
       const handle=await wait
       assert.equal(handle.suggestedFilename(),i===5?'Trazo.html':file.split('/')[1])
-      assert.equal(sha256(await readFile(await handle.path())),sha256(await readFile((i===5?'dist/':'public/')+file)))
+      assert.equal(sha256(await readFile(await handle.path())),sha256(await readFile('dist/'+file)))
     }
     await card.getByRole('link',{name:/Edit plan/}).click()
     await page.getByText(/50 placements · 47 steps/).waitFor()
@@ -152,7 +152,7 @@ async function checkCatalog(){
     await close()
     await button('Edit layers').click()
     await ready()
-    const layout=JSON.parse(await readFile('public/assets/costa-kiri.stage-prefab.json'))
+    const layout=JSON.parse(await readFile('dist/assets/costa-kiri.stage-prefab.json'))
     const previews=new Set()
     for(const i of [1,2,3]){
       const label=kiriOptions[i]
@@ -227,7 +227,7 @@ async function checkCatalog(){
     await close()
     await button('Design façades').click()
     await ready()
-    const doc=JSON.parse(await readFile('public/assets/costa-patio.stage-prefab.json'))
+    const doc=JSON.parse(await readFile('dist/assets/costa-patio.stage-prefab.json'))
     const images=new Set()
     for(const i of [1,2,0]){
       const [name]=elevations[i]

@@ -59,7 +59,7 @@ The sample plan from the extracted kit regenerated a 38,727,214-byte scene with 
 
 The test follows the catalog link, compares both downloads, walks 14 dates, wraps the year and seeks five earlier dates with identical pixels. It hides and restores a whole layer, removes a single blossom, reopens that plan, switches styles and checks that a litter mask affects only the intended organ. It verifies the outward positions of 197 pine pollen clusters, 66 seed cones and 62 oak acorns in the voxel scene. Five GLB downloads, including wood, full bloom, an oak, a winter pine and a mobile voxel export, passed the Khronos validator.
 
-The HTML is self-contained and weighs 11,642,269 bytes. The portable kit weighs 15,386,980 bytes and contains 103 files. Desktop and 390-pixel mobile layouts ran in cloud Chromium. Browser policy restricted direct file URLs. The downloaded HTML was loaded into a blank document with networking disabled. A physical phone, a physical GPU and the operating system’s file association were not tested.
+The HTML is self-contained and weighs 11,642,269 bytes. The originally measured kit weighed 15,386,980 bytes across 103 files. New source kits rebuild the input scene from original meshes. Desktop and 390-pixel mobile layouts ran in cloud Chromium. Browser policy restricted direct file URLs. The downloaded HTML was loaded into a blank document with networking disabled. A physical phone, a physical GPU and the operating system’s file association were not tested.
 
 ## Matched rendering measurements
 

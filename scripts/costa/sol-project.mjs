@@ -6,7 +6,7 @@ import {solCars} from './sol-cars.mjs'
 import {placements} from './sol-plan.mjs'
 import {streetShots} from '../../src/sol-views.js'
 
-const {source,url,license}=JSON.parse(await readFile(new URL('./stage-adapter.json',import.meta.url)))
+const {source,url,license}=JSON.parse(await readFile(new URL('../../sdk/shared/stage-adapter.json',import.meta.url)))
 const zero=[0,0,0],unit=[1,1,1]
 const end=11000,distance=38.5
 function motion(position,rotation,finish,turn){

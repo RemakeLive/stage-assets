@@ -1,3 +1,4 @@
+import {ensureDownloads} from '../downloads.mjs'
 import {zipSync,unzipSync} from 'three/addons/libs/fflate.module.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -10,17 +11,19 @@ import {sha256} from '../costa/export.mjs'
 import {chunk} from '../pixel-glb.mjs'
 import {attach} from './tree-core.mjs'
 import {ornament} from './ornaments.mjs'
+import {walkModels} from './walks.mjs'
 import {buildYear} from './year-data.mjs'
 import {settings} from './year-life.mjs'
 
-const dir='public/assets/',files=new Map()
+await ensureDownloads()
+const dir='dist/assets/',files=new Map()
 const add=(path,data)=>files.set(path,Buffer.from(data))
 const verify=process.argv.includes('--verify')
 const validator=verify?createRequire(new URL('../../test-results/validation/package.json',import.meta.url))('gltf-validator'):null
 let count=0
 async function include(path){
   if(files.has('source/'+path))return
-  if(!/^scripts\/[a-z0-9./-]+\.(mjs|json|html)$/.test(path)||path.includes('..'))throw Error('Unexpected import '+path)
+  if(!/^(?:scripts|sdk)\/[a-z0-9./-]+\.(mjs|json|html)$/.test(path)||path.includes('..'))throw Error('Unexpected import '+path)
   const code=await readFile(path,'utf8')
   add('source/'+path,code)
   for(const [,spec] of code.matchAll(/\bfrom\s*['"](\.[^'"]+)['"]/g))
@@ -74,7 +77,9 @@ const {dependencies:{three},devDependencies:{vite}}=JSON.parse(await readFile('p
 add('source/package.json',JSON.stringify({private:true,type:'module',
   scripts:{build:'node scripts/hanami/year-stage.mjs --catalog && node scripts/hanami/year-page.mjs',
     test:'node --test scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs'},dependencies:{three,vite}},null,2)+'\n')
-for(const file of ['catalog.json','hanami-camera.stage.json'])add('source/'+dir+file,await readFile(dir+file))
+add('source/public/assets/catalog.json',await readFile('public/assets/catalog.json'))
+for(const {entry,glb} of (await walkModels({onlyCamera:true})).values())
+  add('source/public/assets/'+entry.model,glb)
 for(const file of ['LICENSE','ASSET-LICENSE.md'])add(file,await readFile(file))
 add('README.md',await readFile('docs/hanami/year.md'))
 add('source/docs/hanami/phenology.md',await readFile('docs/hanami/phenology.md'))

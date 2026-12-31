@@ -1,3 +1,4 @@
+import {ensureDownloads} from '../downloads.mjs'
 // Offline production handoff. Use the JS ZIP library shipped with Three.js.
 import {portable} from './trazo-portable.mjs'
 import {indexPage} from './trazo-index.mjs'
@@ -10,6 +11,7 @@ import {sha256,style} from './export.mjs'
 import {nidoIndex} from './nido-index.mjs'
 import {elevations,refit} from '../../src/patio-bays.js'
 
+await ensureDownloads()
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const apartment=process.argv.includes('--nido')
 const alto=process.argv.includes('--alto')
@@ -18,7 +20,7 @@ const kiri=process.argv.includes('--kiri')
 const trazo=process.argv.includes('--trazo')
 const prefix=trazo?'costa-trazo':kiri?'costa-kiri':patio?'costa-patio':alto?'costa-alto':apartment?'costa-nido':'costa-'
 const folder=trazo?'Trazo':kiri?'Kiri':patio?'Patio-Sur':alto?'Alto':apartment?'Nido':'Costa'
-const layout=trazo||kiri||alto||patio?JSON.parse(await readFile('public/assets/'+prefix+'.stage-prefab.json')):null
+const layout=trazo||kiri||alto||patio?JSON.parse(await readFile('dist/assets/'+prefix+'.stage-prefab.json')):null
 const dependency=layout?new Set(Object.keys(layout.assets)):new Set(['costa-dining','costa-bay'])
 const assets=catalog.assets.filter(a=>a.style===style&&
   (a.id.startsWith(prefix)||dependency.has(a.id)))
@@ -94,8 +96,8 @@ for(const a of assets){
   await add('public/assets/'+a.model,'assets/'+a.model,a.sha256)
   await add('public/assets/'+a.preview,'assets/'+a.preview)
 }
-for(const p of projects)await add('public/assets/'+p.file,p.file,p.sha256)
-for(const s of scenes)await add('public/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
+for(const p of projects)await add('dist/assets/'+p.file,p.file,p.sha256)
+for(const s of scenes)await add('dist/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
 if(!trazo&&!kiri&&!apartment&&!alto&&!patio)for(const file of (await readdir('docs/costa')).sort()){
   if(file.endsWith('.webp'))await add('docs/costa/'+file,'1080p/'+file)
 }

@@ -20,7 +20,7 @@ bun run build
 bun run test
 ```
 
-Find the generated projects in **public/assets** and the player in **dist/recipes/breeze.html**. The original Hanami scene supplies the park and cameras. The build writes a separate **still.stage.json** control without wind keys or flying petals. The kit includes six static cherry GLBs, a folded petal and meadow in **models**. These GLBs are in metres, Y up. Each cherry uses a common local coordinate system. Joint names index the pivots and parents in **manifest.json**. For motion use the Stage file or the player. Importing a single GLB gives the rest shape.
+Find the generated projects in **dist/assets** and the player in **dist/recipes/breeze.html**. The included original GLBs, catalog, layout and camera code reconstruct the park. The build writes a separate **still.stage.json** control without wind keys or flying petals. The kit includes six static cherry GLBs, a folded petal and meadow in **models**. These GLBs are in metres, Y up. Each cherry uses a common local coordinate system. Joint names index the pivots and parents in **manifest.json**. For motion use the Stage file or the player. Importing a single GLB gives the rest shape.
 
 Change the wind pulses in **scripts/hanami/wind.mjs**, particle seed and drag in **drift.mjs**, or an existing cherry recipe's seed and fullness in **public/assets/catalog.json**, then rebuild. After an artistic edit the release hash and reference contact tests will deliberately differ. For a different park, also update the placement list, the corresponding source scene and the contact surfaces together.
 

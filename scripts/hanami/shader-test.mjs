@@ -1,9 +1,11 @@
+import {ensureDownloads} from '../downloads.mjs'
 import {chromium} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {sha256} from '../costa/export.mjs'
 import {shaders} from './shaders.mjs'
 
+await ensureDownloads()
 const url=process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
@@ -17,7 +19,7 @@ try{
   await page.goto(url)
   await ready()
   await page.context().setOffline(true)
-  await page.getByLabel('Abrir documento').setInputFiles('public/assets/hanami-light.stage.json')
+  await page.getByLabel('Abrir documento').setInputFiles('dist/assets/hanami-light.stage.json')
   await page.locator('input[type=range][max="22000"]').first().waitFor()
   await ready()
   await button('Mundo').click()

@@ -1,11 +1,13 @@
+import {ensureDownloads} from '../downloads.mjs'
 // Compare actual Stage canvas captures from both offline project imports.
 // Downsample before measuring so that antialiasing contributes less noise.
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {chromium} from '@playwright/test'
 import assert from 'node:assert/strict'
 import {patioShots} from '../../src/patio-views.js'
-const master=JSON.parse(await readFile('public/assets/costa-patio.stage.json'))
-const light=JSON.parse(await readFile('public/assets/costa-patio-lite.stage.json'))
+await ensureDownloads()
+const master=JSON.parse(await readFile('dist/assets/costa-patio.stage.json'))
+const light=JSON.parse(await readFile('dist/assets/costa-patio-lite.stage.json'))
 const shots=doc=>doc.scenes[0].layers[0].props.shots
 assert.deepEqual(shots(master),shots(light))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']})

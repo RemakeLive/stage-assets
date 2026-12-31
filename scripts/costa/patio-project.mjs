@@ -5,7 +5,7 @@ import {wagon} from './sol-project.mjs'
 import {precincts} from './patio-plan.mjs'
 import {placements} from './sol-plan.mjs'
 import {patioShots} from '../../src/patio-views.js'
-const {source,url,license}=JSON.parse(await readFile(new URL('./stage-adapter.json',import.meta.url)))
+const {source,url,license}=JSON.parse(await readFile(new URL('../../sdk/shared/stage-adapter.json',import.meta.url)))
 
 export async function patioData(dir,rows,compact=false){
   const objects=[],shots=[]

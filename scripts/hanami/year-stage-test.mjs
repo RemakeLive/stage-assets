@@ -1,3 +1,4 @@
+import {ensureDownloads} from '../downloads.mjs'
 // Native Stage editor, offline after the shell loads. No GLB or shader fetches.
 import {chromium} from '@playwright/test'
 import assert from 'node:assert/strict'
@@ -11,17 +12,18 @@ import {buildYear} from './year-data.mjs'
 import {measure} from './year-bench.mjs'
 import {shots} from './year-camera.mjs'
 
+await ensureDownloads()
 const arg=process.argv.indexOf('--plan')
 const dir=arg<0?'test-results/year/':'test-results/year/custom/'
 await mkdir(dir,{recursive:true})
 const plan=arg<0?settings():readPlan(JSON.parse(await readFile(process.argv[arg+1])),await buildYear())
 const {entry,bytes}=await yearStage(plan)
-const file=arg<0?'public/assets/'+entry.file:'test-results/year/custom.stage.json'
+const file=arg<0?'dist/assets/'+entry.file:'test-results/year/custom.stage.json'
 assert.equal(sha256(await readFile(file)),sha256(bytes))
 const doc=JSON.parse(bytes)
 const props=d=>d.scenes[0].layers[0].props
 const objects=props(doc).objects
-const old=props(JSON.parse(await readFile('public/assets/hanami-camera.stage.json'))).objects
+const old=props(JSON.parse(await readFile('dist/assets/hanami-camera.stage.json'))).objects
 assert.equal(doc.scenes[0].duration,30000)
 assert.deepEqual(props(doc).shots,shots)
 assert.equal(objects.filter(o=>o.parent==='grove').length,15)

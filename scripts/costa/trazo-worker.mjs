@@ -3,7 +3,8 @@
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {makeAsset} from './export-core.mjs'
 import {embed} from './surface-core.mjs'
-import {compile} from '../../sdk/architecture/index.mjs'
+import {compile} from '../../sdk/architecture/compile.mjs'
+import {library,context} from './architecture-library.mjs'
 import {assemble} from '../../sdk/architecture/project-core.mjs'
 import {checkPlacement} from '../../sdk/architecture/placement.mjs'
 
@@ -15,7 +16,7 @@ const base64=buffer=>{
 }
 self.onmessage=async({data:{recipe,camera,models,tiles}})=>{
   try{
-    const plan=compile(recipe)
+    const plan=compile(recipe,{library,context})
     const issue=checkPlacement(plan,models).find(i=>i.level==='error')
     if(issue)throw Error(issue.id+' · '+issue.message)
     const cache=new Map()

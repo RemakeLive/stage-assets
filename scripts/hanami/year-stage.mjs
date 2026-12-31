@@ -17,6 +17,7 @@ import {landscape} from './park-land.mjs'
 import {parkLayout} from './park.mjs'
 import {phenology} from './phenology.mjs'
 import {settings,readPlan,wrap} from './year-life.mjs'
+import {cameraDocument} from './walks.mjs'
 import {buildYear} from './year-data.mjs'
 import {shots} from './year-camera.mjs'
 
@@ -322,8 +323,8 @@ async function carpet(rows,garden,plan){
   }
 }
 
-export async function yearStage(plan=settings()){
-  const doc=JSON.parse(await readFile('public/assets/hanami-camera.stage.json'))
+export async function yearStage(plan=settings(),camera){
+  const doc=await cameraDocument(camera)
   const scene=doc.scenes[0],layer=scene.layers[0],props=layer.props
   const rows=[],sites=[]
   let ground
@@ -365,13 +366,13 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   }
   const {entry,bytes}=await yearStage(plan)
   if(index>=0)entry.file='custom.stage.json'
-  const dir=publish?'public/assets/':'test-results/year/'
+  const dir=publish?'dist/assets/':'test-results/year/'
   await mkdir(dir,{recursive:true})
   await writeFile(dir+entry.file,bytes)
   if(publish){
-    const catalog=JSON.parse(await readFile(dir+'catalog.json'))
+    const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
     catalog.projects=[...catalog.projects.filter(p=>p.id!==entry.id),entry]
-    await writeFile(dir+'catalog.json',JSON.stringify(catalog,null,2)+'\n')
+    await writeFile('public/assets/catalog.json',JSON.stringify(catalog,null,2)+'\n')
   }
   console.log(entry)
 }

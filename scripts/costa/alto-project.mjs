@@ -3,7 +3,7 @@ import {sha256} from './export.mjs'
 import {phases} from './alto-plan.mjs'
 import {placements} from './sol-plan.mjs'
 import {altoShots} from '../../src/alto-views.js'
-const {source,url,license}=JSON.parse(await readFile(new URL('./stage-adapter.json',import.meta.url)))
+const {source,url,license}=JSON.parse(await readFile(new URL('../../sdk/shared/stage-adapter.json',import.meta.url)))
 
 // A single model instance per placement. Animate the local datum of the
 // assembly group so the objects remain directly editable in Stage.

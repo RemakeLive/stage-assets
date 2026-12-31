@@ -5,7 +5,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {sha256} from './export.mjs'
 import {propertyParts} from './scenes.mjs'
 import {walkthrough} from '../../src/lumbre-views.js'
-const {source,url,license}=JSON.parse(await readFile(new URL('./stage-adapter.json',import.meta.url)))
+const {source,url,license}=JSON.parse(await readFile(new URL('../../sdk/shared/stage-adapter.json',import.meta.url)))
 
 export async function houseData(dir,rows,apartment=false){
   const path=apartment?nidoShots:walkthrough
