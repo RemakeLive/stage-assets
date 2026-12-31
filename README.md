@@ -8,6 +8,10 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ## Collections
 
+### Coast Studio
+
+[Explore 15 coasts and fluids](sdk/coast/README.md) or open **Coast Studio** from the gallery. Draw a shoreline, combine water and terrain styles, then save a recipe or a static GLB.
+
 ### Fauna / Low poly and voxel
 
 Open **Pet Studio** in the gallery to change cat and dog shapes, paint 14 coats and download individual textured GLBs. The [SDK and offline editor](sdk/pets/README.md) work independently of the 72 catalog entries.
