@@ -10,6 +10,7 @@ const scenes=ref([])
 const layout=ref(0)
 const senda=computed(()=>scenes.value.find(x=>x.id==='costa-trazo'))
 const trazoProjects=ref([])
+const petUrl=import.meta.env.BASE_URL+'recipes/pet-studio.html'
 const recipeUrl=import.meta.env.BASE_URL+'recipes/trazo.json'
 const sequential=computed(()=>selected.value?.id==='costa-trazo'&&quality.value==='high')
 const steps=ref(0),duration=ref(0)
@@ -308,7 +309,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 </script>
 <template>
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
-<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p><a class="fauna-link" href="?collection=animals#browse">Browse animals · low poly and voxel ↓</a></div><div class="edition"><span>{{styles.length-1}} STYLES</span><b>{{Array.from(new Set(styles.slice(1).map(s=>s.split(' / ')[0]))).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
+<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p><a class="fauna-link" href="?collection=animals#browse">Browse animals · low poly and voxel ↓</a> · <a class="fauna-link" :href="petUrl">Open Pet Studio</a></div><div class="edition"><span>{{styles.length-1}} STYLES</span><b>{{Array.from(new Set(styles.slice(1).map(s=>s.split(' / ')[0]))).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
 <div v-if="showFeature" class="stories">
 <section v-if="senda" class="trazo">
   <button class="feature-image" @click="quality='medium';selected=senda" aria-label="Preview Casa Senda"><img :src="base+'costa-trazo.webp'" alt="Two storeys of timber fins, stone and glass under a butterfly roof"></button>
@@ -451,5 +452,9 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <input id="assembly-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild">
 </div>
 <div v-if="selected.animation && !loading && !error" class="tour"><button @click="swimming=!swimming">{{swimming?'Pause swim':'Play swim'}}</button></div>
+<div v-if="selected.species==='cat'||selected.species==='dog'" class="row">
+  <a class="fauna-link" :href="petUrl+'?species='+selected.species+'&style='+(selected.voxelSize?'voxel':'lowpoly')">Customize in Pet Studio</a> ·
+  <a class="fauna-link" :href="petUrl" download="pet-studio.html">Offline editor ↓</a>
+</div>
 <div class="details"><div><b>{{(edition||level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
 </template>
