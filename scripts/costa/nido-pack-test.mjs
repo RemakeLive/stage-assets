@@ -1,7 +1,10 @@
 // Use the archive alone, with a loopback origin for Chromium downloads.
+import {kiriFile} from '../../src/kiri-layout.js'
+import {execFileSync} from 'node:child_process'
+import {dirname} from 'node:path'
 import {unzipSync} from 'three/addons/libs/fflate.module.js'
 import {createServer} from 'node:http'
-import {readFile,mkdir} from 'node:fs/promises'
+import {readFile,mkdir,writeFile,mkdtemp} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {chromium} from '@playwright/test'
 import {sha256} from './export.mjs'
@@ -9,13 +12,14 @@ import {sha256} from './export.mjs'
 await mkdir('test-results',{recursive:true})
 const alto=process.argv.includes('--alto')
 const patio=process.argv.includes('--patio')
-const folder=patio?'Patio-Sur':alto?'Alto':'Nido'
+const kiri=process.argv.includes('--kiri')
+const folder=kiri?'Kiri':patio?'Patio-Sur':alto?'Alto':'Nido'
 const files=unzipSync(await readFile('dist-pack/'+folder+'.zip'))
-for(const name of Object.keys(files))assert.ok(/^(Patio-Sur|Alto|Nido)\/(assets\/)?[\w.-]+$/.test(name))
+for(const name of Object.keys(files))assert.ok(/^(Kiri|Patio-Sur|Alto|Nido)\/(assets\/|source\/(scripts\/(costa\/)?|src\/)?)?[\w.-]+$/.test(name))
 const catalog=JSON.parse(Buffer.from(files[folder+'/assets/catalog.json']))
-assert.equal(catalog.assets.length,patio?47:alto?38:25)
-assert.equal(catalog.scenes.length,patio?1:alto?2:3)
-assert.equal(catalog.projects.length,patio?2:1)
+assert.equal(catalog.assets.length,kiri?35:patio?47:alto?38:25)
+assert.equal(catalog.scenes.length,kiri||patio?1:alto?2:3)
+assert.equal(catalog.projects.length,kiri||patio?2:1)
 const hashes=new Set()
 for(const row of catalog.assets){
   assert.equal(sha256(files[folder+'/assets/'+row.model]),row.sha256)
@@ -46,6 +50,33 @@ if(patio){
   assert.equal(objects.filter(o=>o.glb).length,8)
   for(const o of objects)if(o.glb&&o.id!=='district')glb(o.glb)
 }
+if(kiri){
+  const dir=await mkdtemp('test-results/kiri-rebuild-')
+  for(const [key,raw] of Object.entries(files)){
+    assert.ok(!key.split('/').includes('..'))
+    if(!key.startsWith('Kiri/source/'))continue
+    const dest=dir+'/'+key.slice(5)
+    await mkdir(dirname(dest),{recursive:true})
+    await writeFile(dest,raw)
+  }
+  // Node resolves the pinned dependency from the repository's node_modules.
+  execFileSync(process.execPath,[dir+'/source/scripts/costa/kiri-rebuild.mjs'])
+  const generated=dir+'/source/output/'
+  for(const a of catalog.assets)assert.equal(sha256(await readFile(generated+a.model)),a.sha256)
+  for(const p of catalog.projects){
+    const raw=files[folder+'/'+p.file]
+    assert.equal(sha256(raw),p.sha256)
+    assert.equal(sha256(await readFile(generated+p.file)),p.sha256)
+    for(const o of JSON.parse(Buffer.from(raw)).scenes[0].layers[0].props.objects){
+      if(o.id==='hills')hashes.add(sha256(Buffer.from(o.glb,'base64')))
+    }
+  }
+  for(const file of [catalog.scenes[0].prefab,...[1,2,3].map(kiriFile)]){
+    const raw=files['Kiri/assets/'+file]
+    assert.equal(sha256(await readFile(generated+file)),sha256(raw))
+    if(file!==catalog.scenes[0].prefab)assert.equal(sha256(await readFile('test-results/'+file)),sha256(raw))
+  }
+}
 const project=catalog.projects[0]
 const document=files[folder+'/'+project.file]
 assert.equal(sha256(document),project.sha256)
@@ -69,7 +100,7 @@ try{
   page.on('request',r=>{if(!r.url().startsWith(base))errors.push(r.url())})
   await page.goto(base+folder+'/Indice.html')
   await page.context().setOffline(true)
-  assert.equal(await page.locator('article').count(),patio?47:alto?38:25)
+  assert.equal(await page.locator('article').count(),kiri?35:patio?47:alto?38:25)
   await page.evaluate(()=>Promise.all([...document.images].map(el=>el.decode())))
   for(const href of await page.locator('a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))))
     assert.ok(files[folder+'/'+href]?.length>0,href)

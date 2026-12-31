@@ -1,4 +1,6 @@
 // Offline production handoff. Use the JS ZIP library shipped with Three.js.
+import {configureKiri,kiriFile} from '../../src/kiri-layout.js'
+import {kiriSource} from './kiri-source.mjs'
 import {zipSync,unzipSync} from 'three/addons/libs/fflate.module.js'
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -10,9 +12,10 @@ const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const apartment=process.argv.includes('--nido')
 const alto=process.argv.includes('--alto')
 const patio=process.argv.includes('--patio')
-const prefix=patio?'costa-patio':alto?'costa-alto':apartment?'costa-nido':'costa-'
-const folder=patio?'Patio-Sur':alto?'Alto':apartment?'Nido':'Costa'
-const layout=alto||patio?JSON.parse(await readFile('public/assets/'+prefix+'.stage-prefab.json')):null
+const kiri=process.argv.includes('--kiri')
+const prefix=kiri?'costa-kiri':patio?'costa-patio':alto?'costa-alto':apartment?'costa-nido':'costa-'
+const folder=kiri?'Kiri':patio?'Patio-Sur':alto?'Alto':apartment?'Nido':'Costa'
+const layout=kiri||alto||patio?JSON.parse(await readFile('public/assets/'+prefix+'.stage-prefab.json')):null
 const dependency=layout?new Set(Object.keys(layout.assets)):new Set(['costa-dining','costa-bay'])
 const assets=catalog.assets.filter(a=>a.style===style&&
   (a.id.startsWith(prefix)||dependency.has(a.id)))
@@ -25,18 +28,32 @@ async function add(path,key=path,expected){
   files.set(key,data)
 }
 await add('ASSET-LICENSE.md')
-if(!alto&&!patio)await add('docs/nido/contact.png','Nido.png')
-if(!apartment&&!patio){
+if(!kiri&&!alto&&!patio)await add('docs/nido/contact.png','Nido.png')
+if(!kiri&&!apartment&&!patio){
   await add('docs/alto/contact.png','Alto.png')
   await add('docs/alto/assembly.png','Montaje.png')
   await add('scripts/costa/alto-guide.md',alto?'LEEME.md':'Alto.md')
 }
-if(!apartment&&!alto){
+if(!kiri&&!apartment&&!alto){
   await add('docs/patio/contact.png','Patio-Sur.png')
   await add('docs/patio/plan.png','Planta.png')
   await add('scripts/costa/patio-guide.md',patio?'LEEME.md':'Patio-Sur.md')
 }
-if(patio){
+if(!apartment&&!alto&&!patio){
+  await add('docs/kiri/contact.png','Kiri.png')
+  await add('docs/kiri/plan.png',kiri?'Planta.png':'Kiri-Planta.png')
+  await add('scripts/costa/kiri-guide.md',kiri?'LEEME.md':'Kiri.md')
+}
+if(kiri){
+  await add('public/assets/costa-kiri.webp','Kiri.webp')
+  await add('docs/kiri/comparison.png','Comparacion.png')
+  for(const i of [1,2,3]){
+    const variant=configureKiri(layout,assets,i).prefab
+    files.set('assets/'+kiriFile(i),Buffer.from(JSON.stringify(variant,null,2)+'\n'))
+  }
+  await kiriSource(files)
+  files.set('Indice.html',nidoIndex(assets,scenes,projects[0],false,false,true))
+}else if(patio){
   await add('public/assets/costa-patio.webp','Patio-Sur.webp')
   for(const i of [1,2]){
     const {prefab}=refit(layout,assets,i)
@@ -63,7 +80,7 @@ for(const a of assets){
 }
 for(const p of projects)await add('public/assets/'+p.file,p.file,p.sha256)
 for(const s of scenes)await add('public/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
-if(!apartment&&!alto&&!patio)for(const file of (await readdir('docs/costa')).sort()){
+if(!kiri&&!apartment&&!alto&&!patio)for(const file of (await readdir('docs/costa')).sort()){
   if(file.endsWith('.webp'))await add('docs/costa/'+file,'1080p/'+file)
 }
 files.set('assets/catalog.json',Buffer.from(JSON.stringify({version:1,assets,scenes,projects},null,2)+'\n'))
