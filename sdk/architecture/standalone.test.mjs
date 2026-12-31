@@ -31,6 +31,13 @@ test('SDK builds a standalone shell and custom library kit with only Three.js',a
   assert.throws(()=>compile(input),/unknown reference plinth/)
   const plinth=g=>box(g,finish('Clay',0xbd835c),0,.5,0,.5,1,.5)
   const options={library:[['plinth','Pedestal','Furniture',plinth,{height:0}]]}
+  for(const level of ['medium','distant']){
+    const ref='costa-gallery-'+level
+    const conflict=structuredClone(input)
+    conflict.rooms[0].items[1].ref=ref
+    assert.throws(()=>compile(conflict,{library:[[ref,'Stand','Furniture',plinth,{height:0}]]}),
+      {message:'Reserved asset ID '+ref})
+  }
   const output=join(root,'output')
   const {models,prefab,projects}=await build(input,output,options)
   assert.deepEqual(models.map(m=>m.id),['plinth','costa-gallery-base','costa-gallery-medium','costa-gallery-distant'])
