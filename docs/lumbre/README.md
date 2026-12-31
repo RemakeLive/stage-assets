@@ -78,3 +78,27 @@ node scripts/costa/lumbre-film-check.mjs
 ```
 
 The renderer advances the actual Stage timeline once per output frame. It writes 816 frames at 24 fps to `dist-pack/Lumbre.mp4`. The checker compares both ends of every shot to the offline Stage screenshots. Lighting and shadows in the independent catalog viewer differ from Stage. The project canvas is 1920 × 1080. The portable movie uses 720p.
+
+## Matched views and timing
+
+The [measured run](comparison/measured.json) used Chromium 156.0.8078.79, ANGLE SwiftShader, 640 × 360. SwiftShader renders on the CPU. These measurements cannot predict frame rate on a physical AMD GPU. The benchmark isolates the house with six camera paths and ten views per path. Stage's additional lights, landscape and editor are outside this timing. Each frame waits for a one-pixel readback. Shadows are cached after the initial capture.
+
+| House | Mean submitted triangles | Mean draws | Median ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Editable | 93,780 | 170 | 483.7 | 600.1 |
+| Compact | 70,703 | 47 | 393.8 | 513.2 |
+
+The compact house reduced mean draws by 72% and median time by 19% in this run. The [first compact pass](comparison/first-pass.json) batched the whole building by material. It averaged only 17 draws but submitted 108,685 triangles per frame and had a 416.3 ms median against 405.3 ms for the editable house in that run. Splitting the batches by room and reducing the angular samples addressed this. Timings vary across runs, so compare within each pair.
+
+The images below are the same six frames in each version. Errors are mean absolute channel differences in the 0–255 RGB range. The simplified dining chairs, glasses and rug edge show the tradeoff most clearly. The project and movie retain the original high-detail parts.
+
+| Editable | Compact | Mean difference |
+| --- | --- | ---: |
+| ![Exterior](comparison/high-5.png) | ![Compact exterior](comparison/medium-5.png) | 0.579 |
+| ![Salon](comparison/high-15.png) | ![Compact salon](comparison/medium-15.png) | 1.584 |
+| ![Kitchen](comparison/high-25.png) | ![Compact kitchen](comparison/medium-25.png) | 1.027 |
+| ![Dining](comparison/high-35.png) | ![Compact dining](comparison/medium-35.png) | 3.138 |
+| ![Suite](comparison/high-45.png) | ![Compact suite](comparison/medium-45.png) | 0.760 |
+| ![Bath](comparison/high-55.png) | ![Compact bath](comparison/medium-55.png) | 2.166 |
+
+The separate film check found one AVC video track with 816 samples, each 1/24 s long. All 20 cut endpoints matched their Stage canvas references within 5.47 mean RGB levels after decoding and comparison at 320 × 180. The reference movie was 20,257,200 bytes with SHA-256 `65413eaa33cd69f91296ab1b801be4d73e88032efc0b274c25e8f42521803fcb`. Encoded bytes may vary by browser and codec.
