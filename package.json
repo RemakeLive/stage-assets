@@ -8,13 +8,17 @@
     "#architecture-library": "./scripts/costa/architecture-library.mjs"
   },
   "scripts": {
-    "generate": "node scripts/generate.mjs && node scripts/structures.mjs && node scripts/costa/generate.mjs && node scripts/animals/generate.mjs",
-    "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs && node sdk/pets/portable.mjs",
+    "generate": "node scripts/generate.mjs && node scripts/structures.mjs && node scripts/costa/generate.mjs && node scripts/hanami/generate.mjs && node scripts/hanami/shaders.mjs && node scripts/hanami/breeze.mjs && node scripts/hanami/year-stage.mjs --catalog && node scripts/animals/generate.mjs",
+    "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs && node scripts/hanami/portable.mjs && node scripts/hanami/breeze-page.mjs && node scripts/hanami/year-page.mjs && node sdk/pets/portable.mjs",
     "dev": "vite",
     "downloads": "node scripts/downloads.mjs",
     "build:api": "node scripts/project-api.mjs && node --test scripts/project-api.test.mjs",
+    "pond:light": "node scripts/hanami/pond-stage.mjs",
+    "pack:year": "node scripts/hanami/year-pack.mjs",
+    "pack:breeze": "node scripts/hanami/breeze-pack.mjs",
+    "pack:hanami": "node scripts/hanami/pack.mjs",
     "pack:costa": "node scripts/costa/pack.mjs",
-    "test": "node scripts/downloads.mjs && node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/costa/cli.test.mjs sdk/architecture/standalone.test.mjs scripts/animals/animals.test.mjs scripts/animals/domestic/domestic.test.mjs scripts/animals/wildlife/wildlife.test.mjs scripts/animals/wetlands/wildlife.test.mjs sdk/pets/pets.test.mjs"
+    "test": "node scripts/downloads.mjs && node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/costa/cli.test.mjs sdk/architecture/standalone.test.mjs scripts/hanami/hanami.test.mjs scripts/hanami/breeze.test.mjs scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs scripts/hanami/pond.test.mjs scripts/animals/animals.test.mjs scripts/animals/domestic/domestic.test.mjs scripts/animals/wildlife/wildlife.test.mjs scripts/animals/wetlands/wildlife.test.mjs sdk/pets/pets.test.mjs"
   },
   "dependencies": {
     "three": "0.184.0",

@@ -18,6 +18,18 @@ Open **Pet Studio** in the gallery to change cat and dog shapes, paint 14 coats 
 
 [Browse all 36 species](docs/fauna/README.md) in paired styles, including six animated fish. Use **Browse animals** in the gallery for filters, previews and independent GLB downloads.
 
+### Hanami / Botanical and Voxel
+
+[![A red footbridge framed by spring cherries in Stage](public/assets/hanami-park.webp)](docs/hanami/README.md)
+
+Choose **Explore the year** to grow and shed foliage on the same 15 trees. Pick a blossom to detach it, save the garden plan, or regenerate editable crown animation in Stage. [Year editor and source kit](docs/hanami/year.md) · [Four seasons](docs/hanami/year-natural.webp) · [Voxel views](docs/hanami/year-voxel.webp) · [Playback checks](docs/hanami/year-review.md)
+
+Choose **Grow a tree** in the catalog to create a cherry, pine or oak, change its seed and season and download a textured GLB. The [Hanami guide](docs/hanami/README.md) covers 14 original tree presets, nine park modules, wind, petal trails, shader ZIPs and the [light](docs/downloads.md#hanami-light-tour), [botanical](docs/downloads.md#hanami-camera-tour) and [voxel](docs/downloads.md#hanami-voxel-tour) Stage projects.
+
+In [Spring breeze](docs/hanami/breeze.md), compare the wind controls, inspect the pond and open the [editable Stage document](docs/downloads.md#hanami-breeze-tour). The [matched views](docs/hanami/breeze-comparison.webp) show the original, the Stage animation and the standalone WebGL player.
+
+[Compare the trees](docs/hanami/trees.webp) · [Compare the walks](docs/hanami/park.webp) · [Rebuild and verify](docs/hanami/review.md)
+
 ### Costa / Architecture
 
 175 original CC0 models in metres.

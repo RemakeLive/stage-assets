@@ -50,3 +50,15 @@ For just the documents, run `bun run downloads`. The development server prepares
 | <a id="costa-patio-prefab"></a>Patio Sur · mixed-use district | `costa-patio.stage-prefab.json` |
 | <a id="costa-kiri-prefab"></a>Kiri · garden house | `costa-kiri.stage-prefab.json` |
 | <a id="costa-trazo-prefab"></a>Casa Senda | `costa-trazo.stage-prefab.json` |
+
+## Hanami files
+
+The [park generators](../scripts/hanami/downloads.mjs) reuse the canonical meshes and camera layout for all five projects. They add 149,741,791 bytes to the built site. The Breeze and Year source kits include the meshes and code needed to reconstruct the walk independently.
+
+| Document | Output under dist/assets |
+| --- | --- |
+| <a id="hanami-camera-tour"></a>Hanami · Morning light | `hanami-camera.stage.json` |
+| <a id="hanami-light-tour"></a>Hanami · Study | `hanami-light.stage.json` |
+| <a id="hanami-voxel-tour"></a>Hanami · Block grove | `hanami-voxel.stage.json` |
+| <a id="hanami-breeze-tour"></a>Hanami · Spring breeze | `hanami-breeze.stage.json` |
+| <a id="hanami-year-tour"></a>Hanami · A year in the park | `hanami-year.stage.json` |

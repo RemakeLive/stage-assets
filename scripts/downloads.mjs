@@ -17,6 +17,7 @@ export async function stageModels(rows){
 }
 
 export async function downloads({copied=false}={}){
+  const {writeHanami}=await import('./hanami/downloads.mjs')
   const {writeCosta}=await import('./costa/downloads.mjs')
   const catalog=await readCatalog()
   const tracked=new Set(await readdir(source))
@@ -25,8 +26,9 @@ export async function downloads({copied=false}={}){
     assert.ok(!tracked.has(name),'Remove derived document from public/assets: '+name)
   }
   const rows=catalog.assets.filter(row=>row.style==='Costa / Architecture')
-  if(!copied)await stageModels(rows)
+  if(!copied)await stageModels([...rows,...catalog.assets.filter(row=>row.id.startsWith('hanami-'))])
   const {scenes,projects}=await writeCosta(output,rows)
+  projects.push(...await writeHanami(output,catalog))
   assert.deepEqual(scenes,catalog.scenes,'Generated layouts diverge from the source catalog')
   assert.deepEqual(projects,catalog.projects,'Generated tours diverge from the source catalog')
   for(const row of [...scenes,...projects]){

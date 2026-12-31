@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f8b1c4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23672a40'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanami · Tree nursery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#fbfaf5;color:#233b33}
+main{display:grid;grid-template-columns:minmax(0,1fr) 364px}section{position:sticky;top:0;height:100dvh;background:radial-gradient(ellipse at 42% 49%,#fcf5e4 5%,#e9ece0 50%,#c0d3cd);overflow:hidden}
+canvas{width:100%;height:100%;display:block;cursor:grab}canvas:active{cursor:grabbing}
+h1{font:normal 44px/1.05 Georgia,serif;letter-spacing:-.05em;margin:8px 0 20px}
+h2{font:normal clamp(22px,3.3vw,48px) Georgia,serif;margin:0;letter-spacing:-.045em}
+header{position:absolute;top:26px;left:5%;pointer-events:none}
+small,output{font-size:12px;font-weight:600;color:#546a61;font-variant-numeric:tabular-nums}
+small{letter-spacing:.16em;text-transform:uppercase}output{display:block}
+footer{position:absolute;bottom:3%;left:5%;right:5%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+form{padding:30px 26px}label{display:block;font-size:13px;font-weight:550}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+input,select,button,.file{font:inherit;color:inherit;width:100%;min-height:38px;background:#fffefa;border:1px solid #d5dbcf;border-radius:9px;margin-top:5px;padding:6px 10px}
+button,select,.file,input[type=range],input[type=color]{cursor:pointer}
+input{accent-color:#244e44}input[type=range]{min-height:23px;margin:0 0 9px;padding:0}
+input[type=checkbox]{width:17px;min-height:17px;margin:0;vertical-align:middle}
+button,.file{width:auto;background:#f9f9f1;font-size:13px;text-align:center;display:grid;place-items:center}
+button:hover,.file:hover{background:#e9eede}button:disabled{opacity:.55}
+#save{width:100%;background:#204d40;color:white;font-size:15px;min-height:49px}
+label span{float:right;font-variant-numeric:tabular-nums;color:#48695b}
+p{font-size:13px;line-height:1.55;color:#5b6b64}
+#stats{margin-left:auto;max-width:100%;border-radius:8px;background:#fbfaf5ce;padding:9px}
+@media(max-width:760px){main{display:block}section{height:53dvh;z-index:1}form{padding:18px}header{top:10px}header small{display:none}h1{font-size:30px;margin-bottom:12px}footer{gap:5px;left:3%;right:3%}#stats{font-size:11px}button{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main>
+<section aria-label="Tree preview">
+<header><small>Hanami / CC0</small><h2 id="title">Sakura</h2></header>
+<canvas aria-label="Drag to orbit. Scroll or pinch to zoom."></canvas>
+<footer><button id="reset">Fit view</button><button id="wind" aria-pressed="true">Wind on</button><output id="stats" role="status"></output></footer>
+</section>
+<form>
+<small>Stage Assets / Hanami</small>
+<h1>Tree nursery</h1>
+<label>Start from<select id="preset"></select></label>
+<div class="row">
+<label>Species<select id="species"><option value="sakura">Sakura</option><option value="pine">Pine</option><option value="oak">Oak</option></select></label>
+<label>Style<select id="style"><option>Botanical</option><option>Voxel</option></select></label>
+<label>Season<select id="season"><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></label>
+<label>Seed<input id="seed" type="number" min="0" max="4294967295" value="8" required></label>
+</div>
+<label>Height <span></span><input id="height" type="range" min="1" max="20" step=".1"></label>
+<label>Branching <span></span><input id="branching" type="range" min=".65" max="1.35" step=".01"></label>
+<label>Fullness <span></span><input id="fullness" type="range" min=".65" max="1.35" step=".01"></label>
+<div class="row">
+<label>Foliage tint<input id="color" type="color" value="#ffd4df"></label>
+<label>Palette<select id="palette"><option>Seasonal</option><option>Custom</option></select></label>
+<label><input type="checkbox" id="lite"> Light mesh</label>
+<label><input type="checkbox" id="slide"> Auto orbit</label>
+</div>
+<button id="save" disabled>Download GLB ↓</button>
+<div class="row"><button id="recipe" disabled>Save recipe ↓</button><button id="open">Open recipe ↑</button></div>
+<input type="file" accept=".json" hidden id="file">
+<p>Drag to orbit, pinch or scroll for detail. Wind runs in this preview. The GLB contains a static tree with embedded textures. Use a Hanami Stage project for animated wind and petals.</p>
+</form>
+</main>
+<!-- scripts -->
+</html>

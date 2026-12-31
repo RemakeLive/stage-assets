@@ -1,19 +1,15 @@
 # Editable project API v1
 
-The Stage 3D gallery reads `GET /stage-assets/api/v1/projects.json` on the Stage Assets Pages host. Publish the API before enabling the gallery. The existing [full downloads](downloads.md) still work independently. The catalog starts with the Costa tour and Hanami's light spring walk. The [annual garden](https://github.com/RemakeLive/stage-assets/tree/20894cae81d0bb86d22687b95fb58c61450297d4/docs/hanami) has a separate editor.
+The Stage 3D gallery reads `GET /stage-assets/api/v1/projects.json` on the Stage Assets Pages host. Publish the API before enabling the gallery. The existing [full downloads](downloads.md) still work independently. The catalog includes Costa, the original Hanami spring walk and a spring montage with ten editable pond fish. The larger [annual garden](hanami/year.md) has a separate editor and download.
 
 ## Reproduce the Pages output
 
-Run in a fresh checkout with Bun 1.4.4 and Node 22. The tests generate the portable Costa downloads before Vite copies them. Hanami lives on a different branch, so the build reads a fixed tree without switching branches or committing duplicate models.
+Run in a fresh checkout with Bun 1.4.4 and Node 22. The build regenerates Costa and Hanami downloads from their canonical sources before packing the API payloads.
 
 ```sh
 bun ci
 bun run test
 bun run build
-rev=20894cae81d0bb86d22687b95fb58c61450297d4
-git fetch --no-tags --depth=1 origin "$rev"
-mkdir .hanami
-git archive "$rev" scripts sdk public/assets/catalog.json 'public/assets/hanami-*.glb' public/assets/hanami-park.webp | tar -x -C .hanami
 bun run build:api
 ```
 
