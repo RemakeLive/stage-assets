@@ -15,7 +15,7 @@ function pigment(id,x,y,z,i,j){
   if(id==='carp')return h>.035+.012*Math.cos(z*22)?q:h<-.05?0xffdfa4:p
   if(id==='goldfish')return h<-.057||z>.41&&y<.02?0xfff4cc:h>.051?q:p
   const red=Math.min(...[[.35,.075,.015],[.13,.096,-.04],[-.056,.084,.038],[-.226,.046,0]]
-    .map(([a,r,b])=>((z-a)/r)**2+((x-b)/.12)**2))
+    .map(([a,r,b])=>((z-a)/r)**2+((x-b)/.103)**2))
   return red<1+n*.39&&h>-.004-.035*Math.sin(22*z)?q:p
 }
 
@@ -27,7 +27,7 @@ function model(id,voxel=false){
     const tint=new T.Color(color).multiplyScalar(k)
     for(const p of [a,b,c]){
       positions.push(...p.map(v=>v*len))
-      colors.push(tint.r,tint.g,tint.b)
+      colors.push(...tint.toArray().map(c=>Math.min(255,Math.round(c*255))))
     }
   }
   function quad(a,b,c,d,col,k){
@@ -139,7 +139,7 @@ function model(id,voxel=false){
   }
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute(positions,3))
-  g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  g.setAttribute('color',new T.Uint8BufferAttribute(colors,3,true))
   g.computeVertexNormals()
   const mat=new T.MeshStandardMaterial({roughness:.48,metalness:.035,vertexColors:true,side:T.DoubleSide})
   mat.name='Scales and rays'
