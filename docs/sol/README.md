@@ -11,7 +11,7 @@ In **Stage 3D → Open document**, choose the [18-second street project](../../p
 | Asset | Stage command | Triangles | File bytes | Placed GLB bytes |
 | --- | --- | ---: | ---: | ---: |
 | [Distant block](../../public/assets/costa-sol-distant.glb) | Import GLB | 49,294 | 3,373,528 | 3,373,528 |
-| [Medium block](../../public/assets/costa-sol-medium.glb) | Import GLB | 76,146 | 5,662,628 | 5,662,628 |
+| [Medium block](../../public/assets/costa-sol-medium.glb) | Import GLB | 92,322 | 6,339,104 | 6,339,104 |
 | [MIGA corner](../../public/assets/costa-miga-corner.stage-prefab.json) | Import structure | 67,976 | 4,312,484 | 3,638,300 |
 | [Editable block](../../public/assets/costa-sol.stage-prefab.json) | Import structure | 410,529 | 21,218,258 | 21,104,168 |
 | [Camera tour](../../public/assets/costa-sol.stage.json) | Open document | 413,641 | 28,397,003 | 21,273,708 |
@@ -31,7 +31,7 @@ The units are metres. The intersection centre is X = Z = 0 and Y points up. The 
 
 [![Upper gallery of MIGA overlooking the intersection](upper.webp)](upper.webp)
 
-Choose **high → Gallery** for the upper banquettes and seven stone tables. This view is 1.24 m above the floor. The lightweight versions simplify the rear wall, ceiling and seating. To recreate this still, run the following command with the preview server on 4190.
+Choose **high → Gallery** for the upper banquettes and seven stone tables. This view is 1.24 m above the floor. Medium retains the seven tables, lamps and seating with simpler profiles. Distant omits the tables and the ceiling beams. To recreate this still, run the following command with the preview server on 4190.
 
 ```sh
 node scripts/costa/shot.mjs costa-sol '{"width":1280,"height":720,"format":"webp","photo":true,"prefab":true,"eye":[-18.62,5.236,-12.805],"target":[-11.74,5.185,-11.58],"fov":64,"sky":true,"sunDirection":[-4,5,3]}' test-results/upper.webp
@@ -93,3 +93,45 @@ node scripts/costa/lumbre-film-check.mjs --sol
 ```
 
 The movie is written to `dist-pack/Sol.mp4` and stays outside Git. It uses the real Stage timeline at 1280 × 720, 24 fps, without audio. The editable composition is 1920 × 1080.
+
+## Verification
+
+The catalog build and 17 automated checks passed. Regeneration preserved all 113 earlier models, five Costa layouts and both earlier tours byte for byte. Khronos glTF Validator 2.0.0-dev.3.10 reported zero errors and warnings for 131 distinct GLBs, including all 125 catalog models and six additional vehicle components. Geometry checks sample the eight ramps, the shop entrance, the 20 treads and camera clearances at all three detail levels.
+
+Chromium exercised the built gallery at 1440 × 1000 and 390 × 844. After loading the Stage editor, the browser switched offline and imported and re-exported 13 GLBs, seven structures and three projects. The street re-export measured 28,397,025 bytes. Its models, transforms, lights, atmosphere, duration and camera keys survived the round trip.
+
+The silent reference movie has one AVC track with 432 samples over 18 seconds. The 14 decoded cut endpoints differed from their Stage captures by at most 10.072 mean RGB levels at 320 × 180. The reference file contains 10,762,923 bytes with SHA-256 `854b805bd5da0f8fc588cefcd9a0309dd525d5eb4621d5a9178742b50ea717d1`. Encoder output can vary with Chromium and codec version.
+
+## Matched street views
+
+[Full measurements and camera coordinates](comparison/measurements.json) come from Chromium 156.0.8078.79 with ANGLE SwiftShader on the cloud CPU. Hardware AMD performance remains unmeasured. The catalog renderer uses its own lighting and shadows. The Stage movie uses the editable high-detail models and Stage lighting.
+
+The comparison uses 60 matching 640 × 360 frames per version, ten along each of six camera moves. The wagon stays parked to compare the same geometry. A one-pixel readback waits for WebGL completion. Timing excludes initial loading and shader compilation. The counts below are frame means after culling.
+
+| Block | Submitted triangles | Draw calls | Median ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Editable | 207,901 | 260 | 766.4 | 985.8 |
+| Medium | 93,877 | 41 | 563.9 | 683.9 |
+| Distant | 50,044 | 9 | 295.0 | 352.7 |
+
+Medium reduced mean draw calls by 84% and median frame time by 26% in this run. Distant reduced them by 97% and 62%. The numbers under the lightweight views show mean absolute RGB differences from the editable version on a 0–255 scale.
+
+| Editable | Medium | Distant |
+| --- | --- | --- |
+| ![Editable Junction](comparison/high-5.png) Junction | ![Medium Junction](comparison/medium-5.png) 7.837 | ![Distant Junction](comparison/distant-5.png) 15.817 |
+| ![Editable Roadster](comparison/high-15.png) Roadster | ![Medium Roadster](comparison/medium-15.png) 12.642 | ![Distant Roadster](comparison/distant-15.png) 15.137 |
+| ![Editable Stop 07](comparison/high-25.png) Stop 07 | ![Medium Stop 07](comparison/medium-25.png) 11.207 | ![Distant Stop 07](comparison/distant-25.png) 23.363 |
+| ![Editable Entrance](comparison/high-35.png) Entrance | ![Medium Entrance](comparison/medium-35.png) 12.749 | ![Distant Entrance](comparison/distant-35.png) 14.666 |
+| ![Editable Bakery](comparison/high-45.png) Bakery | ![Medium Bakery](comparison/medium-45.png) 26.398 | ![Distant Bakery](comparison/distant-45.png) 31.730 |
+| ![Editable Arcade](comparison/high-55.png) Arcade | ![Medium Arcade](comparison/medium-55.png) 13.253 | ![Distant Arcade](comparison/distant-55.png) 20.129 |
+
+### Medium detail revision
+
+The [first pass](comparison/first-pass.json) removed narrow tubes from the bike, leaving disconnected wheels. It also dropped the line number and most of the display food. Keeping the bicycle, route sign, upper tables, lights and pastry trays raised geometry from 76,146 to 92,322 triangles. Both versions averaged 41 calls. With matching camera coordinates, RGB error dropped from 12.737 to 11.207 at the bus stop and from 31.271 to 26.398 at the counter. The revised run took longer at medium detail. Compare timing only within each run because the baseline also varied.
+
+| First pass | Revised medium |
+| --- | --- |
+| ![Simplified wheels and sign](comparison/first-stop.png) | ![Complete bicycle and route 07](comparison/medium-25.png) |
+| ![Simplified bread case](comparison/first-counter.png) | ![Four pastry trays and labels](comparison/medium-45.png) |
+
+For the car dashboards, pastry close-up or upper skylights, use the standalone models or high detail. Distant is intended for establishing views. It omits the bicycle and compresses the surrounding façades.
