@@ -7,6 +7,11 @@ const fromTour=(id,shot)=>{
   return {eye,target,fov}
 }
 const shots={
+  'parada':['costa-parada',{prefab:true,...fromTour('costa-parada','Stop 07'),sunDirection:[-4,5,3]}],
+  'bicycle':['costa-parada',{prefab:true,...fromTour('costa-parada','Cycle rack'),sunDirection:[-4,5,3]}],
+  'penthouse':['costa-ola-furnished',{...fromTour('costa-ola-furnished','Salon'),interior:true}],
+  'suite':['costa-ola-residence',{...fromTour('costa-ola-residence','Suite'),interior:true}],
+  'floor-plan':['costa-ola-residence',{cutaway:true,direction:[.16,3.56,1],padding:1.03}],
   'street':['costa-paseo',{prefab:true,...fromTour('costa-paseo','Mirador'),sunDirection:[-4,5,3]}],
   'living':['costa-villa',{...fromTour('costa-villa','Salon'),sunDirection:[-2,3,4]}],
   'kitchen':['costa-villa',{...fromTour('costa-villa','Kitchen'),sunDirection:[-2,3,4]}],

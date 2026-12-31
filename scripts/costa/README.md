@@ -10,9 +10,19 @@ All dimensions are metres. The ground pivot is the centre of the exact X/Z bound
 - The seven placements in `villa.mjs` align furniture with the empty shell. The complete street uses the finished house once. The separate room structure lets you rearrange furniture without importing a second house.
 - The four Wheel groups are centred on the axles. Rotate around local X for rolling. The van's CargoDoorL and CargoDoorR pivots open about local Y through −1.73 and +1.73 radians respectively. No animation clips are included.
 
+## Shot planning
+
+**Open document** loads `costa-tour.stage.json` as one 20-second sequence. Five slow camera moves are separated by hard cuts. Hold keys park the two inactive sets below the far plane. A separate seascape and garden dress the windows. Stage still decodes all models on opening. To work on one room alone, load the house or apartment GLB instead. The project includes the exact MIT Characters layer used by Stage c34c5c13. If a different editor version asks for its local renderer before export, use **World → Replace with current Characters**.
+
+**Paseo** has two optional static GLBs. The medium version keeps the foreground car's original panels and wheels, simplifies furniture and replaces each palm leaflet with a tapered triangle. The distant version uses a villa shell, folded fronds and closed vehicle silhouettes. Both bake a compact material palette with per-vertex colour. In the same world frame as the full structure, set the model position from `lod.position` in the catalog. The levels are manual and cannot be disassembled. Use the 30-part prefab for layout edits.
+
+**Ola** has a furnished top floor, both standalone and fitted to the building. Add 13.44 m to the standalone camera and target heights for integrated shots. Only the top residence, café, lobby and roof have interiors. The lower residential floors are façade shells. The elevator is static. **Parada 07** places the building at the plaza by the transit stop. The gallery's **Cutaway** removes the roof from the standalone apartment.
+
+**Mirador details** use a 320 mm reveal for the window and entrance. PivotLeaf rotates around local Y by +π/2. SlidingLight moves from +0.834 to −0.834 on local X. The drawer nodes VanityDrawerL and VanityDrawerR move +0.36 m on Z. OvenDoor rotates +π/2 around X. The island worktop is at 0.9 m. The stair rises 3.24 m toward −Z in 18 steps. Add landing rails at [±0.602, 3.24, −3.6] with 90° yaw.
+
 ## Build and check
 
-To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, eight 1080p stills and a [Spanish camera guide](LEEME.md).
+To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, Stage project, thirteen 1080p stills and a [Spanish camera guide](LEEME.md).
 
 Run from the repository root with Bun 1.4.4 and Node 24.22.3. The generator uses Three.js, indexed material batches and original periodic 128 × 128 PNG base colour and roughness maps. There are no external textures, models or decoding extensions.
 
@@ -32,12 +42,12 @@ node scripts/voxel-browser-test.mjs
 node scripts/costa/browser-test.mjs
 ```
 
-For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. Use the **Cargo bay** camera in the Vela preview to inspect the open rear doors. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
+For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street, district, modules, transit, apartment, bay). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. Use the **Cargo bay** camera in the Vela preview to inspect the open rear doors. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
 
-To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports three GLBs and both structures, exports the resulting projects, then checks the bytes and transforms.
+To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports seven GLBs and three structures, exports the resulting projects and checks bytes and transforms. It opens the tour, seeks to both ends of each shot and verifies the exported keys. Use `--tour` for this last check alone.
 
 ## Budgets
 
-Each asset has one entry in catalog.assets. The two layouts live in catalog.scenes, separate from the original voxel structures. GLBs must fit within 8 MiB. Each layout has at most 512 placements with a combined decoded payload below 32 MiB. Count every occurrence because Stage stores a copy of the model for each placement. The scene fields bytes and placementBytes report the prefab file size and this expanded binary total. The exported Stage document must fit within 64 MiB.
+Each asset has one entry in catalog.assets. The three layouts live in catalog.scenes, separate from the original voxel structures. GLBs must fit within 8 MiB. Each layout has at most 512 placements with a combined decoded payload below 32 MiB. Count every occurrence because Stage stores a copy of the model for each placement. The scene fields bytes and placementBytes report the prefab file size and this expanded binary total. The exported Stage document must fit within 64 MiB.
 
-All except the two detailed buildings stay below 40,000 triangles. The complete house and apartment block have a 95,000-triangle ceiling. Draws count indexed mesh primitives before frustum culling, extra shadow passes or double-sided transparency.
+The default ceiling is 40,000 triangles. The original villa and Ola block have a 95,000-triangle ceiling. The top-floor unit and furnished tower have ceilings of 75,000 and 140,000. Street variants have ceilings of 120,000 and 50,000. Draws count indexed mesh primitives before frustum culling, extra shadow passes or double-sided transparency.

@@ -1,5 +1,7 @@
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {actions} from '../../src/views.js'
+import {sha256} from './export.mjs'
 import {chromium} from '@playwright/test'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const costa=catalog.assets.filter(a=>a.style==='Costa / Architecture')
@@ -45,6 +47,22 @@ try {
   await page.getByRole('link',{name:'Editable Stage prefab ↓'}).click()
   assert.equal((await download).suggestedFilename(),'costa-paseo.stage-prefab.json')
   await close()
+  const tour=page.waitForEvent('download')
+  await page.getByRole('link',{name:/Stage tour/}).click()
+  assert.equal(sha256(await readFile(await (await tour).path())),catalog.projects[0].sha256)
+  await button('Explore Parada 07').click()
+  await ready()
+  for(const shot of ['Facade','Cycle rack','Stop 07'])await button(shot).click()
+  await close()
+  for(const id of [...Object.keys(actions),'costa-ola-residence','costa-ola-furnished']){
+    await button('Preview '+costa.find(a=>a.id===id).name).click()
+    await ready()
+    const shots=actions[id]?['Open']:['Kitchen','Suite','Salon']
+    if(id==='costa-ola-residence')shots.unshift('Cutaway')
+    for(const shot of shots)await button(shot).click()
+    await button('Overview').click()
+    await close()
+  }
   for(const name of ['Casa Mirador','Nácar fastback','Vela service van','Casa Mirador']){
     await button('Preview '+name).click()
     await ready()

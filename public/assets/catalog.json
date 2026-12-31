@@ -1754,20 +1754,20 @@
       "license": "CC0-1.0",
       "model": "costa-paseo-medium.glb",
       "preview": "costa-paseo-medium.webp",
-      "bytes": 5952236,
-      "triangles": 109240,
+      "bytes": 6563732,
+      "triangles": 113092,
       "draws": 15,
       "size": [
-        62.649,
+        62.166,
         20.383,
         30
       ],
-      "sha256": "3cca7d0abccf47a6a14e1b1c1a7258ff95838d0619a301cd84da8bb25e476bf6",
+      "sha256": "c7b7a1544acdecedcbba9fa48da0437ce50327f221a95e7e8ad45c994439a43e",
       "lod": {
         "source": "costa-paseo",
         "level": "medium",
         "position": [
-          0.001611,
+          -0.081113,
           0,
           -6
         ]
@@ -1783,15 +1783,15 @@
       "license": "CC0-1.0",
       "model": "costa-paseo-distant.glb",
       "preview": "costa-paseo-distant.webp",
-      "bytes": 2644012,
-      "triangles": 40127,
+      "bytes": 2713384,
+      "triangles": 41105,
       "draws": 6,
       "size": [
         62.369,
         20.383,
         30
       ],
-      "sha256": "eff6ff02af595963199d587dd4efcfeccd1160ee5245e2bcfc872c4e7c6b6ff3",
+      "sha256": "3fa57a396af565c39afdf0649d96cb6b56ff2b8b768cdcab1cb7b60a241d5908",
       "lod": {
         "source": "costa-paseo",
         "level": "distant",
@@ -1801,6 +1801,286 @@
           -6
         ]
       }
+    },
+    {
+      "id": "costa-stair",
+      "name": "Mirador · open stair flight",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-stair.glb",
+      "preview": "costa-stair.webp",
+      "bytes": 671324,
+      "triangles": 12136,
+      "draws": 21,
+      "size": [
+        1.35,
+        4.29,
+        5.4
+      ],
+      "sha256": "b3a2aa071e5c50801f281623a84c9508748e390fc84a70c28a5d060051ee30e2"
+    },
+    {
+      "id": "costa-rail",
+      "name": "Mirador · glass balustrade",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-rail.glb",
+      "preview": "costa-rail.webp",
+      "bytes": 82316,
+      "triangles": 1056,
+      "draws": 6,
+      "size": [
+        1.8,
+        1.05,
+        0.095
+      ],
+      "sha256": "7915196ab1c8f90a970c830c3b6a14dc0a8f213a0912fbb2144b0c1031f7c610"
+    },
+    {
+      "id": "costa-window",
+      "name": "Mirador · sliding picture window",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-window.glb",
+      "preview": "costa-window.webp",
+      "bytes": 249080,
+      "triangles": 4700,
+      "draws": 20,
+      "size": [
+        3.6,
+        2.4,
+        0.32
+      ],
+      "sha256": "e514ad4ad48f633a4f4aa935c8a8ffde137f58b9118dd4f26575d3c9816e5c95"
+    },
+    {
+      "id": "costa-door",
+      "name": "Mirador · pivot entrance",
+      "category": "Architecture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-door.glb",
+      "preview": "costa-door.webp",
+      "bytes": 255216,
+      "triangles": 4544,
+      "draws": 18,
+      "size": [
+        2.4,
+        3,
+        0.32
+      ],
+      "sha256": "d7482dde5e61527ca6dab153ce822d681a434c1dba44df6848e0c3396039fee7"
+    },
+    {
+      "id": "costa-vanity",
+      "name": "Mirador · double vanity",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-vanity.glb",
+      "preview": "costa-vanity.webp",
+      "bytes": 593556,
+      "triangles": 12940,
+      "draws": 37,
+      "size": [
+        1.8,
+        2.2,
+        0.6
+      ],
+      "sha256": "e83af43dc3819170150a1f3b8642da32b564846686b52a93eab2746a536ce38d"
+    },
+    {
+      "id": "costa-island",
+      "name": "Mirador · chef’s island",
+      "category": "Furniture",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-island.glb",
+      "preview": "costa-island.webp",
+      "bytes": 625780,
+      "triangles": 13756,
+      "draws": 40,
+      "size": [
+        2.4,
+        1.187,
+        1.1
+      ],
+      "sha256": "5be205f10bef7a9c052fc30709040d3b035d58daed3780b6ff5049b5e82ca618"
+    },
+    {
+      "id": "costa-shelter",
+      "name": "Canopy stop 07",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-shelter.glb",
+      "preview": "costa-shelter.webp",
+      "bytes": 461508,
+      "triangles": 10708,
+      "draws": 24,
+      "size": [
+        3.687,
+        2.658,
+        1.588
+      ],
+      "sha256": "0900ac7e301ec870fa36565c16613d24586d7848a39ae22f20bbfeec6902cf41"
+    },
+    {
+      "id": "costa-cycle",
+      "name": "Marigold commuter + rack",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-cycle.glb",
+      "preview": "costa-cycle.webp",
+      "bytes": 428316,
+      "triangles": 11164,
+      "draws": 13,
+      "size": [
+        1.787,
+        1.039,
+        0.627
+      ],
+      "sha256": "64b987390c8cda8931624ef4661070539605218d3a0fe62f09c07b823eed61a0"
+    },
+    {
+      "id": "costa-fig",
+      "name": "Street fig + grate",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-fig.glb",
+      "preview": "costa-fig.webp",
+      "bytes": 682244,
+      "triangles": 14764,
+      "draws": 11,
+      "size": [
+        3.832,
+        4.862,
+        3.645
+      ],
+      "sha256": "dce407cc6d63056689d2e1dee5f5a6563c89be5ec382b2ff2a464816b4187c29"
+    },
+    {
+      "id": "costa-bollard",
+      "name": "Iroko light bollard",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-bollard.glb",
+      "preview": "costa-bollard.webp",
+      "bytes": 202404,
+      "triangles": 4704,
+      "draws": 9,
+      "size": [
+        0.314,
+        0.877,
+        0.314
+      ],
+      "sha256": "0fd3111b82befe6772911a3bd1bfe9fba5e9df896a80fadfc87b5439fbdb3d54"
+    },
+    {
+      "id": "costa-charge",
+      "name": "Curbside EV charger",
+      "category": "Streets",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-charge.glb",
+      "preview": "costa-charge.webp",
+      "bytes": 211608,
+      "triangles": 5020,
+      "draws": 16,
+      "size": [
+        0.725,
+        1.62,
+        0.414
+      ],
+      "sha256": "f75abdd4349bb237ba281340b7d69d9499d7d1239a683fab880ba2c475b0584f"
+    },
+    {
+      "id": "costa-ola-residence",
+      "name": "Ola top-floor residence",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-ola-residence.glb",
+      "preview": "costa-ola-residence.webp",
+      "bytes": 2849156,
+      "triangles": 68564,
+      "draws": 96,
+      "size": [
+        17,
+        3.52,
+        12.551
+      ],
+      "sha256": "d3d2dc70d4ea370b0df8eb4143b9f2ae9db65da655ea5bdb12bc99f2b506b9c0"
+    },
+    {
+      "id": "costa-ola-furnished",
+      "name": "Ola with furnished residence",
+      "category": "Buildings",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-ola-furnished.glb",
+      "preview": "costa-ola-furnished.webp",
+      "bytes": 5445384,
+      "triangles": 121390,
+      "draws": 164,
+      "size": [
+        17,
+        20.134,
+        12.551
+      ],
+      "sha256": "f3313df1ea933dde7e9bcbc65a0055e79fc03befc41561fd240684ffb91fef94"
+    },
+    {
+      "id": "costa-bay",
+      "name": "Bahía · islands and sailboats",
+      "category": "Landscape",
+      "style": "Costa / Architecture",
+      "unit": "meter",
+      "metersPerUnit": 1,
+      "license": "CC0-1.0",
+      "model": "costa-bay.glb",
+      "preview": "costa-bay.webp",
+      "bytes": 558852,
+      "triangles": 5242,
+      "draws": 8,
+      "size": [
+        180,
+        13.243,
+        180
+      ],
+      "sha256": "d328b01958ad7c46b6ba4f302648928d55f536f397ae675d156820f1c7d4ce8e"
     }
   ],
   "scenes": [
@@ -1823,6 +2103,27 @@
       "placementBytes": 19617092,
       "triangles": 447462,
       "sha256": "83714ebaea85eef9069d93806d7095a75ab206cb53c98d8210d9fe6abfdd5ba4"
+    },
+    {
+      "id": "costa-parada",
+      "name": "Parada 07 · Ola",
+      "prefab": "costa-parada.stage-prefab.json",
+      "parts": 14,
+      "bytes": 13164432,
+      "placementBytes": 10552232,
+      "triangles": 241124,
+      "sha256": "1d2aeb1f21e5f6c7ca3d4c162e9f5644df1a74a74472e5d47373bd486aecf570"
+    }
+  ],
+  "projects": [
+    {
+      "id": "costa-tour",
+      "name": "Costa · Del paseo al ático",
+      "file": "costa-tour.stage.json",
+      "duration": 20000,
+      "shots": 5,
+      "bytes": 19587711,
+      "sha256": "64ff18aaabe3eb38f0913e0904704fe9fc8dda27f5266cf4be9603a8eb8ab310"
     }
   ]
 }

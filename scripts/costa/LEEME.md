@@ -1,8 +1,17 @@
 # Costa · guía para grabar en Stage 3D
 
+## Reproducir el recorrido
+
+En Stage 3D elige **Abrir documento** y selecciona `costa-tour.stage.json` en la raíz del paquete. Pulsa reproducir o desplaza el cursor de tiempo. El proyecto incluye la avenida a los 0 s, el salón de Mirador a los 4 s, la cocina a los 8 s, el ático de Ola a los 12 s y su dormitorio a los 16 s. Dura 20 s y no lleva audio. Todos los modelos viajan dentro del proyecto. Si otra versión del editor solicita actualizar el componente para exportar, entra en **Mundo → Reemplazar por Characters actual**.
+
+Para trabajar con menos carga usa un GLB por plano. Elige `costa-paseo-medium.glb` para la calle o `costa-paseo-distant.glb` para vistas lejanas. En primeros planos usa el modelo individual. Las variantes de la calle están agrupadas por material. La estructura completa permite mover los vehículos y edificios.
+
+## Montar una escena
+
 Abre una escena vacía y elige **Añadir objeto → Importar estructura**. Los archivos están en la carpeta `assets`.
 
 - **costa-paseo.stage-prefab.json** carga la avenida, los edificios, el jardín y los vehículos. Selecciona el grupo para mover el conjunto o edita sus 30 componentes por separado.
+- **costa-parada.stage-prefab.json** carga la parada de autobús, la bicicleta, el cargador, el cruce y el edificio Ola con su ático amueblado.
 - **costa-mirador.stage-prefab.json** carga únicamente la casa, con seis grupos de mobiliario independientes y la estructura del edificio. Es una buena elección para las tomas interiores.
 - Para colocar una pieza por separado, utiliza **Añadir objeto → Importar GLB**. `costa-villa.glb` ya contiene el mobiliario. `costa-villa-shell.glb` es la versión vacía.
 
@@ -10,7 +19,7 @@ Todas las medidas se expresan en metros. El eje Y apunta hacia arriba y la facha
 
 ## Lista de planos
 
-La carpeta `1080p` contiene ocho imágenes WebP de 1920 × 1080. Puedes usar las siguientes cámaras como punto de partida. Estas coordenadas suponen que Stage ha colocado el grupo de la estructura en [0, 0, 4]. Si mueves el grupo, aplica el mismo desplazamiento a la cámara y al objetivo.
+La carpeta `1080p` contiene trece imágenes WebP de 1920 × 1080. Puedes usar las siguientes cámaras como punto de partida. Estas coordenadas suponen que Stage ha colocado el grupo de la estructura en [0, 0, 4]. Si mueves el grupo, aplica el mismo desplazamiento a la cámara y al objetivo.
 
 | Estructura | Plano | Cámara X, Y, Z | Objetivo X, Y, Z | Campo vertical |
 | --- | --- | --- | --- | --- |
@@ -19,6 +28,6 @@ La carpeta `1080p` contiene ocho imágenes WebP de 1920 × 1080. Puedes usar las
 | Mirador | Salón | −1.04, 1.85, 7.15 | −4.42, 1.6, 2.35 | 63° |
 | Mirador | Cocina | −2.237, 1.797, 3.446 | −4.597, 1.493, 0.13 | 54° |
 
-La iluminación de las imágenes utiliza un cielo y sombras de contacto en el visor de captura. El resultado en Stage depende de la iluminación configurada en el proyecto. Las viviendas superiores de Ola muestran fachadas y balcones. La planta baja tiene una cafetería amueblada y la azotea incluye una terraza.
+La iluminación de las imágenes utiliza un cielo y sombras de contacto en el visor de captura. El resultado en Stage depende de la iluminación configurada en el proyecto. Usa `costa-ola-residence.glb` para el ático independiente o `costa-ola-furnished.glb` para todo el edificio. Los demás pisos residenciales muestran fachadas y balcones. La planta baja tiene una cafetería amueblada y la azotea incluye una terraza.
 
-Los modelos, materiales, estructuras e imágenes se distribuyen bajo CC0 1.0. Generadores y pruebas en [RemakeLive/stage-assets, PR 2](https://github.com/RemakeLive/stage-assets/pull/2).
+Los modelos, materiales, estructuras e imágenes se distribuyen bajo CC0 1.0. El componente de Stage incluido en el recorrido usa la licencia MIT y conserva el aviso en los créditos. Generadores y pruebas en [RemakeLive/stage-assets, PR 2](https://github.com/RemakeLive/stage-assets/pull/2).

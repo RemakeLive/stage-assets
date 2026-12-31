@@ -1,7 +1,9 @@
 <script setup>
 import {computed,onMounted,onBeforeUnmount,ref,watch,nextTick} from 'vue'
-import {views,tours} from './views.js'
+import {views,tours,actions} from './views.js'
 const scenes=ref([])
+const tour=ref(null)
+const parada=computed(()=>scenes.value.find(x=>x.id==='costa-parada'))
 const featured=computed(()=>scenes.value.find(x=>x.id==='costa-paseo'))
 const editable=computed(()=>scenes.value.find(x=>x.id==='costa-mirador'))
 const costa='Costa / Architecture'
@@ -85,6 +87,13 @@ async function preview(asset){
       const roof=model.getObjectByName("Roof_and_lighting")
       if(roof){roof.visible=shot?.[0]!=="Cutaway";renderer.shadowMap.needsUpdate=true}
       const preset=shot?.[0]
+      const action=actions[asset.id]
+      if(action){
+        const [node,property,axis,closed,open]=action
+        model.getObjectByName(node)[property][axis]=preset==='Open'?open:closed
+        model.updateMatrixWorld(true)
+        renderer.shadowMap.needsUpdate=true
+      }
       if(asset.id==='costa-vela'){
         const angle=preset==='Cargo bay'?1.73:0
         model.getObjectByName('CargoDoorL').rotation.y=-angle
@@ -121,7 +130,7 @@ async function preview(asset){
 }
 watch([selected,quality],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
-onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
 function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
 </script>
@@ -133,7 +142,11 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <div><p class="eyebrow">COSTA / ARCHITECTURE</p><h2>Paseo del Sol</h2>
   <p>Explore a furnished home, a ceramics studio and a corner café along a coastal avenue. Open {{featured.parts}} editable parts in Stage 3D.</p>
   <button class="primary" @click="selected=featured">Explore in 3D</button>
-  <button class="browse" @click="style=costa">Browse Costa ↓</button></div>
+  <button class="browse" @click="style=costa">Browse Costa ↓</button>
+  <div class="extras">
+    <a v-if="tour" :href="base+tour.file" :download="tour.file">Stage tour · {{tour.duration/1000}}s · {{bytes(tour.bytes)}} ↓</a>
+    <button v-if="parada" @click="selected=parada">Explore Parada 07</button>
+  </div></div>
 </section>
 <div class="toolbar"><label class="search"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.7"/><path d="M10 10l5 5"/></svg><input v-model="query" placeholder="Search assets" aria-label="Search assets"></label><label class="style-select"><select v-model="style" aria-label="Art style"><option v-for="s in styles" :key="s" :value="s">{{s==='All'?'All styles':s}}</option></select></label><div class="filters"><button v-for="c in categories" :key="c" :class="{active:category===c}" @click="category=c">{{c}}</button></div><small>{{filtered.length}} results</small></div>
 <div class="grid"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>

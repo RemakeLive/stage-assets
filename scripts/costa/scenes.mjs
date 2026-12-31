@@ -21,12 +21,24 @@ export const paseo=[
   place('bench',-12.21,.25,-2.81),place('planter',-16.01,.25,-2.66),
   place('planter',18.55,.25,-3.55),place('planter',24.25,.25,-3.55),
 ]
+// One 20 × 18 m plaza behind two 12 m road tiles. The glazed shelter
+// stands at the back of the footway with a clear path in front.
+const parada=[
+  place('plaza',0,0,-15),place('ola-furnished',0,.25,-14.3),
+  place('avenue',-6,0,0),place('crossing',6,0,0),
+  place('shelter',-3.65,.25,-5.15),place('cycle',.12,.25,-4.19),
+  place('fig',-7.38,.25,-4.24),place('fig',8.32,.25,-4.24,90),
+  place('bollard',-5.88,.25,-3.99),place('charge',-1.19,.25,-4.11),
+  place('bench',3.1,.25,-6.52),place('bin',4.6,.25,-6.55),
+  place('brasa',-.95,.1,-1.76,-90),place('lamp',-9.66,.25,-3.58),
+]
 export async function writeScenes(dir,rows) {
   const index=new Map(rows.map(a=>[a.id,a]))
   const scenes=[]
   for(const [id,name,parts] of [
     ['costa-mirador','Casa Mirador · editable rooms',villaPlacements],
     ['costa-paseo','Paseo del Sol',paseo],
+    ['costa-parada','Parada 07 · Ola',parada],
   ]) {
     const assets={},objects=[]
     let placementBytes=0,triangles=0

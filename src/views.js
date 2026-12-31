@@ -1,4 +1,18 @@
 export const views={
+  'costa-stair':[1.57,.44,1.86],
+  'costa-rail':[.86,.54,1.5],
+  'costa-window':[1.05,.42,1.65],
+  'costa-door':[.89,.5,1.8],
+  'costa-vanity':[.91,.52,1.89],
+  'costa-island':[1.13,.91,1.71],
+  'costa-shelter':[1,.68,1.96],
+  'costa-cycle':[.91,.699,2.16],
+  'costa-fig':[1,.68,1.83],
+  'costa-bollard':[1,.61,1.65],
+  'costa-charge':[.97,.557,1.92],
+  'costa-ola-furnished':[1.08,.42,1.55],
+  'costa-ola-residence':[.54,.57,1.53],
+  'costa-bay':[.5,.81,1.4],
   'costa-bathroom':[-1.55,.72,1],
   'costa-lounge':[-1.55,.72,1],
   'costa-villa':[-.81,.46,1.55],
@@ -16,7 +30,27 @@ export const views={
   'costa-kitchen':[-.8,.67,1.58],
   'costa-study':[-1.6,.67,.83],
 }
+export const actions={
+  'costa-door': ['PivotLeaf','rotation','y',0,Math.PI*.5],
+  'costa-window': ['SlidingLight','position','x',.834,-.834],
+  'costa-vanity': ['VanityDrawerL','position','z',0,.36],
+  'costa-island': ['OvenDoor','rotation','x',0,Math.PI*.5],
+}
+const residence=[
+  ['Salon',[.338,1.899,-.776],[3.428,1.449,1.997],71],
+  ['Kitchen',[3.906,1.954,.189],[1.85,1.572,-3.352],65],
+  ['Suite',[-2.382,1.94,3.898],[-4.725,1.439,.517],64],
+]
+const raise=([x,y,z])=>[x,y+13.44,z]
 export const tours={
+  ...Object.fromEntries(Object.keys(actions).map(id=>[id,[['Open']]])),
+  'costa-parada':[
+    ['Stop 07',[-7.39,1.84,3.7],[-3.09,1.38,-5.1],41],
+    ['Cycle rack',[1.28,1.26,-2.985],[.12,.742,-4.19],57],
+    ['Facade',[12.2,4.56,8.14],[0,9.48,-12.74],63],
+  ],
+  'costa-ola-residence':[['Cutaway'],...residence],
+  'costa-ola-furnished':residence.map(([label,eye,target,fov])=>[label,raise(eye),raise(target),fov]),
   'costa-vela':[['Cargo bay']],
   'costa-paseo':[
     ['Mirador',[-10,4.6,12],[0,1.95,-10],37],

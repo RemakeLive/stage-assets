@@ -7,6 +7,7 @@ import {sha256,style} from './export.mjs'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const assets=catalog.assets.filter(a=>a.style===style)
 const scenes=catalog.scenes.filter(s=>s.id.startsWith('costa-'))
+const projects=catalog.projects.filter(p=>p.id.startsWith('costa-'))
 const files=new Map()
 async function add(path,key=path,expected){
   const data=await readFile(path)
@@ -19,11 +20,12 @@ for(const a of assets){
   await add('public/assets/'+a.model,'assets/'+a.model,a.sha256)
   await add('public/assets/'+a.preview,'assets/'+a.preview)
 }
+for(const p of projects)await add('public/assets/'+p.file,p.file,p.sha256)
 for(const s of scenes)await add('public/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
 for(const file of (await readdir('docs/costa')).sort()){
   if(file.endsWith('.webp'))await add('docs/costa/'+file,'1080p/'+file)
 }
-files.set('assets/catalog.json',Buffer.from(JSON.stringify({version:1,assets,scenes},null,2)+'\n'))
+files.set('assets/catalog.json',Buffer.from(JSON.stringify({version:1,assets,scenes,projects},null,2)+'\n'))
 const entries=Object.fromEntries([...files].map(([key,value])=>['Costa/'+key,value]))
 const bytes=zipSync(entries,{level:6,mtime:new Date(2026,0,1)})
 await mkdir('dist-pack',{recursive:true})

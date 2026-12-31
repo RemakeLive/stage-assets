@@ -8,11 +8,14 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 [![Paseo del Sol, rendered from its Stage structure](public/assets/costa-paseo.webp)](public/assets/costa-paseo.stage-prefab.json)
 
-24 original CC0 models in metres. Choose **Browse Costa** in the gallery, or choose **Explore in 3D** to load the complete street. Use **Stage 3D → Add object → Import structure** for either layout below.
+40 original CC0 models in metres. Start with **Stage 3D → Open document** and the [20-second camera tour](public/assets/costa-tour.stage.json). It moves from the avenue to Casa Mirador and the furnished penthouse at Ola. All models are embedded.
+
+Choose **Explore in 3D** for the medium street preview. Switch to **high** for the full layout or **distant** for long shots. Each static variant downloads as one GLB. To rearrange objects choose **Stage 3D → Add object → Import structure** with one of the layouts below.
 
 | Structure | Contents |
 | --- | --- |
 | [Paseo del Sol](public/assets/costa-paseo.stage-prefab.json) | 30 editable placements, including Casa Mirador, a ceramics atelier with a work loft, Ola apartments, a café, three vehicles, street furniture, palms and gardens. |
+| [Parada 07](public/assets/costa-parada.stage-prefab.json) | 14 parts with the furnished Ola building, bus shelter, bicycle, street figs, charging point and crossing. |
 | [Casa Mirador](public/assets/costa-mirador.stage-prefab.json) | Shell plus six movable furniture suites. Also available as [one furnished GLB](public/assets/costa-villa.glb). |
 
 In the Casa Mirador preview, choose **Cutaway** to hide the roof or use the interior camera buttons. The roof is a named assembly in the GLB. The apartment block has a furnished café, balconies and a rooftop terrace. Its residential floors are exterior sets. The models are static. Light fixtures use emissive surfaces, so add lights in your renderer for illumination.

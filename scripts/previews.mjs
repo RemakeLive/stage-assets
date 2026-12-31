@@ -2,7 +2,8 @@ import {chromium} from '@playwright/test'
 import {readFile,writeFile} from 'node:fs/promises'
 import {views} from '../src/views.js'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json','utf8'))
-const rows=catalog.assets.filter(a=>!process.argv[2]||a.id.startsWith(process.argv[2]))
+const prefixes=process.argv.slice(2)
+const rows=catalog.assets.filter(a=>!prefixes.length||prefixes.some(p=>a.id.startsWith(p)))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:[
   '--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try {
@@ -10,7 +11,10 @@ try {
   await page.goto('http://127.0.0.1:4190/preview.html')
   await page.waitForFunction(()=>typeof window.capture==='function')
   for(const a of rows){
-    const data=await page.evaluate(([id,direction])=>window.capture(id,{direction}),[a.id,views[a.id]])
+    const opts={direction:views[a.id]}
+    if(a.id==='costa-ola-residence')Object.assign(opts,{cutaway:true,direction:[.3,3.33,1]})
+    if(a.lod)Object.assign(opts,{sky:true,position:a.lod.position,eye:[-22,13,31],target:[0,5,-7],fov:44})
+    const data=await page.evaluate(([id,opts])=>window.capture(id,opts),[a.id,opts])
     await writeFile('public/assets/'+a.preview,Buffer.from(data,'base64'))
     console.log(a.id)
   }

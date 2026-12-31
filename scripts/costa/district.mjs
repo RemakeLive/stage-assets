@@ -14,12 +14,40 @@ const leaf=finish('Date palm',0x688139,.87,0,null,{side:T.DoubleSide})
 const shade=finish('Deep palm',0x385e30,.79,0,null,{side:T.DoubleSide})
 const trunk=finish('Bark',0x825839,.75,0,'walnut')
 
+// Sample the actual date-palm crown. Each leaflet tapers to a single
+// triangle. Two points on each tube ring keep the connecting stem intact.
+function feather(g,crown){
+  const branches=group(g,'Crown',...crown.position.toArray())
+  for(const part of crown.children){
+    const source=part.geometry,pos=source.attributes.position
+    const geo=source.clone()
+    if(source.type==='TubeGeometry'){
+      const {radialSegments:n,tubularSegments:k}=source.parameters,ix=[]
+      const stride=n+1,opposite=Math.floor(n/2)
+      for(let j=0;j<k;j++){
+        const v=j*stride,r=v+opposite
+        ix.push(v,r,v+stride,v+stride,r,r+stride)
+      }
+      geo.setIndex(ix)
+    }else{
+      const base=new T.Vector3().fromBufferAttribute(pos,1)
+      for(const i of [0,2]){
+        const vertex=new T.Vector3().fromBufferAttribute(pos,i).lerp(base,-1.34)
+        geo.attributes.position.setXYZ(i,...vertex.toArray())
+      }
+      geo.setIndex([0,2,pos.count-2])
+    }
+    mesh(branches,part.material,geo)
+  }
+}
+
 // A folded, scalloped strip replaces the hundreds of individual pinnae.
-function grove(g,far) {
+function grove(g,far,src) {
   const rng=seed(498)
   beam(g,trunk,[0,0,0],[.09,2.4,.12],.234,.148,7)
   beam(g,trunk,[.09,2.4,.12],[.26,4.31,0],.151,.224,7)
-  const count=far?14:22,steps=far?5:10
+  if(!far)return feather(g,src.getObjectByName('Feather crown'))
+  const count=14,steps=5
   for(let i=0;i<count;i++){
     const a=2.4*i,t=i/count, r=(1.8+.8*Math.sin(t*PI))*(.84+.16*rng())*(1-t**8)
     const positions=[],indices=[]
@@ -131,7 +159,10 @@ function simplify(o,asset,far) {
   const [thin,mid,long]=ext.clone().multiply(scale).toArray().sort((a,b)=>a-b)
   if(['costa-nacar','costa-brasa','costa-vela'].includes(asset))return geo
   const limit=far?.54:.231
-  if(long<limit || (long<limit*2.5 && mid<(far?.123:.049))) return null
+  if(asset==='costa-palm')return geo
+  if(asset==='costa-bench'||asset==='costa-lamp'){
+    if(long<.21)return null
+  }else if(long<limit || (long<limit*2.5 && mid<(far?.123:.049)))return null
   const kind=geo.constructor.name
   if(kind==='RoundedBoxGeometry'||kind==='BoxGeometry'){
     const [x,y,z]=ext.toArray()
@@ -206,7 +237,7 @@ function assembleDistrict(root,far) {
       const pivot=bounds.getCenter(new T.Vector3())
       pivot.y=bounds.min.y
       const prefab=new T.Group()
-      if(asset==='costa-palm')grove(prefab,far)
+      if(asset==='costa-palm')grove(prefab,far,src)
       else if(far&&asset==='costa-villa')recipes.get('costa-villa-shell')(prefab)
       else if(asset==='costa-vela'||asset==='costa-brasa'||far&&asset==='costa-nacar')traffic(prefab,asset)
       else prefab.add(src)

@@ -425,3 +425,6 @@ export const urban = [
   ['costa-ola-cafe','Ola corner café','Buildings',g=>cafe(g,true)],
   ['costa-ola-pergola','Ola rooftop lounge','Buildings',g=>pavilion(group(g,'Timber pergola'))]
 ]
+
+// Common construction datums and subassemblies for the furnished variant.
+export { lobby, cafe, apartment as shellLevel, roof, balconyGuard, firstFloor, floorHeight, floors }

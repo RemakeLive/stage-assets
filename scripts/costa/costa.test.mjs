@@ -7,12 +7,17 @@ import {street} from './street.mjs'
 import {villa} from './villa.mjs'
 import {urban} from './urban.mjs'
 import {cars} from './cars.mjs'
+import {modules} from './modules.mjs'
+import {transit} from './transit.mjs'
+import {apartment} from './apartment.mjs'
+import {bay} from './bay.mjs'
+import {tourData} from './tour.mjs'
 import {district} from './district.mjs'
 
 const asset=file=>readFile(new URL('../../public/assets/'+file,import.meta.url))
-const {assets,scenes}=JSON.parse(await asset('catalog.json'))
+const {assets,scenes,projects}=JSON.parse(await asset('catalog.json'))
 const rows=assets.filter(row=>row.style===style)
-const definitions=[...villa,...urban,...cars,...street,...district]
+const definitions=[...villa,...urban,...cars,...street,...district,...modules,...transit,...apartment,...bay]
 const close=(a,b,tolerance=.00051)=>assert.ok(Math.abs(a-b)<tolerance,a+' vs '+b)
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe',()=>{
   assert.equal(sha256(JSON.stringify(assets.slice(0,66))),'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f')
@@ -125,7 +130,7 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
   }
 })
 test('each structure references exact GLBs and fits the expanded Stage project',async()=>{
-  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo'])
+  assert.deepEqual(scenes.map(x=>x.id),['costa-mirador','costa-paseo','costa-parada'])
   for(const scene of scenes) {
     const b=await asset(scene.prefab), p=JSON.parse(b)
     assert.equal(sha256(b),scene.sha256)
@@ -150,5 +155,33 @@ test('each structure references exact GLBs and fits the expanded Stage project',
     assert.equal(tris,scene.triangles)
     assert.ok(bytes<32*1024*1024)
     if(scene.id==='costa-mirador')assert.equal(tris,rows.find(a=>a.id==='costa-villa').triangles)
+  }
+})
+test('the 20 s Stage tour regenerates with exact model bytes and timed cuts',async()=>{
+  const {data,entry}=await tourData(new URL('../../public/assets/',import.meta.url),rows)
+  assert.deepEqual(projects,[entry])
+  assert.equal(sha256(await asset(entry.file)),entry.sha256)
+  assert.ok(data.length<64*1024*1024)
+  const {scenes:[scene],components}=JSON.parse(data)
+  assert.ok(components.Characters.source.includes('createShow'))
+  assert.equal(scene.duration,20000)
+  const {objects,shots}=scene.layers[0].props
+  assert.equal(shots.length,10)
+  assert.deepEqual(shots.filter(s=>s.cut).map(s=>s.at),[4000,8000,12000,16000])
+  assert.ok(objects.length<=2048)
+  let bytes=0
+  for(const obj of objects){
+    const b=Buffer.from(obj.glb,'base64')
+    assert.equal(sha256(b),rows.find(a=>a.id===obj.id).sha256)
+    assert.ok(obj.glb.length<=12*1024*1024)
+    bytes+=b.length
+    assert.ok(obj.keys.every(k=>k.interpolation==='hold'))
+  }
+  assert.ok(bytes<32*1024*1024)
+  for(const [i,s] of shots.entries()){
+    assert.ok(s.at>=0&&s.at<scene.duration&&(!i||s.at>shots[i-1].at))
+    assert.ok([...s.from,...s.to,s.fov].every(Number.isFinite))
+    const active=objects.filter(o=>o.keys.findLast(k=>k.at<=s.at).position[1]===0)
+    assert.equal(active.filter(o=>['costa-paseo-medium','costa-villa','costa-ola-residence'].includes(o.id)).length,1)
   }
 })
