@@ -52,11 +52,9 @@ export function encodeProject({id, title, description, data, expected}) {
 }
 
 async function publish() {
-  // Temporary second checkout from the same repository. Only the light
-  // spring walk is required, not the entire annual garden application.
-  const {walkModels} = await import('../.hanami/scripts/hanami/walks.mjs')
-  const {makePark} = await import('../.hanami/scripts/hanami/project.mjs')
-  const {data} = await makePark(await walkModels({onlyCamera:true}), 'light')
+  const {makePond} = await import('./hanami/pond-stage.mjs')
+  const {data:pond} = await makePond()
+  const data = await readFile(new URL('dist/assets/hanami-light.stage.json',root))
   const entries = [
     {
       id:'costa', title:{en:'Costa · Paseo del Sol',es:'Costa · Paseo del Sol'},
@@ -68,8 +66,14 @@ async function publish() {
     {
       id:'hanami', title:{en:'Hanami · Cherry blossoms',es:'Hanami · Cerezos en flor'},
       description:{en:'Cross the garden bridge beneath falling petals.',es:'Cruza el puente del jardín bajo una lluvia de pétalos.'},
-      image:'.hanami/public/assets/hanami-park.webp', data,
+      image:'public/assets/hanami-park.webp', data,
       expected:'01655959b149a77772ceeccc1617932e9901fb6a3fce949993f3d4f3a08f117c',
+    },
+    {
+      id:'hanami-pond', title:{en:'Hanami · Koi pond',es:'Hanami · Estanque de koi'},
+      description:{en:'Follow ten swimming fish in a spring garden.',es:'Sigue a diez peces en un jardín de primavera.'},
+      image:'docs/hanami/pond.webp', data:pond,
+      expected:'19220d7fa7ea5d3c0470887027033f656b8c0773c3398285675e712a7c4a72e1',
     },
   ]
   await mkdir(dest,{recursive:true})

@@ -12,7 +12,7 @@ test('v1 index resolves to bounded, data-only scene payloads',async () => {
   assert(index.length <= 65536)
   const {version,projects} = JSON.parse(index)
   assert.equal(version,1)
-  for(const id of ['costa','hanami']) assert(projects.some(row=>row.id===id))
+  for(const id of ['costa','hanami','hanami-pond']) assert(projects.some(row=>row.id===id))
   for(const row of projects) {
     assert.equal(row.editor,'stage-3d')
     assert.equal(row.file,row.id+'-'+row.sha256+'.bin')
