@@ -1,3 +1,4 @@
+import {nidoShots} from '../../src/nido-views.js'
 import {streetShots} from '../../src/sol-views.js'
 import {walkthrough} from '../../src/lumbre-views.js'
 import {chromium} from '@playwright/test'
@@ -13,23 +14,25 @@ try {
   await mkdir('test-results',{recursive:true})
   const house=ids[0]==='--lumbre'
   const street=ids[0]==='--sol'
-  const compare=ids[0]==='--compare'||house||street
-  const source=street?'costa-sol':house?'costa-lumbre':'costa-paseo'
+  const flat=ids[0]==='--nido'
+  const compare=flat||ids[0]==='--compare'||house||street
+  const source=flat?'costa-nido':street?'costa-sol':house?'costa-lumbre':'costa-paseo'
   const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
   const levels=catalog.assets.filter(a=>a.lod?.source===source)
-  const moves=(street?streetShots.filter(([name])=>name!=='Drive'):walkthrough.filter(([name])=>['Street','Salon','Kitchen','Dining','Suite','Bath'].includes(name)))
+  const moves=(flat?nidoShots.filter(([name])=>!['Wardrobe','Loggia'].includes(name)):street?streetShots.filter(([name])=>name!=='Drive'):walkthrough.filter(([name])=>['Street','Salon','Kitchen','Dining','Suite','Bath'].includes(name)))
     .map(([name,,eye,end,target,fov,focus])=>({name,eye,end,target:focus??target,fov}))
-  const track=house||street?{...moves[0],moves,samples:[5,15,25,35,45,55],sky:true,sunDirection:[-4,5,3]}:{eye:[-10,4.6,12],end:[-6,2.8,10],target:[0,1.95,-10],fov:37,sky:true,sunDirection:[-4,5,3]}
+  const track=flat||house||street?{...moves[0],moves,samples:[5,15,25,35,45,55],sky:true,sunDirection:[-4,5,3]}:{eye:[-10,4.6,12],end:[-6,2.8,10],target:[0,1.95,-10],fov:37,sky:true,sunDirection:[-4,5,3]}
+  if(flat)Object.assign(track,{interior:true,sunDirection:[-2,3,6]})
   for(const id of compare?[source,...levels.map(a=>a.id)]:ids.length?ids:['costa-nacar','costa-villa','costa-ola','costa-paseo']) {
     const position=levels.find(a=>a.id===id)?.lod.position
     const record=await page.evaluate(([id,path])=>window.measureOrbit(id,
-      ['costa-paseo','costa-mirador','costa-lumbre','costa-lumbre-lot','costa-sol'].includes(id),path),[id,compare?{...track,position}:null])
+      ['costa-paseo','costa-mirador','costa-lumbre','costa-lumbre-lot','costa-sol','costa-nido'].includes(id),path),[id,compare?{...track,position}:null])
     for(const sample of record.samples){
       await writeFile('test-results/'+id+'-'+sample.frame+'.png',Buffer.from(sample.png,'base64'))
       delete sample.png
     }
     console.log(record)
     results.push(record)
-    await writeFile(street?'test-results/sol-comparison.json':house?'test-results/lumbre-comparison.json':compare?'test-results/compare.json':'test-results/benchmark.json',JSON.stringify({browser:browser.version(),track:compare?track:undefined,results},null,2)+'\n')
+    await writeFile(flat?'test-results/nido-comparison.json':street?'test-results/sol-comparison.json':house?'test-results/lumbre-comparison.json':compare?'test-results/compare.json':'test-results/benchmark.json',JSON.stringify({browser:browser.version(),track:compare?track:undefined,results},null,2)+'\n')
   }
 }finally{await browser.close()}

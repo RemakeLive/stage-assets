@@ -3,8 +3,9 @@ import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 const sol=process.argv.includes('--sol')
-const slug=sol?'sol':'lumbre'
-const output=sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const flat=process.argv.includes('--nido')
+const slug=flat?'nido':sol?'sol':'lumbre'
+const output=flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 // The local WebCodecs muxer writes a single, unfragmented AVC track.
 // Check its actual sample timing as well as the browser's decoded duration.
 function oneBox(parent,type){

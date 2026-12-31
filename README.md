@@ -6,9 +6,13 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ### Costa / Architecture
 
+[![Nido living room and loggia](public/assets/costa-nido.webp)](docs/nido/README.md)
+
+82 original CC0 models in metres. Choose **Stage 3D → Open document** for the [22-second Nido apartment](public/assets/costa-nido.stage.json). Take the [interior tour](docs/nido/README.md) to inspect the cabinets, wardrobe and tiled shower, or use **Browse the kit** to download individual pieces. The [Spanish guide](scripts/costa/nido-guide.md) covers the compact apartment and mounting heights.
+
 [![Cruce del Sol from the avenue](public/assets/costa-sol.webp)](docs/sol/README.md)
 
-59 original CC0 models in metres. Choose **Stage 3D → Open document** and load the [18-second drive-by](public/assets/costa-sol.stage.json). Follow the Marea wagon through the intersection, inspect the parked Savia roadster and step inside the bakery. The [camera and performance notes](docs/sol/README.md) include a frame sheet, import instructions and comparisons of the three detail levels.
+Choose **Stage 3D → Open document** and load the [18-second drive-by](public/assets/costa-sol.stage.json). Follow the Marea wagon through the intersection, inspect the parked Savia roadster and step inside the bakery. The [camera and performance notes](docs/sol/README.md) include a frame sheet, import instructions and comparisons of the three detail levels.
 
 In the gallery, **Explore the block** starts on medium detail. Use **high** for the editable layout, **distant** for a lighter street or **Inside MIGA** to load only the café and terrace.
 
@@ -26,6 +30,9 @@ Choose **Explore in 3D** for the medium street preview. Switch to **high** for t
 
 | Structure | Contents |
 | --- | --- |
+| [Nido](public/assets/costa-nido.stage-prefab.json) | Apartment with 33 placements, one bedroom, a living room, a kitchen, a bathroom and a planted loggia. |
+| [Nido kitchen](public/assets/costa-nido-cook.stage-prefab.json) | Four modules span 4.65 m with a shared counter height of 0.91 m. |
+| [Nido bathroom](public/assets/costa-nido-wash.stage-prefab.json) | Four separate fixtures include a walk-in shower and heated towel rail. |
 | [Cruce del Sol](public/assets/costa-sol.stage-prefab.json) | 24 placements with a commercial corner, signalized crossing, bus stop, plazas, both new cars and surrounding architecture. |
 | [MIGA](public/assets/costa-miga-corner.stage-prefab.json) | The bakery shell, food and coffee counter, gallery and two independent terrace sets. |
 | [Casa Lumbre](public/assets/costa-lumbre.stage-prefab.json) | The shell, open stair, music room, kitchen with dining area, bedroom with study and bathroom. |

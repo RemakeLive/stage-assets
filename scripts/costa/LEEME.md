@@ -1,5 +1,9 @@
 # Costa · guía para grabar en Stage 3D
 
+## Nido
+
+Abre `costa-nido.stage.json` para recorrer el apartamento de la bahía. La guía `Nido.md` incluye las alturas de montaje y los tiempos de los ocho planos. En `assets` están las estructuras independientes del apartamento, de la cocina y del baño.
+
 ## Cruce del Sol
 
 Elige **Abrir documento** y selecciona `costa-sol.stage.json`. El recorrido dura 18 segundos. Empieza con una vista aérea del cruce y sigue al familiar Marea. A los 6,5 s aparece el descapotable Savia, a los 8,5 s la parada y a los 10,75 s la entrada de MIGA. La hoja `Cruce-del-Sol.png` contiene ocho capturas de los siete planos.

@@ -12,6 +12,8 @@ try {
   await page.waitForFunction(()=>typeof window.capture==='function')
   for(const a of rows){
     const opts={direction:views[a.id]}
+    if(a.id==='costa-nido-flat'||a.id==='costa-nido-shell')
+      Object.assign(opts,{cutaway:true,direction:[.23,3.65,1],padding:1.04})
     if(a.id==='costa-ola-residence')Object.assign(opts,{cutaway:true,direction:[.3,3.33,1]})
     if(a.lod?.source==='costa-paseo')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-22,13,31],target:[0,5,-7],fov:44})
     if(a.lod?.source==='costa-sol')Object.assign(opts,{sky:true,position:a.lod.position,eye:[5.7,11.16,6.75],target:[-11.33,1.18,-7],fov:53})
@@ -36,5 +38,11 @@ try {
       sunDirection:[3,5,4],width:1440,height:720,eye:[-7.15,3.38,2.89],target:[-14.7,2.17,-8.71],fov:55}))
     await writeFile('public/assets/costa-sol.webp',Buffer.from(image,'base64'))
   }
-  console.log('Rendered',rows.length+Number(showScene)+Number(showHouse)+Number(showBlock),'WebP previews')
+  const showNido=!prefixes.length||prefixes.some(p=>'costa-nido'.startsWith(p))
+  if(showNido){
+    const image=await page.evaluate(()=>window.capture('costa-nido',{prefab:true,sky:true,photo:true,interior:true,
+      sunDirection:[-2,3,6],width:1440,height:720,eye:[-.15,1.53,-.005],target:[-4.234,1.125,1.981],fov:51}))
+    await writeFile('public/assets/costa-nido.webp',Buffer.from(image,'base64'))
+  }
+  console.log('Rendered',rows.length+Number(showScene)+Number(showHouse)+Number(showBlock)+Number(showNido),'WebP previews')
 }finally{await browser.close()}

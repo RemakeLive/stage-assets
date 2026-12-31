@@ -3,11 +3,16 @@ import {zipSync,unzipSync} from 'three/addons/libs/fflate.module.js'
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {sha256,style} from './export.mjs'
+import {nidoIndex} from './nido-index.mjs'
 
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
-const assets=catalog.assets.filter(a=>a.style===style)
-const scenes=catalog.scenes.filter(s=>s.id.startsWith('costa-'))
-const projects=catalog.projects.filter(p=>p.id.startsWith('costa-'))
+const apartment=process.argv.includes('--nido')
+const prefix=apartment?'costa-nido':'costa-'
+const folder=apartment?'Nido':'Costa'
+const assets=catalog.assets.filter(a=>a.style===style&&
+  (a.id.startsWith(prefix)||['costa-dining','costa-bay'].includes(a.id)))
+const scenes=catalog.scenes.filter(s=>s.id.startsWith(prefix))
+const projects=catalog.projects.filter(p=>p.id.startsWith(prefix))
 const files=new Map()
 async function add(path,key=path,expected){
   const data=await readFile(path)
@@ -15,23 +20,31 @@ async function add(path,key=path,expected){
   files.set(key,data)
 }
 await add('ASSET-LICENSE.md')
-await add('docs/lumbre/contact.png','Casa-Lumbre.png')
-await add('docs/sol/contact.png','Cruce-del-Sol.png')
-await add('scripts/costa/LEEME.md','LEEME.md')
+await add('docs/nido/contact.png','Nido.png')
+if(apartment){
+  await add('public/assets/costa-nido.webp','Nido.webp')
+  await add('scripts/costa/nido-guide.md','LEEME.md')
+  files.set('Indice.html',nidoIndex(assets,scenes,projects[0]))
+}else{
+  await add('docs/lumbre/contact.png','Casa-Lumbre.png')
+  await add('docs/sol/contact.png','Cruce-del-Sol.png')
+  await add('scripts/costa/LEEME.md','LEEME.md')
+  await add('scripts/costa/nido-guide.md','Nido.md')
+}
 for(const a of assets){
   await add('public/assets/'+a.model,'assets/'+a.model,a.sha256)
   await add('public/assets/'+a.preview,'assets/'+a.preview)
 }
 for(const p of projects)await add('public/assets/'+p.file,p.file,p.sha256)
 for(const s of scenes)await add('public/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
-for(const file of (await readdir('docs/costa')).sort()){
+if(!apartment)for(const file of (await readdir('docs/costa')).sort()){
   if(file.endsWith('.webp'))await add('docs/costa/'+file,'1080p/'+file)
 }
 files.set('assets/catalog.json',Buffer.from(JSON.stringify({version:1,assets,scenes,projects},null,2)+'\n'))
-const entries=Object.fromEntries([...files].map(([key,value])=>['Costa/'+key,value]))
+const entries=Object.fromEntries([...files].map(([key,value])=>[folder+'/'+key,value]))
 const bytes=zipSync(entries,{level:6,mtime:new Date(2026,0,1)})
 await mkdir('dist-pack',{recursive:true})
-const destination='dist-pack/Costa.zip'
+const destination='dist-pack/'+folder+'.zip'
 await writeFile(destination,bytes)
 const contents=unzipSync(await readFile(destination))
 assert.equal(Object.keys(contents).length,files.size)

@@ -2,16 +2,17 @@
 import {readFile,mkdir} from 'node:fs/promises'
 import {chromium} from '@playwright/test'
 const sol=process.argv.includes('--sol')
-const slug=sol?'sol':'lumbre'
+const flat=process.argv.includes('--nido')
+const slug=flat?'nido':sol?'sol':'lumbre'
 const {name:title,scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('public/assets/costa-'+slug+'.stage.json'))
-const names=sol?['Cruce','Marea','Savia','Parada 07','Entrada','Café MIGA','Panadería','Arcada']:
+const names=flat?['Sala','Cocina','Grifería','Dormitorio','Vestidor','Baño','Lavabo','Terraza']:sol?['Cruce','Marea','Savia','Parada 07','Entrada','Café MIGA','Panadería','Arcada']:
   ['Fachada','Umbral','Sala de música','Tocadiscos','Cocina','Comedor','Escalera','Dormitorio','Baño','Jardín de agua']
-const indexes=sol?[0,2,4,6,8,9,11,13]:names.map((_,i)=>i*2+Number([0,7].includes(i)))
-if((sol?14:20)!==shots.length)throw Error('Check shot list')
+const indexes=flat?[0,3,4,7,8,10,12,15]:sol?[0,2,4,6,8,9,11,13]:names.map((_,i)=>i*2+Number([0,7].includes(i)))
+if((flat?16:sol?14:20)!==shots.length)throw Error('Check shot list')
 const frames=await Promise.all(names.map(async (name,i)=>{
   const time=shots[indexes[i]].at
   const png=await readFile('test-results/'+slug+'-'+time+'.png')
-  const label=sol?(time/1000).toFixed(3):(shots[i*2].at/1000).toFixed(1)
+  const label=sol||flat?(time/1000).toFixed(3):(shots[i*2].at/1000).toFixed(1)
   return `<figure><img src="data:image/png;base64,${png.toString('base64')}">
     <figcaption><span>${String(i+1).padStart(2,'0')}</span>${name}
     <time>${label.replace('.',',')} s</time></figcaption></figure>`

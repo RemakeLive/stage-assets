@@ -3,6 +3,10 @@ import {computed,onMounted,onBeforeUnmount,ref,watch,nextTick} from 'vue'
 import {views,tours,actions} from './views.js'
 const scenes=ref([])
 const tour=ref(null),walkthrough=ref(null),drive=ref(null)
+const studioTour=ref(null)
+const flat=computed(()=>scenes.value.find(x=>x.id==='costa-nido'))
+const cook=computed(()=>scenes.value.find(x=>x.id==='costa-nido-cook'))
+const wash=computed(()=>scenes.value.find(x=>x.id==='costa-nido-wash'))
 const street=computed(()=>scenes.value.find(x=>x.id==='costa-sol'))
 const cafe=computed(()=>scenes.value.find(x=>x.id==='costa-miga-corner'))
 const residence=computed(()=>scenes.value.find(x=>x.id==='costa-lumbre'))
@@ -74,8 +78,8 @@ async function preview(asset){
     }else gltf=await new GLTFLoader().loadAsync(base+asset.model)
     if(current!==revision){release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
-    if(asset.id==='costa-lumbre-home')model.position.fromArray(asset.lod.position)
-    if(asset.id==='costa-lumbre-shell')model.position.fromArray(asset.placement)
+    if(['costa-nido-flat','costa-lumbre-home'].includes(asset.id))model.position.fromArray(asset.lod.position)
+    if(['costa-nido-shell','costa-lumbre-shell'].includes(asset.id))model.position.fromArray(asset.placement)
     if(asset.id==='costa-sol'||asset.lod?.source==='costa-sol'){
       backdrop=model.children.find(o=>o.userData.assetId==='costa-horizonte')??model.getObjectByName('Context')
       if(backdrop)scene.attach(backdrop)
@@ -92,7 +96,8 @@ async function preview(asset){
     }
     const bounds=new T.Box3().setFromObject(model,true)
     const center=bounds.getCenter(new T.Vector3()),span=bounds.getSize(new T.Vector3()).length()
-    rig?.light(model,{sky:!asset.model})
+    const nido=['costa-nido','costa-nido-flat','costa-nido-shell'].includes(asset.id)
+    rig?.light(model,nido?{sky:true,interior:true,sunDirection:[-2,3,6]}:{sky:!asset.model})
     controls=new OrbitControls(camera,canvas.value)
     controls.maxDistance=span*9
     controls.enableDamping=true
@@ -109,6 +114,13 @@ async function preview(asset){
         const [node,property,axis,closed,open]=action
         model.getObjectByName(node)[property][axis]=preset==='Open'?open:closed
         model.updateMatrixWorld(true)
+        renderer.shadowMap.needsUpdate=true
+      }
+      if(asset.id==='costa-nido-fridge'){
+        model.getObjectByName('FridgeRight').rotation.y=preset==='Open'?1.52:0
+      }
+      if(asset.id==='costa-nido-slider'){
+        model.getObjectByName('Reeded_leaf').position.x=preset==='Close'?0:-1.152
         renderer.shadowMap.needsUpdate=true
       }
       if(asset.id==='costa-vela'){
@@ -164,7 +176,7 @@ async function preview(asset){
 }
 watch([selected,quality],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
-onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
 function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
 </script>
@@ -172,6 +184,20 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
 <main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{styles.length-1}} COLLECTIONS</span><b>{{styles.slice(1).map(s=>s.split(' / ')[0]).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
 <div v-if="showFeature" class="stories">
+<section v-if="studioTour && flat && cook && wash" class="nido">
+  <button class="feature-image" @click="quality='medium';selected=flat" aria-label="Preview Nido"><img :src="base+'costa-nido.webp'" alt="Oak, brass and petrol lacquer in the furnished apartment"></button>
+  <div><p class="eyebrow">COSTA / INTERIORS</p><h2>Nido</h2>
+    <p>Walk from the lounge to a loggia overlooking the bay. Inspect the fitted kitchen, shower and bedroom or download each piece.</p>
+    <button class="primary" @click="quality='medium';selected=flat">Tour the apartment</button>
+    <button class="browse" @click="style=costa;query='costa-nido'">Browse the kit ↓</button>
+    <div class="extras">
+      <a :href="base+studioTour.file" :download="studioTour.file">Apartment project · {{studioTour.duration/1000}}s · {{bytes(studioTour.bytes)}} ↓</a>
+      <a :href="base+flat.prefab" :download="flat.prefab">Editable apartment ↓</a>
+      <a :href="base+cook.prefab" :download="cook.prefab">Kitchen wall ↓</a>
+      <a :href="base+wash.prefab" :download="wash.prefab">Bath fittings ↓</a>
+    </div>
+  </div>
+</section>
 <section v-if="drive && street && cafe" class="junction">
   <button class="feature-image" @click="quality='medium';selected=street" aria-label="Preview Cruce del Sol"><img :src="base+'costa-sol.webp'" alt="MIGA bakery and the pedestrian crossing on a coastal avenue"></button>
   <div><p class="eyebrow">COSTA / STREET LIFE</p><h2>Cruce del Sol</h2>
@@ -216,9 +242,9 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button @click="setView()">Overview</button>
   <button v-for="shot in tours[selected.id]" :key="shot[0]" @click="setView(shot)">{{shot[0]}}</button>
 </div>
-<div v-if="selected.id===featured?.id || selected.id===residence?.id || selected.id===street?.id" class="tour quality" role="group" aria-label="Preview quality">
+<div v-if="selected.id===featured?.id || selected.id===residence?.id || selected.id===street?.id || selected.id===flat?.id" class="tour quality" role="group" aria-label="Preview quality">
   <span>Detail</span>
-  <button v-for="q in selected.id===residence?.id?['high','medium']:['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q">{{q}}</button>
+  <button v-for="q in [residence?.id,flat?.id].includes(selected.id)?['high','medium']:['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q">{{q}}</button>
   <a v-if="level" :href="base+level.model" :download="level.model">Static GLB · {{bytes(level.bytes)}} ↓</a>
 </div>
 <div class="details"><div><b>{{(level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>

@@ -1,6 +1,23 @@
+import {nidoViews} from './nido-views.js'
 import {streetViews} from './sol-views.js'
 import {lumbreViews} from './lumbre-views.js'
 export const views={
+  'costa-nido-shell':[.17,.56,1.7],
+  'costa-nido-flat':[.24,.51,1.75],
+  'costa-nido-shower':[-1.4,.88,1.86],
+  'costa-nido-toilet':[-1.4,.74,1.5],
+  'costa-nido-range':[1.02,.62,1.87],
+  'costa-nido-sink':[-.95,.68,1.77],
+  'costa-nido-sash':[.54,.19,1.61],
+  'costa-nido-bed':[1.04,.899,1.41],
+  'costa-nido-sofa':[-.91,.71,1.77],
+  'costa-nido-wardrobe':[.72,.68,1.94],
+  'costa-nido-lamp':[-.83,.51,1.41],
+  'costa-nido-curtains':[.32,.24,1.88],
+  'costa-nido-screen':[-.63,.31,1.71],
+  'costa-nido-tables':[.62,1.17,1.4],
+  'costa-nido-rail':[.83,.68,1.39],
+  'costa-nido-basin':[.86,.57,1.57],
   'costa-miga':[1,.52,1.66],
   'costa-miga-bakery':[.85,.95,1.5],
   'costa-mesa':[1.05,.56,1.63],
@@ -49,6 +66,12 @@ export const views={
   'costa-study':[-1.6,.67,.83],
 }
 export const actions={
+  'costa-nido-basin':['Mirror_door','rotation','y',0,-1.306],
+  'costa-nido-oven':['OvenDoor','rotation','x',0,1.47],
+  'costa-nido-fridge':['FridgeLeft','rotation','y',0,-1.52],
+  'costa-nido-sink':['Dishwasher','rotation','x',0,1.51],
+  'costa-nido-sash':['Awning_light','rotation','x',0,-.57],
+  'costa-nido-toilet':['Soft_close_lid','rotation','x',0,-1.61],
   'costa-door': ['PivotLeaf','rotation','y',0,Math.PI*.5],
   'costa-window': ['SlidingLight','position','x',.834,-.834],
   'costa-vanity': ['VanityDrawerL','position','z',0,.36],
@@ -63,6 +86,10 @@ const raise=([x,y,z])=>[x,y+13.44,z]
 const plans=[['Ground plan'],['Upper plan']]
 const homeViews=[...lumbreViews.filter(v=>v[0]!=='Water garden'),...plans]
 export const tours={
+  'costa-nido':nidoViews,
+  'costa-nido-flat':nidoViews,
+  'costa-nido-shell':[['Ground plan'],['Cutaway']],
+  'costa-nido-slider':[['Close']],
   'costa-sol':streetViews,
   'costa-sol-medium':streetViews,
   'costa-sol-distant':streetViews,

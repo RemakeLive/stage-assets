@@ -34,6 +34,54 @@ try {
   await page.locator('.house img').evaluate(e=>e.decode())
   await page.locator('.junction img').evaluate(e=>e.decode())
   await page.screenshot({path:'test-results/gallery.png'})
+  await page.locator('.nido img').evaluate(e=>e.decode())
+  for(const [label,id] of [[/Apartment project/,'costa-nido-tour'],[/Editable apartment/,'costa-nido'],
+    [/Kitchen wall/,'costa-nido-cook'],[/Bath fittings/,'costa-nido-wash']]){
+    const expected=[...catalog.scenes,...catalog.projects].find(x=>x.id===id)
+    const request=page.waitForEvent('download')
+    await page.locator('.nido').getByRole('link',{name:label}).click()
+    const handle=await request
+    assert.equal(handle.suggestedFilename(),expected.file??expected.prefab)
+    assert.equal(sha256(await readFile(await handle.path())),expected.sha256)
+  }
+  await button('Tour the apartment').click()
+  await ready()
+  for(const quality of ['medium','high']){
+    await button(quality).click()
+    await ready()
+    await fit()
+    const frames=[]
+    for(const [shot] of tours['costa-nido']){
+      await button(shot).click()
+      const path='test-results/nido-'+quality+'-'+shot.replaceAll(' ','-')+'.png'
+      const png=await page.locator('canvas').screenshot({path})
+      assert.ok(png.length>15000,shot)
+      frames.push(sha256(png))
+    }
+    assert.equal(new Set(frames).size,frames.length)
+    const link=page.getByRole('link',{name:/Static GLB/})
+    if(quality==='high')assert.equal(await link.count(),0)
+    else assert.equal(await link.getAttribute('download'),'costa-nido-flat.glb')
+  }
+  await close()
+  await button('Browse the kit ↓').click()
+  assert.equal(await page.locator('article').count(),costa.filter(x=>x.id.startsWith('costa-nido')).length)
+  for(const id of ['costa-nido-slider','costa-nido-flat']){
+    await button('Preview '+costa.find(a=>a.id===id).name).click()
+    await ready()
+    await button(id.endsWith('slider')?'Close':'Suite').click()
+    await fit()
+    await close()
+  }
+  await page.getByRole('textbox',{name:'Search assets'}).fill('')
+  await page.setViewportSize({width:390,height:844})
+  await button('Preview Nido').click()
+  await ready()
+  await button('Suite').click()
+  await fit()
+  await page.screenshot({path:'test-results/nido-mobile.png'})
+  await close()
+  await page.setViewportSize({width:1440,height:1000})
   const drive=catalog.projects.find(p=>p.id==='costa-sol-tour')
   const miga=catalog.scenes.find(p=>p.id==='costa-miga-corner')
   for(const [label,expected] of [[/Drive-by project/,drive],[/Editable café/,miga]]){
@@ -146,6 +194,10 @@ try {
     const shots=actions[id]?['Open']:['Kitchen','Suite','Salon']
     if(id==='costa-ola-residence')shots.unshift('Cutaway')
     for(const shot of shots)await button(shot).click()
+    if(id.startsWith('costa-nido-')){
+      await page.locator('canvas').screenshot({path:'test-results/'+id+'-open.png'})
+      await fit()
+    }
     await button('Overview').click()
     await close()
   }

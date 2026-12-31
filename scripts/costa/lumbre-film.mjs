@@ -4,8 +4,9 @@ import assert from 'node:assert/strict'
 // Optional, isolated muxer. See docs/lumbre. No server or encoder service.
 import {pathToFileURL} from 'node:url'
 const sol=process.argv.includes('--sol')
-const slug=sol?'sol':'lumbre'
-const output=sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const flat=process.argv.includes('--nido')
+const slug=flat?'nido':sol?'sol':'lumbre'
+const output=flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
 const path='public/assets/costa-'+slug+'.stage.json'
 const duration=JSON.parse(await readFile(path)).scenes[0].duration
