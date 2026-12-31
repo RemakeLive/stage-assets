@@ -1,0 +1,676 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trazo · architectural recipe in metres and milliseconds",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,47}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 72
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "plaster": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "timber": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "shade": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "stone": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "metal": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "trim": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "floor": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parts": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 48,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,47}$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "wall"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 16
+              },
+              "height": {
+                "type": "number",
+                "minimum": 2.4,
+                "maximum": 3.6
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 0.12,
+                "maximum": 0.4
+              },
+              "cladding": {
+                "enum": [
+                  "plaster",
+                  "timber",
+                  "stone",
+                  "fins"
+                ]
+              },
+              "openings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "door",
+                        "passage",
+                        "window",
+                        "slider"
+                      ]
+                    },
+                    "x": {
+                      "type": "number",
+                      "minimum": -8,
+                      "maximum": 8
+                    },
+                    "width": {
+                      "type": "number",
+                      "minimum": 0.8,
+                      "maximum": 7
+                    },
+                    "height": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 3.4
+                    },
+                    "sill": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2.8
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "x",
+                    "width",
+                    "height",
+                    "sill"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 12
+              }
+            },
+            "required": [
+              "type",
+              "width",
+              "height",
+              "depth",
+              "cladding",
+              "openings"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "floor"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 18
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 18
+              },
+              "thickness": {
+                "type": "number",
+                "minimum": 0.18,
+                "maximum": 0.45
+              },
+              "finish": {
+                "enum": [
+                  "boards",
+                  "tile",
+                  "stone"
+                ]
+              },
+              "void": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": -9,
+                    "maximum": 9
+                  },
+                  "z": {
+                    "type": "number",
+                    "minimum": -9,
+                    "maximum": 9
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 15
+                  },
+                  "depth": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 15
+                  }
+                },
+                "required": [
+                  "x",
+                  "z",
+                  "width",
+                  "depth"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "type",
+              "width",
+              "depth",
+              "thickness",
+              "finish"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "roof"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 18
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 18
+              },
+              "thickness": {
+                "type": "number",
+                "minimum": 0.18,
+                "maximum": 0.45
+              },
+              "style": {
+                "enum": [
+                  "flat",
+                  "butterfly"
+                ]
+              },
+              "overhang": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.5
+              }
+            },
+            "required": [
+              "type",
+              "width",
+              "depth",
+              "thickness",
+              "style",
+              "overhang"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "stair"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "rise": {
+                "type": "number",
+                "minimum": 1.5,
+                "maximum": 4.5
+              },
+              "run": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 9
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 9,
+                "maximum": 26
+              }
+            },
+            "required": [
+              "type",
+              "width",
+              "rise",
+              "run",
+              "steps"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "rail"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 16
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.85,
+                "maximum": 1.35
+              },
+              "style": {
+                "enum": [
+                  "glass",
+                  "pickets"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "width",
+              "height",
+              "style"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,47}$"
+          },
+          "origin": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "yaw": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                },
+                "ref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -200,
+                    "maximum": 200
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "yaw": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "exterior": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "ref",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 96
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "assembly": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 4000
+        },
+        "lift": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,47}$"
+          },
+          "minItems": 1,
+          "maxItems": 160
+        }
+      },
+      "required": [
+        "start",
+        "step",
+        "lift",
+        "order"
+      ],
+      "additionalProperties": false
+    },
+    "lights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "at",
+          "color",
+          "intensity"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 72
+          },
+          "ms": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 20000
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "end": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "fov": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 85
+          }
+        },
+        "required": [
+          "name",
+          "ms",
+          "from",
+          "end",
+          "to",
+          "fov"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,47}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 72
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "plaster": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "timber": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "shade": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "stone": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "metal": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "trim": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              },
+              "floor": {
+                "type": "string",
+                "pattern": "^#[a-fA-F0-9]{6}$"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "move": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -200,
+                    "maximum": 200
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "yaw": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                }
+              },
+              "required": [
+                "id",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 96
+          },
+          "roof": {
+            "enum": [
+              "flat",
+              "butterfly"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "colors",
+          "move"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "name",
+    "colors",
+    "parts",
+    "rooms",
+    "assembly",
+    "lights",
+    "shots"
+  ],
+  "additionalProperties": false
+}
