@@ -92,6 +92,8 @@ The SDK and project tests verify the schema, deterministic hashes, room frames, 
 
 ## Alameda | Direct Stage export
 
+[![Alameda editor and Stage views](alameda.png)](alameda.png)
+
 [Alameda recipe](../../public/recipes/alameda.json) · [Filming guide](../../scripts/costa/alameda-guide.md)
 
 The catalog's **Edit plan** and **Offline editor** links both open the portable version. Its worker runs the same recipe validator, geometry generators, texture assembly and Stage scene assembly as the SDK. The self-contained page includes the procedural texture tiles and a Three.js license. The main catalog loads these bytes only on request. The small source HTML under `public/recipes` edits JSON alone. Use `bun run build` for the standalone file at `dist/recipes/trazo-editor.html`.
@@ -105,7 +107,9 @@ Alameda's street and unbranded Savia are separate objects. Camera quality retain
 | Light | 11,784,188 | 8,747,624 | 127,631 | 292 |
 | Camera | 18,232,342 | 13,583,732 | 245,687 | 296 |
 
-The final cut is 35 s at 24 fps. The first 216 frames show the actual plan controls and Stage inspector. The remaining 624 frames sample the imported project at each timestamp. The car is parked throughout. Shots cut between the assembly, street, entrance, kitchen, living area, bedroom and façade. The silent AVC review file is 1280 × 720. The ZIP includes native 1920 × 1080 PNGs, editable stage files, plan, source and guide.
+In Stage 3D with Chromium 156 and SwiftShader, the [Light trace](benchmark/alameda-lite.json) had 403–607 WebGL submissions per seek, a 1,522 ms median and a 2,159 ms p95. The [Camera trace](benchmark/alameda-camera.json) had 407–615 submissions, a 1,855 ms median and a 2,752 ms p95. Each run used a 1280 × 720 viewport and four warm-up seeks followed by the same 60 timestamps at 285 ms intervals from 9.10 s to 25.915 s. Each sample includes the Stage inspector event, two animation-frame waits and a synchronous one-pixel readback. These are paused seek costs on a software renderer. They cannot establish playback FPS on a physical GPU. The 35.4% file size reduction primarily saves geometry. Keeping independent editable modules limits the reduction in draw count.
+
+The final cut is 35 s at 24 fps. The first 216 frames show the actual plan controls and Stage inspector. The remaining 624 frames sample the imported project at each timestamp. The car is parked throughout. Shots cut between the assembly, street, entrance, kitchen, living area, bedroom and façade. The silent AVC review file is 1280 × 720. The verifier checked all 840 sample durations and compared 37 decoded samples with real interface captures and independent Stage frames, including both sides of every cut. Maximum mean absolute channel error at 320 × 180 was 3.875 on a 0–255 scale. Open `Index.html` in the extracted ZIP to compare the nine pairs of native 1920 × 1080 captures with a draggable divider. The kit includes editable Stage files, plan, source and guide.
 
 With the same prerequisites as above, use these commands in order. Run the benchmark without competing render jobs.
 
@@ -116,11 +120,11 @@ node scripts/costa/alameda-demo.mjs --record --repeat
 node scripts/costa/validate-glb.mjs --starter --alameda
 node scripts/costa/stage-test.mjs --tour --alameda --film-frames --camera-only
 node scripts/costa/stage-test.mjs --tour --alameda --film-frames --measure 9583 11125 17250 19250 21750 25875
-node scripts/costa/stage-test.mjs --tour --alameda --stills --camera-only 3220 6150 9292 11125 14666 17250 19250 21750 25875
+node scripts/costa/stage-test.mjs --tour --alameda --stills 3220 6150 9292 11125 14666 17250 19250 21750 25875
 node scripts/costa/lumbre-film.mjs --alameda
 node scripts/costa/lumbre-film-check.mjs --alameda
 node scripts/costa/alameda-pack.mjs
 node scripts/costa/trazo-verify.mjs --alameda
 ```
 
-Each quality must generate the same SHA-256 on repeated Chromium downloads. Node 24 and Chromium can round UV values differently. On the reference run exactly 31 float components in the path and dining set differed, with a maximum absolute change of 1.50 × 10⁻⁸. The cross-runtime check only allows differences below 10⁻⁷ in those texture coordinates and requires identical geometry, materials, scene transforms, lighting, camera and animation data.
+Each quality must generate the same SHA-256 on repeated Chromium downloads. Node 24 and Chromium can round UV values differently. On the reference run exactly 31 float components in the path and dining set differed, with a maximum absolute change below 1.50 × 10⁻⁸. The cross-runtime check only allows differences below 10⁻⁷ in those texture coordinates and requires identical geometry, materials, scene transforms, lighting, camera and animation data.
