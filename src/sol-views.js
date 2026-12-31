@@ -11,4 +11,4 @@ export const streetShots=[
 ]
 export const streetViews=streetShots.filter(([label])=>label!=='Drive').map(([name,,eye,,target,fov])=>[name,eye,target,fov])
 streetViews.unshift(['Corner',[-7.15,3.38,2.89],[-14.7,2.17,-8.71],55])
-streetViews.push(['Gallery',[-20.36,5.554,-16.951],[-13.25,5.304,-12.674],66])
+streetViews.push(['Gallery',[-18.62,5.236,-12.805],[-11.74,5.185,-11.58],64])

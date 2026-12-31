@@ -94,7 +94,7 @@ export function checkCameras(shots,clear){
     const half=.1*Math.tan(a.fov*Math.PI/360)
     const radius=Math.hypot(.1,half,half*16/9)+.01
     const start=new T.Vector3(...a.from),end=new T.Vector3(...b.from)
-    const count=Math.ceil(start.distanceTo(end)/.075)
+    const count=Math.max(1,Math.ceil(start.distanceTo(end)/.075))
     for(let j=0;j<count;j++){
       const bounds=new T.Box3().setFromPoints([start.clone().lerp(end,j/count),
         start.clone().lerp(end,(j+1)/count)]).expandByScalar(radius)

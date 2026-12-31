@@ -16,6 +16,7 @@ import {lumbre} from './lumbre.mjs'
 import {houseData} from './lumbre-project.mjs'
 import {sol} from './sol.mjs'
 import {streetData} from './sol-project.mjs'
+import {streetViews} from '../../src/sol-views.js'
 import {checkHouse,checkCameras,survey} from './lumbre-check.mjs'
 import {district} from './district.mjs'
 
@@ -358,5 +359,9 @@ test('Sol crossings, ramps, café entrance, café stair and cameras at all level
       clear('Gallery stair '+i,[x-.4,y+.012,z-.122],[x+.4,y+2.02,z+.122])
     }
     checkCameras(shots,clear)
+    for(const [at,from,to,fov] of streetViews){
+      const view={at,from,to,fov}
+      checkCameras([view,view],clear)
+    }
   }
 })

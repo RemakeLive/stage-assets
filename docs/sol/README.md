@@ -29,6 +29,16 @@ The units are metres. The intersection centre is X = Z = 0 and Y points up. The 
 
 ## Camera list
 
+[![Upper gallery of MIGA overlooking the intersection](upper.webp)](upper.webp)
+
+Choose **high → Gallery** for the upper banquettes and seven stone tables. This view is 1.24 m above the floor. The lightweight versions simplify the rear wall, ceiling and seating. To recreate this still, run the following command with the preview server on 4190.
+
+```sh
+node scripts/costa/shot.mjs costa-sol '{"width":1280,"height":720,"format":"webp","photo":true,"prefab":true,"eye":[-18.62,5.236,-12.805],"target":[-11.74,5.185,-11.58],"fov":64,"sky":true,"sunDirection":[-4,5,3]}' test-results/upper.webp
+```
+
+### Vehicle previews
+
 The individual car previews have a **Dashboard** camera inside each model. These four captures are from the built gallery. Marea uses 31,776 triangles and 1,054,528 bytes. Savia uses 35,516 triangles and 1,158,468 bytes. Each has 27 material draws before culling.
 
 | Marea | Savia |
