@@ -71,6 +71,16 @@ async function preview(asset){
   let release=()=>{}
   dispose=()=>{setView=()=>{};saveStep=()=>{};abort.abort();if(downloadUrl)URL.revokeObjectURL(downloadUrl);cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();reveal?.dispose();release(model);release(backdrop);release(caps);rig?.dispose();renderer?.dispose()}
   try{
+    let recipe
+    if(sequential.value){
+      const response=await fetch(recipeUrl,{signal:abort.signal})
+      if(current!==revision)return
+      if(!response.ok){
+        error.value=`Could not load the Senda recipe (HTTP ${response.status}). You can still download the prefab.`
+        return
+      }
+      recipe=await response.json()
+    }
     const [T,{GLTFLoader},{OrbitControls},studioTools]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js'),import('./studio.js')]);if(current!==revision)return
     const {studio,fit}=studioTools
     release=studioTools.release
@@ -83,7 +93,6 @@ async function preview(asset){
     let document,gltf,sequence
     const variant=level.value
     const trazo=asset.id==='costa-trazo'||asset.lod?.source==='costa-trazo'
-    const recipe=sequential.value?await (await fetch(recipeUrl,{signal:abort.signal})).json():null
     if(variant){
       gltf=await new GLTFLoader().loadAsync(base+variant.model)
       gltf.scene.position.fromArray(variant.lod.position)
