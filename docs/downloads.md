@@ -53,7 +53,7 @@ For just the documents, run `bun run downloads`. The development server prepares
 
 ## Hanami files
 
-The [park generators](../scripts/hanami/downloads.mjs) reuse the canonical meshes and camera layout for all five projects. They add 147,141,672 bytes to the built site. The Breeze and Year source kits include the meshes and code needed to reconstruct the walk independently.
+The [park generators](../scripts/hanami/downloads.mjs) reuse the canonical meshes and camera layout for all five projects. They add 149,741,791 bytes to the built site. The Breeze and Year source kits include the meshes and code needed to reconstruct the walk independently.
 
 | Document | Output under dist/assets |
 | --- | --- |

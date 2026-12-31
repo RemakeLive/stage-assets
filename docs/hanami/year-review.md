@@ -46,22 +46,30 @@ node scripts/hanami/year-film-check.mjs
 
 The movie samples the botanical WebGL camera tour at high detail. The calendar advances more slowly around bloom. WebCodecs encodes the actual rendered frames with the date and year progress overlaid. It is a 30-second silent AVC stream, 960 × 540 at 18 fps. The check verifies all sample timestamps and compares twelve decoded frames with their uncompressed canvas references. The stills use a fixed camera on days 21, 89, 177 and 316.
 
-## Document budget
+## Current pond edition
 
-The released Stage document has six camera moves, 237 objects, 72 individual falling pieces and two shared ground layers. The file uses 41,687,780 bytes, including 29,950,364 bytes of GLBs before base64 encoding, counting repeated placements. Its largest GLB uses 2,687,428 bytes. The 266 primitives contain 459,493 triangles before culling and extra passes. Khronos checked all 132 distinct GLBs without warnings or errors.
+The annual project includes ten fish in addition to the original trees and ground cover. It has 268 objects, 209 keyed tracks and 31,485,000 bytes of placed GLBs. Its 44,287,899-byte document stays outside the smaller project API. The standalone calendar is 11,812,777 bytes. In the Stage test, forward and reverse seeks at 13 seconds matched pixel for pixel after export and reopen. The annual endpoints matched too. The [separate spring montage](year.md#koi-pond) keeps the original camera cut at restart.
+
+## Original measurements before adding fish
+
+The remaining measurements describe the earlier benchmark and film. They are retained for comparison.
+
+### Document budget
+
+The original Stage document has six camera moves, 237 objects, 72 individual falling pieces and two shared ground layers. The file uses 41,687,780 bytes, including 29,950,364 bytes of GLBs before base64 encoding, counting repeated placements. Its largest GLB uses 2,687,428 bytes. The 266 primitives contain 459,493 triangles before culling and extra passes. Khronos checked all 132 distinct GLBs without warnings or errors.
 
 The Stage editor opened, played, scrubbed, exported and reopened the document after network access was disabled. The 47,431,486-byte round trip kept the same objects, shots, shader pack, lighting and atmosphere. Pixel hashes matched at 0 and 30 seconds and at 7.4 seconds before and after reversing and reopening. All 15 wood meshes retained their source position, normal, UV, colour and index bytes. The earlier catalog entries and projects retain their original hashes.
 
 
 The sample plan from the extracted kit regenerated a 38,727,214-byte scene with 231 objects and 126 distinct GLBs. It delays the grove, hides the six bloom regions of the first cherry and keeps every trunk. The offline editor passed the same playback, seek and reopen checks. Re-export used 44,229,546 bytes.
 
-## Browser checks
+### Browser checks
 
 The test follows the catalog link, compares both downloads, walks 14 dates, wraps the year and seeks five earlier dates with identical pixels. It hides and restores a whole layer, removes a single blossom, reopens that plan, switches styles and checks that a litter mask affects only the intended organ. It verifies the outward positions of 197 pine pollen clusters, 66 seed cones and 62 oak acorns in the voxel scene. Five GLB downloads, including wood, full bloom, an oak, a winter pine and a mobile voxel export, passed the Khronos validator.
 
 The HTML is self-contained and weighs 11,642,269 bytes. The originally measured kit weighed 15,386,980 bytes across 103 files. New source kits rebuild the input scene from original meshes. Desktop and 390-pixel mobile layouts ran in cloud Chromium. Browser policy restricted direct file URLs. The downloaded HTML was loaded into a blank document with networking disabled. A physical phone, a physical GPU and the operating system’s file association were not tested.
 
-## Matched rendering measurements
+### Matched rendering measurements
 
 Chromium 156.0.8078.79 used ANGLE Vulkan SwiftShader on a four-vCPU cloud worker. Each run sought four warm-up dates and then the same 12 positions on the uniform 30-second camera timeline at 640 × 360. Timing includes the input or update, two animation-frame waits and a blocking pixel read. The counts include shadow and reflection passes. These are seek costs on a software renderer. They do not predict frame rate on any physical GPU.
 
