@@ -28,7 +28,7 @@ The stills use the actual gallery GLBs and the editable street structure. [Camer
 
 Chromium loaded an isolated Stage Characters build at c34c5c13 and then switched offline. The street prefab expanded to a parent group plus 30 children, with a 26,177,887-byte exported project. The room layout produced eight rows and 4,993,250 bytes. The [round-trip test](../../scripts/costa/stage-test.mjs) also imported the standalone house, fastback and lounge. Every embedded model matched the input on export.
 
-The same editor imported the two street levels, the furnished tower, its standalone residence and Parada 07. The stop expanded to 15 rows and exported as 14,082,474 bytes. The [20-second tour](../../public/assets/costa-tour.stage.json) opened offline, exported as 19,587,733 bytes and preserved the model bytes, timed transforms, camera, atmosphere and lighting. These frames show the beginning and end of each of its five shots, taken directly from the Stage canvas.
+The same editor imported the two street levels, the furnished tower, its standalone residence and Parada 07. The stop expanded to 15 rows and exported as 14,082,474 bytes. The [20-second tour](../../public/assets/costa-tour.stage.json) opened offline, exported as 19,576,837 bytes and preserved the model bytes, timed transforms, camera, atmosphere and lighting. These frames show the beginning and end of each of its five shots, taken directly from the Stage canvas.
 
 ![Five pairs of frames captured from the offline Stage editor](tour-check.png)
 
@@ -38,9 +38,9 @@ Run `CHROMIUM=/usr/bin/chromium node scripts/costa/benchmark.mjs --compare` on t
 
 | Level | File bytes | Total triangles | Mean submitted triangles | Mean calls | Median ms | p95 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Editable prefab | 19,935,374 | 447,462 | 266,681 | 398 | 813.2 | 912.4 |
-| Medium GLB | 6,563,732 | 113,092 | 114,162 | 19 | 445.4 | 504.6 |
-| Distant GLB | 2,713,384 | 41,105 | 41,837 | 9 | 254.9 | 316.6 |
+| Editable prefab | 19,935,374 | 447,462 | 266,681 | 398 | 635.0 | 734.4 |
+| Medium GLB | 6,555,560 | 112,174 | 113,244 | 19 | 351.4 | 394.1 |
+| Distant GLB | 2,713,384 | 41,105 | 41,837 | 9 | 216.3 | 267.9 |
 
 | Editable | Medium | Distant |
 | --- | --- | --- |

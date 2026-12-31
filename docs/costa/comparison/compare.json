@@ -45,9 +45,9 @@
         }
       ],
       "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-      "firstCaptureMs": 4046,
-      "medianMs": 813.1999999997206,
-      "p95Ms": 912.4000000003725,
+      "firstCaptureMs": 3338,
+      "medianMs": 635,
+      "p95Ms": 734.3999999999069,
       "meanCalls": 398,
       "meanTriangles": 266681
     },
@@ -71,11 +71,11 @@
         }
       ],
       "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-      "firstCaptureMs": 1284,
-      "medianMs": 445.39999999990687,
-      "p95Ms": 504.60000000009313,
+      "firstCaptureMs": 1232,
+      "medianMs": 351.39999999990687,
+      "p95Ms": 394.10000000009313,
       "meanCalls": 19,
-      "meanTriangles": 114162
+      "meanTriangles": 113244
     },
     {
       "id": "costa-paseo-distant",
@@ -97,9 +97,9 @@
         }
       ],
       "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-      "firstCaptureMs": 954,
-      "medianMs": 254.89999999990687,
-      "p95Ms": 316.60000000009313,
+      "firstCaptureMs": 804,
+      "medianMs": 216.3000000002794,
+      "p95Ms": 267.89999999990687,
       "meanCalls": 9,
       "meanTriangles": 41837
     }

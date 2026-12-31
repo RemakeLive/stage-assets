@@ -102,6 +102,13 @@ test('indexed mesh counts, PBR, embedded maps, valid UVs, world bounds and wheel
         assert.equal(uv.length*3,pos.length*2)
         assert.ok(indices.every(k=>k*3<pos.length))
         assert.equal(indices.length%3,0)
+        const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3()
+        for(let i=0;i<indices.length;i+=3){
+          a.fromArray(pos,3*indices[i])
+          b.fromArray(pos,3*indices[i+1]).sub(a)
+          c.fromArray(pos,3*indices[i+2]).sub(a)
+          assert.ok(b.cross(c).lengthSq()>1e-20,row.id)
+        }
         for(let i=0;i<pos.length;i+=3) {
           box.expandByPoint(point.fromArray(pos,i).applyMatrix4(matrix))
           close(point.fromArray(norm,i).length(),1,.001)
@@ -183,5 +190,43 @@ test('the 20 s Stage tour regenerates with exact model bytes and timed cuts',asy
     assert.ok([...s.from,...s.to,s.fov].every(Number.isFinite))
     const active=objects.filter(o=>o.keys.findLast(k=>k.at<=s.at).position[1]===0)
     assert.equal(active.filter(o=>['costa-paseo-medium','costa-villa','costa-ola-residence'].includes(o.id)).length,1)
+  }
+})
+test('assembly hinges and the furnished residence retain their local datums',async()=>{
+  async function parts(id){
+    const file=await asset('costa-'+id+'.glb')
+    const j=JSON.parse(file.subarray(20,20+file.readUInt32LE(12)))
+    const groups=new Map()
+    function visit(i,parent){
+      const n=j.nodes[i]
+      const world=parent.clone()
+      if(n.matrix)world.multiply(new T.Matrix4().fromArray(n.matrix))
+      let triangles=0
+      for(const c of n.children??[])triangles+=visit(c,world)
+      for(const p of j.meshes[n.mesh]?.primitives??[])triangles+=j.accessors[p.indices].count/3
+      if(n.children)groups.set(n.name,{local:n.matrix?.slice(12,15)??[0,0,0],
+        world:new T.Vector3().setFromMatrixPosition(world),triangles})
+      return triangles
+    }
+    for(const i of j.scenes[j.scene].nodes)visit(i,new T.Matrix4())
+    return groups
+  }
+  for(const [id,node,pivot] of [
+    ['window','SlidingLight',[.834,0,.042]],['door','PivotLeaf',[-.938,0,0]],
+    ['vanity','VanityDrawerL',[-.438,.287,0]],['vanity','VanityDrawerR',[.438,.287,0]],
+    ['island','OvenDoor',[-.33,.19,.464]],
+  ]){
+    const part=(await parts(id)).get(node)
+    assert.ok(part?.triangles>0,node)
+    assert.deepEqual(part.local,pivot)
+  }
+  const flat=await parts('ola-residence'),tower=await parts('ola-furnished')
+  for(const key of ['Living room','Kitchen and dining','Primary suite','Bath, utility and lift hall']){
+    const a=flat.get(key),b=tower.get(key)
+    assert.ok(a.triangles>0)
+    assert.equal(a.triangles,b.triangles)
+    close(b.world.x,a.world.x)
+    close(b.world.z,a.world.z)
+    close(b.world.y-a.world.y,13.44)
   }
 })

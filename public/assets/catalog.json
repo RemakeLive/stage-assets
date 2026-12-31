@@ -1754,15 +1754,15 @@
       "license": "CC0-1.0",
       "model": "costa-paseo-medium.glb",
       "preview": "costa-paseo-medium.webp",
-      "bytes": 6563732,
-      "triangles": 113092,
+      "bytes": 6555560,
+      "triangles": 112174,
       "draws": 15,
       "size": [
         62.166,
         20.383,
         30
       ],
-      "sha256": "c7b7a1544acdecedcbba9fa48da0437ce50327f221a95e7e8ad45c994439a43e",
+      "sha256": "0e04b9d7dd9fc5c3a90e3e09a6f03164b2363e815ba4cde6f75e115fd56420f6",
       "lod": {
         "source": "costa-paseo",
         "level": "medium",
@@ -2122,8 +2122,8 @@
       "file": "costa-tour.stage.json",
       "duration": 20000,
       "shots": 5,
-      "bytes": 19587711,
-      "sha256": "64ff18aaabe3eb38f0913e0904704fe9fc8dda27f5266cf4be9603a8eb8ab310"
+      "bytes": 19576815,
+      "sha256": "59f755957397d5980fd992f896d69a9557cbb4a356baa07d0ead0a5d07812c19"
     }
   ]
 }

@@ -185,7 +185,17 @@ function simplify(o,asset,far) {
   }
   if(kind==='LatheGeometry'){
     if(far&&long<1.1)return null
-    return new T.LatheGeometry(p.points,far?6:9,p.phiStart,p.phiLength)
+    const lathe=new T.LatheGeometry(p.points,far?6:9,p.phiStart,p.phiLength)
+    // At a zero-radius pole the two adjacent rings share a vertex. Keep
+    // the triangular fan and omit each sector's collapsed second face.
+    const ix=lathe.index.array,faces=[]
+    for(let i=0;i<ix.length;i+=3){
+      const a=ix[i],b=ix[i+1]
+      if(p.points[a%p.points.length].x || p.points[b%p.points.length].x)
+        faces.push(a,b,ix[i+2])
+    }
+    lathe.setIndex(faces)
+    return lathe
   }
   if(kind==='TubeGeometry'&&mid<.06)return null
   if(kind==='PlaneGeometry'&&geo.attributes.position.count>25){
