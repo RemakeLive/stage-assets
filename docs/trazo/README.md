@@ -8,7 +8,7 @@ Trazo makes the house editable at three levels. Change the recipe to resize open
 
 **First run.** Open the [light project](../../public/assets/costa-trazo-lite.stage.json) in Stage 3D. Pause at 8.475 s to see the garden and 22 settled pieces. Drag to 16.95 s to see the roof in place. Compare the [Clay study](../../public/assets/costa-trazo-clay.stage.json) at 24.75 and 39 s. Both light files use the same geometry detail, shots and lighting. Clay uses a flat roof, a different palette and five changes to furniture and lighting fixture positions. The [full project](../../public/assets/costa-trazo.stage.json) adds fine joinery, stair fittings, cladding, upholstery and vegetation.
 
-The gallery's **Edit plan** link opens a self-contained HTML form. The offline kit includes the same editor. Change a finish, adjust a bay, change the order of two pieces, then choose **Save recipe**. Reopen a saved recipe with **Open recipe**. Switching the starting layout resets the current edits. The live plan is a schematic reference with approximate furniture footprints and fixed views for these two examples. Use the SDK to build new GLBs. See the [video guide](../../scripts/costa/trazo-guide.md) for one complete exercise.
+The gallery's **Edit plan** link opens a self-contained HTML form. The offline kit includes the same editor. Change a finish, adjust a bay, change the order of two pieces, then choose **Save recipe**. Reopen a saved recipe with **Open recipe**. Switching the starting layout resets the current edits. The live plan shows both floors and approximate furniture footprints. The built editor exports light and camera projects using **Build Stage**. [Alameda](../../scripts/costa/alameda-guide.md) demonstrates the balcony control and urban setting. Use the SDK for separate GLBs. See the [video guide](../../scripts/costa/trazo-guide.md) for one complete exercise.
 
 ## Layout
 
@@ -89,3 +89,38 @@ node scripts/costa/trazo-verify.mjs
 The SDK and project tests verify the schema, deterministic hashes, room frames, sequence timing, landing and door clearances, every tread, and camera sweeps against actual GLB triangles. The offline round trip checks model bytes, transforms, timing, lighting and shots after re-export. Khronos checks unique embedded GLBs across the catalog, prefabs, projects and the generated starter. The package verification extracts sources to a temporary directory, links only the pinned Three.js installation and regenerates the examples.
 
 [![Stage shot sequence](contact.png)](contact.png)
+
+## Alameda | Direct Stage export
+
+[Alameda recipe](../../public/recipes/alameda.json) · [Filming guide](../../scripts/costa/alameda-guide.md)
+
+The catalog's **Edit plan** and **Offline editor** links both open the portable version. Its worker runs the same recipe validator, geometry generators, texture assembly and Stage scene assembly as the SDK. The self-contained page includes the procedural texture tiles and a Three.js license. The main catalog loads these bytes only on request. The small source HTML under `public/recipes` edits JSON alone. Use `bun run build` for the standalone file at `dist/recipes/trazo-editor.html`.
+
+Select a wall, rail or placement by clicking the plan or using Tab and Enter. A schematic overlay shows opening widths and furniture footprints. The two Senda designs support a linked balcony adjustment from 1.25 to 2.40 m. A blocking placement error disables both saves. Approximate overlap warnings allow export. Save your recipe before switching examples. Floor datums, wall openings, tread collisions and landing checks supplement schema validation. The checks omit the landscape and cannot account for every possible combination of shapes or code requirement.
+
+Alameda's street and unbranded Savia are separate objects. Camera quality retains more detail around the entrance, balcony, stair, roof, maple, bed, sofa, kitchen and alcove. Both modes retain the full car, lights, cameras, animation and ten room groups. Neither mode flattens the house into one mesh. The street uses a single batched model for the background, paving, trees and lights. Distant blocks are decorative.
+
+| Browser download at 1.45 m | Project bytes | Placed GLB bytes | Triangles | Mesh primitives |
+| --- | ---: | ---: | ---: | ---: |
+| Light | 11,784,188 | 8,747,624 | 127,631 | 292 |
+| Camera | 18,232,342 | 13,583,732 | 245,687 | 296 |
+
+The final cut is 35 s at 24 fps. The first 216 frames show the actual plan controls and Stage inspector. The remaining 624 frames sample the imported project at each timestamp. The car is parked throughout. Shots cut between the assembly, street, entrance, kitchen, living area, bedroom and façade. The silent AVC review file is 1280 × 720. The ZIP includes native 1920 × 1080 PNGs, editable stage files, plan, source and guide.
+
+With the same prerequisites as above, use these commands in order. Run the benchmark without competing render jobs.
+
+```sh
+bun run build
+node scripts/costa/trazo-editor-test.mjs dist/recipes/trazo-editor.html
+node scripts/costa/alameda-demo.mjs --record --repeat
+node scripts/costa/validate-glb.mjs --starter --alameda
+node scripts/costa/stage-test.mjs --tour --alameda --film-frames --camera-only
+node scripts/costa/stage-test.mjs --tour --alameda --film-frames --measure 9583 11125 17250 19250 21750 25875
+node scripts/costa/stage-test.mjs --tour --alameda --stills --camera-only 3220 6150 9292 11125 14666 17250 19250 21750 25875
+node scripts/costa/lumbre-film.mjs --alameda
+node scripts/costa/lumbre-film-check.mjs --alameda
+node scripts/costa/alameda-pack.mjs
+node scripts/costa/trazo-verify.mjs --alameda
+```
+
+Each quality must generate the same SHA-256 on repeated Chromium downloads. Node 24 and Chromium can round UV values differently. On the reference run exactly 31 float components in the path and dining set differed, with a maximum absolute change of 1.50 × 10⁻⁸. The cross-runtime check only allows differences below 10⁻⁷ in those texture coordinates and requires identical geometry, materials, scene transforms, lighting, camera and animation data.

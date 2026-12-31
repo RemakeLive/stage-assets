@@ -8,8 +8,11 @@ const alto=process.argv.includes('--alto')
 const patio=process.argv.includes('--patio')
 const kiri=process.argv.includes('--kiri')
 const trazo=process.argv.includes('--trazo')
-const slug=trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
-const output=trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const alameda=process.argv.includes('--alameda')
+const intro=alameda?JSON.parse(await readFile('test-results/alameda/intro.json')):[]
+const offset=intro.reduce((sum,shot)=>sum+shot.frames,0)
+const slug=alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
+const output=alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 // The local WebCodecs muxer writes a single, unfragmented AVC track.
 // Check its actual sample timing as well as the browser's decoded duration.
 function oneBox(parent,type){
@@ -52,9 +55,9 @@ try {
   const page=await browser.newPage({viewport:{width:640,height:360}})
   await page.setContent('<body style="margin:0"><video style="width:640px;height:360px" muted></video>')
   const data=async p=>(await readFile(p)).toString('base64')
-  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('public/assets/costa-'+slug+'.stage.json'))
+  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile(alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'))
   const bytes=await readFile(output)
-  checkTrack(bytes,duration)
+  checkTrack(bytes,duration+offset*1000/24)
   const meta=await page.evaluate(async b=>{
     const v=document.querySelector('video')
     v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(b),x=>x.charCodeAt(0))],{type:'video/mp4'}))
@@ -62,9 +65,18 @@ try {
     return [v.videoWidth,v.videoHeight,v.duration]
   },bytes.toString('base64'))
   assert.deepEqual(meta.slice(0,2),[1280,720])
-  assert.ok(Math.abs(meta[2]-duration/1000)<.02)
-  for(const [i,{at:t}] of shots.entries()){
-    const stamp=trazo||kiri||patio?'frame-'+Math.round(Math.floor(t*24/1000)*1000/24):t
+  assert.ok(Math.abs(meta[2]-duration/1000-offset/24)<.02)
+  const refs=[]
+  let frame=0
+  for(const shot of intro){
+    refs.push({at:Math.ceil(frame*1000/24),path:'test-results/alameda/'+shot.id+'.png'})
+    frame+=shot.frames
+  }
+  for(const {at:t} of shots){
+    const stamp=alameda||trazo||kiri||patio?'frame-'+Math.round(Math.floor(t*24/1000)*1000/24):t
+    refs.push({at:t+offset*1000/24,path:'test-results/'+slug+'-'+stamp+'.png'})
+  }
+  for(const [i,{at:t,path}] of refs.entries()){
     const error=await page.evaluate(async([t,img,i])=>{
       const v=document.querySelector('video')
       const c=document.createElement('canvas')
@@ -96,7 +108,7 @@ try {
       let s=0
       for(let i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i])
       return +(s/(320*180*3)).toFixed(3)
-    },[t,await data('test-results/'+slug+'-'+stamp+'.png'),i])
+    },[t,await data(path),i])
     console.log(t,error)
     assert.ok(error<12)
   }

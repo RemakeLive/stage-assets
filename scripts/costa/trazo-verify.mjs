@@ -7,19 +7,24 @@ import {resolve,dirname,join} from 'node:path'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import assert from 'node:assert/strict'
+import {compareProjects} from './alameda-check.mjs'
 import {sha256} from './export.mjs'
 const root=await mkdtemp(join(tmpdir(),'trazo-'))
-const files=unzipSync(await readFile('dist-pack/Trazo.zip'))
+const town=process.argv.includes('--alameda')
+const name=town?'Alameda':'Trazo'
+const files=unzipSync(await readFile('dist-pack/'+name+'.zip'))
 const kit=key=>{
-  const file=files['Trazo/'+key]
+  const file=files[name+'/'+key]
   assert.ok(file,key)
   return Buffer.from(file)
 }
-const index=kit('Index.html').toString()
-for(const [,key] of index.matchAll(/(?:src|href)="([^"]+)"/g))kit(key)
+if(!town){
+  const index=kit('Index.html').toString()
+  for(const [,key] of index.matchAll(/(?:src|href)="([^"]+)"/g))kit(key)
+}
 for(const [key,value] of Object.entries(files)){
-  if(!key.startsWith('Trazo/source/'))continue
-  const path=resolve(root,key.slice('Trazo/source/'.length))
+  if(!key.startsWith((name+'/source/')))continue
+  const path=resolve(root,key.slice((name+'/source/').length))
   assert.ok(path.startsWith(root+'/'))
   await mkdir(dirname(path),{recursive:true})
   await writeFile(path,value)
@@ -28,7 +33,15 @@ await mkdir(join(root,'node_modules'))
 await symlink(resolve('node_modules/three'),join(root,'node_modules/three'),'dir')
 const {scripts}=JSON.parse(kit('source/package.json'))
 const read=key=>readFile(join(root,key))
-for(const [script,dir] of [['build','output'],['clay','clay'],['starter','studio']]){
+if(town){
+  await promisify(execFile)(process.execPath,['rebuild.mjs'],{cwd:root})
+  for(const [file,suffix] of [['Light','lite'],['Camera','camera']]){
+    const actual=kit('Alameda-'+file+'.stage.json')
+    const cli=await read('costa-alameda-'+suffix+'.stage.json')
+    console.log(file,compareProjects(actual,cli))
+  }
+  assert.equal(sha256(kit('Alameda-Editor.html')),sha256(await readFile('dist/recipes/trazo-editor.html')))
+}else for(const [script,dir] of [['build','output'],['clay','clay'],['starter','studio']]){
   const [, ...args]=scripts[script].split(' ')
   await promisify(execFile)(process.execPath,args,{cwd:root})
   const manifest=JSON.parse(await read(dir+'/manifest.json'))

@@ -1,6 +1,7 @@
 import {chromium} from '@playwright/test'
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {compareProjects} from './alameda-check.mjs'
 import {compile} from '../../sdk/architecture/index.mjs'
 
 await mkdir('test-results',{recursive:true})
@@ -71,6 +72,8 @@ try{
   await x.fill('20')
   assert.ok(await save.isDisabled())
   assert.match(await page.locator('#state').textContent(),/sofa/)
+  assert.ok(await page.locator('#build').isDisabled())
+  await page.getByRole('button',{name:/Locate sofa/}).first().click()
   await x.fill(original)
   await validate()
   await tab('colors')
@@ -83,5 +86,25 @@ try{
   await validate()
   assert.ok(await page.locator('#upper').isDisabled())
   await page.screenshot({path:'test-results/trazo-editor-mobile.png'})
+  for(const width of [320,360,768,880,1024,1280]){
+    await page.setViewportSize({width,height:780})
+    await validate()
+  }
+  if(await page.locator('#worker').count()){
+    await page.setViewportSize({width:390,height:844})
+    await page.locator('#example').selectOption({label:'Casa Senda'})
+    await validate()
+    const click=async()=>{
+      const pending=page.waitForEvent('download',{timeout:60000})
+      await page.locator('#build').click()
+      const file=await pending
+      assert.equal(file.suggestedFilename(),'trazo-study.stage.json')
+      return readFile(await file.path())
+    }
+    const out=await click()
+    const old=await readFile('public/assets/costa-trazo-lite.stage.json')
+    console.log('Mobile Senda versus prior light project',compareProjects(out,old))
+    await validate()
+  }
   console.log('Trazo · offline desktop and mobile recipe controls passed')
 }finally{await browser.close()}

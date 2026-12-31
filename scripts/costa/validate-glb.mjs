@@ -39,4 +39,13 @@ if(process.argv.includes('--starter')){
       if(o.glb)await validate(Buffer.from(o.glb,'base64'),p.file+'/'+o.id)
   }
 }
+if(process.argv.includes('--alameda')){
+  const dir='test-results/alameda/'
+  const {projects}=JSON.parse(await readFile(dir+'manifest.json'))
+  for(const p of projects){
+    const doc=JSON.parse(await readFile(dir+p.file))
+    for(const o of doc.scenes[0].layers[0].props.objects)
+      if(o.glb)await validate(Buffer.from(o.glb,'base64'),p.file+'/'+o.id)
+  }
+}
 console.log('Khronos',validator.version(),checked.size,'unique GLBs, zero errors or warnings')

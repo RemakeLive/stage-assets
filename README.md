@@ -12,6 +12,8 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 **Trazo** builds an editable two-storey house from a [JSON recipe](public/recipes/trazo.json). Open the [light project](public/assets/costa-trazo-lite.stage.json) to see 47 pieces settle in 40.5 seconds. Compare the [Clay variant](public/assets/costa-trazo-clay.stage.json) at the same time. Use **Edit plan** to change the layout in the gallery and **Build in steps** to save a partial prefab. The [JavaScript SDK](sdk/architecture/README.md), [English video guide](scripts/costa/trazo-guide.md) and [matched views](docs/trazo/README.md) cover rebuilding, editing and performance.
 
+**[Alameda](scripts/costa/alameda-guide.md)** uses the same kit with a stone frontage, a variable balcony, a street and a parked Savia. Choose **Edit plan** in the built catalog, or download **Offline editor**. Select a piece on either floor, adjust its dimensions or finish and choose **Build Stage**. The editor exports the entire project in a local browser worker.
+
 [![Kiri courtyard through its circular cedar window](public/assets/costa-kiri.webp)](docs/kiri/README.md)
 
 Play the [26-second Kiri assembly and tour](public/assets/costa-kiri.stage.json) or its [light rehearsal](public/assets/costa-kiri-lite.stage.json) in Stage 3D. **Edit layers** in the gallery downloads layouts with the roof removed, rooms cleared or entrance closed. [Full HD comparison](docs/kiri/comparison.png) · [Concept plan](docs/kiri/plan.png) · [Spanish guide](scripts/costa/kiri-guide.md).

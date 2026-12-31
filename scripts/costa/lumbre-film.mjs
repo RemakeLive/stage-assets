@@ -9,12 +9,15 @@ const alto=process.argv.includes('--alto')
 const patio=process.argv.includes('--patio')
 const kiri=process.argv.includes('--kiri')
 const trazo=process.argv.includes('--trazo')
-const slug=trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
-const output=trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+const alameda=process.argv.includes('--alameda')
+const intro=alameda?JSON.parse(await readFile('test-results/alameda/intro.json')):[]
+const offset=intro.reduce((sum,shot)=>sum+shot.frames,0)
+const slug=alameda?'alameda-camera':trazo?'trazo':kiri?'kiri':patio?'patio':alto?'alto':flat?'nido':sol?'sol':'lumbre'
+const output=alameda?'dist-pack/Alameda.mp4':trazo?'dist-pack/Trazo.mp4':kiri?'dist-pack/Kiri.mp4':patio?'dist-pack/Patio-Sur.mp4':alto?'dist-pack/Alto.mp4':flat?'dist-pack/Nido.mp4':sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
-const path='public/assets/costa-'+slug+'.stage.json'
+const path=alameda?'test-results/alameda/alameda-camera.stage.json':'public/assets/costa-'+slug+'.stage.json'
 const duration=JSON.parse(await readFile(path)).scenes[0].duration
-const width=1280,height=720,frameRate=24,count=duration*frameRate/1000
+const width=1280,height=720,frameRate=24,count=duration*frameRate/1000+offset
 const out=output
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
@@ -42,7 +45,8 @@ try{
   await ready()
   await page.waitForFunction(()=>document.querySelector('main canvas').width===1280)
   console.log('Rendering',count,new Date().toISOString())
-  await page.evaluate(async({width,height,frameRate,count})=>{
+  for(const shot of intro)shot.png=(await readFile('test-results/alameda/'+shot.id+'.png')).toString('base64')
+  await page.evaluate(async({width,height,frameRate,count,offset,intro})=>{
     const canvas=document.querySelector('main canvas')
     if(canvas.height!==height)throw Error('Unexpected resolution')
     const bar=document.querySelector('input[aria-label="Buscar en la escena"]')
@@ -62,21 +66,42 @@ try{
     }})
     encoder.configure({codec:'avc1.42001F',width,height,framerate:frameRate,bitrate:4800000,latencyMode:'realtime',avc:{format:'avc'}})
     const stamp=i=>Math.round(i*1e6/frameRate)
-    for(let i=0;i<count;i++){
-      bar.value=String(Math.round(stamp(i)/1000))
+    async function encode(source,i){
+      if(failure)throw failure
+      const f=new VideoFrame(source,{timestamp:stamp(i),duration:stamp(i+1)-stamp(i)})
+      encoder.encode(f,{keyFrame:i%(2*frameRate)===0||i===offset})
+      f.close()
+      if(encoder.encodeQueueSize>6)await encoder.flush()
+    }
+    let index=0
+    for(const {frames,png,crop} of intro){
+      const img=new Image()
+      img.src='data:image/png;base64,'+png
+      await img.decode()
+      const surface=document.createElement('canvas')
+      surface.width=width
+      surface.height=height
+      const ctx=surface.getContext('2d')
+      // Ease from the real Stage editor into the canvas, without redrawing UI.
+      for(let k=0;k<frames;k++){
+        const t=crop?Math.max(0,(k-13)/(frames-13)):0
+        const mix=(a,b)=>a+(b-a)*t*t*(3-2*t)
+        if(crop)ctx.drawImage(img,mix(0,crop.x),mix(0,crop.y),mix(width,crop.width),mix(height,crop.height),0,0,width,height)
+        else if(!k)ctx.drawImage(img,0,0)
+        await encode(surface,index++)
+      }
+    }
+    for(let i=offset;i<count;i++){
+      bar.value=String(Math.round(stamp(i-offset)/1000))
       bar.dispatchEvent(new Event('input',{bubbles:true}))
       await wait()
       await wait()
-      if(failure)throw failure
-      const f=new VideoFrame(canvas,{timestamp:stamp(i),duration:stamp(i+1)-stamp(i)})
-      encoder.encode(f,{keyFrame:i%(2*frameRate)===0})
-      f.close()
-      if(encoder.encodeQueueSize>6)await encoder.flush()
+      await encode(canvas,i)
     }
     await encoder.flush()
     encoder.close()
     await Promise.all(writes)
-  },{width,height,frameRate,count})
+  },{width,height,frameRate,count,offset,intro})
   assert.equal(sent,count)
   mux.finalize()
   const bytes=Buffer.from(target.buffer)

@@ -1,3 +1,4 @@
+import {measure} from './alameda-metrics.mjs'
 import {kiriFile} from '../../src/kiri-layout.js'
 import {chromium} from '@playwright/test'
 import {readFile,mkdir} from 'node:fs/promises'
@@ -67,7 +68,16 @@ try {
     const starter=JSON.parse(await readFile(dir+'manifest.json'))
     for(const project of starter.projects)await testTour(project,dir)
   }
-  for(const project of designs?[]:projects){
+  const alameda=process.argv.includes('--alameda')
+  if(alameda){
+    const dir='test-results/alameda/'
+    const manifest=JSON.parse(await readFile(dir+'manifest.json'))
+    for(const project of manifest.projects){
+      if(process.argv.includes('--camera-only')&&project.id!=='costa-alameda-camera-tour')continue
+      await testTour(project,dir)
+    }
+  }
+  for(const project of designs||alameda?[]:projects){
     if(process.argv.includes('--sol')&&project.id!=='costa-sol-tour')continue
     if(process.argv.includes('--lumbre')&&project.id!=='costa-lumbre-tour')continue
     if(process.argv.includes('--nido')&&project.id!=='costa-nido-tour')continue
@@ -94,6 +104,7 @@ try {
     const seek=page.getByLabel('Buscar en la escena')
     await page.locator('input[type=range][max="'+scene.duration+'"]').first().waitFor()
     await ready()
+    if(alameda&&process.argv.includes('--measure'))await measure(page,project,props)
     const frames=new Set()
     const selected=process.argv.slice(2).filter(t=>/^\d+$/.test(t)).map(Number)
     // A cut key is 1 ms before the next shot, after the final sample at 24 fps.

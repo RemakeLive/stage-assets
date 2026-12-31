@@ -2,6 +2,12 @@
 
 Trazo turns local JSON into grounded GLB modules, an editable prefab and Stage projects. All positions are in metres. Use Node 24 and the pinned Three.js version. A checkout with dependencies installed or the extracted kit's `source` directory both work.
 
+## Direct browser export
+
+The catalog's **Offline editor** is also included in the ZIP. Open it, select **Alameda**, set the upper balcony depth to 1.45 m and choose **Light** or **Camera → Build Stage**. Use **Save recipe** to keep the JSON source. The editor's placement checks cover approximate supports, wall crossings, openings and stair access. They use measured GLB bounds. The CLI enforces the recipe schema and assembly limits independently.
+
+The optional `setting` is `garden` by default. With `street`, the project adds a separate batched frontage and full Savia model instead of the hills. These two objects belong to the Stage project only. The model list, prefab and static LODs contain just the placed house kit. Call `project(compile(input),{lite:true,camera:true})` from `project.mjs` to preserve close-up geometry. Both editor modes use material batching. For a full export of all geometry use the CLI.
+
 ## Start small
 
 From the repository root or `source`, run the following. Install dependencies once in the extracted directory with `npm install`. Rendering and export work without a network after installation.

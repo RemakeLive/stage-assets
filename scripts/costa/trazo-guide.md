@@ -23,7 +23,7 @@ The supplied film is silent. For a side-by-side edit, compare the two light proj
 
 ## Change the design
 
-1. Open **Editor.html**. Select **Casa Senda · Clay**. Under **Construction** choose **entrance** and set the first opening width to 4.4. Under **Room and furniture** select **kitchen**, **table** and change X to 0.2. Move **pendant** by the same amount if you want to keep it centred. Select **Save recipe**.
+1. Open **Editor.html**. Choose **Casa Senda** and the **Casa Senda · Clay** layout. Under **Structure** choose **entrance** and set the first opening width to 4.4. Under **Room** select **kitchen**, **table** and change X to 0.2. Move **pendant** by the same amount if you want to keep it centred. Select **Save recipe**. Choose **Light → Build Stage** for an editable scene directly from the offline editor.
 2. Move `design.json` into **source**. From that directory install the pinned dependency once with `npm install` under Node 24, then run `node sdk/architecture/cli.mjs design.json my-house`. Open the resulting light project in Stage. **Open recipe** in the editor reloads the saved JSON.
 3. For an unchanged rebuild, run `npm run build`. For the alternative use `npm run clay`. For a seven-piece, eight-second practice scene use `npm run starter`. See `source/sdk/architecture/README.md` for pivots, constraints and API examples.
 
