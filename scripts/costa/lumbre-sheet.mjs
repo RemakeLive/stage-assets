@@ -1,16 +1,20 @@
-// Run after stage-test.mjs. Render one actual offline Stage frame per take.
+// Run after stage-test.mjs. Only use actual offline Stage captures.
 import {readFile,mkdir} from 'node:fs/promises'
 import {chromium} from '@playwright/test'
-const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('public/assets/costa-lumbre.stage.json'))
-const names=['Fachada','Umbral','Sala de música','Tocadiscos','Cocina','Comedor','Escalera','Dormitorio','Baño','Jardín de agua']
-if(names.length*2!==shots.length)throw Error('Check shot list')
+const sol=process.argv.includes('--sol')
+const slug=sol?'sol':'lumbre'
+const {name:title,scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('public/assets/costa-'+slug+'.stage.json'))
+const names=sol?['Cruce','Marea','Savia','Parada 07','Entrada','Café MIGA','Panadería','Arcada']:
+  ['Fachada','Umbral','Sala de música','Tocadiscos','Cocina','Comedor','Escalera','Dormitorio','Baño','Jardín de agua']
+const indexes=sol?[0,2,4,6,8,9,11,13]:names.map((_,i)=>i*2+Number([0,7].includes(i)))
+if((sol?14:20)!==shots.length)throw Error('Check shot list')
 const frames=await Promise.all(names.map(async (name,i)=>{
-  const start=shots[i*2].at
-  const time=shots[i*2+Number([0,7].includes(i))].at
-  const png=await readFile('test-results/lumbre-'+time+'.png')
+  const time=shots[indexes[i]].at
+  const png=await readFile('test-results/'+slug+'-'+time+'.png')
+  const label=sol?(time/1000).toFixed(3):(shots[i*2].at/1000).toFixed(1)
   return `<figure><img src="data:image/png;base64,${png.toString('base64')}">
     <figcaption><span>${String(i+1).padStart(2,'0')}</span>${name}
-    <time>${(start/1000).toFixed(1).replace('.',',')} s</time></figcaption></figure>`
+    <time>${label.replace('.',',')} s</time></figcaption></figure>`
 }))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']})
 try{
@@ -32,10 +36,10 @@ try{
       time,footer {color:#bdc9be}
       footer {padding-top:30px;border-top:1px solid #63736b}
     </style>
-    <header><h1>Casa Lumbre</h1><aside>COSTA &nbsp; / &nbsp; ARQUITECTURA &nbsp; / &nbsp; ${duration/1000} S</aside></header>
+    <header><h1>${title}</h1><aside>COSTA &nbsp; / &nbsp; ARQUITECTURA &nbsp; / &nbsp; ${duration/1000} S</aside></header>
     <main>${frames.join('')}</main>
-    <footer><div>STAGE 3D &nbsp; / &nbsp; 10 PLANOS</div><div>REMAKELIVE &nbsp; / &nbsp; CC0</div></footer></html>`)
+    <footer><div>STAGE 3D &nbsp; / &nbsp; ${shots.length/2} PLANOS</div><div>REMAKELIVE &nbsp; / &nbsp; CC0</div></footer></html>`)
   await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
-  await mkdir('docs/lumbre',{recursive:true})
-  await page.screenshot({path:'docs/lumbre/contact.png',fullPage:true})
+  await mkdir('docs/'+slug,{recursive:true})
+  await page.screenshot({path:'docs/'+slug+'/contact.png',fullPage:true})
 }finally{await browser.close()}

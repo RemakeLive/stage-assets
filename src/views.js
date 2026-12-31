@@ -1,5 +1,15 @@
+import {streetViews} from './sol-views.js'
 import {lumbreViews} from './lumbre-views.js'
 export const views={
+  'costa-miga':[1,.52,1.66],
+  'costa-miga-bakery':[.85,.95,1.5],
+  'costa-mesa':[1.05,.56,1.63],
+  'costa-portal':[-.9,.53,1.6],
+  'costa-alameda':[.57,1.68,1],
+  'costa-cruce':[.57,1.68,1],
+  'costa-cruce-signals':[-.57,.84,1],
+  'costa-savia':[-1.43,.79,1.1],
+  'costa-marea':[1.45,.61,1.39],
   'costa-lumbre-shell':[-.81,.48,1.55],
   'costa-lumbre-home':[-.81,.48,1.55],
   'costa-lumbre-court':[.72,1.25,1],
@@ -53,6 +63,20 @@ const raise=([x,y,z])=>[x,y+13.44,z]
 const plans=[['Ground plan'],['Upper plan']]
 const homeViews=[...lumbreViews.filter(v=>v[0]!=='Water garden'),...plans]
 export const tours={
+  'costa-sol':streetViews,
+  'costa-sol-medium':streetViews,
+  'costa-sol-distant':streetViews,
+  'costa-miga-corner':streetViews.filter(([name])=>['Entrance','Bakery','Gallery','Arcade'].includes(name)),
+  'costa-savia':[
+    ['Cabin',[1.72,1.82,-1.71],[0,.82,.16],44],
+    ['Dashboard',[.016,1.28,-.786],[.09,.748,.12],63],
+    ['Front',[-1.85,.59,4.42],[0,.56,1],37],
+  ],
+  'costa-marea':[
+    ['Cabin',[1.46,1.18,-.69],[0,.95,.47],55],
+    ['Dashboard',[0,1.22,-.69],[.11,.916,.495],63],
+    ['Tail',[-2.91,1.22,-4.69],[0,.84,-1.1],41],
+  ],
   'costa-lumbre':homeViews,
   'costa-lumbre-home':homeViews,
   'costa-lumbre-lot':[...lumbreViews,...plans],

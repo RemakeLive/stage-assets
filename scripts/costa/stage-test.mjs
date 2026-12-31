@@ -18,7 +18,7 @@ try {
   const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
   await ready()
   await page.context().setOffline(true)
-  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home',...scenes]
+  const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia',...scenes]
   for(const item of process.argv.includes('--tour')?[]:cases) {
     const prefab=typeof item!=='string'
     const file=prefab?item.prefab:item+'.glb',id=prefab?item.id:item
@@ -51,12 +51,13 @@ try {
     assert.deepEqual(errors,[])
   }
   for(const project of projects){
+    if(process.argv.includes('--sol')&&project.id!=='costa-sol-tour')continue
     if(process.argv.includes('--lumbre')&&project.id!=='costa-lumbre-tour')continue
     await testTour(project)
   }
   async function testTour(project){
     const file='public/assets/'+project.file
-    const slug=project.id==='costa-tour'?'tour':'lumbre'
+    const slug=project.id==='costa-tour'?'tour':project.id.slice(6,-5)
     const scene=JSON.parse(await readFile(file)).scenes[0],props=scene.layers[0].props
     await page.getByLabel('Abrir documento').setInputFiles(file)
     const seek=page.getByLabel('Buscar en la escena')

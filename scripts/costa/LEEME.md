@@ -1,5 +1,13 @@
 # Costa · guía para grabar en Stage 3D
 
+## Cruce del Sol
+
+Elige **Abrir documento** y selecciona `costa-sol.stage.json`. El recorrido dura 18 segundos. Empieza con una vista aérea del cruce y sigue al familiar Marea. A los 6,5 s aparece el descapotable Savia, a los 8,5 s la parada y a los 10,75 s la entrada de MIGA. La hoja `Cruce-del-Sol.png` contiene ocho capturas de los siete planos.
+
+Para mover el coche completo, selecciona el grupo Marea. El conductor se puede ocultar. Las cuatro ruedas tienen sus propias claves de giro. Si cambias el recorrido, ajusta los grados de cada rueda según la distancia en metros multiplicada por 180 y dividida entre π × 0,341.
+
+En equipos modestos, empieza por `assets/costa-sol-distant.glb` o `assets/costa-sol-medium.glb`. Las versiones ligeras son estáticas. Para primeros planos del café, importa solo la estructura MIGA.
+
 ## Casa Lumbre
 
 En **Abrir documento** selecciona `costa-lumbre.stage.json`. El recorrido dura 34 segundos y las diez tomas se filman sobre la misma casa. La hoja `Casa-Lumbre.png` identifica el comienzo de cada toma. El dormitorio y el baño están a 3,24 m sobre la planta baja. El acceso sube suavemente desde la acera hasta la puerta.
@@ -16,6 +24,8 @@ Para trabajar con menos carga usa un GLB por plano. Elige `costa-paseo-medium.gl
 
 Abre una escena vacía y elige **Añadir objeto → Importar estructura**. Los archivos están en la carpeta `assets`.
 
+- **costa-sol.stage-prefab.json** permite recolocar 24 elementos en el cruce, con ambos coches estacionarios.
+- **costa-miga-corner.stage-prefab.json** contiene la envolvente del café, su mobiliario y dos juegos de terraza.
 - **costa-lumbre.stage-prefab.json** agrupa la envolvente, la escalera y cuatro conjuntos de mobiliario independientes.
 - **costa-lumbre-lot.stage-prefab.json** suma la parcela con piscina y pérgola, la calle, el coche, la vegetación, una farola y la bahía.
 - **costa-paseo.stage-prefab.json** carga la avenida, los edificios, el jardín y los vehículos. Selecciona el grupo para mover el conjunto o edita sus 30 componentes por separado.

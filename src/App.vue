@@ -2,7 +2,9 @@
 import {computed,onMounted,onBeforeUnmount,ref,watch,nextTick} from 'vue'
 import {views,tours,actions} from './views.js'
 const scenes=ref([])
-const tour=ref(null),walkthrough=ref(null)
+const tour=ref(null),walkthrough=ref(null),drive=ref(null)
+const street=computed(()=>scenes.value.find(x=>x.id==='costa-sol'))
+const cafe=computed(()=>scenes.value.find(x=>x.id==='costa-miga-corner'))
 const residence=computed(()=>scenes.value.find(x=>x.id==='costa-lumbre'))
 const lot=computed(()=>scenes.value.find(x=>x.id==='costa-lumbre-lot'))
 const parada=computed(()=>scenes.value.find(x=>x.id==='costa-parada'))
@@ -74,6 +76,10 @@ async function preview(asset){
     model=gltf.scene;scene.add(model)
     if(asset.id==='costa-lumbre-home')model.position.fromArray(asset.lod.position)
     if(asset.id==='costa-lumbre-shell')model.position.fromArray(asset.placement)
+    if(asset.id==='costa-sol'||asset.lod?.source==='costa-sol'){
+      backdrop=model.children.find(o=>o.userData.assetId==='costa-horizonte')??model.getObjectByName('Context')
+      if(backdrop)scene.attach(backdrop)
+    }
     if(asset.id==='costa-lumbre-lot'){
       // The 180 m seascape should not determine framing or shadow resolution.
       backdrop=model.children.find(o=>o.userData.assetId==='costa-bay')
@@ -158,7 +164,7 @@ async function preview(asset){
 }
 watch([selected,quality],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
-onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
 function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
 </script>
@@ -166,6 +172,18 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
 <main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p></div><div class="edition"><span>{{styles.length-1}} COLLECTIONS</span><b>{{styles.slice(1).map(s=>s.split(' / ')[0]).join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
 <div v-if="showFeature" class="stories">
+<section v-if="drive && street && cafe" class="junction">
+  <button class="feature-image" @click="quality='medium';selected=street" aria-label="Preview Cruce del Sol"><img :src="base+'costa-sol.webp'" alt="MIGA bakery and the pedestrian crossing on a coastal avenue"></button>
+  <div><p class="eyebrow">COSTA / STREET LIFE</p><h2>Cruce del Sol</h2>
+    <p>Visit the corner bakery and its terrace. Explore the crossing, the canopy stop and two new cars on the avenue.</p>
+    <button class="primary" @click="quality='medium';selected=street">Explore the block</button>
+    <button class="browse" @click="selected=cafe">Inside MIGA</button>
+    <div class="extras">
+      <a :href="base+drive.file" :download="drive.file">Drive-by project · {{drive.duration/1000}}s · {{bytes(drive.bytes)}} ↓</a>
+      <a :href="base+cafe.prefab" :download="cafe.prefab">Editable café ↓</a>
+    </div>
+  </div>
+</section>
 <section v-if="walkthrough && residence && lot" class="house">
   <button class="feature-image" @click="quality='medium';selected=residence" aria-label="Preview Casa Lumbre"><img :src="base+'costa-lumbre.webp'" alt="Casa Lumbre and its timber balcony from the avenue"></button>
   <div><p class="eyebrow">COSTA / RESIDENCE</p><h2>Casa Lumbre</h2>
@@ -198,7 +216,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button @click="setView()">Overview</button>
   <button v-for="shot in tours[selected.id]" :key="shot[0]" @click="setView(shot)">{{shot[0]}}</button>
 </div>
-<div v-if="selected.id===featured?.id || selected.id===residence?.id" class="tour quality" role="group" aria-label="Preview quality">
+<div v-if="selected.id===featured?.id || selected.id===residence?.id || selected.id===street?.id" class="tour quality" role="group" aria-label="Preview quality">
   <span>Detail</span>
   <button v-for="q in selected.id===residence?.id?['high','medium']:['high','medium','distant']" :key="q" :aria-pressed="quality===q" @click="quality=q">{{q}}</button>
   <a v-if="level" :href="base+level.model" :download="level.model">Static GLB · {{bytes(level.bytes)}} ↓</a>

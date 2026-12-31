@@ -3,11 +3,14 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 // Optional, isolated muxer. See docs/lumbre. No server or encoder service.
 import {pathToFileURL} from 'node:url'
+const sol=process.argv.includes('--sol')
+const slug=sol?'sol':'lumbre'
+const output=sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
 const {Muxer,ArrayBufferTarget}=await import(pathToFileURL('test-results/mux/node_modules/mp4-muxer/build/mp4-muxer.mjs'))
-const path='public/assets/costa-lumbre.stage.json'
+const path='public/assets/costa-'+slug+'.stage.json'
 const duration=JSON.parse(await readFile(path)).scenes[0].duration
 const width=1280,height=720,frameRate=24,count=duration*frameRate/1000
-const out='dist-pack/Lumbre.mp4'
+const out=output
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 await mkdir('dist-pack',{recursive:true})

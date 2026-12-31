@@ -6,9 +6,15 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ### Costa / Architecture
 
+[![Cruce del Sol from the avenue](public/assets/costa-sol.webp)](docs/sol/README.md)
+
+59 original CC0 models in metres. Choose **Stage 3D → Open document** and load the [18-second drive-by](public/assets/costa-sol.stage.json). Follow the Marea wagon through the intersection, inspect the parked Savia roadster and step inside the bakery. The [camera and performance notes](docs/sol/README.md) include a frame sheet, import instructions and comparisons of the three detail levels.
+
+In the gallery, **Explore the block** starts on medium detail. Use **high** for the editable layout, **distant** for a lighter street or **Inside MIGA** to load only the café and terrace.
+
 [![Casa Lumbre, street view](public/assets/costa-lumbre.webp)](docs/lumbre/README.md)
 
-47 original CC0 models in metres. In **Stage 3D → Open document**, choose [Casa Lumbre](public/assets/costa-lumbre.stage.json) for a 34-second visit from the street through a two-storey home to its water garden. The [ten shots](docs/lumbre/contact.png) share one continuous set. Each room, the stair, the site, five lights and the camera path remain editable.
+Choose [Casa Lumbre](public/assets/costa-lumbre.stage.json) for a 34-second visit from the street through a two-storey home to its water garden. The [ten shots](docs/lumbre/contact.png) share one continuous set. Each room, the stair, the site, five lights and the camera path remain editable.
 
 Choose **Tour the house** to preview the [compact house GLB](public/assets/costa-lumbre-home.glb). Switch to **high** for the full-detail rooms or choose **Full property** to include the ocean, landscape and street. See the [floor levels, camera plan and measured budgets](docs/lumbre/README.md).
 
@@ -20,6 +26,8 @@ Choose **Explore in 3D** for the medium street preview. Switch to **high** for t
 
 | Structure | Contents |
 | --- | --- |
+| [Cruce del Sol](public/assets/costa-sol.stage-prefab.json) | 24 placements with a commercial corner, signalized crossing, bus stop, plazas, both new cars and surrounding architecture. |
+| [MIGA](public/assets/costa-miga-corner.stage-prefab.json) | The bakery shell, food and coffee counter, gallery and two independent terrace sets. |
 | [Casa Lumbre](public/assets/costa-lumbre.stage-prefab.json) | The shell, open stair, music room, kitchen with dining area, bedroom with study and bathroom. |
 | [Casa Lumbre with grounds](public/assets/costa-lumbre-lot.stage-prefab.json) | The six house parts plus a waterfront garden, two avenue tiles, a parked car, trees, a light and a bay backdrop. |
 | [Paseo del Sol](public/assets/costa-paseo.stage-prefab.json) | 30 editable placements, including Casa Mirador, a ceramics atelier with a work loft, Ola apartments, a café, three vehicles, street furniture, palms and gardens. |

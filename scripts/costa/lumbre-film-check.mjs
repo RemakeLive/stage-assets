@@ -1,18 +1,61 @@
 import {chromium} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+const sol=process.argv.includes('--sol')
+const slug=sol?'sol':'lumbre'
+const output=sol?'dist-pack/Sol.mp4':'dist-pack/Lumbre.mp4'
+// The local WebCodecs muxer writes a single, unfragmented AVC track.
+// Check its actual sample timing as well as the browser's decoded duration.
+function oneBox(parent,type){
+  let found
+  for(let at=0;at<parent.length;){
+    const size=parent.readUInt32BE(at)
+    assert.ok(size>=8&&at+size<=parent.length)
+    if(parent.toString('ascii',at+4,at+8)===type){
+      assert.ok(!found,'Duplicate '+type)
+      found=parent.subarray(at+8,at+size)
+    }
+    at+=size
+  }
+  assert.ok(found,'Missing '+type)
+  return found
+}
+function checkTrack(bytes,ms){
+  const media=oneBox(oneBox(oneBox(bytes,'moov'),'trak'),'mdia')
+  const table=oneBox(oneBox(media,'minf'),'stbl')
+  const scale=oneBox(media,'mdhd').readUInt32BE(12)
+  const timing=oneBox(table,'stts')
+  const count=oneBox(table,'stsz').readUInt32BE(8)
+  assert.equal(oneBox(media,'hdlr').toString('ascii',8,12),'vide')
+  assert.equal(oneBox(table,'stsd').toString('ascii',12,16),'avc1')
+  assert.equal(count,ms*24/1000)
+  let samples=0,ticks=0
+  for(let i=0;i<timing.readUInt32BE(4);i++){
+    const runs=timing.readUInt32BE(8+i*8)
+    const delta=timing.readUInt32BE(12+i*8)
+    assert.ok(Math.abs(delta-scale/24)<=1)
+    samples+=runs
+    ticks+=runs*delta
+  }
+  assert.equal(samples,count)
+  assert.ok(Math.abs(ticks*1000/scale-ms)<2)
+  console.log(count,'AVC frames',bytes.length,'bytes',createHash('sha256').update(bytes).digest('hex'))
+}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']})
 try {
   const page=await browser.newPage({viewport:{width:640,height:360}})
   await page.setContent('<body style="margin:0"><video style="width:640px;height:360px" muted></video>')
   const data=async p=>(await readFile(p)).toString('base64')
-  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('public/assets/costa-lumbre.stage.json'))
+  const {scenes:[{duration,layers:[{props:{shots}}]}]}=JSON.parse(await readFile('public/assets/costa-'+slug+'.stage.json'))
+  const bytes=await readFile(output)
+  checkTrack(bytes,duration)
   const meta=await page.evaluate(async b=>{
     const v=document.querySelector('video')
     v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(b),x=>x.charCodeAt(0))],{type:'video/mp4'}))
     await new Promise((ok,fail)=>{v.onloadeddata=ok;v.onerror=()=>fail(v.error.message)})
     return [v.videoWidth,v.videoHeight,v.duration]
-  },await data('dist-pack/Lumbre.mp4'))
+  },bytes.toString('base64'))
   assert.deepEqual(meta.slice(0,2),[1280,720])
   assert.ok(Math.abs(meta[2]-duration/1000)<.02)
   for(const [i,{at:t}] of shots.entries()){
@@ -31,7 +74,7 @@ try {
       let s=0
       for(let i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i])
       return +(s/(320*180*3)).toFixed(3)
-    },[t,await data('test-results/lumbre-'+t+'.png'),i])
+    },[t,await data('test-results/'+slug+'-'+t+'.png'),i])
     console.log(t,error)
     assert.ok(error<12)
   }

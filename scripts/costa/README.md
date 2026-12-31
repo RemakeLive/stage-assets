@@ -2,6 +2,10 @@
 
 All dimensions are metres. The ground pivot is the centre of the exact X/Z bounds at minimum Y. Front faces +Z. Stage structure files use XYZ Euler angles in degrees relative to the group that Stage creates on import.
 
+## Cruce del Sol
+
+The [18-second Stage document](../../public/assets/costa-sol.stage.json) drives Marea east before visiting a furnished corner bakery. Use the [placement and camera notes](../../docs/sol/README.md) to work with the four-part café, 24-part junction or either baked street.
+
 ## Casa Lumbre
 
 Open [the 34-second house project](../../public/assets/costa-lumbre.stage.json) for ten linked views on one set. To build the house independently, use the six-part house or the 15-part property prefab. The compact GLB uses the same survey frame at its catalog `lod.position`. See the [camera and rendering notes](../../docs/lumbre/README.md).
@@ -26,7 +30,7 @@ Open [the 34-second house project](../../public/assets/costa-lumbre.stage.json) 
 
 ## Build and check
 
-To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, two Stage projects, a Lumbre contact sheet, thirteen 1080p stills and a [Spanish camera guide](LEEME.md).
+To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, three Stage projects, Lumbre and Cruce contact sheets, thirteen 1080p stills and a [Spanish camera guide](LEEME.md).
 
 Run from the repository root with Bun 1.4.4 and Node 24.22.3. The generator uses Three.js, indexed material batches and original periodic 128 × 128 PNG base colour and roughness maps. There are no external textures, models or decoding extensions.
 
@@ -46,12 +50,12 @@ node scripts/voxel-browser-test.mjs
 node scripts/costa/browser-test.mjs
 ```
 
-For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street, district, modules, transit, apartment, bay, lumbre). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. Use the **Cargo bay** camera in the Vela preview to inspect the open rear doors. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
+For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street, district, modules, transit, apartment, bay, lumbre, sol). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. Use the **Cargo bay** camera in the Vela preview to inspect the open rear doors. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
 
-To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports eight GLBs and five structures, exports the resulting projects and checks bytes and transforms. It opens both tours, seeks to both ends of each shot and verifies the exported keys. Use `--tour` for this last check alone.
+To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports 13 GLBs and seven structures, exports the resulting projects and checks bytes and transforms. It opens all three tours, seeks to both ends of each shot and verifies the exported keys. Use `--tour` for this last check alone.
 
 ## Budgets
 
-Each asset has one entry in catalog.assets. The five layouts live in catalog.scenes, separate from the original voxel structures. GLBs must fit within 8 MiB. Each layout has at most 512 placements with a combined decoded payload below 32 MiB. Count every occurrence because Stage stores a copy of the model for each placement. The scene fields bytes and placementBytes report the prefab file size and this expanded binary total. The exported Stage document must fit within 64 MiB.
+Each asset has one entry in catalog.assets. The seven layouts live in catalog.scenes, separate from the original voxel structures. GLBs must fit within 8 MiB. Each layout has at most 512 placements with a combined decoded payload below 32 MiB. Count every occurrence because Stage stores a copy of the model for each placement. The scene fields bytes and placementBytes report the prefab file size and this expanded binary total. The exported Stage document must fit within 64 MiB.
 
-The default ceiling is 40,000 triangles. The original villa and Ola block have a 95,000-triangle ceiling. The top-floor unit and furnished tower have ceilings of 75,000 and 140,000. The compact Lumbre model has a ceiling of 85,000. Street variants have ceilings of 120,000 and 50,000. Draws count indexed mesh primitives before frustum culling, extra shadow passes or double-sided transparency.
+The default ceiling is 40,000 triangles. The original villa and Ola block have a 95,000-triangle ceiling. The top-floor unit and furnished tower have ceilings of 75,000 and 140,000. The compact Lumbre model has a ceiling of 85,000. Paseo street variants have ceilings of 120,000 and 50,000. Cruce variants have ceilings of 95,000 and 55,000. Draws count indexed mesh primitives before frustum culling, extra shadow passes or double-sided transparency.

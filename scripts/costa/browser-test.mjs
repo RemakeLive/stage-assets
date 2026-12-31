@@ -32,7 +32,50 @@ try {
   assert.equal(await page.locator('article').count(),costa.length)
   await page.locator('.feature img').evaluate(e=>e.decode())
   await page.locator('.house img').evaluate(e=>e.decode())
+  await page.locator('.junction img').evaluate(e=>e.decode())
   await page.screenshot({path:'test-results/gallery.png'})
+  const drive=catalog.projects.find(p=>p.id==='costa-sol-tour')
+  const miga=catalog.scenes.find(p=>p.id==='costa-miga-corner')
+  for(const [label,expected] of [[/Drive-by project/,drive],[/Editable café/,miga]]){
+    const request=page.waitForEvent('download')
+    await page.getByRole('link',{name:label}).click()
+    const handle=await request
+    assert.equal(handle.suggestedFilename(),expected.file??expected.prefab)
+    assert.equal(sha256(await readFile(await handle.path())),expected.sha256)
+  }
+  await button('Explore the block').click()
+  await ready()
+  for(const quality of ['medium','distant','high']){
+    await button(quality).click()
+    await ready()
+    assert.equal(await button(quality).getAttribute('aria-pressed'),'true')
+    const link=page.getByRole('link',{name:/Static GLB/})
+    if(quality==='high')assert.equal(await link.count(),0)
+    else assert.equal(await link.getAttribute('download'),'costa-sol-'+quality+'.glb')
+    for(const [shot] of tours['costa-sol'])await button(shot).click()
+    await button('Corner').click()
+    await fit()
+    await page.screenshot({path:'test-results/sol-view-'+quality+'.png'})
+  }
+  await close()
+  await button('Inside MIGA').click()
+  await ready()
+  for(const [shot] of tours['costa-miga-corner'])await button(shot).click()
+  await close()
+  for(const id of ['costa-savia','costa-marea']){
+    await button('Preview '+costa.find(a=>a.id===id).name).click()
+    await ready()
+    const frames=[]
+    for(const [name] of tours[id]){
+      await button(name).click()
+      await fit()
+      const frame=await page.locator('canvas').screenshot({path:'test-results/'+id+'-'+name+'.png'})
+      assert.ok(frame.length>15000)
+      frames.push(sha256(frame))
+    }
+    assert.equal(new Set(frames).size,frames.length)
+    await close()
+  }
   const houseTour=page.waitForEvent('download')
   await page.getByRole('link',{name:/House project/}).click()
   const project=catalog.projects.find(p=>p.id==='costa-lumbre-tour')
@@ -122,6 +165,12 @@ try {
   }
   await page.setViewportSize({width:390,height:844})
   await fit()
+  await button('Preview Cruce del Sol').click()
+  await ready()
+  await fit()
+  await button('Bakery').click()
+  await page.screenshot({path:'test-results/mobile-sol.png'})
+  await close()
   await button('Tour the house').click()
   await ready()
   await button('Kitchen').click()

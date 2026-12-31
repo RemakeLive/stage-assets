@@ -8,12 +8,13 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headles
   '--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try {
   const page=await browser.newPage({viewport:{width:640,height:480}})
-  await page.goto('http://127.0.0.1:4190/preview.html')
+  await page.goto(process.env.PREVIEW_URL??'http://127.0.0.1:4190/preview.html')
   await page.waitForFunction(()=>typeof window.capture==='function')
   for(const a of rows){
     const opts={direction:views[a.id]}
     if(a.id==='costa-ola-residence')Object.assign(opts,{cutaway:true,direction:[.3,3.33,1]})
     if(a.lod?.source==='costa-paseo')Object.assign(opts,{sky:true,position:a.lod.position,eye:[-22,13,31],target:[0,5,-7],fov:44})
+    if(a.lod?.source==='costa-sol')Object.assign(opts,{sky:true,position:a.lod.position,eye:[5.7,11.16,6.75],target:[-11.33,1.18,-7],fov:53})
     const data=await page.evaluate(([id,opts])=>window.capture(id,opts),[a.id,opts])
     await writeFile('public/assets/'+a.preview,Buffer.from(data,'base64'))
     console.log(a.id)
@@ -29,5 +30,11 @@ try {
       sunDirection:[-4,5,3],width:1440,height:720,eye:[-6.6,1.75,19.4],target:[0,3.09,.8],fov:39}))
     await writeFile('public/assets/costa-lumbre.webp',Buffer.from(image,'base64'))
   }
-  console.log('Rendered',rows.length+Number(showScene)+Number(showHouse),'WebP previews')
+  const showBlock=!prefixes.length||prefixes.some(p=>'costa-sol'.startsWith(p))
+  if(showBlock){
+    const image=await page.evaluate(()=>window.capture('costa-sol',{prefab:true,sky:true,photo:true,
+      sunDirection:[3,5,4],width:1440,height:720,eye:[-7.15,3.38,2.89],target:[-14.7,2.17,-8.71],fov:55}))
+    await writeFile('public/assets/costa-sol.webp',Buffer.from(image,'base64'))
+  }
+  console.log('Rendered',rows.length+Number(showScene)+Number(showHouse)+Number(showBlock),'WebP previews')
 }finally{await browser.close()}

@@ -1,0 +1,32 @@
+// Optional Khronos cross-check. Install into test-results/validation as
+// documented in docs/sol. The gallery and the generators stay independent.
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {createRequire} from 'node:module'
+import {sha256} from './export.mjs'
+
+const validator=createRequire(new URL('../../test-results/validation/package.json',import.meta.url))('gltf-validator')
+const read=name=>readFile('public/assets/'+name)
+const json=async name=>JSON.parse(await read(name))
+const {assets,scenes,projects}=await json('catalog.json')
+const checked=new Set()
+async function validate(bytes,name){
+  const key=sha256(bytes)
+  if(checked.has(key))return
+  const {issues}=await validator.validateBytes(bytes,{maxIssues:20000})
+  const faults=issues.messages.filter(m=>m.severity<2)
+  assert.equal(issues.numErrors+issues.numWarnings,0,name+' '+JSON.stringify(faults.slice(0,5)))
+  checked.add(key)
+}
+for(const {model} of assets)await validate(await read(model),model)
+for(const {prefab} of scenes){
+  const layout=await json(prefab)
+  for(const [id,glb] of Object.entries(layout.assets))await validate(Buffer.from(glb,'base64'),prefab+'/'+id)
+}
+for(const {file} of projects){
+  const doc=await json(file)
+  for(const {layers} of doc.scenes)for(const {props} of layers)for(const object of props.objects??[]){
+    if(object.glb)await validate(Buffer.from(object.glb,'base64'),file+'/'+object.id)
+  }
+}
+console.log('Khronos',validator.version(),checked.size,'unique GLBs, zero errors or warnings')
