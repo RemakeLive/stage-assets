@@ -1,0 +1,826 @@
+{
+  "version": 1,
+  "id": "alameda",
+  "name": "Senda · Alameda",
+  "colors": {
+    "plaster": "#ecdfc9",
+    "timber": "#ad6541",
+    "shade": "#573025",
+    "stone": "#c8c1aa",
+    "metal": "#243c3b",
+    "trim": "#d0a971",
+    "accent": "#884535",
+    "floor": "#e2cdb6"
+  },
+  "parts": {
+    "plinth": {
+      "type": "floor",
+      "width": 15,
+      "depth": 11,
+      "thickness": 0.26,
+      "finish": "stone"
+    },
+    "north": {
+      "type": "wall",
+      "width": 15,
+      "height": 3,
+      "depth": 0.18,
+      "cladding": "stone",
+      "openings": [
+        {
+          "kind": "window",
+          "x": -4.6,
+          "width": 3.69,
+          "height": 2.36,
+          "sill": 0.15
+        },
+        {
+          "kind": "window",
+          "x": 0.21,
+          "width": 3.54,
+          "height": 2.1,
+          "sill": 0.34
+        }
+      ]
+    },
+    "west": {
+      "type": "wall",
+      "width": 10.64,
+      "height": 3,
+      "depth": 0.18,
+      "cladding": "timber",
+      "openings": [
+        {
+          "kind": "window",
+          "x": -2.02,
+          "width": 3.9,
+          "height": 2.36,
+          "sill": 0.15
+        },
+        {
+          "kind": "window",
+          "x": 3.87,
+          "width": 2.38,
+          "height": 2.36,
+          "sill": 0.15
+        }
+      ]
+    },
+    "east": {
+      "type": "wall",
+      "width": 10.64,
+      "height": 3,
+      "depth": 0.18,
+      "cladding": "stone",
+      "openings": [
+        {
+          "kind": "window",
+          "x": -3.9,
+          "width": 2.29,
+          "height": 2.36,
+          "sill": 0.15
+        },
+        {
+          "kind": "window",
+          "x": 3.69,
+          "width": 2.4,
+          "height": 2.36,
+          "sill": 0.15
+        }
+      ]
+    },
+    "flight": {
+      "type": "stair",
+      "width": 1.42,
+      "run": 4.93,
+      "rise": 3.2,
+      "steps": 18
+    },
+    "entrance": {
+      "type": "wall",
+      "width": 15,
+      "height": 3,
+      "depth": 0.18,
+      "cladding": "stone",
+      "openings": [
+        {
+          "kind": "window",
+          "x": -4.62,
+          "width": 4.08,
+          "height": 2.36,
+          "sill": 0.15
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "width": 2.02,
+          "height": 2.51,
+          "sill": 0
+        },
+        {
+          "kind": "window",
+          "x": 5.85,
+          "width": 2.49,
+          "height": 2.36,
+          "sill": 0.15
+        }
+      ]
+    },
+    "deck": {
+      "type": "floor",
+      "width": 15,
+      "depth": 11,
+      "thickness": 0.2,
+      "finish": "boards",
+      "void": {
+        "width": 1.44,
+        "depth": 4.93,
+        "x": 1.35,
+        "z": -0.72
+      }
+    },
+    "guard": {
+      "type": "rail",
+      "width": 4.93,
+      "height": 1.08,
+      "style": "glass"
+    },
+    "return": {
+      "type": "rail",
+      "width": 1.62,
+      "height": 1.08,
+      "style": "glass"
+    },
+    "ridge": {
+      "type": "wall",
+      "width": 15,
+      "height": 2.8,
+      "depth": 0.18,
+      "cladding": "fins",
+      "openings": [
+        {
+          "kind": "window",
+          "x": -0.44,
+          "width": 4.6,
+          "height": 2.05,
+          "sill": 0.32
+        },
+        {
+          "kind": "window",
+          "x": 5.42,
+          "width": 2.75,
+          "height": 2.36,
+          "sill": 0.15
+        }
+      ]
+    },
+    "sunrise": {
+      "type": "wall",
+      "width": 8.74,
+      "height": 2.8,
+      "depth": 0.18,
+      "cladding": "stone",
+      "openings": [
+        {
+          "kind": "window",
+          "x": -2.27,
+          "width": 3.64,
+          "height": 1.51,
+          "sill": 0.96
+        },
+        {
+          "kind": "window",
+          "x": 2.63,
+          "width": 2.37,
+          "height": 2.36,
+          "sill": 0.15
+        }
+      ]
+    },
+    "sunset": {
+      "type": "wall",
+      "width": 8.74,
+      "height": 2.8,
+      "depth": 0.18,
+      "cladding": "fins",
+      "openings": [
+        {
+          "kind": "window",
+          "x": 2.86,
+          "width": 2.49,
+          "height": 2.36,
+          "sill": 0.15
+        }
+      ]
+    },
+    "bedroom": {
+      "type": "wall",
+      "width": 8.74,
+      "height": 2.8,
+      "depth": 0.18,
+      "cladding": "plaster",
+      "openings": [
+        {
+          "kind": "passage",
+          "x": 2.91,
+          "width": 1.46,
+          "height": 2.44,
+          "sill": 0
+        }
+      ]
+    },
+    "spa": {
+      "type": "wall",
+      "width": 5.32,
+      "height": 2.8,
+      "depth": 0.18,
+      "cladding": "timber",
+      "openings": [
+        {
+          "kind": "passage",
+          "x": -0.72,
+          "width": 1.32,
+          "height": 2.44,
+          "sill": 0
+        }
+      ]
+    },
+    "backdrop": {
+      "type": "wall",
+      "width": 3.8,
+      "height": 2.8,
+      "depth": 0.18,
+      "cladding": "plaster",
+      "openings": []
+    },
+    "loggia": {
+      "type": "wall",
+      "width": 15,
+      "height": 2.8,
+      "depth": 0.18,
+      "cladding": "fins",
+      "openings": [
+        {
+          "kind": "window",
+          "x": -4.61,
+          "width": 4.02,
+          "height": 2.36,
+          "sill": 0.15
+        },
+        {
+          "kind": "slider",
+          "x": 0.73,
+          "width": 4.31,
+          "height": 2.49,
+          "sill": 0
+        },
+        {
+          "kind": "window",
+          "x": 5.27,
+          "width": 3.18,
+          "height": 2.03,
+          "sill": 0.48
+        }
+      ]
+    },
+    "balcony": {
+      "type": "rail",
+      "width": 14.92,
+      "height": 1.08,
+      "style": "glass"
+    },
+    "side": {
+      "type": "rail",
+      "width": 1.868,
+      "height": 1.08,
+      "style": "glass"
+    },
+    "canopy": {
+      "type": "roof",
+      "width": 15,
+      "depth": 9.1,
+      "thickness": 0.24,
+      "style": "flat",
+      "overhang": 1.33
+    }
+  },
+  "rooms": [
+    {
+      "id": "garden",
+      "origin": [0, 0, 0],
+      "items": [
+        {
+          "id": "path",
+          "ref": "costa-kiri-site",
+          "at": [0, 0, 0],
+          "exterior": true
+        },
+        {
+          "id": "pines",
+          "ref": "costa-kiri-screen",
+          "at": [0, 0, 0],
+          "exterior": true
+        },
+        {
+          "id": "maple",
+          "ref": "costa-kiri-acer",
+          "at": [-6.39, -0.191, 8],
+          "yaw": 35,
+          "exterior": true
+        }
+      ]
+    },
+    {
+      "id": "lower-shell",
+      "origin": [0, 0, 0],
+      "items": [
+        {
+          "id": "plinth",
+          "ref": "plinth",
+          "at": [0, 0, 0]
+        },
+        {
+          "id": "north",
+          "ref": "north",
+          "at": [0, 0, -5.41],
+          "yaw": 180
+        },
+        {
+          "id": "west",
+          "ref": "west",
+          "at": [-7.41, 0, 0],
+          "yaw": -90
+        },
+        {
+          "id": "east",
+          "ref": "east",
+          "at": [7.41, 0, 0],
+          "yaw": 90
+        },
+        {
+          "id": "entrance",
+          "ref": "entrance",
+          "at": [0, 0, 5.41]
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "origin": [-4.9, 0, -2.27],
+      "items": [
+        {
+          "id": "fridge",
+          "ref": "costa-nido-fridge",
+          "at": [-1.894, 0, -3.043]
+        },
+        {
+          "id": "sink",
+          "ref": "costa-nido-sink",
+          "at": [-0.544, 0, -3.043]
+        },
+        {
+          "id": "range",
+          "ref": "costa-nido-range",
+          "at": [0.956, 0, -3.043]
+        },
+        {
+          "id": "oven",
+          "ref": "costa-nido-oven",
+          "at": [1.931, 0, -3.043]
+        },
+        {
+          "id": "table",
+          "ref": "costa-dining",
+          "at": [0.39, 0, 0.18],
+          "yaw": 45
+        },
+        {
+          "id": "pendant",
+          "ref": "costa-kiri-cocoon",
+          "at": [0.39, 0.2, 0.18]
+        }
+      ]
+    },
+    {
+      "id": "living",
+      "origin": [0, 0, 0],
+      "items": [
+        {
+          "id": "alcove",
+          "ref": "costa-kiri-tokonoma",
+          "at": [-7.311, 0, 1.81],
+          "yaw": 90
+        },
+        {
+          "id": "sofa",
+          "ref": "costa-nido-sofa",
+          "at": [-4.2, 0, 4.97],
+          "yaw": 180
+        },
+        {
+          "id": "rug",
+          "ref": "costa-nido-tables",
+          "at": [-4.2, 0, 2.6],
+          "yaw": 180
+        },
+        {
+          "id": "lamp",
+          "ref": "costa-nido-lamp",
+          "at": [-2.25, 0, 4.66],
+          "yaw": -112
+        }
+      ]
+    },
+    {
+      "id": "fireside",
+      "origin": [4.9, 0, 0.02],
+      "items": [
+        {
+          "id": "hearth",
+          "ref": "costa-alto-hearth",
+          "at": [2.411, 0, 0],
+          "yaw": -90
+        },
+        {
+          "id": "settle",
+          "ref": "costa-nido-sofa",
+          "at": [-1.91, 0, 0],
+          "yaw": 90
+        },
+        {
+          "id": "low-table",
+          "ref": "costa-nido-tables",
+          "at": [0.38, 0, 0],
+          "yaw": -90
+        },
+        {
+          "id": "display",
+          "ref": "costa-nido-display",
+          "at": [-1.43, 0, 5.29],
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "circulation",
+      "origin": [0, 0, 0],
+      "items": [
+        {
+          "id": "flight",
+          "ref": "flight",
+          "at": [1.35, 0, -0.72]
+        },
+        {
+          "id": "deck",
+          "ref": "deck",
+          "at": [0, 3.2, 0]
+        },
+        {
+          "id": "guard",
+          "ref": "guard",
+          "at": [0.569, 3.2, -0.72],
+          "yaw": 90
+        },
+        {
+          "id": "twin",
+          "ref": "guard",
+          "at": [2.131, 3.2, -0.72],
+          "yaw": 90
+        },
+        {
+          "id": "return",
+          "ref": "return",
+          "at": [1.35, 3.2, 1.81]
+        }
+      ]
+    },
+    {
+      "id": "upper-shell",
+      "origin": [0, 3.2, 0],
+      "items": [
+        {
+          "id": "ridge",
+          "ref": "ridge",
+          "at": [0, 0, -5.41],
+          "yaw": 180
+        },
+        {
+          "id": "sunrise",
+          "ref": "sunrise",
+          "at": [7.41, 0, -0.95],
+          "yaw": -90
+        },
+        {
+          "id": "sunset",
+          "ref": "sunset",
+          "at": [-7.41, 0, -0.95],
+          "yaw": 90
+        },
+        {
+          "id": "bedroom",
+          "ref": "bedroom",
+          "at": [-1.43, 0, -0.95],
+          "yaw": 90
+        },
+        {
+          "id": "spa",
+          "ref": "spa",
+          "at": [3.43, 0, -2.66],
+          "yaw": -90
+        },
+        {
+          "id": "backdrop",
+          "ref": "backdrop",
+          "at": [5.42, 0, 0.09]
+        },
+        {
+          "id": "loggia",
+          "ref": "loggia",
+          "at": [0, 0, 3.41]
+        },
+        {
+          "id": "balcony",
+          "ref": "balcony",
+          "at": [0, 0, 5.419]
+        },
+        {
+          "id": "side",
+          "ref": "side",
+          "at": [-7.409, 0, 4.434],
+          "yaw": 90
+        },
+        {
+          "id": "end",
+          "ref": "side",
+          "at": [7.409, 0, 4.434],
+          "yaw": 90
+        },
+        {
+          "id": "canopy",
+          "ref": "canopy",
+          "at": [0, 2.8, -0.95]
+        }
+      ]
+    },
+    {
+      "id": "suite",
+      "origin": [0, 3.2, 0],
+      "items": [
+        {
+          "id": "bed",
+          "ref": "costa-nido-bed",
+          "at": [-7.311, 0, 0.62],
+          "yaw": 90
+        },
+        {
+          "id": "near",
+          "ref": "costa-nido-bedside",
+          "at": [-7.01, 0, 1.98],
+          "yaw": 90
+        },
+        {
+          "id": "far",
+          "ref": "costa-nido-bedside",
+          "at": [-7.01, 0, -0.74],
+          "yaw": 90
+        },
+        {
+          "id": "robe",
+          "ref": "costa-nido-wardrobe",
+          "at": [-2.75, 0, -5.31]
+        },
+        {
+          "id": "drape",
+          "ref": "costa-nido-curtains",
+          "at": [-4.68, 0, 3.309],
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "bathing",
+      "origin": [0, 3.2, 0],
+      "items": [
+        {
+          "id": "shower",
+          "ref": "costa-nido-shower",
+          "at": [4.31, 0, -5.312]
+        },
+        {
+          "id": "basin",
+          "ref": "costa-nido-basin",
+          "at": [4.22, 0, -0.009],
+          "yaw": 180
+        },
+        {
+          "id": "wc",
+          "ref": "costa-nido-toilet",
+          "at": [5.19, 0, -0.009],
+          "yaw": 180
+        },
+        {
+          "id": "bath",
+          "ref": "costa-kiri-ofuro",
+          "at": [6.545, 0, -3.416],
+          "yaw": -90
+        },
+        {
+          "id": "bench",
+          "ref": "costa-kiri-wash",
+          "at": [6.545, 0, -3.416],
+          "yaw": -90
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "origin": [0, 3.2, 0],
+      "items": [
+        {
+          "id": "chaise",
+          "ref": "costa-nido-sofa",
+          "at": [5.3, 0, 0.19]
+        },
+        {
+          "id": "reading-light",
+          "ref": "costa-nido-lamp",
+          "at": [6.99, 0, 0.32],
+          "yaw": -27
+        }
+      ]
+    }
+  ],
+  "assembly": {
+    "start": 250,
+    "step": 180,
+    "lift": 1.28,
+    "order": [
+      "plinth",
+      "north",
+      "west",
+      "east",
+      "fridge",
+      "sink",
+      "range",
+      "oven",
+      "table",
+      "pendant",
+      "alcove",
+      "sofa",
+      "rug",
+      "lamp",
+      "hearth",
+      "settle",
+      "low-table",
+      "display",
+      "flight",
+      "entrance",
+      "deck",
+      "guard",
+      "twin",
+      "return",
+      "ridge",
+      "sunrise",
+      "sunset",
+      "bedroom",
+      "spa",
+      "backdrop",
+      "bed",
+      "near",
+      "far",
+      "robe",
+      "drape",
+      "shower",
+      "basin",
+      "wc",
+      "bath",
+      "bench",
+      "chaise",
+      "reading-light",
+      "loggia",
+      "balcony",
+      "side",
+      "end",
+      "canopy"
+    ]
+  },
+  "lights": [
+    {
+      "at": [-4.87, 2.02, -2.25],
+      "intensity": 4.6,
+      "color": "#ffdeba"
+    },
+    {
+      "at": [-4.1, 2.44, 2.23],
+      "intensity": 5.8,
+      "color": "#ffdeba"
+    },
+    {
+      "at": [5.48, 1.98, -0.2],
+      "intensity": 5.2,
+      "color": "#ffdeba"
+    },
+    {
+      "at": [0.3, 2.54, 3.86],
+      "intensity": 5.8,
+      "color": "#ffdeba"
+    },
+    {
+      "at": [-4.84, 5.49, 0.41],
+      "intensity": 5.7,
+      "color": "#ffdeba"
+    },
+    {
+      "at": [5.7, 5.46, -3.48],
+      "intensity": 4.8,
+      "color": "#ffdeba"
+    },
+    {
+      "at": [0.12, 5.46, -2.4],
+      "intensity": 4.8,
+      "color": "#ffdeba"
+    },
+    {
+      "at": [5.84, 5.34, 2.1],
+      "intensity": 4.5,
+      "color": "#ffdeba"
+    }
+  ],
+  "shots": [
+    {
+      "name": "Courtyard",
+      "ms": 3500,
+      "from": [-6.54, 16.1, 14.2],
+      "end": [3.1, 13.66, 14.18],
+      "to": [0, 0.917, 0.91],
+      "fov": 51
+    },
+    {
+      "name": "Upper deck",
+      "ms": 3000,
+      "from": [7.3, 16.54, 10.8],
+      "end": [1.9, 14.6, 11.5],
+      "to": [0, 3.33, 0],
+      "fov": 55
+    },
+    {
+      "name": "Lantern",
+      "ms": 3500,
+      "from": [12, 10.4, 17.69],
+      "end": [5.72, 5.11, 17.83],
+      "to": [0, 3.1, 0.73],
+      "fov": 49
+    },
+    {
+      "name": "Savia",
+      "ms": 3000,
+      "from": [0.36, 0.87, 15.35],
+      "end": [1.65, 1.29, 16.3],
+      "to": [4.43, 0.34, 13.2],
+      "fov": 47,
+      "focus": [4.44, 0.68, 12.81]
+    },
+    {
+      "name": "Entry",
+      "ms": 2500,
+      "from": [-0.04, 1.55, 10.14],
+      "end": [0.02, 1.45, 5.82],
+      "to": [0.38, 1.36, 1.16],
+      "fov": 54
+    },
+    {
+      "name": "Lunch",
+      "ms": 2500,
+      "from": [-1.31, 1.52, 0.39],
+      "end": [-2.75, 1.39, -0.24],
+      "to": [-4.72, 1.32, -3.25],
+      "fov": 57
+    },
+    {
+      "name": "Living",
+      "ms": 2500,
+      "from": [-1.41, 1.6, 0.32],
+      "end": [-2.71, 1.39, 0.2],
+      "to": [-5.39, 1.16, 3.08],
+      "fov": 60
+    },
+    {
+      "name": "Bedroom",
+      "ms": 2000,
+      "from": [-2.03, 4.78, -1.95],
+      "end": [-2.44, 4.49, -0.2],
+      "to": [-6.33, 4.06, 0.8],
+      "fov": 56
+    },
+    {
+      "name": "Street",
+      "ms": 3500,
+      "from": [-2.171, 1.15, 14.69],
+      "end": [-7.5, 4.06, 19.64],
+      "to": [0.8, 2.39, 3.73],
+      "fov": 49,
+      "focus": [0.94, 2.52, 3.55]
+    }
+  ],
+  "setting": "street"
+}

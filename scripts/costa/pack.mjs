@@ -1,4 +1,5 @@
 // Offline production handoff. Use the JS ZIP library shipped with Three.js.
+import {portable} from './trazo-portable.mjs'
 import {indexPage} from './trazo-index.mjs'
 import {configureKiri,kiriFile} from '../../src/kiri-layout.js'
 import {kiriSource} from './kiri-source.mjs'
@@ -53,7 +54,7 @@ if(trazo){
   await add('docs/trazo/comparison.png','Comparison.png')
   await add('docs/trazo/alternatives.png','Clay.png')
   await add('scripts/costa/trazo-guide.md','Guide.md')
-  await add('public/recipes/trazo-editor.html','Editor.html')
+  files.set('Editor.html',Buffer.from(await portable()))
   files.set('Index.html',indexPage(assets,scenes[0],projects))
   await kiriSource(files,true)
 }else if(kiri){
@@ -86,7 +87,7 @@ if(trazo){
   await add('scripts/costa/LEEME.md','LEEME.md')
   await add('scripts/costa/nido-guide.md','Nido.md')
   await add('scripts/costa/trazo-guide.md','Trazo.md')
-  await add('public/recipes/trazo-editor.html','Trazo.html')
+  files.set('Trazo.html',Buffer.from(await portable()))
   await add('public/recipes/trazo.json','trazo.json')
 }
 for(const a of assets){

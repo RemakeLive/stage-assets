@@ -1,3 +1,17 @@
-import { defineConfig } from 'vite'
+import {defineConfig} from 'vite'
 import vize from '@vizejs/vite-plugin'
-export default defineConfig({base:'./',plugins:[vize()]})
+import {portable} from './scripts/costa/trazo-portable.mjs'
+
+// Dev serves the same self-contained HTML as the static build and the ZIP.
+const editor={
+  name:'trazo-offline-editor',
+  configureServer(server){
+    server.middlewares.use('/recipes/trazo-editor.html',async(req,res,next)=>{
+      try{
+        res.setHeader('Content-Type','text/html; charset=utf-8')
+        res.end(await portable())
+      }catch(error){next(error)}
+    })
+  },
+}
+export default defineConfig({base:'./',plugins:[vize(),editor]})

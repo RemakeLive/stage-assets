@@ -44,16 +44,21 @@ async function checkCatalog(){
     const prefab=JSON.parse(await readFile('public/assets/costa-trazo.stage-prefab.json'))
     const sequence=timeline(recipe,prefab)
     const links=card.locator('a[download]')
-    assert.equal(await links.count(),4)
-    for(const [i,file] of [...catalog.projects.slice(9,12).map(p=>'assets/'+p.file),'recipes/trazo.json'].entries()){
+    assert.equal(await links.count(),6)
+    for(const [i,file] of [...catalog.projects.slice(9,12).map(p=>'assets/'+p.file),'recipes/trazo.json','recipes/alameda.json','recipes/trazo-editor.html'].entries()){
       const wait=page.waitForEvent('download')
       await links.nth(i).click()
       const handle=await wait
-      assert.equal(handle.suggestedFilename(),file.split('/')[1])
-      assert.equal(sha256(await readFile(await handle.path())),sha256(await readFile('public/'+file)))
+      assert.equal(handle.suggestedFilename(),i===5?'Trazo.html':file.split('/')[1])
+      assert.equal(sha256(await readFile(await handle.path())),sha256(await readFile((i===5?'dist/':'public/')+file)))
     }
     await card.getByRole('link',{name:/Edit plan/}).click()
     await page.getByText(/50 placements · 47 steps/).waitFor()
+    await page.locator('#example').selectOption({label:'Alameda'})
+    await page.locator('#build').waitFor()
+    await page.locator('#upper').click()
+    await page.locator('#terrace').fill('1.45')
+    await page.getByText('1.45 m',{exact:true}).waitFor()
     await page.goBack()
     await button('Tour Casa Senda').click()
     await ready()

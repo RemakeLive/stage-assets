@@ -3,6 +3,7 @@
   "title": "Trazo · architectural recipe in metres and milliseconds",
   "type": "object",
   "properties": {
+    "setting": {"enum": ["garden", "street"]},
     "version": {
       "const": 1
     },

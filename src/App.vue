@@ -284,13 +284,15 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <section v-if="senda" class="trazo">
   <button class="feature-image" @click="quality='medium';selected=senda" aria-label="Preview Casa Senda"><img :src="base+'costa-trazo.webp'" alt="Two storeys of timber fins, stone and glass under a butterfly roof"></button>
   <div><p class="eyebrow">TRAZO / ARCHITECTURE KIT</p><h2>Casa Senda</h2>
-    <p>Assemble two floors around an oak stair. Save any step, then try a flat roof and a new furniture layout in the Clay project.</p>
+    <p>Build two floors in 47 steps. In the plan editor, try Alameda’s street setting, adjust the balcony and export an editable Stage project.</p>
     <button class="primary" @click="quality='medium';selected=senda">Tour Casa Senda</button>
     <button class="browse" @click="quality='high';selected=senda">Build in steps</button>
     <div class="extras">
       <a v-for="(p,i) in trazoProjects" :key="p.id" :href="base+p.file" :download="p.file">{{['Full project','Light study','Clay study'][i]}} · {{bytes(p.bytes)}} ↓</a>
       <a :href="recipeUrl.replace('trazo.json','trazo-editor.html')">Edit plan ↗</a>
-      <a :href="recipeUrl" download="trazo.json">JSON recipe ↓</a>
+      <a :href="recipeUrl" download="trazo.json">Senda JSON ↓</a>
+      <a :href="recipeUrl.replace('trazo.json','alameda.json')" download="alameda.json">Alameda JSON ↓</a>
+      <a :href="recipeUrl.replace('trazo.json','trazo-editor.html')" download="Trazo.html">Offline editor ↓</a>
       <button @click="style=costa;query='costa-trazo'">Browse kit ↓</button>
     </div>
   </div>

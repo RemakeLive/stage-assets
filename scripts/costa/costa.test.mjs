@@ -775,3 +775,62 @@ test('Trazo · standalone form, starter and deterministic partial exports',async
   }
   assert.throws(()=>timeline(recipe,{objects:[]}),/counts/)
 })
+
+import {terrace} from '../../sdk/architecture/terrace.mjs'
+import {checkPlacement} from '../../sdk/architecture/placement.mjs'
+const modelBounds=Object.fromEntries(rows.map(row=>[row.id,{size:row.size,pivot:row.placement??[0,0,0]}]))
+const alameda=JSON.parse(await readFile('public/recipes/alameda.json'))
+
+test('Trazo · balcony links, placement checks and invalid door or landing routes',async()=>{
+  const check=design=>checkPlacement(compile(design),modelBounds)
+  for(const input of [recipe,alameda]){
+    const design=structuredClone(input)
+    const start=terrace(design)
+    for(const depth of [1.25,1.45,1.8,2.4,start]){
+      terrace(design,depth)
+      assert.equal(terrace(design),depth)
+      assert.deepEqual(check(design),[])
+      const item=id=>compile(design).items.find(i=>i.id===id)
+      close(item('loggia').at[2]+design.parts.loggia.depth/2,5.5-depth)
+      close(item('sunset').at[2]-design.parts.sunset.width/2,-5.5+input.parts.ridge.depth)
+    }
+    assert.deepEqual(design,input)
+  }
+  const starter=JSON.parse(await readFile('public/recipes/starter.json'))
+  assert.equal(terrace(starter),null)
+  assert.deepEqual(check(starter),[])
+  for(const [id,offset,reason] of [
+    ['sofa',[0,0,5.39],/blocks the door/],['sofa',[20,0,3],/floor/],
+    ['sofa',[0,.23,3],/support|elevation|floor/],['flight',[1.42,0,-.72],/opening/],
+  ]){
+    const design=structuredClone(alameda)
+    design.rooms.flatMap(r=>r.items).find(i=>i.id===id).at=offset
+    const issues=check(design)
+    assert.ok(issues.some(i=>i.id===id&&i.level==='error'&&reason.test(i.message)),JSON.stringify(issues))
+  }
+})
+
+test('Alameda · same cameras, full Savia, walkable house and lower study payload',async()=>{
+  const input=structuredClone(alameda)
+  terrace(input,1.45)
+  const plan=compile(input)
+  const car=await asset('costa-savia.glb')
+  let shots,cameraBytes
+  for(const camera of [true,false]){
+    const {entry,data}=await exportProject(plan,{lite:true,camera})
+    const scene=JSON.parse(data).scenes[0]
+    const props=scene.layers[0].props
+    shots??=props.shots
+    assert.deepEqual(props.shots,shots)
+    assert.equal(scene.duration,26000)
+    assert.equal(props.objects.filter(o=>o.keys).length,47)
+    assert.equal(props.objects.filter(o=>o.kind==='model').length,52)
+    assert.ok(entry.bytes<(camera?19000000:12000000))
+    if(camera)cameraBytes=entry.bytes
+    else assert.ok(data.length<cameraBytes*.68)
+    const vehicle=props.objects.find(o=>o.id==='savia')
+    assert.equal(vehicle.glb,car.toString('base64'))
+    assert.deepEqual(vehicle.position,[4.9,-.413,13.5])
+    checkSenda(props,accessor)
+  }
+})

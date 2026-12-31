@@ -1,11 +1,8 @@
 // Original periodic finishes. Different tints share the same pair of maps.
 import {deflateSync} from 'node:zlib'
 import {chunk} from '../pixel-glb.mjs'
-export const repeatMeters = {
-  washi:.61, sumi:1.37,
-  canopy:14.3, gneiss:1.8, onyx:1.84, fired:.82, oak:1.5, walnut:1.25, concrete:2, stone:1.6, terrazzo:.72,
-  grass:1.4, asphalt:1.8, water:2.9, rubber:.34, leather:.23, linen:.28,
-}
+import {embed} from './surface-core.mjs'
+export {repeatMeters} from './surface-core.mjs'
 const width=128
 const fract=n=>n-Math.floor(n)
 function hash(x,y) {
@@ -73,7 +70,7 @@ const shades={
   walnut:(u,v,r)=>1.35*shades.oak(u,v,r)-.345,
 }
 const cache=new Map()
-function tile(name,roughness) {
+export function tile(name,roughness) {
   const key=name+roughness
   if(cache.has(key)) return cache.get(key)
   const stride=width*(roughness?3:1)+1
@@ -97,36 +94,4 @@ function tile(name,roughness) {
   cache.set(key,png)
   return png
 }
-export function embedSurfaces(glb) {
-  const len=glb.readUInt32LE(12), json=JSON.parse(glb.subarray(20,20+len))
-  const parts=[glb.subarray(28+len)], maps=new Map()
-  let offset=parts[0].length
-  function texture(surface,isRoughness) {
-    const name=surface+(isRoughness?'-roughness':'-grain')
-    if(maps.has(name)) return maps.get(name)
-    const png=tile(surface,isRoughness), pad=Buffer.alloc((4-png.length%4)%4)
-    const bufferView=json.bufferViews.push({buffer:0,byteOffset:offset,byteLength:png.length})-1
-    parts.push(png,pad)
-    offset+=png.length+pad.length
-    const source=(json.images??=[]).push({name,mimeType:'image/png',bufferView})-1
-    json.samplers??=[{magFilter:9729,minFilter:9987,wrapS:10497,wrapT:10497}]
-    const index=(json.textures??=[]).push({source,sampler:0})-1
-    maps.set(name,{index})
-    return {index}
-  }
-  for(const material of json.materials) {
-    const surface=material.extras?.surface
-    if(!surface) continue
-    const pbr=material.pbrMetallicRoughness
-    pbr.baseColorTexture=texture(surface,false)
-    pbr.metallicRoughnessTexture=texture(surface,true)
-  }
-  json.buffers[0].byteLength=offset
-  const str=Buffer.from(JSON.stringify(json)), pad=Buffer.alloc((4-str.length%4)%4,32)
-  const head=Buffer.from(glb.subarray(0,20)), bin=Buffer.alloc(8)
-  head.writeUInt32LE(28+str.length+pad.length+offset,8)
-  head.writeUInt32LE(str.length+pad.length,12)
-  bin.writeUInt32LE(offset)
-  bin.writeUInt32LE(0x004e4942,4)
-  return Buffer.concat([head,str,pad,bin,...parts])
-}
+export function embedSurfaces(glb){return Buffer.from(embed(glb,tile))}
