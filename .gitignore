@@ -6,3 +6,6 @@ dist-pack/
 # Embedded Costa downloads are rebuilt in dist/assets.
 /public/assets/costa-*.stage.json
 /public/assets/costa-*.stage-prefab.json
+
+# Pinned Hanami recipe checkout for the Pages project API
+.hanami/
