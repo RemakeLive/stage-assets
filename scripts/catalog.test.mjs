@@ -26,7 +26,7 @@ test('voxel architecture has consistent grid dimensions and embedded original pi
 import {validateComposition,groupByMaterial,visiblePieces,visibleInGroup} from '../sdk/voxel-composition.mjs'
 test('original pre-merge construction plans are deterministic, centered and complete',async()=>{
  const rows=catalog.assets.filter(a=>a.composition);assert.equal(rows.length,15)
- for(const row of rows){const b=await readFile('public/assets/'+row.composition);assert.equal(createHash('sha256').update(b).digest('hex'),row.compositionSha256);const doc=validateComposition(JSON.parse(b));assert.equal(doc.pieces.length,row.blocks);assert.equal(doc.id,row.id)
+ for(const row of rows){const b=await readFile('public/assets/'+row.composition);assert.equal(createHash('sha256').update(b).digest('hex'),row.compositionSha256);const doc=validateComposition(JSON.parse(b));assert.equal(doc.pieces.length,row.blocks);assert.equal(doc.id,row.id);assert.equal(createHash('sha256').update(Buffer.from(doc.glb,'base64')).digest('hex'),row.sha256)
  const lower=[0,1,2].map(i=>Math.min(...doc.pieces.map(p=>p.position[i]-p.size[i]/2)));const upper=[0,1,2].map(i=>Math.max(...doc.pieces.map(p=>p.position[i]+p.size[i]/2)));assert.ok(Math.abs(lower[1])<1e-5);assert.ok(Math.abs(lower[0]+upper[0])<1e-5);assert.ok(Math.abs(lower[2]+upper[2])<1e-5);assert.deepEqual(upper.map((v,i)=>+(v-lower[i]).toFixed(3)),row.size)
  const groups=groupByMaterial(doc);for(const t of [-1,0,1600,4000,2000,1600,8000]){const n=visiblePieces(doc,t,0,4000);assert.equal([...groups.values()].reduce((sum,g)=>sum+visibleInGroup(g,n),0),n)}
  assert.equal(visiblePieces(doc,-1,0,4000),0);assert.equal(visiblePieces(doc,4000,0,4000),row.blocks)
