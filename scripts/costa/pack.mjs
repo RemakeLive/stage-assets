@@ -1,0 +1,35 @@
+// Offline production handoff. Use the JS ZIP library shipped with Three.js.
+import {zipSync,unzipSync} from 'three/addons/libs/fflate.module.js'
+import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import {sha256,style} from './export.mjs'
+
+const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
+const assets=catalog.assets.filter(a=>a.style===style)
+const scenes=catalog.scenes.filter(s=>s.id.startsWith('costa-'))
+const files=new Map()
+async function add(path,key=path,expected){
+  const data=await readFile(path)
+  if(expected)assert.equal(sha256(data),expected,path)
+  files.set(key,data)
+}
+await add('ASSET-LICENSE.md')
+await add('scripts/costa/LEEME.md','LEEME.md')
+for(const a of assets){
+  await add('public/assets/'+a.model,'assets/'+a.model,a.sha256)
+  await add('public/assets/'+a.preview,'assets/'+a.preview)
+}
+for(const s of scenes)await add('public/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
+for(const file of (await readdir('docs/costa')).sort()){
+  if(file.endsWith('.webp'))await add('docs/costa/'+file,'1080p/'+file)
+}
+files.set('assets/catalog.json',Buffer.from(JSON.stringify({version:1,assets,scenes},null,2)+'\n'))
+const entries=Object.fromEntries([...files].map(([key,value])=>['Costa/'+key,value]))
+const bytes=zipSync(entries,{level:6,mtime:new Date(2026,0,1)})
+await mkdir('dist-pack',{recursive:true})
+const destination='dist-pack/Costa.zip'
+await writeFile(destination,bytes)
+const contents=unzipSync(await readFile(destination))
+assert.equal(Object.keys(contents).length,files.size)
+for(const [key,data] of Object.entries(entries))assert.equal(sha256(contents[key]),sha256(data),key)
+console.log(destination,files.size,'files',bytes.length,'bytes',sha256(bytes))

@@ -12,6 +12,8 @@ All dimensions are metres. The ground pivot is the centre of the exact X/Z bound
 
 ## Build and check
 
+To prepare an offline production kit, run `bun run pack:costa`. It writes and verifies `dist-pack/Costa.zip` with just the Costa catalog, GLBs, previews, layouts, eight 1080p stills and a [Spanish camera guide](LEEME.md).
+
 Run from the repository root with Bun 1.4.4 and Node 24.22.3. The generator uses Three.js, indexed material batches and original periodic 128 × 128 PNG base colour and roughness maps. There are no external textures, models or decoding extensions.
 
 ```sh

@@ -1,0 +1,24 @@
+# Costa · guía para grabar en Stage 3D
+
+Abre una escena vacía y elige **Añadir objeto → Importar estructura**. Los archivos están en la carpeta `assets`.
+
+- **costa-paseo.stage-prefab.json** carga la avenida, los edificios, el jardín y los vehículos. Selecciona el grupo para mover el conjunto o edita sus 30 componentes por separado.
+- **costa-mirador.stage-prefab.json** carga únicamente la casa, con seis grupos de mobiliario independientes y la estructura del edificio. Es una buena elección para las tomas interiores.
+- Para colocar una pieza por separado, utiliza **Añadir objeto → Importar GLB**. `costa-villa.glb` ya contiene el mobiliario. `costa-villa-shell.glb` es la versión vacía.
+
+Todas las medidas se expresan en metros. El eje Y apunta hacia arriba y la fachada principal hacia +Z. Las texturas viajan dentro del GLB.
+
+## Lista de planos
+
+La carpeta `1080p` contiene ocho imágenes WebP de 1920 × 1080. Puedes usar las siguientes cámaras como punto de partida. Estas coordenadas suponen que Stage ha colocado el grupo de la estructura en [0, 0, 4]. Si mueves el grupo, aplica el mismo desplazamiento a la cámara y al objetivo.
+
+| Estructura | Plano | Cámara X, Y, Z | Objetivo X, Y, Z | Campo vertical |
+| --- | --- | --- | --- | --- |
+| Paseo | Fachada y calle | −10, 4.6, 16 | 0, 1.95, −6 | 37° |
+| Mirador | Entrada | 0.7, 1.99, 9.64 | 0.7, 1.71, 2 | 62° |
+| Mirador | Salón | −1.04, 1.85, 7.15 | −4.42, 1.6, 2.35 | 63° |
+| Mirador | Cocina | −2.237, 1.797, 3.446 | −4.597, 1.493, 0.13 | 54° |
+
+La iluminación de las imágenes utiliza un cielo y sombras de contacto en el visor de captura. El resultado en Stage depende de la iluminación configurada en el proyecto. Las viviendas superiores de Ola muestran fachadas y balcones. La planta baja tiene una cafetería amueblada y la azotea incluye una terraza.
+
+Los modelos, materiales, estructuras e imágenes se distribuyen bajo CC0 1.0. Generadores y pruebas en [RemakeLive/stage-assets, PR 2](https://github.com/RemakeLive/stage-assets/pull/2).
