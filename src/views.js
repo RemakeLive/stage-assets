@@ -17,6 +17,7 @@ export const views={
   'costa-study':[-1.6,.67,.83],
 }
 export const tours={
+  'costa-vela':[['Cargo bay']],
   'costa-paseo':[
     ['Mirador',[-10,4.6,12],[0,1.95,-10],37],
     ['Avenue',[-16,2.2,8],[12,3,-3],46],

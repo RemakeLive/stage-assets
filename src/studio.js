@@ -49,8 +49,10 @@ export function studio(renderer,scene,quality=1024) {
   floor.rotation.x=-Math.PI/2
   floor.receiveShadow=true
   scene.add(sun,sun.target,bounce,floor)
+  let sky
   return {
-    light(model,{sunDirection=[4,6,3],interior=false}={}) {
+    light(model,{sunDirection=[4,6,3],interior=false,sky:outdoor=false}={}) {
+      scene.background=outdoor?(sky??=coastSky()):null
       const box=new T.Box3().setFromObject(model,true)
       const center=box.getCenter(new T.Vector3()),span=box.getSize(new T.Vector3()).length()
       sun.target.position.copy(center)
@@ -70,6 +72,7 @@ export function studio(renderer,scene,quality=1024) {
     },
     dispose() {
       release(floor)
+      sky?.dispose()
       sun.shadow.dispose()
       scene.environment.dispose()
     }
@@ -97,4 +100,22 @@ export function fit(camera,model,center,span,direction=[1,.62,1.55],padding=1.13
   camera.near=Math.max(.001,span*.0005)
   camera.far=Math.max(100,distance+span*12)
   camera.updateProjectionMatrix()
+}
+
+// Soft, hazy coastal horizon. Keep this separate from the reflection map.
+function coastSky() {
+  const width=256,height=256,data=new Uint8Array(width*height*4)
+  const zenith=new T.Color('#357eb5')
+  const horizon=new T.Color('#fff3df')
+  const sea=new T.Color('#81a9ad')
+  for(let y=0;y<height;y++) {
+    const t=Math.sin((y/height-.5)*Math.PI)
+    const c=horizon.clone().lerp(t>0?zenith:sea,1-Math.exp(-Math.abs(t)*(t>0?6:24)))
+    for(let x=0;x<width;x++)data.set([255*c.r,255*c.g,255*c.b,255],(y*width+x)*4)
+  }
+  const sky=new T.DataTexture(data,width,height)
+  sky.mapping=T.EquirectangularReflectionMapping
+  sky.magFilter=sky.minFilter=T.LinearFilter
+  sky.needsUpdate=true
+  return sky
 }

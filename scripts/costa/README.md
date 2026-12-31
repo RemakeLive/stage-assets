@@ -30,7 +30,7 @@ node scripts/voxel-browser-test.mjs
 node scripts/costa/browser-test.mjs
 ```
 
-For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
+For a single pack, run `node scripts/costa/generate.mjs cars` (or villa, urban, street). This writes only that pack's GLBs. Regenerate the catalog and structures with `node scripts/costa/generate.mjs` before shipping. Use the **Cargo bay** camera in the Vela preview to inspect the open rear doors. For a camera test use `node scripts/costa/shot.mjs costa-villa '{"eye":[-2.237,1.797,-0.554],"target":[-4.597,1.493,-3.87],"fov":54}'` with a running development server.
 
 To exercise the real Stage importer, serve a production build of the Stage Characters extension on localhost. Run `STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/costa/stage-test.mjs`. A fresh Chromium profile switches offline after boot, imports three GLBs and both structures, exports the resulting projects, then checks the bytes and transforms.
 

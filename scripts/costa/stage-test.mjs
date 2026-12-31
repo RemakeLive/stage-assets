@@ -41,7 +41,7 @@ try {
       for(const [i,part] of doc.objects.entries()) {
         const row=objects[i+1]
         assert.equal(row.parent,objects[0].id)
-        assert.deepEqual(row.position,part.position)
+        for(const key of ['position','rotation','scale'])assert.deepEqual(row[key],part[key])
         assert.equal(row.glb,doc.assets[part.asset])
       }
     } else assert.deepEqual(Buffer.from(objects[0].glb,'base64'),await readFile('public/assets/'+file))

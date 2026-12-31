@@ -1,7 +1,8 @@
 import {chromium} from '@playwright/test'
-import {writeFile} from 'node:fs/promises'
+import {mkdir,writeFile} from 'node:fs/promises'
 
 const [id,options='{}',out='test-results/'+id+'.png']=process.argv.slice(2)
+await mkdir('test-results',{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,
   args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 try {

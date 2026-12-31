@@ -69,7 +69,7 @@ async function preview(asset){
     }
     const bounds=new T.Box3().setFromObject(model,true)
     const center=bounds.getCenter(new T.Vector3()),span=bounds.getSize(new T.Vector3()).length()
-    rig?.light(model)
+    rig?.light(model,{sky:!asset.model})
     controls=new OrbitControls(camera,canvas.value)
     controls.maxDistance=span*9
     controls.enableDamping=true
@@ -78,12 +78,19 @@ async function preview(asset){
     setView=shot=>{
       const roof=model.getObjectByName("Roof_and_lighting")
       if(roof){roof.visible=shot?.[0]!=="Cutaway";renderer.shadowMap.needsUpdate=true}
+      const preset=shot?.[0]
+      if(asset.id==='costa-vela'){
+        const angle=preset==='Cargo bay'?1.73:0
+        model.getObjectByName('CargoDoorL').rotation.y=-angle
+        model.getObjectByName('CargoDoorR').rotation.y=angle
+        model.updateMatrixWorld(true)
+        renderer.shadowMap.needsUpdate=true
+      }
       camera.fov=36
-      fit(camera,model,center,span,views[asset.id])
+      const angle=preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:views[asset.id]
+      fit(camera,model,center,span,angle)
       controls.target.copy(center)
-      if(shot?.[0]==="Cutaway"){
-        fit(camera,model,center,span,[.18,3,1])
-      }else if(shot){
+      if(shot?.[1]){
         const [,eye,target,fov]=shot
         camera.fov=Math.min(98,fov*Math.max(1,1.36/camera.aspect))
         camera.position.fromArray(eye)

@@ -37,9 +37,14 @@ try {
   await page.getByRole('link',{name:'Editable Stage prefab ↓'}).click()
   assert.equal((await download).suggestedFilename(),'costa-paseo.stage-prefab.json')
   await close()
-  for(const name of ['Casa Mirador','Nácar fastback','Casa Mirador']){
+  for(const name of ['Casa Mirador','Nácar fastback','Vela service van','Casa Mirador']){
     await button('Preview '+name).click()
     await ready()
+    if(name==='Vela service van'){
+      await button('Cargo bay').click()
+      await page.screenshot({path:'test-results/van.png'})
+      await button('Overview').click()
+    }
     if(name==='Casa Mirador'){
       for(const preset of ['Cutaway','Kitchen','Entrance','Overview','Salon'])await button(preset).click()
       await page.screenshot({path:'test-results/interior.png'})

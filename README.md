@@ -17,7 +17,7 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 In the Casa Mirador preview, choose **Cutaway** to hide the roof or use the interior camera buttons. The roof is a named assembly in the GLB. The apartment block has a furnished café, balconies and a rooftop terrace. Its residential floors are exterior sets. The models are static. Light fixtures use emissive surfaces, so add lights in your renderer for illumination.
 
-See [Costa placement and reproduction notes](scripts/costa/README.md) for alignment, budgets and verification.
+See the [1080p stills and Stage import checks](docs/costa/README.md) and [Costa placement and reproduction notes](scripts/costa/README.md) for alignment, budgets and verification.
 
 ### Village / Low poly
 

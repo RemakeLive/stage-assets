@@ -14,9 +14,10 @@ try {
     await writeFile('public/assets/'+a.preview,Buffer.from(data,'base64'))
     console.log(a.id)
   }
-  if(!process.argv[2]||'costa-paseo'.startsWith(process.argv[2])){
-    const data=await page.evaluate(()=>window.capture('costa-paseo',{prefab:true,width:1440,height:680,eye:[-10,4.6,12],target:[0,1.95,-10],fov:37}))
+  const showScene=!process.argv[2]||'costa-paseo'.startsWith(process.argv[2])
+  if(showScene){
+    const data=await page.evaluate(()=>window.capture('costa-paseo',{prefab:true,sky:true,photo:true,sunDirection:[-4,5,3],width:1440,height:680,eye:[-10,4.6,12],target:[0,1.95,-10],fov:37}))
     await writeFile('public/assets/costa-paseo.webp',Buffer.from(data,'base64'))
   }
-  console.log('Rendered',rows.length,'WebP previews')
+  console.log('Rendered',rows.length+Number(showScene),'WebP previews')
 }finally{await browser.close()}
