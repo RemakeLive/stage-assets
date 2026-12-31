@@ -62,6 +62,7 @@ try {
   assert.deepEqual(meta.slice(0,2),[1280,720])
   assert.ok(Math.abs(meta[2]-duration/1000)<.02)
   for(const [i,{at:t}] of shots.entries()){
+    const stamp=patio?'frame-'+Math.round(Math.floor(t*24/1000)*1000/24):t
     const error=await page.evaluate(async([t,img,i])=>{
       const v=document.querySelector('video')
       const c=document.createElement('canvas')
@@ -77,7 +78,7 @@ try {
       let s=0
       for(let i=0;i<a.length;i++)s+=Math.abs(a[i]-b[i])
       return +(s/(320*180*3)).toFixed(3)
-    },[t,await data('test-results/'+slug+'-'+t+'.png'),i])
+    },[t,await data('test-results/'+slug+'-'+stamp+'.png'),i])
     console.log(t,error)
     assert.ok(error<12)
   }

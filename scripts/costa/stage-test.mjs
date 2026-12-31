@@ -9,7 +9,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
   '--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 await mkdir('test-results',{recursive:true})
 try {
-  const page=await browser.newPage({locale:'es-ES',viewport:{width:1440,height:900}})
+  const frames24=process.argv.includes('--film-frames')
+  const page=await browser.newPage({locale:'es-ES',viewport:frames24?{width:1920,height:1130}:{width:1440,height:900}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
@@ -17,6 +18,7 @@ try {
   const button=name=>page.getByRole('button',{name,exact:true})
   const ready=()=>page.locator('main[aria-busy="false"]').waitFor({timeout:60000})
   await ready()
+  if(frames24)await page.addStyleTag({content:'.scene-stage .viewport{width:1280px!important;height:720px!important}'})
   await page.context().setOffline(true)
   const cases=['costa-villa','costa-nacar','costa-lounge','costa-paseo-medium','costa-paseo-distant','costa-ola-residence','costa-ola-furnished','costa-lumbre-home','costa-sol-medium','costa-sol-distant','costa-miga','costa-marea','costa-savia','costa-nido-flat','costa-nido-bed','costa-nido-shower','costa-nido-sink','costa-alto-medium','costa-alto-distant','costa-alto-pivot','costa-alto-roof','costa-alto-pool','costa-patio-medium','costa-patio-distant','costa-patio-portal','costa-patio-carga','costa-patio-arc',...scenes]
   const designs=process.argv.includes('--patio-edits')
@@ -74,11 +76,14 @@ try {
     await ready()
     const frames=new Set()
     const selected=process.argv.slice(2).filter(t=>/^\d+$/.test(t)).map(Number)
-    const times=selected.length?selected:props.shots.map(s=>s.at)
+    // A cut key is 1 ms before the next shot, after the final sample at 24 fps.
+    const sampled=t=>frames24?Math.round(Math.floor(t*24/1000)*1000/24):t
+    const prefix=frames24?slug+'-frame':slug
+    const times=selected.length?selected:props.shots.map(s=>sampled(s.at))
     for(const time of times){
       await seek.fill(String(time))
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
-      const shot=await page.locator('main canvas').screenshot({path:'test-results/'+slug+'-'+time+'.png'})
+      const shot=await page.locator('main canvas').screenshot({path:'test-results/'+prefix+'-'+time+'.png'})
       assert.ok(shot.length>15000,'Empty shot at '+time)
       frames.add(sha256(shot))
       console.log(time,shot.length,'B')
