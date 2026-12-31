@@ -1,5 +1,9 @@
 # Costa · guía para grabar en Stage 3D
 
+## Alto
+
+Abre `costa-alto.stage.json` para mostrar cómo encajan la cimentación, el piso, los pórticos, los muebles, los cerramientos y la cubierta. Las seis capas móviles se asientan sobre la ladera en 9,42 s. El recorrido termina a los 24 s. Consulta `Montaje.png` para identificar los grupos y `Alto.md` para modificar los fotogramas clave.
+
 ## Nido
 
 Abre `costa-nido.stage.json` para recorrer el apartamento de la bahía. La guía `Nido.md` incluye las alturas de montaje y los tiempos de los ocho planos. En `assets` están las estructuras independientes del apartamento, de la cocina y del baño.

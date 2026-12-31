@@ -1,7 +1,9 @@
 // Local, scriptless contact index for the extracted kit. Relative links work
 // under file:// with no network, viewer runtime or third-party font.
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-export function nidoIndex(assets,scenes,project){
+export function nidoIndex(assets,scenes,project,alto=false){
+  const title=alto?'Alto':'Nido'
+  const links=alto?['Villa amueblada','Montaje por capas']:['Cocina','Baño','Apartamento']
   const link=(path,name)=>'<a download href="'+path+'">'+escape(name)+'</a>'
   const cards=assets.map(a=>`<article>
     <a download href="assets/${a.model}"><img src="assets/${a.preview}" alt="${escape(a.name)}"></a>
@@ -9,7 +11,7 @@ export function nidoIndex(assets,scenes,project){
     ${link('assets/'+a.model,'GLB · '+Math.ceil(a.bytes/1024)+' KiB')}</div></article>`).join('\n')
   return Buffer.from(`<!doctype html><html lang="es"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nido · Catálogo de interiores</title>
+<title>${title} · Catálogo de ${alto?'arquitectura':'interiores'}</title>
 <style>
 *{box-sizing:border-box}body{max-width:1320px;margin:auto;padding:4vw;background:#f3efe6;color:#133b39;font:16px/1.5 system-ui}
 header{display:flex;align-items:center;gap:4vw;margin-bottom:28px}
@@ -20,11 +22,11 @@ main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(230p
 article{overflow:hidden;border-radius:9px;background:#fff}article img{width:100%;display:block}article div{padding:16px}
 h2{font-size:17px;margin:0}article p{font-size:14px;color:#655341;margin:5px 0 10px}
 @media(max-width:720px){header{display:block}header img{width:100%;margin-bottom:18px}}
-</style><header><img src="Nido.webp" alt="Sala y terraza"><div>COSTA / INTERIORES
-<h1>Nido</h1><p>${assets.length} modelos · CC0 · Escala en metros</p>
+</style><header><img src="${title}.webp" alt="${alto?'Villa con piscina':'Sala y terraza'}"><div>COSTA / ${alto?'VILLAS':'INTERIORES'}
+<h1>${title}</h1><p>${assets.length} modelos · CC0 · Escala en metros</p>
 <p>Abre el proyecto en Stage 3D o importa una estructura editable. Cada tarjeta muestra ancho, alto y fondo.</p>
-<a href="Nido.png">Ver los ocho planos</a> · <a href="LEEME.md">Guía de montaje</a></div></header>
-<nav>${link(project.file,'Proyecto de 22 s')}
-${scenes.map((s,i)=>link('assets/'+s.prefab,['Cocina','Baño','Apartamento'][i])).join('\n')}</nav>
+<a href="${title}.png">Ver los ${alto?'nueve':'ocho'} planos</a>${alto?' · <a href="Montaje.png">Despiece</a>':''} · <a href="LEEME.md">Guía de montaje</a></div></header>
+<nav>${link(project.file,'Proyecto de '+project.duration/1000+' s')}
+${scenes.map((s,i)=>link('assets/'+s.prefab,links[i])).join('\n')}</nav>
 <main>${cards}</main></html>`)
 }

@@ -7,10 +7,12 @@ import {nidoIndex} from './nido-index.mjs'
 
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const apartment=process.argv.includes('--nido')
-const prefix=apartment?'costa-nido':'costa-'
-const folder=apartment?'Nido':'Costa'
+const alto=process.argv.includes('--alto')
+const prefix=alto?'costa-alto':apartment?'costa-nido':'costa-'
+const folder=alto?'Alto':apartment?'Nido':'Costa'
+const dependency=alto?new Set(Object.keys(JSON.parse(await readFile('public/assets/costa-alto.stage-prefab.json')).assets)):new Set(['costa-dining','costa-bay'])
 const assets=catalog.assets.filter(a=>a.style===style&&
-  (a.id.startsWith(prefix)||['costa-dining','costa-bay'].includes(a.id)))
+  (a.id.startsWith(prefix)||dependency.has(a.id)))
 const scenes=catalog.scenes.filter(s=>s.id.startsWith(prefix))
 const projects=catalog.projects.filter(p=>p.id.startsWith(prefix))
 const files=new Map()
@@ -20,8 +22,16 @@ async function add(path,key=path,expected){
   files.set(key,data)
 }
 await add('ASSET-LICENSE.md')
-await add('docs/nido/contact.png','Nido.png')
-if(apartment){
+if(!alto)await add('docs/nido/contact.png','Nido.png')
+if(!apartment){
+  await add('docs/alto/contact.png','Alto.png')
+  await add('docs/alto/assembly.png','Montaje.png')
+  await add('scripts/costa/alto-guide.md',alto?'LEEME.md':'Alto.md')
+}
+if(alto){
+  await add('public/assets/costa-alto.webp','Alto.webp')
+  files.set('Indice.html',nidoIndex(assets,scenes,projects[0],true))
+}else if(apartment){
   await add('public/assets/costa-nido.webp','Nido.webp')
   await add('scripts/costa/nido-guide.md','LEEME.md')
   files.set('Indice.html',nidoIndex(assets,scenes,projects[0]))
@@ -37,7 +47,7 @@ for(const a of assets){
 }
 for(const p of projects)await add('public/assets/'+p.file,p.file,p.sha256)
 for(const s of scenes)await add('public/assets/'+s.prefab,'assets/'+s.prefab,s.sha256)
-if(!apartment)for(const file of (await readdir('docs/costa')).sort()){
+if(!apartment&&!alto)for(const file of (await readdir('docs/costa')).sort()){
   if(file.endsWith('.webp'))await add('docs/costa/'+file,'1080p/'+file)
 }
 files.set('assets/catalog.json',Buffer.from(JSON.stringify({version:1,assets,scenes,projects},null,2)+'\n'))

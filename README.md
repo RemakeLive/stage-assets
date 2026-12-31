@@ -6,9 +6,13 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ### Costa / Architecture
 
+[![Alto and its hillside terrace](public/assets/costa-alto.webp)](docs/alto/README.md)
+
+102 original CC0 models in metres. Open the [24-second Alto project](public/assets/costa-alto.stage.json) in Stage 3D to see the villa assemble and tour the rooms. In the gallery, try **Explore assembly** to scrub the six moving groups. See the [assembly key](docs/alto/assembly.png), the [Spanish guide](scripts/costa/alto-guide.md) and [rendering notes](docs/alto/README.md).
+
 [![Nido living room and loggia](public/assets/costa-nido.webp)](docs/nido/README.md)
 
-82 original CC0 models in metres. Choose **Stage 3D → Open document** for the [22-second Nido apartment](public/assets/costa-nido.stage.json). Take the [interior tour](docs/nido/README.md) to inspect the cabinets, wardrobe and tiled shower, or use **Browse the kit** to download individual pieces. The [Spanish guide](scripts/costa/nido-guide.md) covers the compact apartment and mounting heights.
+Choose **Stage 3D → Open document** for the [22-second Nido apartment](public/assets/costa-nido.stage.json). Take the [interior tour](docs/nido/README.md) to inspect the cabinets, wardrobe and tiled shower, or use **Browse the kit** to download individual pieces. The [Spanish guide](scripts/costa/nido-guide.md) covers the compact apartment and mounting heights.
 
 [![Cruce del Sol from the avenue](public/assets/costa-sol.webp)](docs/sol/README.md)
 
@@ -30,6 +34,8 @@ Choose **Explore in 3D** for the medium street preview. Switch to **high** for t
 
 | Structure | Contents |
 | --- | --- |
+| [Alto](public/assets/costa-alto.stage-prefab.json) | Hillside villa with a fitted kitchen, bedroom, bath, pool and outdoor grill. |
+| [Alto exploded](public/assets/costa-alto-stack.stage-prefab.json) | The same 39 placements arranged into seven layers. |
 | [Nido](public/assets/costa-nido.stage-prefab.json) | Apartment with 33 placements, one bedroom, a living room, a kitchen, a bathroom and a planted loggia. |
 | [Nido kitchen](public/assets/costa-nido-cook.stage-prefab.json) | Four modules span 4.65 m with a shared counter height of 0.91 m. |
 | [Nido bathroom](public/assets/costa-nido-wash.stage-prefab.json) | Four separate fixtures include a walk-in shower and heated towel rail. |
