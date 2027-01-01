@@ -8,6 +8,7 @@ import {encodeProject} from './project-api.mjs'
 import {grade} from './hanami/grade.mjs'
 import {isDeepStrictEqual} from 'node:util'
 
+const beaches=['beach-cove','beach-basalt','beach-cape']
 const dir = new URL('../dist/api/v1/',import.meta.url)
 const digest = b => createHash('sha256').update(b).digest('hex')
 test('v1 index resolves to bounded, data-only scene payloads',async () => {
@@ -15,7 +16,7 @@ test('v1 index resolves to bounded, data-only scene payloads',async () => {
   assert(index.length <= 65536)
   const {version,projects} = JSON.parse(index)
   assert.equal(version,1)
-  for(const id of ['costa','hanami','hanami-pond']) assert(projects.some(row=>row.id===id))
+  for(const id of ['costa','hanami','hanami-pond',...beaches]) assert(projects.some(row=>row.id===id))
   for(const row of projects) {
     assert.equal(row.editor,'stage-3d')
     assert.equal(row.file,row.id+'-'+row.sha256+'.bin')
@@ -69,7 +70,7 @@ test('the tour directory reconstructs every verified portable project, including
   const {version, projects} = JSON.parse(bytes)
   assert.equal(version, 2)
   const expected = catalog.projects.map(p => p.id === 'hanami-light-tour' ? 'hanami' : p.id)
-  assert.deepEqual(projects.map(p => p.id).sort(), [...expected, 'costa', 'hanami-pond'].sort())
+  assert.deepEqual(projects.map(p => p.id).sort(), [...expected, 'costa', 'hanami-pond', ...beaches].sort())
   const assets = new Map(catalog.assets.map(row => [row.sha256, row]))
   assert.equal(new Set([...projects.map(p => p.id), ...index.projects.filter(p => p.editor === 'stage-2d')
     .map(p => p.id)]).size, projects.length + index.projects.length - legacy.length)
@@ -84,6 +85,24 @@ test('the tour directory reconstructs every verified portable project, including
     assert.equal(outdoors.version, 1)
     assert.equal(outdoors.cycleMs, row.duration)
     assert.equal(outdoors.water.reflection, 'planar')
+    if(beaches.includes(row.id)){
+      assert.deepEqual(outdoors.water,{object:'sea',material:'material:0',level:0,reflectivity:.92,
+        reflection:'planar',ripples:outdoors.wind})
+      const {shots,objects}=data.props
+      assert.equal(shots.length,6)
+      assert.equal(shots.at(-1).at,row.duration-1)
+      const keys=objects.find(o=>o.id==='wash').keys
+      assert.deepEqual({...keys[0],at:row.duration},keys.at(-1))
+      assert.notDeepEqual(keys[0].position,keys[12].position)
+      for(const id of ['sea','beach','cliffs','wash']){
+        const bytes=Buffer.from(objects.find(o=>o.id===id).glb,'base64')
+        assert(bytes.length<=8*1024**2)
+        const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
+        if(id==='sea')assert.equal(doc.materials[0].name,'Sea surface')
+        if(id==='wash')assert.equal(doc.materials[0].alphaMode,'BLEND')
+      }
+      continue
+    }
     assert.equal(outdoors.water.object, harbor ? 'costa-bay' : 'planting-0')
     assert.equal(outdoors.water.material, harbor ? 'material:0' : 'material:6')
     assert.deepEqual(outdoors.dome, harbor ? {object:'costa-bay',material:'material:8'} : undefined)

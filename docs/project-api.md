@@ -53,7 +53,7 @@ The publisher emits `api/v2/NOTICES.txt` for the MIT and OFL notices and `api/v2
 
 When `tours` is exactly `"tours.json"`, fetch `/stage-assets/api/v2/tours.json` from the same publisher. This UTF-8 directory has `version: 2` and a `projects` array of Stage 3D entries. Apply the same 64 KiB index limit and 64-project combined limit. Replace the Stage 3D list with these rows while retaining the Vue projects and blocks. Keep the original list if the supplement is unavailable. Request payloads and model files only when opening a project.
 
-The [publisher](../scripts/project-api.mjs) derives the directory from every project in [the portable catalog](../public/assets/catalog.json). It checks the source length and SHA-256 before extracting scene data. The 17 catalog tours plus the sunrise and pond variants make 19 entries. The original `costa-tour` and the sunrise variant `costa` are distinct. The spring study `hanami-light-tour` retains the existing ID `hanami`. The pond variant keeps `hanami-pond`.
+The [publisher](../scripts/project-api.mjs) derives the directory from every project in [the portable catalog](../public/assets/catalog.json). It checks the source length and SHA-256 before extracting scene data. The 17 catalog tours plus the sunrise and pond variants and three beach projects make 22 entries. The original `costa-tour` and the sunrise variant `costa` are distinct. The spring study `hanami-light-tour` retains the existing ID `hanami`. The pond variant keeps `hanami-pond`.
 
 Each portable catalog row carries `tour: {id, name}` in the supplement. Use these original values for search and lookup alongside the editor ID and localized titles. The two generated variants omit `tour`.
 
@@ -69,7 +69,7 @@ Share at most 16 files per project. Among identical gallery models of at least 1
 
 ### Add a tour
 
-The supplemental row can include a version 1 `outdoors` setting. Apply it to the selected scene's base `props.atmosphere.outdoors` before validating the resulting scene. Never overwrite an authored setting. The Costa harbor, cherry blossom walk and pond use checked GLB material slots for planar reflections. Costa also hides its painted dome. The original v1 downloads and their digests remain available to earlier readers.
+The supplemental row can include a version 1 `outdoors` setting. Apply it to the selected scene's base `props.atmosphere.outdoors` before validating the resulting scene. Never overwrite an authored setting. The Costa harbor, cherry blossom walk, pond and three beaches use checked GLB material slots for planar reflections. Costa also hides its painted dome. The original v1 downloads and their digests remain available to earlier readers.
 
 Add a reviewed portable project to the existing [download generators](../scripts/downloads.mjs) and update the catalog with its stable ID, name, duration, camera shot count, file, byte length and digest. Use a single looping Characters layer with embedded models. Provide a WebP at `public/assets/<file-stem>.webp` up to 512 KiB. Variant names can share a parent image. The publisher also checks the medium preview when the original is too large. Run the production build and API checks above. The tests compare the directory IDs with the independent catalog and reconstruct every project, including reusable models, camera keys, object tracks and grades.
 
@@ -89,6 +89,22 @@ Inspect the JPEGs in `dist-pack/previews` and copy the desired images to `exampl
 The v1 index at `/stage-assets/api/v1/projects.json` retains `version: 1` and a `projects` list of Stage 3D rows only. The main v2 index includes those exact rows and refers to the same files. Costa, the original Hanami spring walk and the ten-fish pond montage remain available. The larger [annual garden](hanami/year.md) appears in the supplemental tour directory.
 
 Decoded v1 JSON contains only `version` (1), `name`, integer `width` and `height` (1–4096), `background` (#RRGGBB), `duration` and `props`. Allowed props are empty `actors`, `shots` (1–1024), `objects` (1–2048), optional `lighting`, `atmosphere`, `atmosphereKeys` and `captions`. The reader validates these and supplies the local adapter. The v1 protocol never delivers component source, modules or executable shaders.
+
+## Beach examples
+
+Choose **Project → Examples**, search for a title or ID and select its card. Each link opens the editable 1920 × 1080 project. Use **Save as JSON** to keep editing and **Export HTML** for offline playback.
+
+| Project | ID | Setting |
+| --- | --- | --- |
+| [Anse de Jade](https://remakelive.github.io/stage-engine/#beach-cove) | `beach-cove` | Turquoise shallows and palms |
+| [Raven Sound](https://remakelive.github.io/stage-engine/#beach-basalt) | `beach-basalt` | Black sand and basalt columns |
+| [Ponta Rubra](https://remakelive.github.io/stage-engine/#beach-cape) | `beach-cape` | Ochre cliffs at sunset |
+
+The [generator](../scripts/coast/beaches.mjs) uses the Coast Studio location, terrain, vegetation and camera recipes with the lighter geometry budget. It creates separate GLBs for sand, cliffs, vegetation, water and the moving foam strip. Camera cuts at 8 and 16 seconds switch from shore to waterline to aerial. The 24-second sequence repeats with a cut back to shore. The procedural geometry and textures are CC0 and the generator is MIT.
+
+Stage applies the supplemental `outdoors` data to animate cloud cover, sunlight, ripples and planar reflections. Older v1 readers retain the camera and foam tracks with static sky and sea materials. Depth colour and wet sand are baked into the geometry. Coast Studio's custom refraction and caustics shader stays in the standalone viewer. No executable effects are downloaded from the catalog.
+
+To check a local Pages build, point the editor at the built API, open each card and seek to 1.5, 9.6 and 17.5 seconds. Rename a model, undo and redo, then reopen the saved JSON and play the exported HTML offline. Check for the same three views and the sea binding in `props.atmosphere.outdoors.water`.
 
 ## Optional discovery fields in v2
 
