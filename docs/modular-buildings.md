@@ -38,10 +38,10 @@ posiciones `f32×3v`, normales `f32×3v`, UV `f32×2v` (flag 1), color
 
 ## Cifras
 
-- 97 edificios, 355.157 colocaciones, **91.964 piezas únicas** (el 87 % de
+- 97 edificios, 355.157 colocaciones, **78.095 piezas únicas** (el 89 % de
   las colocaciones reutiliza una pieza que aparece en otro edificio o
   variante).
-- Geometría almacenada: 541.195 triángulos únicos en 31 MB de packs,
+- Geometría almacenada: 486.966 triángulos únicos en 27 MB de packs,
   frente a 1.377.399 triángulos y 79 MB en los GLB monolíticos.
 - 48 texturas únicas compartidas (los GLB originales incrustaban una copia
   por fichero) y 353 materiales.
@@ -63,14 +63,14 @@ diez niveles y acerca la cámara en loop sin corte visible. Extraer una pieza
 suelta como GLB independiente (con sus texturas incrustadas):
 
 ```sh
-python3 scripts/costa/modularize.py --extract m-<id> pieza.glb
+bun scripts/costa/modularize.mts --extract m-<id> pieza.glb
 ```
 
 ## Regenerar y verificar
 
 ```sh
-bun run modularize              # o: python3 scripts/costa/modularize.py
-python3 scripts/costa/modularize.py --verify
+bun run modularize
+bun scripts/costa/modularize.mts --verify
 ```
 
 `--verify` recompone los 97 edificios desde los packs y los compara con los

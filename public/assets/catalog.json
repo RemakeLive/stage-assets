@@ -6103,7 +6103,7 @@
       ],
       "sha256": "d3321bcd49018fd7b791c4b28cc1d76780705039c2d81e060f7cfcbd7b739cbc",
       "placement": [
-        -5e-05,
+        -0.00005,
         -1.145753,
         0
       ]
@@ -8526,26 +8526,26 @@
     "materials": "modules/materials.json",
     "shards": 16,
     "packs": {
-      "pack-00.bin": 2184976,
-      "pack-01.bin": 2120306,
-      "pack-02.bin": 2020525,
-      "pack-03.bin": 2132765,
-      "pack-04.bin": 2021165,
-      "pack-05.bin": 2156949,
-      "pack-06.bin": 2054307,
-      "pack-07.bin": 1906562,
-      "pack-08.bin": 1866705,
-      "pack-09.bin": 1913418,
-      "pack-10.bin": 1723197,
-      "pack-11.bin": 1887479,
-      "pack-12.bin": 1843659,
-      "pack-13.bin": 1812211,
-      "pack-14.bin": 1774566,
-      "pack-15.bin": 1643518
+      "pack-00.bin": 1878602,
+      "pack-01.bin": 2007841,
+      "pack-02.bin": 1874319,
+      "pack-03.bin": 1724421,
+      "pack-04.bin": 1773190,
+      "pack-05.bin": 1679932,
+      "pack-06.bin": 1748076,
+      "pack-07.bin": 1647858,
+      "pack-08.bin": 1699993,
+      "pack-09.bin": 1672622,
+      "pack-10.bin": 1718471,
+      "pack-11.bin": 1581717,
+      "pack-12.bin": 1602687,
+      "pack-13.bin": 1659913,
+      "pack-14.bin": 1561855,
+      "pack-15.bin": 1524602
     },
-    "moduleCount": 91964,
+    "moduleCount": 78095,
     "placementCount": 355157,
-    "uniqueTriangles": 541195,
+    "uniqueTriangles": 486966,
     "textures": 48
   }
 }

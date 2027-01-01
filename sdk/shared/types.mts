@@ -9,7 +9,7 @@ export interface ModelEntry {
   id: string; name: string; category: string; style: string; unit: string
   metersPerUnit: number; license: string; model: string; preview: string
   bytes: number; triangles: number; draws: number; size: XYZ
-  sha256?: string; placement?: XYZ; lod?: {source?:string;level:string;position:XYZ}
+  sha256?: string; modular?: string; placement?: XYZ; lod?: {source?:string;level:string;position:XYZ}
 }
 export function must<T>(v:T|null|undefined,label:string):T {
   if(v==null)throw Error('Missing '+label)

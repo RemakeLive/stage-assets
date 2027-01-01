@@ -19,7 +19,7 @@ const data=await buildYear('test-results/year-test')
 test('unchanged previous catalog, reproducible year project and bounded GLBs',async()=>{
   assert.equal(catalog.assets.length,264)
   const prior={...catalog,projects:catalog.projects.slice(0,-1)}
-  assert.equal(sha256(Buffer.from(JSON.stringify(prior,null,2)+'\n')),'a99bee2094b289ef3168ff0bf37587a71dde88454dce4f313826f52ebe2d457b')
+  assert.equal(sha256(Buffer.from(JSON.stringify(prior,null,2)+'\n')),'e969eded634ebdf206bf0a8a44892f4f1848f97a73088940cbb14832388cb348')
   const {bytes,entry}=await yearStage()
   assert.deepEqual(entry,catalog.projects.at(-1))
   assert.equal(sha256(await readFile('dist/assets/'+entry.file)),sha256(bytes))

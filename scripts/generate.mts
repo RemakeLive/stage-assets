@@ -434,6 +434,9 @@ for (const [id, name, category, build, style = 'Village / Low poly'] of [
     triangles,
     size: size.toArray().map((n) => +n.toFixed(3)),
     sha256: createHash('sha256').update(buffer).digest('hex'),
+    ...((category === 'Buildings' || category === 'Architecture')
+      ? { modular: `compositions/${id}.stage-composition.json` }
+      : {}),
   })
 }
 await writeFile(
