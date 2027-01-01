@@ -1,10 +1,10 @@
 # Stage Assets
 
-A collection of original, portable 3D assets for Stage 3D and any glTF-compatible renderer.
+Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-compatible renderers.
 
 [Build the self-contained Stage downloads](docs/downloads.md) with `bun run build`. The gallery and offline kits keep the same filenames.
 
-[Publish an editable project](docs/project-api.md) through the versioned Stage 3D catalog.
+[Explore the Vue sources](examples/) · [Publish an editable project or block](docs/project-api.md) · [Rebuild previews](docs/project-api.md#refresh-thumbnails)
 
 ## Collections
 
