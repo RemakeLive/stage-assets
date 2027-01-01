@@ -22,4 +22,8 @@ const editor={
     })
   },
 }
-export default defineConfig({base:'./',plugins:[vize(),editor,stageDownloads,coast,detailAssets]})
+export default defineConfig({
+  base:'./',
+  plugins:[vize(),editor,stageDownloads,coast,detailAssets],
+  build:{rolldownOptions:{input:['index.html','recipes/costa.html']}},
+})

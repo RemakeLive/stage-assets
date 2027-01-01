@@ -18,6 +18,7 @@ export const stageDownloads={
   async configureServer(server){
     const {scenes,projects}=JSON.parse(await readFile('public/assets/catalog.json'))
     const paths=new Set([...scenes,...projects].map(row=>'/assets/'+(row.file??row.prefab)))
+    paths.add('/assets/costa-harbor.stage.json')
     let ready
     server.middlewares.use(async(req,res,next)=>{
       const path=req.url.split('?')[0]
