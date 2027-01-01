@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { cueSheet, layerMarkers } from '../cue-sheet.mjs'
+import { events, sampleAt } from '../score.mjs'
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM,
   args: ['--enable-unsafe-swiftshader'],
@@ -45,18 +46,23 @@ try {
   assert(master.equals(await load('saveWave', 'flight-mix.wav')))
   report.master = 'bit identical'
   assert.equal((await load('cueList', 'flight-cues.csv')).toString(), cueSheet())
-  await page.selectOption('#event', '8')
-  assert.match(await page.innerText('#frame'), /0549/)
+  assert.equal(await page.innerText('#cueCount'), events.length + ' cues')
+  assert.equal(await page.locator('#event option').count(), events.length)
+  const pass = events.find((event) => event.name === 'pass')
+  const frame = async () => Number((await page.innerText('#frame')).split(' ')[1])
+  await page.selectOption('#event', String(events.indexOf(pass)))
+  assert.equal(await frame(), pass.peak)
   await page.screenshot({ path: join(output, 'desk.png'), fullPage: true })
   await page.click('#next')
-  assert.match(await page.innerText('#frame'), /0550/)
+  assert.equal(await frame(), pass.peak + 1)
   await page.click('#prev')
-  assert.match(await page.innerText('#frame'), /0549/)
+  assert.equal(await frame(), pass.peak)
   await page.click('#loop')
+  assert.equal(await frame(), pass.start)
   await page.click('#play')
   await page.waitForFunction(
-    () => Number(document.getElementById('frame').innerText.split(' ')[1]) > 510,
-    null,
+    (start) => Number(document.getElementById('frame').innerText.split(' ')[1]) > start,
+    pass.start,
     { timeout: 9000 },
   )
   await page.click('#play')
@@ -69,11 +75,12 @@ try {
   assert(shifted.subarray(44 + 4800).equals(paper.subarray(44, paper.length - 4800)))
   assert(shifted.subarray(44, 44 + 4800).equals(paper.subarray(-4800)))
   report.shiftedPaper = 800
-  await page.selectOption('#event', '21')
+  const last = events.at(-1)
+  await page.selectOption('#event', String(events.length - 1))
   await page.locator('#offset').press('Home')
   await page.click('#play')
   const sizes = await page.evaluate(() => window.windowSizes.slice(-3))
-  assert.deepEqual(sizes, [54400, 54400, 54400])
+  assert.deepEqual(sizes, Array(3).fill(sampleAt(last.end - last.start)))
   report.shiftedLastGesture = sizes
   await page.click('#play')
   await page.click('#reset')

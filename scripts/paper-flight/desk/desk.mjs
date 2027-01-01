@@ -64,6 +64,7 @@ const tracks = stems.map((src, i) => {
   }
 })
 const marker = $('event')
+$('cueCount').textContent = events.length + ' cues'
 events.forEach((event, i) => marker.add(new Option(String(i + 1).padStart(2, '0') + '   ' + ids[i], i)))
 const selected = () => events[marker.selectedIndex]
 const looped = () => $('loop').getAttribute('aria-pressed') === 'true'

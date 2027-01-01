@@ -1,7 +1,5 @@
 // Small deterministic binary writer for indexed paper patches and transform clips.
-// Coordinates in the artwork are pixels at z=0. One scene unit = 100 px.
-export const unit = (p) => p.map((x) => x * 0.01)
-export function model(name, notice, resetAt) {
+export function model(name, notice) {
   const clip = { name: 'Flight', extras: { loop: true }, channels: [], samplers: [] }
   const g = {
     asset: { version: '2.0', generator: 'Stage Assets • Fold', copyright: notice },
@@ -26,6 +24,7 @@ export function model(name, notice, resetAt) {
     buffers.set(key, slot)
     return slot
   }
+  const vertexColors = new Map()
   function attr(values, n, indices = false, bounds = false) {
     const data = indices ? Uint16Array.from(values) : Float32Array.from(values)
     if (!values.length || data.length % n || !data.every(Number.isFinite))
@@ -54,7 +53,15 @@ export function model(name, notice, resetAt) {
   }
   function material(
     label,
-    { color = 0xffffff, texture, opacity = 1, lit = false, transparent = false, both = false } = {},
+    {
+      color = 0xffffff,
+      emissive,
+      texture,
+      opacity = 1,
+      lit = false,
+      transparent = false,
+      both = false,
+    } = {},
   ) {
     const p = {
       baseColorFactor: [16, 8, 0]
@@ -67,6 +74,7 @@ export function model(name, notice, resetAt) {
       roughnessFactor: label === 'Graphite' ? 0.59 : 0.96,
     }
     const m = { name: label, pbrMetallicRoughness: p, doubleSided: both }
+    if (emissive) m.emissiveFactor = emissive
     if (texture) {
       const source = (g.images ??= []).push({ bufferView: block(texture), mimeType: 'image/png' }) - 1
       g.samplers ??= [{ wrapS: 33071, wrapT: 33071, magFilter: 9729, minFilter: 9987 }]
@@ -83,7 +91,11 @@ export function model(name, notice, resetAt) {
   function mesh(id, material, indices, samples, uv) {
     const base = samples[0]
     const attributes = { POSITION: attr(base.p, 3, false, true) }
-    if (base.color) attributes.COLOR_0 = attr(base.color, 3)
+    if (base.color) {
+      const key = Buffer.from(Float32Array.from(base.color).buffer).toString('base64')
+      if (!vertexColors.has(key)) vertexColors.set(key, attr(base.color, 3))
+      attributes.COLOR_0 = vertexColors.get(key)
+    }
     if (uv) attributes.TEXCOORD_0 = attr(uv, 2)
     if (base.n) attributes.NORMAL = attr(base.n, 3)
     const primitive = { attributes, indices: attr(indices, 1, true), material }
@@ -113,7 +125,8 @@ export function model(name, notice, resetAt) {
     const keep = times
       .map((_, i) => i)
       .filter(
-        (i) => !i || i === rows.length - 1 || !equal(rows[i], rows[i - 1]) || !equal(rows[i], rows[i + 1]),
+        (i) =>
+          !i || i === rows.length - 1 || !equal(rows[i], rows[i - 1]) || !equal(rows[i], rows[i + 1]),
       )
     const selected = keep.map((i) => times[i])
     const key = selected.join()
@@ -125,14 +138,6 @@ export function model(name, notice, resetAt) {
   }
   function animate(id, times, evaluate) {
     const rows = times.map(evaluate)
-    // Rewind offstage transforms while their parent is hidden. glTF uses
-    // spherical interpolation for the final quaternion segment, too.
-    if (resetAt !== undefined) {
-      const stop = times.indexOf(resetAt)
-      if (stop < 1 || stop >= times.length - 1) throw Error('Missing rewind time')
-      times = [...times.slice(0, stop + 1), times.at(-1)]
-      rows.splice(stop + 1, rows.length, rows[0])
-    }
     for (const key of Object.keys(rows[0]))
       track(
         id,
