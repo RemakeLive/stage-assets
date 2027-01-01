@@ -1,3 +1,4 @@
+import {sceneMetadata} from './catalog-metadata.mjs'
 // Publish data, never an adapter, scripts or executable shaders. Keep existing
 // full, portable Stage downloads separate from the editor discovery protocol.
 import {createHash} from 'node:crypto'
@@ -108,9 +109,10 @@ async function publish() {
   for (const row of entries) {
     const {entry, credits, layerName} = await save(row, dest, await readFile(new URL(row.image, root)))
     legacy.push(entry)
-    const [scene] = JSON.parse(row.data).scenes
+    const document = JSON.parse(row.data)
+    const [scene] = document.scenes
     const outdoors = row.climate && catalogOutdoors({duration:scene.duration, props:scene.layers[0].props}, row.climate)
-    projects.push({...entry, credits, layerName, outdoors, tour:row.catalog && identity(row.catalog)})
+    projects.push({...entry, ...sceneMetadata(document, assets, outdoors), credits, layerName, outdoors, tour:row.catalog && identity(row.catalog)})
   }
   await manifest(dest, 'projects.json', 1, legacy)
   const represented = new Set(projects.flatMap(row => row.tour ? [row.tour.id] : []))
@@ -124,7 +126,7 @@ async function publish() {
     }
     const row = {id, title:{en:name, es:name}, description, data, expected:tour.sha256, tour, assets}
     const {entry, layerName} = await save(row, tours, await preview(tour, data, assets))
-    projects.push({...entry, layerName, tour:identity(tour)})
+    projects.push({...entry, ...sceneMetadata(JSON.parse(data), assets), layerName, tour:identity(tour)})
   }
   await manifest(tours, 'tours.json', 2, projects)
 }

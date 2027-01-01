@@ -89,3 +89,16 @@ Inspect the JPEGs in `dist-pack/previews` and copy the desired images to `exampl
 The v1 index at `/stage-assets/api/v1/projects.json` retains `version: 1` and a `projects` list of Stage 3D rows only. The main v2 index includes those exact rows and refers to the same files. Costa, the original Hanami spring walk and the ten-fish pond montage remain available. The larger [annual garden](hanami/year.md) appears in the supplemental tour directory.
 
 Decoded v1 JSON contains only `version` (1), `name`, integer `width` and `height` (1–4096), `background` (#RRGGBB), `duration` and `props`. Allowed props are empty `actors`, `shots` (1–1024), `objects` (1–2048), optional `lighting`, `atmosphere`, `atmosphereKeys` and `captions`. The reader validates these and supplies the local adapter. The v1 protocol never delivers component source, modules or executable shaders.
+
+## Optional discovery fields in v2
+
+Vue rows in `projects.json` and scene rows in `tours.json` can include either field independently. Both are display hints. They leave v1, package checksums, thumbnails, credits and the source documents unchanged.
+
+| Field | Meaning |
+| --- | --- |
+| `dimensions` | Original canvas width and height, each a finite number in [1, 16384]. Compute the aspect ratio from the pair. |
+| `tags` | Up to 12 unique labels sorted by stable ASCII ID. Each label has `id` matching `^[a-z][a-z0-9-]{0,31}$` and trimmed `en` and `es` text of 1–40 characters without ASCII controls. |
+
+The publisher derives tags from scene count, audio clips, sample signals, camera keys, models, shader packs and outdoor settings. Voxel style requires a matching catalog GLB hash. A Vue recipe may add curated topics in `examples/catalog.mjs`, for example `tags: [{id:'topic-mechanics', en:'Mechanics', es:'Mecánica'}]`. Use the same translations for an ID across projects. Unknown facts may be omitted. A missing tag does not imply that the editor lacks a capability.
+
+Publish this index first, then the Studio filter UI. Older v2 readers ignore the new fields. New readers must accept mixed revisions and missing hints during rollout.
