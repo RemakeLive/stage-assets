@@ -12,6 +12,8 @@ const collections=computed(()=>[...new Set(styles.value.slice(1).map(s=>s.split(
 const layout=ref(0)
 const senda=computed(()=>scenes.value.find(x=>x.id==='costa-trazo'))
 const trazoProjects=ref([])
+const supportedAnimals=new Set(__FAUNA_SPECIES__)
+const canCustomize=a=>!a.compact && supportedAnimals.has(a.species) && ['animal-'+a.species,'animal-voxel-'+a.species].includes(a.id)
 const petUrl=import.meta.env.BASE_URL+'recipes/pet-studio.html'
 const recipeUrl=import.meta.env.BASE_URL+'recipes/trazo.json'
 const sequential=computed(()=>selected.value?.id==='costa-trazo'&&quality.value==='high')
@@ -515,8 +517,8 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button v-for="view in detailViews" :key="view" :disabled="loading||!!error" @click="animalView(view)">{{view}}</button>
   <button :disabled="loading||!!error" :aria-pressed="turning" @click="toggleTurntable">{{turning?'Pause turntable':'Turntable'}}</button>
 </div>
-<div v-if="!selected.compact&&(selected.species==='cat'||selected.species==='dog')" class="row">
-  <a class="fauna-link" :href="petUrl+'?species='+selected.species+'&style='+(selected.voxelSize?'voxel':'lowpoly')">Customize in Pet Studio</a> ·
+<div v-if="canCustomize(selected)" class="row">
+  <a class="fauna-link" :href="petUrl+'?species='+selected.species+'&style='+(selected.id.startsWith('animal-voxel-')?'voxel':'lowpoly')">Customize in Pet Studio</a> ·
   <a class="fauna-link" :href="petUrl" download="pet-studio.html">Offline editor ↓</a>
 </div>
 <div class="details"><div><b>{{(edition||level||file).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||file.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{file.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+file.model" :download="file.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>

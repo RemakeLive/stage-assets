@@ -1,17 +1,21 @@
 # Pet Studio
 
-Use **Open Pet Studio** in the Stage Assets gallery, or select a cat or dog and choose **Customize in Pet Studio**. The animal preview also offers the standalone HTML download. The editor accepts `?species=dog&style=voxel`. The gallery and the 72 original animal GLBs remain usable independently. The editor needs a modern WebGL 2 browser.
+Use **Open Pet Studio** in the Stage Assets gallery, or select a supported low-poly or voxel animal and choose **Customize in Pet Studio**. The animal preview also offers the standalone HTML download. The editor accepts `?species=dog&style=voxel`. The gallery and the 72 original animal GLBs remain usable independently. The editor needs a modern WebGL 2 browser.
 
-Pick a thumbnail to start from a complete preset, or use **Pattern** to keep the current silhouette. Drag the model to turn it. Select a shape, adjust its parts, then pick colors and change the seed for procedural markings. **Download GLB** saves the previewed bytes. **PNG** saves the coat atlas. **Recipe** saves settings that **Open a saved recipe** can restore. The editor generates everything locally. No Web service or model download is needed after loading it.
+The [fauna registry](../fauna/README.md) covers 12 species and 38 patterns, including fur, feathers, scales and skin. All editable outputs are static. The catalog retains the animated fish.
 
-![Pet coat presets in low poly and voxel](presets.webp)
+Pick a thumbnail to start from a complete preset, or use **Pattern** to keep the current silhouette. Drag the model to turn it. Cats and dogs offer additional shape and part controls. Pick colors and change the seed for procedural markings. **Download GLB** saves the previewed bytes. **PNG** saves the color atlas. **Mask PNG** exports the matching region labels. **Recipe** saves settings that **Open a saved recipe** can restore. The editor generates everything locally. No Web service or model download is needed after loading it.
+
+![Fauna presets in low poly and voxel](presets.webp)
 
 | Species | Coats | Starting silhouettes |
 | --- | --- | --- |
 | Cat | tabby, siamese, calico, tortoiseshell, tuxedo, white, black, grey | classic, plush, oriental, bobtail |
 | Dog | spots (Dalmatian), merle, saddle, tricolor, bicolor, solid | hound, spitz, shepherd, terrier, runner |
 
-## Generate one GLB
+## Cat and dog compatibility
+
+The original public names are aliases for the common fauna SDK. These examples and controls apply to cats and dogs.
 
 From the repository root after `bun install --frozen-lockfile`, run the example as an ES module with Node 22 or later. The SDK itself imports only Three.js and the existing domestic shape builder.
 
@@ -61,13 +65,13 @@ Size scales the exported meter dimensions. The viewer refits the camera for each
 ```sh
 bun run test
 bun run build
-node --test sdk/pets/pets.test.mjs
+node --test sdk/pets/pets.test.mjs sdk/fauna/fauna.test.mjs
 CHROMIUM=/usr/bin/chromium node sdk/pets/browser-test.mjs
 # Optional preview regeneration writes sdk/pets/presets.webp and test-results/pets/
 CHROMIUM=/usr/bin/chromium node sdk/pets/sheet.mjs
 node sdk/pets/portable.mjs
-# Optional Khronos check with gltf-validator@2.0.0-dev.3.10 available to Node
+# Optional independent checks need gltf-validator@2.0.0-dev.3.10 and @gltf-transform/core@4.2.1
 node sdk/pets/validate.mjs
 ```
 
-The build writes `dist/recipes/pet-studio.html`. For another Chromium path set CHROMIUM accordingly. The browser test starts and closes a local Vite preview of the build. The SDK test checks all nine starting silhouettes, every override, repeat generation, coat invariance, joint names, semantic labels and UV islands. The validator checks all 84 combinations of fourteen presets, two styles and three texture sizes. PNG compression is deterministic for the pinned dependencies. WebP previews may vary across rendering environments.
+The build writes `dist/recipes/pet-studio.html`. For another Chromium path set CHROMIUM accordingly. The browser test starts and closes a local Vite preview of the build. The SDK test checks all nine starting silhouettes, every override, repeat generation, coat invariance, joint names, semantic labels and UV islands. The validator checks all 228 combinations of 38 presets, two styles and three texture sizes. A second importer verifies the material, UV coordinates, texture bytes, bounds and recipe metadata. PNG compression is deterministic for the pinned dependencies. WebP previews may vary across rendering environments.

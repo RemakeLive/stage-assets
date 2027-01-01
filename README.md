@@ -20,7 +20,7 @@ Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-com
 
 ### Fauna / Low poly and voxel
 
-Open **Pet Studio** in the gallery to change cat and dog shapes, paint 14 coats and download individual textured GLBs. The [SDK and offline editor](sdk/pets/README.md) work independently of the 72 catalog entries.
+Open **Pet Studio** to paint 38 patterns across 12 species, adjust cat and dog silhouettes and export a GLB, color atlas, region mask or recipe. The [fauna SDK](sdk/fauna/README.md) powers the [offline editor](sdk/pets/README.md) in both low-poly and voxel styles. The 72 original catalog models remain available independently.
 
 [Browse all 36 species](docs/fauna/README.md) in paired styles, including six animated fish. Use **Browse animals** in the gallery for filters, previews and independent GLB downloads.
 

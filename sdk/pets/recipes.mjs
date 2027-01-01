@@ -42,29 +42,6 @@ export const options = {
   fur:['short','long'],
   build:['standard','slender','stocky']
 }
-export function normalize(input={}) {
-  const species = input.species ?? 'cat'
-  if (typeof species!=='string' || !Object.hasOwn(coats,species)) throw Error('Unknown species')
-  const shape = input.shape ?? Object.keys(shapes[species])[0]
-  const pattern = input.pattern ?? Object.keys(coats[species])[0]
-  if (typeof shape!=='string' || typeof pattern!=='string' || !Object.hasOwn(shapes[species],shape) || !Object.hasOwn(coats[species],pattern)) throw Error('Unknown preset')
-  const style = input.style ?? 'lowpoly'
-  const size = input.size ?? 1
-  const seed = input.seed ?? 37
-  const resolution = input.resolution ?? 512
-  if (!['voxel','lowpoly'].includes(style) || ![256,512,1024].includes(resolution)) throw Error('Invalid style or texture size')
-  if (!Number.isInteger(seed) || seed<0 || seed>4294967295) throw Error('Seed must be an unsigned 32-bit integer')
-  if (!Number.isFinite(size) || size<.5 || size>1.6) throw Error('Size must be between 0.5 and 1.6')
-  const palette = input.palette ?? coats[species][pattern]
-  if (!Array.isArray(palette) || palette.length!==4 || !Array.from(palette).every(v=>typeof v==='string' && /^#[0-9a-f]{6}$/i.test(v))) throw Error('Four hex colors required')
-  const recipe = {species,shape,style,pattern,seed,size,resolution,palette:[...palette]}
-  Object.keys(options).forEach((key,i)=>{
-    const value = input[key] ?? shapes[species][shape][i]
-    if (!options[key].includes(value)) throw Error('Invalid '+key)
-    recipe[key] = value
-  })
-  return recipe
-}
 export const presets = Object.entries(coats).flatMap(([species,patterns])=>
   Object.keys(patterns).map((pattern,i)=>({
     species, pattern, seed:[16,18,47,118,37,64,5,9][i],
