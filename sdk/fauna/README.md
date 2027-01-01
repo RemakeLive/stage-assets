@@ -43,7 +43,7 @@ const replay = generateVariant(first.recipe)
 
 ## Add a profile
 
-A registry is local to its caller. Use trusted modules for definitions and pass only data in a recipe. This minimal extension reuses an anatomy and one of its pattern functions with a different starting palette.
+A registry takes a read-only snapshot of each profile's metadata. Use trusted modules for definitions and pass only data in a recipe. Edit the palette on a normalized recipe or supply a new profile definition. This minimal extension reuses an anatomy and one of its pattern functions with a different starting palette.
 
 ```js
 import {createRegistry, getProfile, profiles} from './sdk/fauna/index.mjs'

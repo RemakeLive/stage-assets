@@ -116,7 +116,16 @@ test('arc coordinates follow the same bent centreline from either side of a limb
 
 test('local extensions are isolated and malformed profiles and incompatible inputs fail early',()=>{
   const duck=getProfile('duck')
-  const local=createRegistry([...profiles,{...duck,species:'drake',presets:undefined}])
+  const patterns=structuredClone(duck.patterns)
+  const local=createRegistry([...profiles,{...duck,species:'drake',patterns,presets:undefined}])
+  const defaults=normalize({species:'duck'}).palette
+  patterns.mallard[0]='#112233'
+  assert.throws(()=>{local.getProfile('duck').patterns.mallard[0]='#112233'},TypeError)
+  assert.throws(()=>{local.getProfile('drake').presets[0].seed=-1},TypeError)
+  const editable=local.normalize({species:'drake'})
+  editable.palette[0]='#abc123'
+  assert.deepEqual(local.normalize({species:'drake'}).palette,defaults)
+  assert.deepEqual(normalize({species:'duck'}).palette,defaults)
   assert.equal(local.generateVariant({species:'drake'}).entry.materialId,'Feathers')
   assert.throws(()=>getProfile('drake'))
   assert.throws(()=>createRegistry([duck,duck]))

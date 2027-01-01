@@ -8,6 +8,14 @@ const standard = ['species','shape','style','pattern','seed','size','resolution'
 const validPalette = p=>Array.isArray(p) && p.length===4 &&
   Array.from(p).every(v=>typeof v==='string' && /^#[0-9a-f]{6}$/i.test(v))
 
+// Snapshot plain descriptor data without freezing the caller's input or
+// cloning the trusted geometry and paint functions. Recipes remain editable.
+function snapshot(value) {
+  if (!value || typeof value!=='object') return value
+  if (Array.isArray(value)) return Object.freeze(value.map(snapshot))
+  return Object.freeze(Object.fromEntries(Object.entries(value).map(([key,v])=>[key,snapshot(v)])))
+}
+
 // Profiles are trusted code. User input selects data only, never a module path.
 function defineProfile(input) {
   const p={options:{},shapes:{standard:[]},fixedSeed:[],inactive:{},patternLabels:{},...input}
@@ -31,7 +39,7 @@ function defineProfile(input) {
   if (!Array.isArray(p.presets) || !p.presets.length ||
       p.presets.some(r=>r.species!==p.species || !patterns.includes(r.pattern)))
     throw Error('Invalid presets for '+p.species)
-  return Object.freeze(p)
+  return snapshot(p)
 }
 
 export function createRegistry(definitions) {
