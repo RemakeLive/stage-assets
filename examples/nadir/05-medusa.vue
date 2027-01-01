@@ -1,8 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onBeforeUnmount, onMounted } from 'vue'
 import { animate, stagger } from 'animejs'
 const props = defineProps(['gift','name'])
-const body = ref(null)
+const body = ref<HTMLDivElement | null>(null)
 const arms = Array.from({length:31},(_,i)=>{
   const u = (i-15)/15
   let path = 'M'+(u*112)+' 14'
@@ -18,10 +18,10 @@ const meridians = Array.from({length:29},(_,i)=>{
   const x = 154*Math.sin(i/28*Math.PI-Math.PI/2)
   return 'M0 -138 C'+x*.67+' -139 '+x+' -72 '+x+' 11'
 })
-let wave
+let wave: ReturnType<typeof animate> | undefined
 onMounted(()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  wave=animate(body.value.querySelectorAll('.thread'),{
+  wave=animate(body.value!.querySelectorAll('.thread'),{
     x:[-8,11], rotate:[-3,4], duration:1750,
     delay:stagger(33), loop:true, alternate:true, ease:'inOutSine'
   })

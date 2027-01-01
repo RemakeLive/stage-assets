@@ -1,7 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 const props=defineProps(['gift','name','message'])
-const code=computed(()=>Array.from(props.name+props.gift).reduce((v,char)=>(v*31+char.codePointAt(0))%10000,106))
+const code=computed(()=>Array.from(props.name+props.gift as string).reduce((v,char)=>(v*31+char.codePointAt(0)!)%10000,106))
 </script>
 <template>
   <section>

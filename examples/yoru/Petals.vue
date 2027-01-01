@@ -1,8 +1,9 @@
-<script setup>
+<script setup lang="ts">
 import { useTemplateRef } from 'vue'
 import { onFrame } from '@remakelive/stage-engine/component'
+interface StageCanvas extends HTMLCanvasElement { getRootNode(): ShadowRoot }
 
-const surface = useTemplateRef('petals')
+const surface = useTemplateRef<StageCanvas>('petals')
 onFrame((ms) => {
   const canvas = surface.value
   if (!canvas) return

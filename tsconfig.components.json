@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.web.json",
+  "compilerOptions": { "skipLibCheck": true },
+  "vueCompilerOptions": { "strictTemplates": true, "dataAttributes": ["data-*"] },
+  "include": ["examples/components.d.ts", "examples/**/*.vue"]
+}

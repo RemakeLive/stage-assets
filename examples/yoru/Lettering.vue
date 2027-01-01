@@ -1,16 +1,17 @@
-<script setup>
+<script setup lang="ts">
 import { ref, useTemplateRef } from 'vue'
 import { onFrame } from '@remakelive/stage-engine/component'
-const title = useTemplateRef('title')
+interface StageDiv extends HTMLDivElement { getRootNode(): ShadowRoot }
+const title = useTemplateRef<StageDiv>('title')
 const t = ref(-1)
 onFrame((time) => {
-  t.value = title.value.getRootNode().host.parentElement.querySelector('[data-yoru-festival]') ? time : -1
+  t.value = title.value!.getRootNode().host.parentElement!.querySelector('[data-yoru-festival]') ? time : -1
 })
-const rise = (delay, length) => {
+const rise = (delay: number, length: number) => {
   const p = Math.min(1, Math.max(0, (t.value - delay) / length))
   return 1 - (1 - p) ** 4
 }
-const letter = (i) => {
+const letter = (i: number) => {
   const f = rise(158 * i, 1110)
   return { opacity: f, transform: 'translateY(' + (1 - f) * 80 + '%) rotate(' + (f - 1) * 15 + 'deg)' }
 }

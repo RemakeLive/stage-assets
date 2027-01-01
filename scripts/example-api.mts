@@ -1,3 +1,4 @@
+import { reviewedSetup } from './reviewed-setup.mjs'
 import { exampleMetadata } from './catalog-metadata.mjs'
 // Only reviewed, local TypeScript recipes run at publication time. Vue files
 // stay raw source strings for Stage's compiler and sandboxed player.
@@ -195,6 +196,7 @@ export async function recipes() {
   const server = await createServer({
     root: fileURLToPath(root),
     configFile: false,
+    plugins: [reviewedSetup(fileURLToPath(root))],
     appType: 'custom',
     server: { middlewareMode: true, watch: null, ws: false },
     ssr: { noExternal: [/^@fontsource/] },

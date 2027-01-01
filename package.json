@@ -29,7 +29,7 @@
     "test": "bun tools/tasks.ts test",
     "build:2d": "bun scripts/compile.ts --2d-only && node scripts/example-api.mjs --2d-only && node scripts/example-api.test.mjs --2d-only",
     "compile": "bun scripts/compile.ts",
-    "typecheck": "bun run compile && vue-tsc -p tsconfig.web.json && tsc -p tsconfig.examples.json && bun tools/vize.ts && bun tools/check-sources.ts",
+    "typecheck": "bun run compile && vue-tsc -p tsconfig.web.json && vue-tsc -p tsconfig.components.json && tsc -p tsconfig.examples.json && bun tools/vize.ts && bun tools/check-sources.ts",
     "test:consumer": "bun tools/consumer.ts"
   },
   "dependencies": {
@@ -48,6 +48,7 @@
     "@vizejs/native": "0.928.0",
     "@vizejs/vite-plugin": "0.928.0",
     "@windrust/wasm": "https://github.com/RemakeLive/windrust/releases/download/v0.2.0/windrust-wasm-0.2.0.tgz",
+    "animejs": "5.1.0",
     "typescript": "5.9.3",
     "vite": "8.4.4",
     "vue-tsc": "3.2.5"

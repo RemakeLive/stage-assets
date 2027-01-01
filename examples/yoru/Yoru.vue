@@ -1,24 +1,28 @@
-<script setup>
+<script setup lang="ts">
 import { onBeforeUnmount, ref, useTemplateRef } from 'vue'
 import { onFrame } from '@remakelive/stage-engine/component'
+interface StageCanvas extends HTMLCanvasElement { getRootNode(): ShadowRoot }
+type MeshGroup = ReturnType<ReturnType<typeof geometry>['group']>
+type Point = [number, number, number]
+type Canopy = [number, number, number, number, number, number]
 
 const ridges = 7
 const shrine = true
 const lanterns = 108
 
-const lake = useTemplateRef('lake')
+const lake = useTemplateRef<StageCanvas>('lake')
 const problem = ref('')
-let draw
+let draw: ReturnType<typeof lanternTheatre> | undefined
 
 onFrame((ms) => {
   if (problem.value) return
   if (!draw) {
     try {
-      draw = lanternTheatre(lake.value)
+      draw = lanternTheatre(lake.value!)
       // Mark this layer for the petals and title in the same scene, even after a rename.
-      lake.value.getRootNode().host.toggleAttribute('data-yoru-festival', shrine)
+      lake.value!.getRootNode().host.toggleAttribute('data-yoru-festival', shrine)
     } catch (error) {
-      problem.value = error.message
+      problem.value = (error as Error).message
       return
     }
   }
@@ -38,22 +42,22 @@ onBeforeUnmount(() => {
 
 // Camera coordinates are in world units. All animation clocks below use seconds.
 const TAU = Math.PI * 2
-const mix = (a, b, u) => a + (b - a) * u
-const smooth = (a, b, x) => {
+const mix = (a: number, b: number, u: number) => a + (b - a) * u
+const smooth = (a: number, b: number, x: number) => {
   const f = Math.max(0, Math.min(1, (x - a) / (b - a)))
   return f * f * (3 - 2 * f)
 }
-const dice = (seed) => () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
-const sub = (a, b) => a.map((v, k) => v - b[k])
-const cross = ([x, y, z], [a, b, c]) => [y * c - z * b, z * a - x * c, x * b - y * a]
-const unit = (v) => {
+const dice = (seed: number) => () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
+const sub = (a: number[], b: number[]) => a.map((v, k) => v - b[k])
+const cross = ([x, y, z]: number[], [a, b, c]: number[]) => [y * c - z * b, z * a - x * c, x * b - y * a]
+const unit = (v: number[]) => {
   const length = Math.hypot(...v) || 1
   return v.map((a) => a / length)
 }
-const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 
 // Time, azimuth, eye height, camera radius, focus height, vertical field of view.
-function shot(t) {
+function shot(t: number) {
   const keys = [
     [0, -38, 10, 27, 4.08, 35],
     [2.3, -38, 10, 27, 4.08, 35],
@@ -76,7 +80,7 @@ function shot(t) {
   const span = c[0] - b[0],
     u = (t - b[0]) / span
   const [yaw, y, r, look, fov] = [1, 2, 3, 4, 5].map((k) => {
-    const slope = (a, b, c) => ((c[k] - b[k]) * (b[k] - a[k]) <= 0 ? 0 : ((c[k] - a[k]) * span) / (c[0] - a[0]))
+    const slope = (a: number[], b: number[], c: number[]) => ((c[k] - b[k]) * (b[k] - a[k]) <= 0 ? 0 : ((c[k] - a[k]) * span) / (c[0] - a[0]))
     return mix(b[k], c[k], u * u * (3 - 2 * u)) + u * (1 - u) * ((1 - u) * slope(a, b, c) - u * slope(b, c, d))
   })
   const title = smooth(10.68, 12.76, t) * (1 - smooth(14.83, 15.94, t))
@@ -93,7 +97,7 @@ function shot(t) {
     far = 95
   const p = (far + near) / (near - far),
     q = (2 * far * near) / (near - far)
-  const col = (k) => [(rt[k] * f * 9) / 16 - back[k] * shift, up[k] * f, back[k] * p, -back[k]]
+  const col = (k: number) => [(rt[k] * f * 9) / 16 - back[k] * shift, up[k] * f, back[k] * p, -back[k]]
   const mat = new Float32Array([
     ...col(0),
     ...col(1),
@@ -115,10 +119,10 @@ function plates() {
     const strip = document.createElement('canvas')
     strip.width = 3000
     strip.height = 720
-    const p = strip.getContext('2d')
+    const p = strip.getContext('2d')!
     const profile = []
     const noise = Array.from({ length: 10 }, () => random() * 6.28)
-    const jag = (x) => noise.reduce((h, a, i) => h + (Math.sin(x * (1 << i) * 0.007 + a) * 48) / Math.pow(1.9, i), 0)
+    const jag = (x: number) => noise.reduce((h, a, i) => h + (Math.sin(x * (1 << i) * 0.007 + a) * 48) / Math.pow(1.9, i), 0)
     for (let x = 0; x <= 3000; x += 2) {
       const u = x - 1500,
         near = k / Math.max(ridges - 1, 1)
@@ -173,7 +177,7 @@ function plates() {
   }
   const paper = document.createElement('canvas')
   paper.width = paper.height = 384
-  const pp = paper.getContext('2d'),
+  const pp = paper.getContext('2d')!,
     dots = pp.createImageData(384, 384)
   for (let i = 0; i < dots.data.length; i += 4) {
     dots.data[i] = dots.data[i + 1] = dots.data[i + 2] = random() > 0.48 ? 255 : 0
@@ -182,7 +186,7 @@ function plates() {
   pp.putImageData(dots, 0, 0)
   return { layers, paper }
 }
-function paintSky(p, bank, t, cam) {
+function paintSky(p: CanvasRenderingContext2D, bank: ReturnType<typeof plates>, t: number, cam: ReturnType<typeof shot>) {
   const f = ridges ? smooth(0, 2.3, t) * (1 - smooth(15.15, 16.96, t)) : 0
   const a = shrine ? smooth(2.34, 5.5, t) * (1 - smooth(14.9, 16.15, t)) : 0
   const night = smooth(5.1, 10.4, t) * a
@@ -263,7 +267,7 @@ function paintSky(p, bank, t, cam) {
       p.fill()
     }
   }
-  const bird = (x, y, w, s) => {
+  const bird = (x: number, y: number, w: number, s: number) => {
     p.save()
     p.translate(x, y)
     p.scale(w, w)
@@ -306,17 +310,17 @@ function paintSky(p, bank, t, cam) {
     p.fillRect(0, 0, 1920, 1080)
   }
   p.globalAlpha = f
-  p.fillStyle = p.createPattern(bank.paper, 'repeat')
+  p.fillStyle = p.createPattern(bank.paper, 'repeat')!
   p.fillRect(0, 0, 1920, 1080)
   p.globalAlpha = 1
 }
 
 // Mesh builder. Faces are packed in world space so the whole garden draws in one pass.
 function geometry() {
-  const faces = [],
-    haloes = [],
-    palette = new Map()
-  const rgb = (c) => {
+  const faces: number[] = [],
+    haloes: number[] = [],
+    palette = new Map<string, number[]>()
+  const rgb = (c: string) => {
     if (!palette.has(c)) {
       const v = parseInt(c.slice(1), 16)
       palette.set(
@@ -324,13 +328,13 @@ function geometry() {
         [v >> 16, (v >> 8) & 255, v & 255].map((n) => n / 255),
       )
     }
-    return palette.get(c)
+    return palette.get(c)!
   }
   function group(X = 0, Y = 0, Z = 0, scale = 1, turn = 0, delay = 0, id = 0) {
     const C = Math.cos(turn),
       S = Math.sin(turn)
-    const world = ([x, y, z]) => [X + (x * C + z * S) * scale, Y + y * scale, Z + (z * C - x * S) * scale]
-    function tri(a, b, c, col, e = 0) {
+    const world = ([x, y, z]: number[]) => [X + (x * C + z * S) * scale, Y + y * scale, Z + (z * C - x * S) * scale]
+    function tri(a: number[], b: number[], c: number[], col: string, e = 0) {
       const A = world(a),
         B = world(b),
         D = world(c)
@@ -338,25 +342,25 @@ function geometry() {
         color = rgb(col)
       for (const v of [A, B, D]) faces.push(...v, ...n, ...color, e, delay, id)
     }
-    function quad(a, b, c, d, col, e = 0) {
+    function quad(a: number[], b: number[], c: number[], d: number[], col: string, e = 0) {
       tri(a, b, c, col, e)
       tri(c, d, a, col, e)
     }
-    function box(x, y, z, w, h, d, col, yaw = 0, e = 0) {
+    function box(x: number, y: number, z: number, w: number, h: number, d: number, col: string, yaw = 0, e = 0) {
       const ct = Math.cos(yaw),
         st = Math.sin(yaw)
-      const P = (a, b, c) => [x + (w * a * ct + d * c * st) / 2, y + (h * b) / 2, z + (d * c * ct - w * a * st) / 2]
+      const P = (a: number, b: number, c: number) => [x + (w * a * ct + d * c * st) / 2, y + (h * b) / 2, z + (d * c * ct - w * a * st) / 2]
       for (const j of [-1, 1]) {
         quad(P(-1, -1, j), P(1, -1, j), P(1, 1, j), P(-1, 1, j), col, e)
         quad(P(-1, j, -1), P(1, j, -1), P(1, j, 1), P(-1, j, 1), col, e)
         quad(P(j, -1, -1), P(j, 1, -1), P(j, 1, 1), P(j, -1, 1), col, e)
       }
     }
-    function beam(a, b, r, R, col, sides = 6, e = 0) {
+    function beam(a: number[], b: number[], r: number, R: number, col: string, sides = 6, e = 0) {
       const v = unit(sub(b, a)),
         u = unit(cross(v, Math.abs(v[1]) > 0.99 ? [1, 0, 0] : [0, 1, 0])),
         w = cross(v, u)
-      const ring = (p, f, i) => p.map((v, k) => v + f * (u[k] * Math.cos((i * TAU) / sides) + w[k] * Math.sin((i * TAU) / sides)))
+      const ring = (p: number[], f: number, i: number) => p.map((v, k) => v + f * (u[k] * Math.cos((i * TAU) / sides) + w[k] * Math.sin((i * TAU) / sides)))
       for (let i = 0; i < sides; i++) {
         const A = ring(a, r, i),
           B = ring(a, r, i + 1),
@@ -369,16 +373,16 @@ function geometry() {
         }
       }
     }
-    function orb(x, y, z, rx, ry, rz, col, e = 0, n = 8) {
+    function orb(x: number, y: number, z: number, rx: number, ry: number, rz: number, col: string, e = 0, n = 8) {
       const m = Math.ceil(n * 0.5)
-      function p(i, j) {
+      function p(i: number, j: number) {
         const theta = (i * TAU) / n,
           b = (j / m - 0.5) * Math.PI
         return [x + rx * Math.cos(theta) * Math.cos(b), y + ry * Math.sin(b), z + rz * Math.sin(theta) * Math.cos(b)]
       }
       for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) quad(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), col, e)
     }
-    function glow(x, y, z, r, color, intensity) {
+    function glow(x: number, y: number, z: number, r: number, color: string, intensity: number) {
       for (const [a, b] of [
         [-1, -1],
         [-1, 1],
@@ -394,7 +398,7 @@ function geometry() {
   return { group, faces, haloes }
 }
 // The torii faces +Z. Keep the center of the bridge clear for the flight.
-function village(g) {
+function village(g: ReturnType<typeof geometry>) {
   const { group } = g,
     random = dice(398712)
   const black = '#10132a',
@@ -402,7 +406,7 @@ function village(g) {
     gold = '#ffb345',
     amber = '#ffc051'
   // Basalt clumps, rough edge and a grass terrace
-  function rock(x, z, w, d, h, delay, count) {
+  function rock(x: number, z: number, w: number, d: number, h: number, delay: number, count: number) {
     const { orb } = group(x, 0, z, 1, 0, delay)
     orb(0, -0.08, 0, w, h, d, '#293149', 0, 13)
     orb(0, h * 0.73, 0, w * 0.82, h * 0.32, d * 0.82, '#204146', 0, 12)
@@ -426,7 +430,7 @@ function village(g) {
   for (let i = 0; i < 6; i++) box(0, 1.12 - i * 0.11, 2.79 + i * 0.19, 2.4, 0.16, 0.21, '#b69690')
   buildPagoda(group(0, 1.19, -0.29, 1, 0, 0.31))
   // Island paths, a market with warm paper windows
-  function tea(x, y, z, sc, turn) {
+  function tea(x: number, y: number, z: number, sc: number, turn: number) {
     const { box, quad, beam, glow } = group(x, y, z, sc, turn, 0.49)
     box(0, 0.15, 0, 3.45, 0.32, 2.25, '#211c36')
     box(0, 0.94, 0, 2.96, 1.36, 1.65, '#721e2d')
@@ -438,7 +442,7 @@ function village(g) {
       for (let j = -3; j < 4; j++) box(k * 1.53, 0.89, j * 0.21, 0.04, 1, 0.048, '#552334')
       box(0, 1.53, 0, 3.6, 0.12, 2.33, red)
       for (let i = -8; i < 8; i++) {
-        const p = (a, b) => [a * 0.24 * (1 - 0.22 * b), 1.53 + 0.7 * b + 0.18 * (a / 8) ** 4, k * 1.42 * (1 - b)]
+        const p = (a: number, b: number) => [a * 0.24 * (1 - 0.22 * b), 1.53 + 0.7 * b + 0.18 * (a / 8) ** 4, k * 1.42 * (1 - b)]
         quad(p(i, 0), p(i + 1, 0), p(i + 1, 1), p(i, 1), '#16304c')
         beam(p(i, 0), p(i, 1), 0.022, 0.018, '#37506b', 4)
         beam(p(i, 0), p(i + 1, 0), 0.03, 0.03, gold, 4, 0.55)
@@ -478,7 +482,7 @@ function village(g) {
   ]
   pines.forEach(([x, y, z, s], i) => buildPine(group(x, y, z, s, i, 0.55 + 0.09 * i), 123 + i))
   // Pilgrim's bridge, parapets and stone lamps
-  const height = (z) => 0.53 + 0.59 * Math.sin(((z - 3.69) * Math.PI) / 6.98)
+  const height = (z: number) => 0.53 + 0.59 * Math.sin(((z - 3.69) * Math.PI) / 6.98)
   for (let i = 0; i < 49; i++) {
     const z = 3.69 + i * 0.14,
       y = height(z)
@@ -520,7 +524,7 @@ function village(g) {
   // The gateway
   const gate = group(0, 0, 8.56, 1, 0, 0.7)
   for (const s of [-1, 1]) {
-    const post = (y) => [s * (1.72 - 0.041 * y), y, 0]
+    const post = (y: number) => [s * (1.72 - 0.041 * y), y, 0]
     gate.beam(post(-0.2), post(5.15), 0.236, 0.168, red, 14, 0.21)
     for (const [a, b, r, c] of [
       [-0.2, 0.48, 0.33, black],
@@ -529,11 +533,11 @@ function village(g) {
       [1.17, 1.23, 0.276, gold],
       [4.74, 4.93, 0.249, black],
       [4.91, 5, 0.252, gold],
-    ]) {
+    ] as const) {
       gate.beam(post(a), post(b), r, r, c, 14, 0.2)
     }
     for (let i = 0; i < 20; i++) {
-      const p = (t) => [s * 3.09 * t, 5.06 + 0.36 * t ** 4, 0]
+      const p = (t: number) => [s * 3.09 * t, 5.06 + 0.36 * t ** 4, 0]
       const a = p(i / 20),
         b = p((i + 1) / 20)
       for (const [y, h, w, c, e] of [
@@ -541,8 +545,8 @@ function village(g) {
         [0.15, 0.154, 0.277, black, 0],
         [0.118, 0.032, 0.279, gold, 0.5],
         [0.29, 0.024, 0.28, '#344760', 0.06],
-      ]) {
-        const V = (v, u, j) => [v[0], v[1] + y + u * h, w * j]
+      ] as const) {
+        const V = (v: number[], u: number, j: number) => [v[0], v[1] + y + u * h, w * j]
         for (const k of [-1, 1]) {
           gate.quad(V(a, 0, k), V(b, 0, k), V(b, 1, k), V(a, 1, k), c, e)
           const m = (k + 1) / 2
@@ -563,7 +567,7 @@ function village(g) {
   gate.box(0, 4.67, 0.17, 0.326, 0.449, 0.044, black)
   for (let j = 0; j < 3; j++) gate.orb(0, 4.82 - j * 0.15, 0.203, 0.074, 0.06, 0.016, gold, 0.53, 6)
   for (let j = 0; j < 30; j++) {
-    const p = (i) => [(i - 15) * 0.1, 3.755 + 0.357 * ((i - 15) / 15) ** 2, 0.147]
+    const p = (i: number) => [(i - 15) * 0.1, 3.755 + 0.357 * ((i - 15) / 15) ** 2, 0.147]
     gate.beam(p(j), p(j + 1), 0.029, 0.03, '#dfa15d', 5, 0.38)
     if (j % 4 === 1) {
       const [x, y, z] = p(j)
@@ -589,7 +593,7 @@ function village(g) {
       s = 0.096 + random() * 0.147
     const paper = group(x, y, z, s, i * 7, 0.8, i)
     for (let j = 0; j < 8; j++) {
-      const pt = (k, b, r) => [r * Math.cos((TAU * k) / 8), b, r * Math.sin((TAU * k) / 8)]
+      const pt = (k: number, b: number, r: number) => [r * Math.cos((TAU * k) / 8), b, r * Math.sin((TAU * k) / 8)]
       paper.quad(
         pt(j, -1.14, 0.66),
         pt(j + 1, -1.14, 0.66),
@@ -605,7 +609,7 @@ function village(g) {
   }
 }
 
-function buildPagoda(g) {
+function buildPagoda(g: MeshGroup) {
   const { box, beam, tri, quad, orb, glow } = g
   const PI = Math.PI,
     tau = 2 * PI,
@@ -635,8 +639,8 @@ function buildPagoda(g) {
   }
 
   // A chōchin with a bright paper belly, a dark brass collar and a silk tassel.
-  function lantern(x, y, z, s) {
-    const ring = (r, h, a) => [x + s * r * cos(a), y + s * h, z + s * r * sin(a)]
+  function lantern(x: number, y: number, z: number, s: number) {
+    const ring = (r: number, h: number, a: number) => [x + s * r * cos(a), y + s * h, z + s * r * sin(a)]
     const profile = [
       [0.061, -0.152],
       [0.107, -0.126],
@@ -666,7 +670,7 @@ function buildPagoda(g) {
         )
       }
     }
-    const stem = (a, b, r, R, c, e) => beam([x, y + s * a, z], [x, y + s * b, z], s * r, s * R, c, 8, e)
+    const stem = (a: number, b: number, r: number, R: number, c: string, e: number) => beam([x, y + s * a, z], [x, y + s * b, z], s * r, s * R, c, 8, e)
     stem(0.144, 0.18, 0.078, 0.073, ink, 0.05)
     stem(-0.176, -0.146, 0.064, 0.074, brass, 0.39)
     stem(-0.207, -0.17, 0.022, 0.017, gold, 0.48)
@@ -684,7 +688,7 @@ function buildPagoda(g) {
     const slots = floor < 2 ? 24 : floor < 4 ? 20 : 16
     const bays = floor < 2 ? 5 : 3,
       span = (2 * wall) / bays
-    const slab = (y, w, h, c, e = 0) => box(0, Y + y, 0, w * 2, h, w * 2, c, 0, e)
+    const slab = (y: number, w: number, h: number, c: string, e = 0) => box(0, Y + y, 0, w * 2, h, w * 2, c, 0, e)
     slab(-0.09, deck * 0.96, 0.19, wood)
     slab(-0.067, deck + 0.03, 0.077, oxblood, 0.12)
     slab(-0.031, deck + 0.035, 0.021, brass, 0.28)
@@ -698,9 +702,9 @@ function buildPagoda(g) {
       const angle = (PI * side) / 2,
         C = Math.round(cos(angle)),
         S = Math.round(sin(angle))
-      const p = (x, y, z) => [C * x + S * z, Y + y, C * z - S * x]
-      const block = (x, y, z, w, h, d, c, e = 0) => box(...p(x, y, z), w, h, d, c, angle, e)
-      const panel = (x, y, z, w, h, c, e = 0) =>
+      const p = (x: number, y: number, z: number): Point => [C * x + S * z, Y + y, C * z - S * x]
+      const block = (x: number, y: number, z: number, w: number, h: number, d: number, c: string, e = 0) => box(...p(x, y, z), w, h, d, c, angle, e)
+      const panel = (x: number, y: number, z: number, w: number, h: number, c: string, e = 0) =>
         quad(p(x - w / 2, y - h / 2, z), p(x + w / 2, y - h / 2, z), p(x + w / 2, y + h / 2, z), p(x - w / 2, y + h / 2, z), c, e)
 
       // Rice-paper shōji. The gold fan crest sits across a pair of entrance doors.
@@ -720,7 +724,7 @@ function buildPagoda(g) {
             panel(x + d * W * 0.25, 0.24, wall + 0.019, W * 0.435, 0.314, brass, 0.2)
             panel(x + d * W * 0.25, 0.24, wall + 0.022, W * 0.4, 0.292, wood, 0.14)
           }
-          const mark = (a, r, z) => p(x + 0.152 * s * r * cos(a), 0.53 + 0.152 * s * r * sin(a), wall + z)
+          const mark = (a: number, r: number, z: number) => p(x + 0.152 * s * r * cos(a), 0.53 + 0.152 * s * r * sin(a), wall + z)
           for (let n = 0; n < 16; ++n) {
             const a = (tau * n) / 16,
               b = (tau * (n + 1)) / 16
@@ -745,7 +749,7 @@ function buildPagoda(g) {
       }
 
       // Balustrade: a low broken horizon to keep the paper screens visible.
-      const railing = (a, b) => {
+      const railing = (a: number, b: number) => {
         const x = (a + b) / 2,
           w = b - a
         block(x, 0.055, deck, w, 0.034, 0.043, vermilion, 0.26)
@@ -770,7 +774,7 @@ function buildPagoda(g) {
       // A continuous concave hip with an independent upturned sweep at each corner.
       const start = 0.304 * s,
         inset = high ? R - 0.08 : R - widths[floor + 1] * 0.655
-      const roof = (u, t, h = 0) => {
+      const roof = (u: number, t: number, h = 0) => {
         const z = R - inset * t
         return p(z * u, 1.128 + (high ? 0.786 : 0.337) * t * t + start * Math.pow(Math.abs(u), 3.65) * (1 - t) * (1 - t) + h, z)
       }
@@ -787,7 +791,7 @@ function buildPagoda(g) {
         const a = (2 * i) / slots - 1,
           b = (2 * (i + 1)) / slots - 1,
           m = (a + b) * 0.5
-        const strip = (a, b, c, d, color, e) => quad(a, b, c, d, color, e)
+        const strip = (a: number[], b: number[], c: number[], d: number[], color: string, e: number) => quad(a, b, c, d, color, e)
         for (let k = 0; k < 5; ++k) {
           const t = k / 5,
             v = (k + 1) / 5
@@ -837,7 +841,7 @@ function buildPagoda(g) {
         beam(roof(1, t, 0.019), roof(1, v, 0.019), 0.058 * s, 0.058 * s, tile, 5, 0.22)
         beam(roof(1, t, 0.071 * s), roof(1, v, 0.071 * s), 0.02 * s, 0.02 * s, gold, 5, 0.55)
       }
-      const tip = (r, h) => p(R + r * s, 1.128 + start + h * s, R + r * s)
+      const tip = (r: number, h: number) => p(R + r * s, 1.128 + start + h * s, R + r * s)
       beam(tip(-0.154, 0.027), tip(-0.056, 0.115), 0.042 * s, 0.064 * s, brass, 6, 0.38)
       beam(tip(-0.056, 0.115), tip(0.005, 0.241), 0.064 * s, 0.008 * s, gold, 6, 0.55)
       orb(...tip(-0.07, 0.155), 0.031 * s, 0.048 * s, 0.031 * s, light, 0.81, 6)
@@ -854,7 +858,7 @@ function buildPagoda(g) {
       const x = side * (0.492 + 0.156 * n),
         z = 1.777 - 0.096 * n,
         h = base + 0.21 + 0.112 * n
-      const stand = (a, b, r, R, c, e) => beam([x, a, z], [x, b, z], r, R, c, 6, e)
+      const stand = (a: number, b: number, r: number, R: number, c: string, e: number) => beam([x, a, z], [x, b, z], r, R, c, 6, e)
       stand(base, base + 0.044, 0.082, 0.046, brass, 0.35)
       stand(base + 0.044, h - 0.114, 0.034, 0.027, wood, 0.19)
       stand(h - 0.114, h - 0.065, 0.027, 0.08, gold, 0.56)
@@ -866,7 +870,7 @@ function buildPagoda(g) {
   }
 
   // Sōrin. A lotus basin carries nine diminishing discs and a flaming jewel.
-  const axial = (a, b, r, R, c, e = 0) => beam([0, crown + a, 0], [0, crown + b, 0], r, R, c, 12, e)
+  const axial = (a: number, b: number, r: number, R: number, c: string, e = 0) => beam([0, crown + a, 0], [0, crown + b, 0], r, R, c, 12, e)
   axial(1.792, 2.14, 0.156, 0.123, ink, 0.12)
   axial(1.925, 2.05, 0.216, 0.162, brass, 0.41)
   axial(2.044, 2.124, 0.148, 0.25, gold, 0.49)
@@ -885,7 +889,7 @@ function buildPagoda(g) {
   glow(0, crown + 3.57, 0, 0.4, '#ffb545', 0.33)
   for (let n = 0; n < 4; ++n) {
     const a = PI * (n * 0.5 + 0.25)
-    const chain = (t) => [
+    const chain = (t: number): Point => [
       (0.115 + 1.905 * t) * cos(a),
       crown + 3.42 - 2.044 * t - 0.37 * sin(PI * t),
       (0.115 + 1.905 * t) * sin(a),
@@ -895,24 +899,24 @@ function buildPagoda(g) {
   }
 }
 
-function buildSakura(g, seed = 1) {
+function buildSakura(g: MeshGroup, seed = 1) {
   const { tri } = g,
     turn = 2 * Math.PI
   let state = (seed * 2654435761) >>> 0
   const rand = () => (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296
-  const pick = (a) => a[Math.floor(rand() * a.length)]
-  const cross = ([x, y, z], [a, b, c]) => [y * c - z * b, z * a - x * c, x * b - y * a]
-  const unit = (v) => {
+  const pick = (a: string[]) => a[Math.floor(rand() * a.length)]
+  const cross = ([x, y, z]: number[], [a, b, c]: number[]) => [y * c - z * b, z * a - x * c, x * b - y * a]
+  const unit = (v: number[]) => {
     const d = Math.hypot(...v)
     return v.map((k) => k / d)
   }
   // The same gentle bend is applied to fruiting spurs and their flowers.
   const wind = rand() * 0.065 - 0.032,
     sweep = rand() * 0.07 - 0.035
-  const place = (x, y, z) => [x + wind * y, y + sweep * x, z + x * wind]
+  const place = (x: number, y: number, z: number) => [x + wind * y, y + sweep * x, z + x * wind]
   const bark = ['#381c30', '#50273a', '#261828', '#7f3942', '#522637', '#2b1c2d', '#683139']
-  function limb(path, n = 4) {
-    let ring, normal
+  function limb(path: number[][], n = 4) {
+    let ring: number[][], normal: number[]
     const wood = Array.from({ length: n }, (_, i) => bark[i])
     path.forEach(([px, py, pz, r], k) => {
       const [x, y, z] = place(px, py, pz)
@@ -1103,14 +1107,14 @@ function buildSakura(g, seed = 1) {
   const rose = ['#e8496b', '#f94f68', '#ee4776', '#ff766e']
   const sun = ['#ff9487', '#ffaf96', '#ff7d79', '#ffc4ac']
   const light = ['#ffd1b2', '#fff0ca', '#ffb69e', '#ffdbbe']
-  function cloud(cx, cy, cz, w, h, d) {
+  function cloud(cx: number, cy: number, cz: number, w: number, h: number, d: number) {
     const [x, y, z] = place(cx, cy, cz),
       phase = rand() * turn
     const high = rand() * 0.13 + 0.06
-    function puff(x, y, z, w, h, d, n, tone) {
+    function puff(x: number, y: number, z: number, w: number, h: number, d: number, n: number, tone: string[]) {
       if (n < 8) {
         const count = n - 1
-        const ring = (k, dy, off) =>
+        const ring = (k: number, dy: number, off: number) =>
           Array.from({ length: count }, (_, i) => {
             const a = ((i + off) * turn) / count + phase
             return [x + k * w * Math.cos(a), y + h * (dy + rand() * 0.44), z + k * d * Math.sin(a)]
@@ -1220,26 +1224,26 @@ function buildSakura(g, seed = 1) {
     [0.39, 2.33, 0.91, 0.45, 0.31, 0.43],
     [-0.93, 2.77, 0.48, 0.48, 0.3, 0.47],
     [-0.17, 2.96, 0.14, 0.68, 0.35, 0.59],
-  ].forEach((a) => cloud(...a))
+  ].forEach((a) => cloud(...a as Canopy))
 }
 
-function buildPine(g, seed = 1) {
+function buildPine(g: MeshGroup, seed = 1) {
   const { tri } = g,
     turn = 2 * Math.PI
   let state = (seed * 2246822519) >>> 0
   const rand = () => (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296
-  const pick = (a) => a[Math.floor(rand() * a.length)]
-  const cross = ([x, y, z], [a, b, c]) => [y * c - z * b, z * a - x * c, x * b - y * a]
-  const unit = (v) => {
+  const pick = (a: string[]) => a[Math.floor(rand() * a.length)]
+  const cross = ([x, y, z]: number[], [a, b, c]: number[]) => [y * c - z * b, z * a - x * c, x * b - y * a]
+  const unit = (v: number[]) => {
     const d = Math.hypot(...v)
     return v.map((k) => k / d)
   }
   const wind = rand() * 0.085 - 0.0425,
     sweep = rand() * 0.07 - 0.035
-  const place = (x, y, z) => [0.9 * x + wind * y, y + sweep * x, z + x * wind]
+  const place = (x: number, y: number, z: number) => [0.9 * x + wind * y, y + sweep * x, z + x * wind]
   const bark = ['#251a26', '#643632', '#36202a', '#6c3a37', '#241b2b', '#4c2b35']
-  function limb(path, n = 4) {
-    let ring, normal
+  function limb(path: number[][], n = 4) {
+    let ring: number[][], normal: number[]
     path.forEach(([px, py, pz, r], k) => {
       const [x, y, z] = place(px, py, pz)
       const prev = path[k - 1] || path[k],
@@ -1350,7 +1354,7 @@ function buildPine(g, seed = 1) {
   const pine = ['#135058', '#176262', '#1d494a', '#195257']
   const jade = ['#207269', '#288273', '#438b74', '#2a7265']
   const gilt = ['#71966b', '#6da37e', '#59a37c', '#8aab79']
-  function fan(cx, cy, cz, w, h, d) {
+  function fan(cx: number, cy: number, cz: number, w: number, h: number, d: number) {
     w *= 0.9
     const [x, y, z] = place(cx, cy, cz),
       phase = rand() * turn
@@ -1426,12 +1430,12 @@ function buildPine(g, seed = 1) {
     [0.79, 2.63, -0.28, 0.55, 0.23, 0.45],
     [-0.31, 2.94, 0.46, 0.36, 0.18, 0.39],
     [-0.02, 3.18, 0.03, 0.6, 0.24, 0.58],
-  ].forEach((a) => fan(...a))
+  ].forEach((a) => fan(...a as Canopy))
 }
 
 // Shaders. Mirror pass and lake ripples, then lacquer, blossom and emissive paper.
-function lanternTheatre(surface) {
-  const gl = surface.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' })
+function lanternTheatre(surface: HTMLCanvasElement) {
+  const gl = surface.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' })!
   if (!gl) throw Error('WebGL 2 is required')
   const common = `#version 300 es
 precision highp float;
@@ -1442,22 +1446,22 @@ uniform sampler2D sky, reflected;
 float hash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.11369,.13787)); a+=dot(a,a.yzx+19.19);return fract((a.x+a.y)*a.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 `
-  function program(vs, fs) {
+  function program(vs: string, fs: string) {
     const program = gl.createProgram()
     for (const [type, body] of [
       [gl.VERTEX_SHADER, vs],
       [gl.FRAGMENT_SHADER, fs],
-    ]) {
-      const shader = gl.createShader(type)
+    ] as const) {
+      const shader = gl.createShader(type)!
       gl.shaderSource(shader, common + body)
       gl.compileShader(shader)
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader)!)
       gl.attachShader(program, shader)
       gl.deleteShader(shader)
     }
     gl.linkProgram(program)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
-    const loc = {}
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program)!)
+    const loc: Record<string, WebGLUniformLocation | null> = {}
     for (const name of [
       'clock',
       'mirror',
@@ -1473,7 +1477,7 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha
       'reflected',
     ])
       loc[name] = gl.getUniformLocation(program, name)
-    return function (t, c, m) {
+    return function (t: number, c: ReturnType<typeof shot>, m: number) {
       gl.useProgram(program)
       gl.uniform1f(loc.clock, t)
       gl.uniform1f(loc.mirror, m)
@@ -1594,7 +1598,7 @@ void main(){
   frag=vec4(dye.rgb*br*dye.a,0.);
 }`,
   )
-  function texture(unit, size) {
+  function texture(unit: number, size: number) {
     const tx = gl.createTexture()
     gl.activeTexture(gl.TEXTURE0 + unit)
     gl.bindTexture(gl.TEXTURE_2D, tx)
@@ -1617,7 +1621,7 @@ void main(){
   gl.clearColor(0, 0, 0, 0)
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
   gl.bindFramebuffer(gl.FRAMEBUFFER, null)
-  function gpu(mesh) {
+  function gpu(mesh: number[]) {
     const vao = gl.createVertexArray()
     gl.bindVertexArray(vao)
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
@@ -1643,10 +1647,10 @@ void main(){
   const layer = document.createElement('canvas')
   layer.width = 1920
   layer.height = 1080
-  const paint = layer.getContext('2d', { alpha: false })
+  const paint = layer.getContext('2d', { alpha: false })!
   const bank = plates()
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
-  return (t) => {
+  return (t: number) => {
     const c = shot(t)
     paintSky(paint, bank, t, c)
     gl.activeTexture(gl.TEXTURE0)

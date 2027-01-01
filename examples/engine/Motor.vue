@@ -1,6 +1,37 @@
-<script setup>
+<script setup lang="ts">
 import { onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { onFrame, useLayer, useObjectPicker } from '@remakelive/stage-engine/component'
+type MotionChannel = 'cameraPan' | 'modulesIn' | 'modulesOut' | 'shellIn' | 'shellOut' | 'ventsIn' | 'ventsOut'
+type MotorLayer = Omit<ReturnType<typeof useLayer>, 'sample'> & {
+  sample(channel: MotionChannel, property: 'progress', index: number, ms: number): number | undefined
+}
+type Ease = (progress: number) => number
+type OffsetKey = Extract<keyof typeof settings, `${string}Offset`>
+type GroupName = OffsetKey extends `${infer Name}Offset` ? Name : never
+type Detail = 'button' | 'fin' | 'pinion' | 'satellite' | 'idler' | 'weight' | 'cam' | 'plate' | 'roller'
+type Shape = Exclude<GroupName, 'vents'> | Detail
+type MeshData = ReturnType<typeof makeCam>
+type Shapes = Partial<Record<Shape, MeshData>>
+type Place = (x: number, y: number, z: number, angle: number, radius: number, depth?: number) => void
+type Motion = (ms: number) => [x: number, y: number, dz: number, spin: number, ratio?: number]
+type AddPart = (shape: Shape, motion?: Motion, variant?: number) => void
+type ElementTrack = (ms: number, axis: number, size: number) => void
+type Section = [radius: number, depth: number]
+type PathPoint = [x: number, y: number]
+type Vector = [x: number, y: number, z: number]
+type Socket = [inner: number, outer: number, halfWidth: number, depth: number]
+type Quad = [a: number, b: number, c: number, d: number]
+interface LatheOptions {
+  start?: number
+  arc?: number
+  x?: number
+  y?: number
+  round?: boolean
+  glass?: readonly number[]
+  sphere?: boolean
+  bevel?: number
+  continuous?: boolean
+}
 
 const settings = defineProps({
   camera: Number, spacing: Number, shellTint: String,
@@ -8,14 +39,14 @@ const settings = defineProps({
   escapementOffset: Number, springOffset: Number, bossOffset: Number, hubOffset: Number, rotorOffset: Number,
   lensOffset: Number, bezelOffset: Number, shellOffset: Number, collarOffset: Number, ventsOffset: Number,
 })
-const layer = useLayer()
-const surface = useTemplateRef('motor')
+const layer = useLayer() as MotorLayer
+const surface = useTemplateRef<HTMLCanvasElement>('motor')
 const problem = ref('')
 const turn = Math.PI * 2
 const degrees = Math.PI / 180
 
 // Every pose is a function of Stage time. No private animation loop or accumulated velocity.
-function curve(a, b) {
+function curve(a: number, b: number): Ease {
   // Cubic Bezier from (0,0) to (1,1) with control points (a,1) and (b,1).
   return x => {
     if (x <= 0 || x >= 1) return x <= 0 ? 0 : 1
@@ -24,7 +55,7 @@ function curve(a, b) {
   }
 }
 
-function bezierTime(a, b, x) {
+function bezierTime(a: number, b: number, x: number) {
   const c = 1 + 3 * (a - b),
     d = 3 * (b - 2 * a),
     e = 3 * a
@@ -36,13 +67,13 @@ function bezierTime(a, b, x) {
 }
 const enter = curve(0.33, 0.67)
 const expand = curve(0.5, 0.89)
-const smooth = t => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2)
-function wave(ms, delay) {
+const smooth: Ease = t => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2)
+function wave(ms: number, delay: number) {
   const t = Math.max(0, ms - delay) % 1800
   return smooth(t < 1000 ? t / 1000 : (1800 - t) / 800)
 }
 
-function view(ms, basis, center) {
+function view(ms: number, basis: Float32Array, center: Float32Array) {
   const fraction = layer.sample('cameraPan', 'progress', 0, ms) ?? 0
   const pan = bezierTime(0.45, 0.55, fraction)
   const spin = (-83 + 180 * pan * pan * (3 - 2 * pan)) * degrees
@@ -70,18 +101,18 @@ function view(ms, basis, center) {
 }
 
 // A part has a fixed mesh and two vec4s: translation + radius, spin + depth + finish.
-function assembly(shapes) {
-  const pieces = []
-  const tracks = []
+function assembly(shapes: Shapes) {
+  const pieces: MeshData[] = []
+  const tracks: ((ms: number) => void)[] = []
   // Multiple meshes in one cartridge share an editable identity.
-  const objects = []
-  const groups = []
-  function part(shape, variant = 0, group = shape) {
+  const objects: GroupName[] = []
+  const groups: number[] = []
+  function part(shape: Shape, variant = 0, group: GroupName = shape as GroupName): Place {
     if (!objects.includes(group)) objects.push(group)
     groups.push(objects.indexOf(group) + 1)
-    const offset = group + 'Offset'
+    const offset = group + 'Offset' as OffsetKey
     const id = pieces.length
-    pieces.push(shapes[shape])
+    pieces.push(shapes[shape]!)
     return (x, y, z, angle, radius, depth = radius) => {
       const i = 8 * id
       poses[i] = x
@@ -96,9 +127,9 @@ function assembly(shapes) {
   }
 
   // Twelve cartridges slide in along the shaft, with their own internal clocks.
-  function cartridge(z, scale = 1) {
+  function cartridge(z: number, scale = 1): AddPart {
     const order = tracks.length
-    const elements = []
+    const elements: ElementTrack[] = []
     tracks.push(ms => {
       const arrival = layer.sample('modulesIn', 'progress', order, ms) ?? 1
       const remaining = 1 - (layer.sample('modulesOut', 'progress', order, ms) ?? 0)
@@ -106,9 +137,9 @@ function assembly(shapes) {
       const size = scale * expand(arrival * 800 / 150) * expand(remaining * 800 / 150)
       for (const update of elements) update(ms, z + travel, size)
     })
-    let group
+    let group: GroupName | undefined
     return (shape, motion, variant) => {
-      group ??= shape
+      group ??= shape as GroupName
       const place = part(shape, variant, group)
       elements.push((ms, axis, size) => {
         if (!motion) return place(0, 0, axis, 0, size)
@@ -244,7 +275,7 @@ function assembly(shapes) {
     objects,
     groups,
     poses,
-    update(ms) {
+    update(ms: number) {
       for (const sample of tracks) sample(ms)
     },
   }
@@ -253,12 +284,12 @@ function assembly(shapes) {
 // The cam changes profile in the vertex shader. Separate the caps from the
 // 48 colored sections on its rim so that the engraved divisions stay sharp.
 function makeCam() {
-  const positions = [],
-    normals = [],
-    colors = [],
-    indices = []
+  const positions: number[] = [],
+    normals: number[] = [],
+    colors: number[] = [],
+    indices: number[] = []
   const count = 840
-  function vertex(x, y, side, cap, color) {
+  function vertex(x: number, y: number, side: number, cap: boolean, color: Vector) {
     positions.push(0.9 * x, 0.9 * y, 0.05 * side)
     if (cap) normals.push(0, 0, side)
     else normals.push(x, y, 0)
@@ -266,7 +297,7 @@ function makeCam() {
     return positions.length / 3 - 1
   }
   for (const sign of [-1, 1]) {
-    const color = sign < 0 ? [1, 0, 0.6] : [1, 0.6, 0]
+    const color: Vector = sign < 0 ? [1, 0, 0.6] : [1, 0.6, 0]
     const center = vertex(0, 0, sign, true, color)
     for (let i = 0; i <= count; i++) {
       const a = (sign * turn * i) / count
@@ -274,7 +305,7 @@ function makeCam() {
       if (i) indices.push(center, id - 1, id)
     }
   }
-  const stripes = [
+  const stripes: Vector[] = [
     [0.1, 1, 0],
     [0, 0.1, 1],
   ]
@@ -294,13 +325,13 @@ function makeCam() {
 // Make the motor from cross-sections, circular arrays and extruded sectors.
 // Units here are local to the assembly, with the shaft on the Z axis.
 function machineParts() {
-  const shapes = { cam: makeCam() }
-  let positions,
-    normals,
-    colors,
-    indices,
+  const shapes: Shapes = { cam: makeCam() }
+  let positions!: number[],
+    normals!: number[],
+    colors!: number[],
+    indices!: number[],
     surface = 0
-  function begin(name) {
+  function begin(name: Shape) {
     positions = []
     normals = []
     colors = []
@@ -308,7 +339,7 @@ function machineParts() {
     shapes[name] = { positions, normals, colors, indices }
   }
   // Faces on the same curved surface share an ID, so only seams produce ink.
-  function finish() {
+  function finish(): Vector {
     const i = ++surface
     return [
       0.15 + 0.7 * (((i * 13) % 31) / 31),
@@ -316,21 +347,21 @@ function machineParts() {
       0.15 + 0.7 * (((i * 11) % 37) / 37),
     ]
   }
-  function point(p, normal, id) {
+  function point(p: Vector, normal: Vector, id: Vector) {
     positions.push(...p)
     normals.push(...normal)
     colors.push(...id)
     return positions.length / 3 - 1
   }
-  function quad(a, b, c, d) {
+  function quad(a: number, b: number, c: number, d: number) {
     indices.push(a, b, c, a, c, d)
   }
 
   // Revolve a closed (radius, depth) polygon. Its winding also sets the normals.
   function lathe(
-    profile,
-    steps,
-    { start = 0, arc = turn, x = 0, y = 0, round = true, glass, sphere = false, bevel = 0, continuous = false } = {},
+    profile: Section[],
+    steps: number,
+    { start = 0, arc = turn, x = 0, y = 0, round = true, glass, sphere = false, bevel = 0, continuous = false }: LatheOptions = {},
   ) {
     const n = profile.length
     const side = profile.map(() => finish())
@@ -349,13 +380,13 @@ function machineParts() {
       const radial = (nextZ - z) / length,
         axial = (r - nextR) / length
       const id = sphere || continuous || (glass && j >= 2) ? side[0] : side[j]
-      function vertex(i, radius, depth, angle) {
+      function vertex(i: number, radius: number, depth: number, angle: number) {
         // A bevel at the open end keeps the casing corners from touching.
         const inset = bevel && radius > profile[1][0] ? bevel : 0
         const a = start + inset + ((arc - 2 * inset) * i) / steps
         const c = Math.cos(angle),
           s = Math.sin(angle)
-        let normal = [radial * c, radial * s, axial]
+        let normal: Vector = [radial * c, radial * s, axial]
         if (sphere) normal = [radius * c, radius * s, depth]
         if (glass && j >= 3) {
           const slope = glass[radius === r ? j - 3 : j - 2]
@@ -364,7 +395,7 @@ function machineParts() {
         return point([x + radius * Math.cos(a), y + radius * Math.sin(a), depth], normal, id)
       }
       // Adjacent segments can share vertices unless a faceted normal is needed.
-      let a, b
+      let a!: number, b!: number
       for (let i = 0; i < steps; i++) {
         const angle = start + (arc * (round ? i : i + 0.5)) / steps
         const next = round ? start + (arc * (i + 1)) / steps : angle
@@ -383,14 +414,14 @@ function machineParts() {
     if (arc < turn) {
       for (let end = 0; end <= 1; end++) {
         const a = start + arc * end
-        const normal = end ? [-Math.sin(a), Math.cos(a), 0] : [Math.sin(a), -Math.cos(a), 0]
-        function capFace(corners, dir, id) {
+        const normal: Vector = end ? [-Math.sin(a), Math.cos(a), 0] : [Math.sin(a), -Math.cos(a), 0]
+        function capFace(corners: Section[], dir: Vector, id: Vector) {
           const cap = corners.map(([r, z]) => {
             const angle = a + (bevel && r > profile[1][0] ? (end ? -bevel : bevel) : 0)
             return point([x + r * Math.cos(angle), y + r * Math.sin(angle), z], dir, id)
           })
           if (end) cap.reverse()
-          quad(...cap)
+          quad(...cap as Quad)
         }
         if (bevel) {
           const [a0, a1, a2, b2, b1, b0] = profile
@@ -402,7 +433,7 @@ function machineParts() {
       }
     }
   }
-  function ring(inner, outer, back, front, steps = 48, options) {
+  function ring(inner: number, outer: number, back: number, front: number, steps = 48, options?: LatheOptions) {
     lathe(
       [
         [inner, back],
@@ -414,21 +445,21 @@ function machineParts() {
       options,
     )
   }
-  function around(count, action, start = 0) {
+  function around(count: number, action: (angle: number, cosine: number, sine: number) => void, start = 0) {
     for (let i = 0; i < count; i++) {
       const angle = start + (i * turn) / count
       action(angle, Math.cos(angle), Math.sin(angle))
     }
   }
   // Extrude a convex profile, keeping a distinct surface on each edge.
-  function extrude(path, bottom, top, smoothArc = false) {
+  function extrude(path: PathPoint[], bottom: number, top: number, smoothArc = false) {
     const sleeve = finish()
     const n = path.length
     for (let i = 0; i < n; i++) {
       const p = path[i],
         q = path[(i + 1) % n]
       const id = smoothArc && i >= 3 && i < n - 3 ? sleeve : finish()
-      const normal = [q[1] - p[1], p[0] - q[0], 0]
+      const normal: Vector = [q[1] - p[1], p[0] - q[0], 0]
       quad(
         point([...p, bottom], normal, id),
         point([...q, bottom], normal, id),
@@ -443,12 +474,12 @@ function machineParts() {
       for (let i = 2; i < n; i++) indices.push(cap[0], cap[i - 1], cap[i])
     }
   }
-  function bar(x, y, width, height, bottom, top, angle = 0) {
+  function bar(x: number, y: number, width: number, height: number, bottom: number, top: number, angle = 0) {
     const c = Math.cos(angle),
       s = Math.sin(angle)
     const a = width * 0.5,
       b = height * 0.5
-    const box = [
+    const box: PathPoint[] = [
       [-a, -b],
       [a, -b],
       [a, b],
@@ -456,7 +487,7 @@ function machineParts() {
     ].map(([u, v]) => [x + c * u - s * v, y + s * u + c * v])
     extrude(box, bottom, top)
   }
-  function teethAround(root, radius, z, depth, teeth, phase, fill) {
+  function teethAround(root: number, radius: number, z: number, depth: number, teeth: number, phase: number, fill: number) {
     around(
       teeth,
       angle =>
@@ -470,10 +501,10 @@ function machineParts() {
   }
 
   // Four-sided extrusion with independent front and rear sections for the shaft sockets.
-  function taper(a, low, high) {
+  function taper(a: number, low: Socket, high: Socket) {
     const c = Math.cos(a),
       s = Math.sin(a)
-    const loop = ([r, outer, width, z]) =>
+    const loop = ([r, outer, width, z]: Socket): Vector[] =>
       [
         [r, -width],
         [outer, -width],
@@ -482,15 +513,15 @@ function machineParts() {
       ].map(([u, v]) => [u * c - v * s, u * s + v * c, z])
     const back = loop(low),
       front = loop(high)
-    const face = points => {
+    const face: (points: Vector[]) => void = points => {
       const p = points[0],
         q = points[1],
         r = points[2]
       const u = q.map((x, i) => x - p[i]),
         v = r.map((x, i) => x - p[i])
-      const normal = [u[1] * v[2] - v[1] * u[2], u[2] * v[0] - v[2] * u[0], u[0] * v[1] - v[0] * u[1]]
+      const normal: Vector = [u[1] * v[2] - v[1] * u[2], u[2] * v[0] - v[2] * u[0], u[0] * v[1] - v[0] * u[1]]
       const id = finish()
-      quad(...points.map(row => point(row, normal, id)))
+      quad(...points.map(row => point(row, normal, id)) as Quad)
     }
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4
@@ -591,7 +622,7 @@ function machineParts() {
   ring(0, 0.114, -0.03, 0.05, 24)
   around(4, (a, c, s) => bar(0.26 * c, 0.26 * s, 0.367, 0.09, -0.01, 0.03, a), turn / 8)
   // Two banks of chamfered teeth around the scroll wheel.
-  const tooth = [
+  const tooth: PathPoint[] = [
     [-0.085, -0.096],
     [0.085, -0.096],
     [0.096, -0.085],
@@ -604,7 +635,7 @@ function machineParts() {
   around(24, (a, c, s) => {
     for (const sign of [-1, 1]) {
       const first = positions.length
-      const profile = tooth.map(([u, v]) => [u, sign * (0.1 + v)])
+      const profile: PathPoint[] = tooth.map(([u, v]) => [u, sign * (0.1 + v)])
       extrude(sign < 0 ? profile.reverse() : profile, 0.62, 0.82)
       for (const data of [positions, normals]) {
         for (let j = first; j < data.length; j += 3) {
@@ -621,7 +652,7 @@ function machineParts() {
 
   begin('race')
   // A floating ball in four concentric bearing races.
-  const ball = []
+  const ball: Section[] = []
   for (let i = 0; i <= 12; i++)
     ball.push([i === 12 ? 0 : 0.2 * Math.sin((i * Math.PI) / 12), -0.2 * Math.cos((i * Math.PI) / 12)])
   lathe(ball, 24, { sphere: true })
@@ -666,7 +697,7 @@ function machineParts() {
   around(4, a => ring(1.1, 1.171, -0.322, 0.322, 12, { start: a + 0.021, arc: Math.PI / 2 - 0.042 }))
   // Two pairs of elliptical windings protrude slightly through the drum.
   for (const side of [-1, 1]) {
-    const coil = []
+    const coil: Section[] = []
     around(24, (a, c, s) => coil.push([0.29 + 0.11 * c, side * 0.1 + 0.088 * s]))
     for (const sign of [-1, 1]) lathe(coil, 24, { x: 0.4 * sign, y: 0.767 * sign, sphere: true })
   }
@@ -701,7 +732,7 @@ function machineParts() {
   for (const z of [-0.126, 0.046]) ring(0.178, 0.278, z, z + 0.08, 32)
   ring(0.05, 0.178, -0.046, 0.046, 32)
   for (const sign of [-1, 1]) {
-    const vane = [
+    const vane: PathPoint[] = [
       [-0.005 * sign, 0.042 * sign],
       [0.042 * sign, -0.005 * sign],
       [0.798 * sign, -0.005 * sign],
@@ -834,7 +865,7 @@ function machineParts() {
 }
 
 // The geometry stays on the GPU. Each frame uploads only the camera and the 86 poses.
-function renderer(canvas, gl) {
+function renderer(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext) {
   const machine = assembly(machineParts())
   const count = machine.pieces.length
   const vertex = `#version 300 es
@@ -939,15 +970,15 @@ function renderer(canvas, gl) {
       result = vec4(srgb * col.a, col.a);
     }`
 
-  const resources = []
-  function program(vert, frag) {
-    const pass = gl.createProgram()
+  const resources: (() => void)[] = []
+  function program(vert: string, frag: string) {
+    const pass = gl.createProgram()!
     resources.push(() => gl.deleteProgram(pass))
     for (const [type, source] of [
       [gl.VERTEX_SHADER, vert],
       [gl.FRAGMENT_SHADER, frag],
-    ]) {
-      const shader = gl.createShader(type)
+    ] as const) {
+      const shader = gl.createShader(type)!
       gl.shaderSource(shader, source)
       gl.compileShader(shader)
       gl.attachShader(pass, shader)
@@ -956,10 +987,10 @@ function renderer(canvas, gl) {
     gl.linkProgram(pass)
     if (!gl.getProgramParameter(pass, gl.LINK_STATUS)) {
       const message = gl
-        .getAttachedShaders(pass)
+        .getAttachedShaders(pass)!
         .map(shader => gl.getShaderInfoLog(shader))
         .join(' ')
-      throw new Error(message || gl.getProgramInfoLog(pass))
+      throw new Error(message || gl.getProgramInfoLog(pass)!)
     }
     return pass
   }
@@ -967,14 +998,14 @@ function renderer(canvas, gl) {
   const outline = program(screen, ink)
   const vao = gl.createVertexArray()
   gl.bindVertexArray(vao)
-  const xyz = [],
-    elements = []
+  const xyz: number[] = [],
+    elements: number[] = []
   if (machine.objects.length >= 32) throw new Error('Too many motor groups')
   const offsets = [0]
-  const vertices = new Map()
+  const vertices = new Map<number[], Float32Array>()
   const meshes = machine.pieces.map(({ positions }) => {
     if (!vertices.has(positions)) vertices.set(positions, new Float32Array(positions))
-    return vertices.get(positions)
+    return vertices.get(positions)!
   })
   vertices.clear()
   machine.pieces.forEach(({ positions, normals, colors, indices }, part) => {
@@ -997,7 +1028,7 @@ function renderer(canvas, gl) {
     offsets.push(elements.length)
   })
   machine.pieces.length = 0
-  function visible(part) {
+  function visible(part: number) {
     const i = part * 8
     return machine.poses[i + 3] > .00001 && machine.poses[i + 6] > .00001
   }
@@ -1012,7 +1043,7 @@ function renderer(canvas, gl) {
       if (part < count) start = offsets[part + 1]
     }
   }
-  function upload(target, data) {
+  function upload(target: GLenum, data: Float32Array<ArrayBuffer> | Uint32Array<ArrayBuffer>) {
     const buffer = gl.createBuffer()
     gl.bindBuffer(target, buffer)
     gl.bufferData(target, data, gl.STATIC_DRAW)
@@ -1062,7 +1093,7 @@ function renderer(canvas, gl) {
   // Project the retained mesh positions only when inspecting a stationary pose.
   // The GPU depth test, never these boxes, decides which object is in front.
   function objects() {
-    const names = {
+    const names: Record<GroupName, string> = {
       core: 'Núcleo', flange: 'Brida', wheel: 'Rueda', race: 'Rodamiento', drum: 'Estátor',
       escapement: 'Escape', spring: 'Resorte', boss: 'Leva', hub: 'Placas', rotor: 'Rotor',
       lens: 'Lente', bezel: 'Aro', shell: 'Carcasa', collar: 'Collar', vents: 'Aletas',
@@ -1096,7 +1127,7 @@ function renderer(canvas, gl) {
   const samples = new Uint8Array(16)
   return {
     objects,
-    pick(x, y) {
+    pick(x: number, y: number) {
       // One display pixel spans four depth-tested texels in the retained pass.
       // Reading only on demand allows a transparent default framebuffer.
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, target)
@@ -1112,7 +1143,7 @@ function renderer(canvas, gl) {
       }
       return null
     },
-    draw(ms) {
+    draw(ms: number) {
       view(ms, matrix, origin)
       machine.update(ms)
       const step = Math.floor(ms / 750)
@@ -1151,12 +1182,12 @@ function renderer(canvas, gl) {
   }
 }
 
-let motor
+let motor: ReturnType<typeof renderer> | undefined
 let latest = 0
 let contextLost = false
 function redraw() {
   contextLost = false
-  const canvas = surface.value
+  const canvas = surface.value!
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, depth: false })
   if (!gl) {
     problem.value = 'WebGL 2 is required'
@@ -1169,15 +1200,15 @@ function redraw() {
   } catch (error) {
     motor?.dispose()
     motor = undefined
-    problem.value = error.message
+    problem.value = (error as Error).message
   }
 }
-function lost(event) {
+function lost(event: Event) {
   event.preventDefault()
   contextLost = true
   motor = undefined
 }
-function draw(ms) {
+function draw(ms: number) {
   const time = layer.reducedMotion ? 2700 : ms
   if (motor && latest === time) return
   latest = time

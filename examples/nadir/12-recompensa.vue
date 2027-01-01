@@ -1,17 +1,17 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
 import { createTimeline, stagger } from 'animejs'
 const props=defineProps(['name','gift','duration'])
-const reward=ref(null)
+const reward=ref<HTMLDivElement | null>(null)
 const letters=computed(()=>Array.from(props.name).slice(0,22))
-let sequence
+let sequence: ReturnType<typeof createTimeline> | undefined
 onMounted(()=>{
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
-  const el=reward.value
+  const el=reward.value!
   sequence=createTimeline()
     .add(el,{y:[30,0],opacity:[0,1],duration:550,ease:'outExpo'},0)
     .add(el.querySelectorAll('b'),{opacity:[0,1],y:[24,0],rotate:[10,0],duration:420,delay:stagger(32)},150)
-    .add(el.querySelector('.timer'),{scaleX:[1,0],duration:props.duration-800,ease:'linear'},550)
+    .add(el.querySelector('.timer')!,{scaleX:[1,0],duration:props.duration-800,ease:'linear'},550)
     .add(el,{opacity:[1,0],duration:250},props.duration-250)
 })
 onBeforeUnmount(()=>sequence?.revert())

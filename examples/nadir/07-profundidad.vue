@@ -1,9 +1,9 @@
-<script setup>
+<script setup lang="ts">
 import { computed,ref,onMounted,onBeforeUnmount } from 'vue'
 const depth=ref(3790)
 const meters=computed(()=>String(depth.value).padStart(4,'0'))
 const ticks=Array.from({length:33},(_,i)=>i)
-let timer
+let timer: ReturnType<typeof setInterval> | undefined
 onMounted(()=>{
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>{depth.value=3790+(depth.value-3789)%42},480)
 })
