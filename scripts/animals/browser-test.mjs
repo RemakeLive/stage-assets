@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {sha256} from '../../sdk/shared/export.mjs'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
 const list=catalog.assets.filter(a=>a.id.startsWith('animal-'))
+const detailed=JSON.parse(await readFile('scripts/fauna-detail/manifest.json'))
 const dir='test-results/fauna/'
 await mkdir(dir,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:[
@@ -15,7 +16,7 @@ try{
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await p.goto(process.env.CATALOG_URL??'http://127.0.0.1:4191/')
   await p.getByRole('link',{name:/Browse animals/}).click()
-  await p.waitForFunction(n=>document.querySelectorAll('article').length===n,list.length)
+  await p.waitForFunction(n=>document.querySelectorAll('article').length===n,list.length+detailed.length)
   await p.locator('article img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()})))
   const style=p.getByLabel('Art style')
   await p.screenshot({path:dir+'gallery.png',fullPage:true})
@@ -44,5 +45,5 @@ try{
     await dialog.waitFor({state:'hidden'})
   }
   assert.deepEqual(errors,[])
-  console.log('Decoded',list.length,'previews. Both style filters, playback and downloads passed.')
+  console.log('Decoded',list.length+detailed.length,'previews. Both style filters, playback and downloads passed.')
 }finally{await browser.close()}

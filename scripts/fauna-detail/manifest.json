@@ -1,0 +1,321 @@
+[
+  {
+    "id": "animal-detail-tabby",
+    "name": "Mackerel tabby",
+    "category": "Pets",
+    "species": "cat",
+    "style": "Fauna / Detailed",
+    "license": "CC0-1.0",
+    "model": "animal-detail-tabby.glb",
+    "preview": "animal-detail-tabby.webp",
+    "unit": "meter",
+    "metersPerUnit": 1,
+    "direction": [
+      0.56,
+      0.14,
+      1
+    ],
+    "closeup": {
+      "target": [
+        0,
+        0.28,
+        0.204
+      ],
+      "direction": [
+        0.44,
+        0.14,
+        1
+      ],
+      "distance": 0.49
+    },
+    "recipe": {
+      "seed": 17,
+      "lod": "hero",
+      "species": "cat",
+      "coat": "tabby"
+    },
+    "size": [
+      0.1963,
+      0.4358,
+      0.5712
+    ],
+    "bytes": 5905272,
+    "triangles": 82272,
+    "draws": 28,
+    "texels": 2359296,
+    "sha256": "05deee66fc1082f24c85edcb35648a455eeb84c5d74bbf1d53fcf65c8d0c9400",
+    "compact": {
+      "model": "animal-detail-tabby-compact.glb",
+      "recipe": {
+        "seed": 17,
+        "lod": "compact",
+        "species": "cat",
+        "coat": "tabby"
+      },
+      "size": [
+        0.1963,
+        0.4356,
+        0.571
+      ],
+      "bytes": 1817548,
+      "triangles": 27600,
+      "draws": 28,
+      "texels": 589824,
+      "sha256": "77a9b799fc30920cd9975c5b55ef74592e3f348d71eb75934ee6e09ced1de2b2"
+    }
+  },
+  {
+    "id": "animal-detail-horse",
+    "name": "Bay horse",
+    "category": "Farm",
+    "species": "horse",
+    "style": "Fauna / Detailed",
+    "license": "CC0-1.0",
+    "model": "animal-detail-horse.glb",
+    "preview": "animal-detail-horse.webp",
+    "unit": "meter",
+    "metersPerUnit": 1,
+    "direction": [
+      1,
+      0.12,
+      0.64
+    ],
+    "closeup": {
+      "target": [
+        0.048,
+        1.68,
+        1.025
+      ],
+      "direction": [
+        1,
+        0.07,
+        0.77
+      ],
+      "distance": 1.77
+    },
+    "recipe": {
+      "seed": 17,
+      "lod": "hero",
+      "species": "horse"
+    },
+    "size": [
+      0.6538,
+      2.01,
+      2.6166
+    ],
+    "bytes": 4427300,
+    "triangles": 82768,
+    "draws": 27,
+    "texels": 2117632,
+    "sha256": "246de8c11624f1487f018ee6c83bdde77228d6ba506919fd3558d51306dbaf83",
+    "compact": {
+      "model": "animal-detail-horse-compact.glb",
+      "recipe": {
+        "seed": 17,
+        "lod": "compact",
+        "species": "horse"
+      },
+      "size": [
+        0.6515,
+        2.01,
+        2.6348
+      ],
+      "bytes": 997832,
+      "triangles": 27370,
+      "draws": 27,
+      "texels": 139264,
+      "sha256": "2adca885d3138c09ce99222360fd6da13aae54c615ef3c881585a1bb130f540b"
+    }
+  },
+  {
+    "id": "animal-detail-duck",
+    "name": "Mallard drake",
+    "category": "Birds",
+    "species": "duck",
+    "style": "Fauna / Detailed",
+    "license": "CC0-1.0",
+    "model": "animal-detail-duck.glb",
+    "preview": "animal-detail-duck.webp",
+    "unit": "meter",
+    "metersPerUnit": 1,
+    "direction": [
+      1,
+      0.21,
+      0.78
+    ],
+    "closeup": {
+      "target": [
+        0.011,
+        0.264,
+        0.155
+      ],
+      "direction": [
+        1,
+        0.18,
+        0.34
+      ],
+      "distance": 0.34
+    },
+    "recipe": {
+      "seed": 17,
+      "lod": "hero",
+      "species": "duck"
+    },
+    "size": [
+      0.1688,
+      0.3067,
+      0.4695
+    ],
+    "bytes": 5468636,
+    "triangles": 54776,
+    "draws": 31,
+    "texels": 2441216,
+    "sha256": "7fa3eb4a112be4488bd614d1b91c67bb62849ee16ae4925ca34ad6ee97d6119b",
+    "compact": {
+      "model": "animal-detail-duck-compact.glb",
+      "recipe": {
+        "seed": 17,
+        "lod": "compact",
+        "species": "duck"
+      },
+      "size": [
+        0.1687,
+        0.3066,
+        0.4695
+      ],
+      "bytes": 1757308,
+      "triangles": 17584,
+      "draws": 31,
+      "texels": 720896,
+      "sha256": "03ac98d64b77063b67828d917bfb03fd023218f4229dce42fe2343352211cc82"
+    }
+  },
+  {
+    "id": "animal-detail-koi",
+    "name": "Kohaku koi",
+    "category": "Fish",
+    "species": "koi",
+    "style": "Fauna / Detailed",
+    "license": "CC0-1.0",
+    "model": "animal-detail-koi.glb",
+    "preview": "animal-detail-koi.webp",
+    "unit": "meter",
+    "metersPerUnit": 1,
+    "direction": [
+      1,
+      0.54,
+      0.57
+    ],
+    "closeup": {
+      "target": [
+        0.013,
+        0.072,
+        0.215
+      ],
+      "direction": [
+        1,
+        0.37,
+        0.72
+      ],
+      "distance": 0.34
+    },
+    "recipe": {
+      "seed": 17,
+      "lod": "hero",
+      "species": "koi"
+    },
+    "size": [
+      0.2031,
+      0.1673,
+      0.5681
+    ],
+    "bytes": 3816956,
+    "triangles": 64614,
+    "draws": 30,
+    "texels": 1572864,
+    "sha256": "e99d5516b01099d40e79a1219391ab067a5532ac9968e1e57ff3996ebdeb2c99",
+    "compact": {
+      "model": "animal-detail-koi-compact.glb",
+      "recipe": {
+        "seed": 17,
+        "lod": "compact",
+        "species": "koi"
+      },
+      "size": [
+        0.203,
+        0.1673,
+        0.5677
+      ],
+      "bytes": 955028,
+      "triangles": 13990,
+      "draws": 30,
+      "texels": 393216,
+      "sha256": "6755eb6ed53707bc664d5fcf141e248ef9dd276055eb06d366c893bc24054a8b"
+    }
+  },
+  {
+    "id": "animal-detail-tuxedo",
+    "name": "Tuxedo cat",
+    "category": "Pets",
+    "species": "cat",
+    "style": "Fauna / Detailed",
+    "license": "CC0-1.0",
+    "model": "animal-detail-tuxedo.glb",
+    "preview": "animal-detail-tuxedo.webp",
+    "unit": "meter",
+    "metersPerUnit": 1,
+    "direction": [
+      0.56,
+      0.14,
+      1
+    ],
+    "closeup": {
+      "target": [
+        0,
+        0.28,
+        0.204
+      ],
+      "direction": [
+        0.44,
+        0.14,
+        1
+      ],
+      "distance": 0.49
+    },
+    "recipe": {
+      "seed": 17,
+      "lod": "hero",
+      "species": "cat",
+      "coat": "tuxedo"
+    },
+    "size": [
+      0.1963,
+      0.4358,
+      0.5712
+    ],
+    "bytes": 5489956,
+    "triangles": 82272,
+    "draws": 28,
+    "texels": 2359296,
+    "sha256": "c84e0fbb312e2f6e5598c6a6f2b64151cd2b449c0914a5a1c1847282221fc169",
+    "compact": {
+      "model": "animal-detail-tuxedo-compact.glb",
+      "recipe": {
+        "seed": 17,
+        "lod": "compact",
+        "species": "cat",
+        "coat": "tuxedo"
+      },
+      "size": [
+        0.1963,
+        0.4356,
+        0.571
+      ],
+      "bytes": 1699644,
+      "triangles": 27600,
+      "draws": 28,
+      "texels": 589824,
+      "sha256": "577096a123f63fdd6a9357f564448fe1f8549472c02aa8c99caac1561c46e4ab"
+    }
+  }
+]

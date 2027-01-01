@@ -5,6 +5,7 @@ import {mkdir,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {generatePet,sha256} from './index.mjs'
 
+const detailed=JSON.parse(await readFile('scripts/fauna-detail/manifest.json'))
 const dir='test-results/pets'
 await mkdir(dir,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--enable-unsafe-swiftshader']})
@@ -23,7 +24,7 @@ try {
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',m=>{if(m.type()==='error') errors.push(m.text()+" "+m.location().url)})
     await page.goto(base+'?collection=animals#browse')
-    await page.waitForFunction(()=>document.querySelectorAll('article').length===72)
+    await page.waitForFunction(n=>document.querySelectorAll('article').length===72+n,detailed.length)
     const species=mobile?'dog':'cat'
     assert.equal(await page.getByRole('link',{name:'Open Pet Studio'}).getAttribute('href'),'./recipes/pet-studio.html')
     await page.getByLabel('Art style').selectOption(mobile?'Fauna / Voxel':'Fauna / Low poly')
@@ -92,7 +93,7 @@ try {
   assert.ok((await download(standalone,'#save')).length>30000)
   assert.equal(requests.length,1)
   assert.deepEqual(errors,[])
-  console.log('Gallery, 72 entries, desktop and touch mobile, isolated HTML, recipes and byte-matched PNG/GLB exports passed.')
+  console.log('Gallery, 72 original animals plus detailed models, desktop and touch mobile, isolated HTML, recipes and byte-matched PNG/GLB exports passed.')
 } finally {
   await browser.close()
   await server.close()
