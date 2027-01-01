@@ -8,7 +8,7 @@ For the newer interactive and editable park see [Spring breeze](breeze.md) and i
 
 ## Source and playback checks
 
-Use Node 24, Bun 1.4.4 and Chromium with WebGL 2. From the repository root, install with `bun install --frozen-lockfile`. Set `CHROMIUM` to the browser executable or use Playwright's Chromium. Run `bun run generate` for the entire catalog, or just the first two commands below to rebuild this collection in an existing checkout.
+Use Node 24, Bun 1.4.4 and Chromium with WebGL 2. From the repository root, run `bun install --frozen-lockfile` and `bun run compile`. Set `CHROMIUM` to the browser executable or use Playwright's Chromium. Run `bun run generate` for the entire catalog, or just the first two commands below to rebuild this collection in an existing checkout.
 
 ```sh
 node scripts/hanami/generate.mjs

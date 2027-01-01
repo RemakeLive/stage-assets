@@ -26,7 +26,7 @@ Rest means relaxed standing for mammals and loops like idle. For the other profi
 
 ## Use the SDK
 
-Run with Node 22+ from the repository root after `bun install --frozen-lockfile`. The SDK also runs in a bundled browser app. Pass a Uint8Array, including a Node Buffer, containing a self-contained GLB 2 with a single scene root.
+Run with Node 22+ from the repository root after `bun install --frozen-lockfile` and `bun run compile`. Edit the `.mts` sources and keep `.mjs` in import paths. The compiler emits the corresponding JavaScript and `.d.mts` declarations. Run `bunx tsc -p sdk/motion/tsconfig.motion.json --noEmit` to check the SDK and its tests. The SDK also runs in a bundled browser app. Pass a Uint8Array, including a Node Buffer, containing a self-contained GLB 2 with a single scene root.
 
 ```js
 import {readFile, writeFile} from 'node:fs/promises'

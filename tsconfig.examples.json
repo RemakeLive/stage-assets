@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"allowImportingTsExtensions": true, "types": ["node","vite/client","bun"]},
+  "include": ["examples/**/*.ts", "tests/unit/**/*.ts", "sdk/**/*.d.ts", "scripts/**/*.d.ts"]
+}

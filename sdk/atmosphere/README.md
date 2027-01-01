@@ -2,6 +2,8 @@
 
 The [Hanami water pass](../shared/water.md) uses this Three.js WebGL 2 module for daylight, clouds, moonlight and scene lighting. Import from `index.mjs` or use the dependency-free `atmosphere.mjs` and `stage.mjs` modules in a data exporter.
 
+In a repository checkout, run `bun run compile` at the root before importing the SDK or running its tests. The extracted Year kit already includes the compiled modules.
+
 ## Add a sky
 
 ```js

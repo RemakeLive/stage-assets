@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["scripts/compile.ts", "scripts/example-api*.mts", "scripts/catalog-metadata.mts", "scripts/catalog-contract.mts", "examples/catalog.mts"]
+}

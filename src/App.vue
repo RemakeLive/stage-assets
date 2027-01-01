@@ -1,4 +1,11 @@
-<script setup>
+<script setup lang="ts">
+import type {AnimationMixer, Group, Scene, Object3D, WebGLRenderer, AnimationClip} from 'three'
+import type {OrbitControls as Controls} from 'three/addons/controls/OrbitControls.js'
+import type {ComponentPublicInstance} from 'vue'
+import type {studio as createStudio, release as disposeObject} from './studio.js'
+import type {createVoxelReveal} from '../sdk/three-voxel-reveal.mjs'
+import {validateComposition,type Composition} from '../sdk/voxel-composition.mjs'
+import {required, type Asset, type Catalog, type Item, type Prefab, type Project, type Structure, type View, type XYZ} from './catalog.js'
 import {timeline} from '../sdk/architecture/assembly.mjs'
 import {section as cutWalls} from './section.js'
 import {computed,onMounted,onBeforeUnmount,ref,watch,nextTick} from 'vue'
@@ -6,34 +13,45 @@ import {assemble,assemblyDuration} from './alto-build.js'
 import {views,tours,actions} from './views.js'
 import {kiriOptions,kiriFile,configureKiri} from './kiri-layout.js'
 import {elevations,refit} from './patio-bays.js'
-const scenes=ref([]),parks=ref([])
+interface Edition { url: string; name: string; label: string; triangles: number; bytes: number }
+interface AssemblyRecipe {
+  id: string
+  rooms: {items: {id: string; ref: string}[]}[]
+  parts: Record<string, unknown>
+  assembly: {order: string[]; start: number; step: number; lift: number}
+}
+const scenes=ref<(Structure & Item)[]>([]),parks=ref<Project[]>([])
 const showParks=computed(()=>parks.value.length>0&&!query.value&&category.value==='All'&&(style.value==='All'||style.value.startsWith('Hanami')))
 const collections=computed(()=>[...new Set(styles.value.slice(1).map(s=>s.split(' / ')[0]))])
 const layout=ref(0)
 const senda=computed(()=>scenes.value.find(x=>x.id==='costa-trazo'))
-const trazoProjects=ref([])
+const trazoProjects=ref<Project[]>([])
 const supportedAnimals=new Set(__FAUNA_SPECIES__)
-const canCustomize=a=>!a.compact && supportedAnimals.has(a.species) && ['animal-'+a.species,'animal-voxel-'+a.species].includes(a.id)
+const canCustomize=(a: Item)=>!a.compact && !!a.species && supportedAnimals.has(a.species) && ['animal-'+a.species,'animal-voxel-'+a.species].includes(a.id)
 const petUrl=import.meta.env.BASE_URL+'recipes/pet-studio.html'
 const recipeUrl=import.meta.env.BASE_URL+'recipes/trazo.json'
 const sequential=computed(()=>selected.value?.id==='costa-trazo'&&quality.value==='high')
 const steps=ref(0),duration=ref(0)
 let saveStep=()=>{}
 const court=computed(()=>scenes.value.find(x=>x.id==='costa-kiri'))
-const kiriTour=ref(null),kiriLite=ref(null)
+const kiriTour=ref<Project>(),kiriLite=ref<Project>()
 const district=computed(()=>scenes.value.find(x=>x.id==='costa-patio'))
-const districtTour=ref(null),rehearsal=ref(null),facade=ref(0),edition=ref(null)
-function exploreDistrict(detail){
+const districtTour=ref<Project>(),rehearsal=ref<Project>(),facade=ref(0),edition=ref<Edition|null>(null)
+function exploreDistrict(detail: string){
   quality.value=detail
   facade.value=0
-  selected.value=district.value
+  selected.value=district.value??null
 }
-const tour=ref(null),walkthrough=ref(null),drive=ref(null)
-const studioTour=ref(null),assemblyTour=ref(null)
+const tour=ref<Project>(),walkthrough=ref<Project>(),drive=ref<Project>()
+const studioTour=ref<Project>(),assemblyTour=ref<Project>()
 const hill=computed(()=>scenes.value.find(x=>x.id==='costa-alto'))
 const stack=computed(()=>scenes.value.find(x=>x.id==='costa-alto-stack'))
 const exploded=computed(()=>selected.value?.id==='costa-alto-stack')
-const activeTours=computed(()=>tours[['costa-alto-distant','costa-patio-distant','costa-kiri-distant','costa-trazo-distant'].includes(level.value?.id)?level.value.id:selected.value?.id])
+const activeTours=computed(()=>{
+  const id=level.value?.id
+  if(id && ['costa-alto-distant','costa-patio-distant','costa-kiri-distant','costa-trazo-distant'].includes(id))return tours[id]
+  return selected.value ? tours[selected.value.id] : undefined
+})
 const flat=computed(()=>scenes.value.find(x=>x.id==='costa-nido'))
 const cook=computed(()=>scenes.value.find(x=>x.id==='costa-nido-cook'))
 const wash=computed(()=>scenes.value.find(x=>x.id==='costa-nido-wash'))
@@ -46,18 +64,19 @@ const featured=computed(()=>scenes.value.find(x=>x.id==='costa-paseo'))
 const editable=computed(()=>scenes.value.find(x=>x.id==='costa-mirador'))
 const costa='Costa / Architecture'
 const showFeature=computed(()=>featured.value && !query.value && category.value==='All' && ['All',costa].includes(style.value))
-let setView=()=>{}
+let setView: (view?: View | null)=>void=()=>{}
 const base=import.meta.env.BASE_URL+'assets/'
 const collection=new URLSearchParams(location.search).get('collection')
 const compact=ref(false),turning=ref(false),detailView=ref('Overview')
 const detailViews=['Overview','Front','Profile','Close-up']
-const items=ref([]),query=ref(''),category=ref('All'),style=ref(collection==='animals'?'Animals':collection==='detail'?'Fauna / Detailed':'All'),selected=ref(null),canvas=ref(null),error=ref(''),loading=ref(false)
+const items=ref<Asset[]>([]),query=ref(''),category=ref('All'),style=ref(collection==='animals'?'Animals':collection==='detail'?'Fauna / Detailed':'All')
+const selected=ref<Item|null>(null),canvas=ref<HTMLCanvasElement|null>(null),error=ref(''),loading=ref(false)
 const file=computed(()=>compact.value&&selected.value?.compact||selected.value)
 const quality=ref('medium')
 const level=computed(()=>items.value.find(a=>a.lod?.source===selected.value?.id && a.lod?.level===quality.value))
 const styles=computed(()=>['All',...new Set(items.value.map(x=>x.style))])
 const swimming=ref(false)
-const matchesStyle=x=>style.value==='Animals'?x.id.startsWith('animal-'):style.value==='All'||x.style===style.value
+const matchesStyle=(x: Asset)=>style.value==='Animals'?x.id.startsWith('animal-'):style.value==='All'||x.style===style.value
 const categories=computed(()=>['All',...new Set(items.value.filter(matchesStyle).map(x=>x.category))])
 watch(style,()=>{category.value='All'})
 const filtered=computed(()=>items.value.filter(x=>(category.value==='All'||x.category===category.value)&&matchesStyle(x)&&[x.name,x.id,x.category,x.species].join(' ').toLowerCase().includes(query.value.toLowerCase())))
@@ -65,10 +84,10 @@ const buildProgress=ref(100),buildCount=ref(0),building=ref(false)
 let buildStart=0
 const stepMs=()=>sequential.value?duration.value/100:exploded.value?assemblyDuration/100:40
 function playBuild(){if(building.value){building.value=false;return}if(sequential.value)setView(tours['costa-trazo'][1]);if(exploded.value)setView(tours['costa-alto-stack'][0]);if(buildProgress.value>=100){buildProgress.value=0;updateBuild()}buildStart=performance.now()-buildProgress.value*stepMs();building.value=true}
-let dispose=()=>{},revision=0,setBuildProgress=()=>{}
+let dispose=()=>{},revision=0,setBuildProgress: (percent: number)=>void=()=>{}
 function updateBuild(){setBuildProgress(Number(buildProgress.value));if(building.value)buildStart=performance.now()-buildProgress.value*stepMs()}
-const setCanvas=el=>{canvas.value=el}
-async function preview(asset){
+const setCanvas=(el: Element|ComponentPublicInstance|null)=>{canvas.value=el instanceof HTMLCanvasElement?el:null}
+async function preview(asset: Item|null){
   dispose();dispose=()=>{};building.value=false;setBuildProgress=()=>{};buildProgress.value=100;buildCount.value=0;const current=++revision
   edition.value=null
   if(!asset)return
@@ -76,13 +95,14 @@ async function preview(asset){
   await nextTick()
   if(current!==revision)return
   if(!canvas.value){loading.value=false;error.value="Preview surface was not mounted.";return}
-  let renderer,controls,observer,frame=0,model,reveal
-  let scene,rig,backdrop,downloadUrl,caps
+  let renderer: WebGLRenderer,controls: Controls,observer: ResizeObserver,frame=0,model: Group
+  let reveal: ReturnType<typeof createVoxelReveal> | undefined
+  let scene: Scene,rig: ReturnType<typeof createStudio> | undefined,backdrop: Object3D | undefined,downloadUrl: string | undefined,caps: ReturnType<typeof cutWalls> | undefined
   const abort=new AbortController()
-  let release=()=>{}
+  let release: typeof disposeObject=()=>{}
   dispose=()=>{setView=()=>{};saveStep=()=>{};abort.abort();if(downloadUrl)URL.revokeObjectURL(downloadUrl);cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();reveal?.dispose();release(model);release(backdrop);release(caps);rig?.dispose();renderer?.dispose()}
   try{
-    let recipe
+    let recipe: AssemblyRecipe | undefined
     if(sequential.value){
       const response=await fetch(recipeUrl,{signal:abort.signal})
       if(current!==revision)return
@@ -101,18 +121,19 @@ async function preview(asset){
     if(asset.style===costa||asset.style.startsWith('Hanami')||asset.id.startsWith('animal-'))rig=studio(renderer,scene)
     else {const hemi=new T.HemisphereLight('#fcf5e9','#83978f',2.4),sun=new T.DirectionalLight('#fff0ce',3.0);sun.position.set(4,7,5);scene.add(hemi,sun)}
     // Exercise the same single-file path that users download.
-    let document,gltf,sequence
+    let document: Composition | undefined,gltf: {scene: Group; animations?: AnimationClip[]}
+    const assembly: {sequence?: ReturnType<typeof timeline>}={}
     const variant=level.value
     const trazo=asset.id==='costa-trazo'||asset.lod?.source==='costa-trazo'
     if(variant){
       gltf=await new GLTFLoader().loadAsync(base+variant.model)
-      gltf.scene.position.fromArray(variant.lod.position)
+      gltf.scene.position.fromArray(required(variant.lod,'level placement').position)
     }else if(!asset.model&&asset.prefab){
       const {loadPrefab}=await import('./prefab.js')
       if(current!==revision)return
-      function prepare(doc){
+      const prepare=(doc: Prefab)=>{
         if(current!==revision)return doc
-        if(recipe)sequence=timeline(recipe,doc)
+        if(recipe)assembly.sequence=timeline(recipe,doc)
         const house=asset.id==='costa-kiri'&&layout.value
         if(!house&&(asset.id!=='costa-patio'||!facade.value))return doc
         const {prefab,triangles}=house?configureKiri(doc,items.value,layout.value):refit(doc,items.value,facade.value)
@@ -127,20 +148,21 @@ async function preview(asset){
     }else if(asset.composition){
       const r=await fetch(base+asset.composition,{signal:abort.signal})
       if(!r.ok)throw Error('Missing composition')
-      document=await r.json()
+      const composition: unknown=await r.json()
       if(current!==revision)return
+      document=validateComposition(composition)
       const manager=new T.LoadingManager().setURLModifier(url=>{
         if(!/^(blob:|data:)/i.test(url))throw Error('External asset')
         return url
       })
-      if(typeof document.glb!=='string'||document.glb.length>12*1024*1024)throw Error('Invalid GLB')
+      if(!('glb' in document)||typeof document.glb!=='string'||document.glb.length>12*1024*1024)throw Error('Invalid GLB')
       const data=Uint8Array.from(atob(document.glb),c=>c.charCodeAt(0))
       if(data.byteLength!==asset.bytes)throw Error('Unexpected GLB size')
       gltf=await new GLTFLoader(manager).parseAsync(data.buffer,'')
-    }else gltf=await new GLTFLoader().loadAsync(base+file.value.model)
+    }else gltf=await new GLTFLoader().loadAsync(base+required(file.value?.model,'model file'))
     if(current!==revision){release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
-    let swimmer
+    let swimmer: AnimationMixer | undefined
     if(asset.animation&&gltf.animations?.length){
       swimmer=new T.AnimationMixer(model)
       swimmer.clipAction(gltf.animations[0]).play()
@@ -149,8 +171,8 @@ async function preview(asset){
     const patio=asset.id==='costa-patio'||asset.lod?.source==='costa-patio'
     const kiri=asset.id==='costa-kiri'||asset.lod?.source==='costa-kiri'
     if(asset.lod&&(trazo||kiri||patio||asset.lod.source==='costa-alto'))model.position.fromArray(asset.lod.position)
-    if(['costa-nido-flat','costa-lumbre-home'].includes(asset.id))model.position.fromArray(asset.lod.position)
-    if(['costa-nido-shell','costa-lumbre-shell'].includes(asset.id))model.position.fromArray(asset.placement)
+    if(['costa-nido-flat','costa-lumbre-home'].includes(asset.id))model.position.fromArray(required(asset.lod,'level placement').position)
+    if(['costa-nido-shell','costa-lumbre-shell'].includes(asset.id))model.position.fromArray(required(asset.placement,'model placement'))
     if(asset.id==='costa-sol'||asset.lod?.source==='costa-sol'){
       backdrop=model.children.find(o=>o.userData.assetId==='costa-horizonte')??model.getObjectByName('Context')
       if(backdrop)scene.attach(backdrop)
@@ -162,8 +184,9 @@ async function preview(asset){
     }
     if(asset.composition){
       const {createVoxelReveal}=await import('../sdk/three-voxel-reveal.mjs');if(current!==revision)return
-      reveal=createVoxelReveal(document,model);scene.add(reveal.object);model.visible=false
-      setBuildProgress=p=>{buildCount.value=reveal.seek(p*40)};setBuildProgress(100)
+      const playback=createVoxelReveal(required(document,'composition'),model)
+      reveal=playback;scene.add(playback.object);model.visible=false
+      setBuildProgress=p=>{buildCount.value=playback.seek(p*40)};setBuildProgress(100)
     }
     const bounds=new T.Box3().setFromObject(model,true)
     const center=bounds.getCenter(new T.Vector3()),span=bounds.getSize(new T.Vector3()).length()
@@ -174,12 +197,13 @@ async function preview(asset){
     controls=new OrbitControls(camera,canvas.value)
     controls.maxDistance=span*9
     controls.enableDamping=true
-    let dirty=true,activeView=!asset.model?activeTours.value?.[0]:null
+    let dirty=true,activeView: View|null|undefined=!asset.model?activeTours.value?.[0]:null
     if(kiri&&edition.value){
       activeView=layout.value===1?['Interior',[-6.04,17.34,9.5],[0,0,0],43]:
-        activeTours.value.find(([name])=>name===(layout.value===2?'Salon':'Threshold'))
+        activeTours.value?.find(([name])=>name===(layout.value===2?'Salon':'Threshold'))
     }
-    if(sequence){
+    const {sequence}=assembly
+    if(sequence&&recipe){
       duration.value=sequence.duration
       steps.value=recipe.assembly.order.length
       setBuildProgress=p=>{
@@ -215,6 +239,7 @@ async function preview(asset){
       }
     }
     const plan=new T.OrthographicCamera()
+    const part=(name: string)=>required(model.getObjectByName(name),name)
     controls.addEventListener('change',()=>dirty=true)
     setView=shot=>{
       activeView=shot
@@ -225,21 +250,21 @@ async function preview(asset){
       const action=actions[asset.id]
       if(action){
         const [node,property,axis,closed,open]=action
-        model.getObjectByName(node)[property][axis]=preset==='Open'?open:closed
+        part(node)[property][axis]=preset==='Open'?open:closed
         model.updateMatrixWorld(true)
         renderer.shadowMap.needsUpdate=true
       }
       if(asset.id==='costa-nido-fridge'){
-        model.getObjectByName('FridgeRight').rotation.y=preset==='Open'?1.52:0
+        part('FridgeRight').rotation.y=preset==='Open'?1.52:0
       }
       if(asset.id==='costa-nido-slider'){
-        model.getObjectByName('Reeded_leaf').position.x=preset==='Close'?0:-1.152
+        part('Reeded_leaf').position.x=preset==='Close'?0:-1.152
         renderer.shadowMap.needsUpdate=true
       }
       if(asset.id==='costa-vela'){
         const angle=preset==='Cargo bay'?1.73:0
-        model.getObjectByName('CargoDoorL').rotation.y=-angle
-        model.getObjectByName('CargoDoorR').rotation.y=angle
+        part('CargoDoorL').rotation.y=-angle
+        part('CargoDoorR').rotation.y=angle
         model.updateMatrixWorld(true)
         renderer.shadowMap.needsUpdate=true
       }
@@ -266,7 +291,7 @@ async function preview(asset){
         controls.target.set(0,0,origin)
         plan.lookAt(controls.target)
         plan.updateProjectionMatrix()
-      }else if(shot?.[1]){
+      }else if(shot?.length===4){
         const [,eye,target,fov]=shot
         camera.near=Math.max(.001,span*.0005)
         camera.far=Math.max(100,span*14)
@@ -277,7 +302,7 @@ async function preview(asset){
         camera.updateProjectionMatrix()
       }else{
         camera.fov=asset.compact?25:36
-        const angle=asset.compact&&detailView.value==='Profile'?[1,.05,0]:
+        const angle: XYZ=asset.compact&&detailView.value==='Profile'?[1,.05,0]:
           asset.compact&&detailView.value==='Front'?[0,.03,1]:preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:asset.direction??views[asset.id]
         fit(camera,model,center,span,angle)
         controls.target.copy(center)
@@ -285,7 +310,7 @@ async function preview(asset){
           const distance=orbitDistance(camera,model,center,angle)
           camera.position.copy(center).addScaledVector(new T.Vector3(...angle).normalize(),distance)
         }else if(asset.compact&&detailView.value==='Close-up'){
-          const {target,direction,distance}=asset.closeup
+          const {target,direction,distance}=required(asset.closeup,'camera close-up')
           controls.target.fromArray(target)
           camera.position.copy(controls.target).addScaledVector(new T.Vector3(...direction).normalize(),
             distance*Math.max(1,1.27/camera.aspect))
@@ -321,7 +346,7 @@ async function preview(asset){
         }
         previous=now
       }
-      if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/stepMs());setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}if(!asset.compact)controls.update();if(dirty||reveal){renderer.render(scene,controls.object);dirty=false}frame=requestAnimationFrame(loop)};loop()
+      if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/stepMs());setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}if(!asset.compact)controls.update();if(dirty||reveal){renderer.render(scene,controls.object===plan?plan:camera);dirty=false}frame=requestAnimationFrame(loop)};loop()
   }catch(e){if(current===revision){dispose();dispose=()=>{};error.value='Interactive preview is unavailable. You can still download the file.'}}
   finally{if(current===revision)loading.value=false}
 }
@@ -332,17 +357,17 @@ function toggleTurntable(){
     setView()
   }
 }
-function animalView(name){
+function animalView(name: string){
   turning.value=false
   detailView.value=name
   setView()
 }
 watch(selected,()=>{layout.value=0;compact.value=false;turning.value=false;detailView.value='Overview'})
 watch([selected,quality,facade,layout,compact],()=>preview(selected.value),{flush:'post'})
-function escape(e){if(e.key==='Escape')selected.value=null}
-onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;parks.value=(catalog.projects??[]).filter(p=>p.id.startsWith('hanami-'));trazoProjects.value=catalog.projects?.filter(p=>p.id.startsWith('costa-trazo-'))??[];kiriTour.value=catalog.projects?.find(p=>p.id==='costa-kiri-tour');kiriLite.value=catalog.projects?.find(p=>p.id==='costa-kiri-lite-tour');rehearsal.value=catalog.projects?.find(p=>p.id==='costa-patio-lite-tour');districtTour.value=catalog.projects?.find(p=>p.id==='costa-patio-tour');assemblyTour.value=catalog.projects?.find(p=>p.id==='costa-alto-tour');studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
+function escape(e: KeyboardEvent){if(e.key==='Escape')selected.value=null}
+onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog: Catalog=await r.json();items.value=catalog.assets;parks.value=(catalog.projects??[]).filter(p=>p.id.startsWith('hanami-'));trazoProjects.value=catalog.projects?.filter(p=>p.id.startsWith('costa-trazo-'))??[];kiriTour.value=catalog.projects?.find(p=>p.id==='costa-kiri-tour');kiriLite.value=catalog.projects?.find(p=>p.id==='costa-kiri-lite-tour');rehearsal.value=catalog.projects?.find(p=>p.id==='costa-patio-lite-tour');districtTour.value=catalog.projects?.find(p=>p.id==='costa-patio-tour');assemblyTour.value=catalog.projects?.find(p=>p.id==='costa-alto-tour');studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
-function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
+function bytes(n: number){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixed(1)+' KiB'}
 </script>
 <template>
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
@@ -369,7 +394,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
     </div>
   </div>
 </section>
-<div v-if="showFeature" class="stories">
+<div v-if="showFeature && featured" class="stories">
 <section v-if="senda" class="trazo">
   <button class="feature-image" @click="quality='medium';selected=senda" aria-label="Preview Casa Senda"><img :src="base+'costa-trazo.webp'" alt="Two storeys of timber fins, stone and glass under a butterfly roof"></button>
   <div><p class="eyebrow">TRAZO / ARCHITECTURE KIT</p><h2>Casa Senda</h2>
@@ -483,7 +508,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 <div class="grid" :class="{'detail-grid':style==='Fauna / Detailed'}"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
 <p v-if="filtered.length===0" class="empty">{{error||'No matching assets.'}}</p></main>
 <footer><span>Models <b>CC0 1.0</b> · Code MIT</span><a :href="base+'catalog.json'">Catalog JSON <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
-<div v-if="selected" class="backdrop" @click.self="selected=null"><section class="dialog" :class="{construction:exploded||sequential,courtyard:selected.id===court?.id||selected.id===senda?.id}" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / {{selected.style}}</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas" :key="quality"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div v-if="activeTours && !loading && !error" class="tour">
+<div v-if="selected && file" class="backdrop" @click.self="selected=null"><section class="dialog" :class="{construction:exploded||sequential,courtyard:selected.id===court?.id||selected.id===senda?.id}" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / {{selected.style}}</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas" :key="quality"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div v-if="activeTours && !loading && !error" class="tour">
   <button @click="setView()">Overview</button>
   <button v-for="shot in activeTours" :key="shot[0]" @click="setView(shot)">{{shot[0]}}</button>
 </div>
@@ -525,5 +550,5 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <a class="fauna-link" :href="petUrl+'?species='+selected.species+'&style='+(selected.id.startsWith('animal-voxel-')?'voxel':'lowpoly')">Customize in Pet Studio</a> ·
   <a class="fauna-link" :href="petUrl" download="pet-studio.html">Offline editor ↓</a>
 </div>
-<div class="details"><div><b>{{(edition||level||file).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||file.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{file.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+file.model" :download="file.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
+<div class="details"><div><b>{{(edition||level||file).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||file.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{file.size?.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+file.model" :download="file.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
 </template>

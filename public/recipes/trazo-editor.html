@@ -84,375 +84,433 @@ footer{padding:15px 0;border-top:1px solid #b9c7ba}code{overflow-wrap:anywhere}
 <code id="hint">node sdk/architecture/cli.mjs design.json output</code></footer>
 <script type="application/json" id="catalog">{"schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"Trazo · architectural recipe in metres and milliseconds","type":"object","properties":{"setting":{"enum":["garden","street"]},"version":{"const":1},"id":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"name":{"type":"string","minLength":1,"maxLength":72},"colors":{"type":"object","properties":{"plaster":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"timber":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"shade":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"stone":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"metal":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"trim":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"accent":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"floor":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"}},"required":[],"additionalProperties":false},"parts":{"type":"object","minProperties":1,"maxProperties":48,"propertyNames":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"additionalProperties":{"oneOf":[{"type":"object","properties":{"type":{"const":"wall"},"width":{"type":"number","minimum":0.5,"maximum":16},"height":{"type":"number","minimum":2.4,"maximum":3.6},"depth":{"type":"number","minimum":0.12,"maximum":0.4},"cladding":{"enum":["plaster","timber","stone","fins"]},"openings":{"type":"array","items":{"type":"object","properties":{"kind":{"enum":["door","passage","window","slider"]},"x":{"type":"number","minimum":-8,"maximum":8},"width":{"type":"number","minimum":0.8,"maximum":7},"height":{"type":"number","minimum":0.5,"maximum":3.4},"sill":{"type":"number","minimum":0,"maximum":2.8}},"required":["kind","x","width","height","sill"],"additionalProperties":false},"minItems":0,"maxItems":12}},"required":["type","width","height","depth","cladding","openings"],"additionalProperties":false},{"type":"object","properties":{"type":{"const":"floor"},"width":{"type":"number","minimum":2,"maximum":18},"depth":{"type":"number","minimum":2,"maximum":18},"thickness":{"type":"number","minimum":0.18,"maximum":0.45},"finish":{"enum":["boards","tile","stone"]},"void":{"type":"object","properties":{"x":{"type":"number","minimum":-9,"maximum":9},"z":{"type":"number","minimum":-9,"maximum":9},"width":{"type":"number","minimum":0.5,"maximum":15},"depth":{"type":"number","minimum":0.5,"maximum":15}},"required":["x","z","width","depth"],"additionalProperties":false}},"required":["type","width","depth","thickness","finish"],"additionalProperties":false},{"type":"object","properties":{"type":{"const":"roof"},"width":{"type":"number","minimum":2,"maximum":18},"depth":{"type":"number","minimum":2,"maximum":18},"thickness":{"type":"number","minimum":0.18,"maximum":0.45},"style":{"enum":["flat","butterfly"]},"overhang":{"type":"number","minimum":0.1,"maximum":1.5}},"required":["type","width","depth","thickness","style","overhang"],"additionalProperties":false},{"type":"object","properties":{"type":{"const":"stair"},"width":{"type":"number","minimum":1,"maximum":3},"rise":{"type":"number","minimum":1.5,"maximum":4.5},"run":{"type":"number","minimum":2,"maximum":9},"steps":{"type":"integer","minimum":9,"maximum":26}},"required":["type","width","rise","run","steps"],"additionalProperties":false},{"type":"object","properties":{"type":{"const":"rail"},"width":{"type":"number","minimum":0.5,"maximum":16},"height":{"type":"number","minimum":0.85,"maximum":1.35},"style":{"enum":["glass","pickets"]}},"required":["type","width","height","style"],"additionalProperties":false}]}},"rooms":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"origin":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"yaw":{"type":"number","minimum":-360,"maximum":360},"items":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"ref":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"at":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"yaw":{"type":"number","minimum":-360,"maximum":360},"exterior":{"type":"boolean"}},"required":["id","ref","at"],"additionalProperties":false},"minItems":1,"maxItems":96}},"required":["id","origin","items"],"additionalProperties":false},"minItems":1,"maxItems":32},"assembly":{"type":"object","properties":{"start":{"type":"integer","minimum":1,"maximum":60000},"step":{"type":"integer","minimum":100,"maximum":4000},"lift":{"type":"number","minimum":0.1,"maximum":5},"order":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"minItems":1,"maxItems":160}},"required":["start","step","lift","order"],"additionalProperties":false},"lights":{"type":"array","items":{"type":"object","properties":{"at":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"color":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"intensity":{"type":"number","minimum":0,"maximum":20}},"required":["at","color","intensity"],"additionalProperties":false},"minItems":0,"maxItems":8},"shots":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","minLength":1,"maxLength":72},"ms":{"type":"integer","minimum":500,"maximum":20000},"from":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"end":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"to":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"focus":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"fov":{"type":"number","minimum":20,"maximum":85}},"required":["name","ms","from","end","to","fov"],"additionalProperties":false},"minItems":1,"maxItems":32},"variants":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"name":{"type":"string","minLength":1,"maxLength":72},"colors":{"type":"object","properties":{"plaster":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"timber":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"shade":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"stone":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"metal":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"trim":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"accent":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"},"floor":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"}},"required":[],"additionalProperties":false},"move":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9-]{0,47}$"},"at":{"type":"array","items":{"type":"number","minimum":-200,"maximum":200},"minItems":3,"maxItems":3},"yaw":{"type":"number","minimum":-360,"maximum":360}},"required":["id","at"],"additionalProperties":false},"minItems":0,"maxItems":96},"roof":{"enum":["flat","butterfly"]}},"required":["id","name","colors","move"],"additionalProperties":false},"minItems":0,"maxItems":8}},"required":["version","id","name","colors","parts","rooms","assembly","lights","shots"],"additionalProperties":false},"models":{"costa-nido-slider":{"size":[2.348,2.375,0.308],"pivot":[-0.568,0,0.04775]},"costa-nido-sash":{"size":[1.8,1.31,0.277],"pivot":[0,0,0.018]},"costa-nido-veranda":{"size":[3.6,2.73,0.197],"pivot":[0,0,0]},"costa-nido-screen":{"size":[1.8,2.8,0.179],"pivot":[0,0,0]},"costa-nido-rail":{"size":[1.91,1.127,0.397],"pivot":[0,0,0.141009]},"costa-nido-display":{"size":[1.975,2.488,0.47],"pivot":[0,0,0.225272]},"costa-nido-tables":{"size":[2.316,1.256,2.954],"pivot":[0,0,0]},"costa-nido-bedside":{"size":[0.532,2.8,0.532],"pivot":[0,0,0]},"costa-nido-fridge":{"size":[0.9,2.52,0.702],"pivot":[0,0,0.351]},"costa-nido-sink":{"size":[1.8,2.52,0.727],"pivot":[0,0,0.363522]},"costa-nido-range":{"size":[1.2,2.52,0.702],"pivot":[0,0,0.351]},"costa-nido-oven":{"size":[0.75,2.52,0.712],"pivot":[0,0,0.35625]},"costa-nido-basin":{"size":[1.2,2.179,0.638],"pivot":[0,0,0.319]},"costa-nido-toilet":{"size":[0.424,1.001,0.651],"pivot":[0,0.113,0.3255]},"costa-nido-shower":{"size":[1.4,2.35,1.15],"pivot":[0,0,0.575]},"costa-nido-towel":{"size":[0.65,0.994,0.179],"pivot":[0,0.1325,0.089496]},"costa-nido-sofa":{"size":[2.6,0.952,1.108],"pivot":[0,0,0.554244]},"costa-nido-bed":{"size":[1.9,1.41,2.241],"pivot":[0,0,1.120497]},"costa-nido-wardrobe":{"size":[2.1,2.57,0.63],"pivot":[0,0,0.315]},"costa-nido-lamp":{"size":[0.452,1.746,0.774],"pivot":[0,0,0.38685]},"costa-nido-curtains":{"size":[3.6,2.8,0.22],"pivot":[0,0,0.110057]},"costa-kiri-acer":{"size":[3.572,4.224,3.681],"pivot":[0.182007,-0.079908,0.033538]},"costa-kiri-court":{"size":[4,1.013,4],"pivot":[0,-0.26,0]},"costa-kiri-site":{"size":[24,1.593,21],"pivot":[0,-0.608,0]},"costa-kiri-screen":{"size":[23.872,4.074,19.903],"pivot":[0,-0.28155,-0.452467]},"costa-kiri-basin":{"size":[1.402,0.842,1.438],"pivot":[0.013788,0,-0.008676]},"costa-kiri-ofuro":{"size":[2.119,1.005,1.362],"pivot":[-0.147617,0,0.182]},"costa-kiri-wash":{"size":[3.4,2.166,1.996],"pivot":[-0.120897,0,0.333257]},"costa-kiri-tokonoma":{"size":[2.4,2.728,0.498],"pivot":[0,0,0.249]},"costa-kiri-cocoon":{"size":[0.578,0.912,0.578],"pivot":[0,1.888,0]},"costa-alto-hearth":{"size":[3.23,2.99,0.68],"pivot":[0,0,0.34]},"costa-dining":{"size":[1.81,1.543,1.81],"pivot":[0,0,0]}},"recipes":[{"version":1,"id":"trazo","name":"Casa Senda","colors":{"plaster":"#f4ecd9","timber":"#ca915a","metal":"#32373a","stone":"#b4a393","floor":"#dfd3bb"},"parts":{"plinth":{"type":"floor","width":15,"depth":11,"thickness":0.26,"finish":"tile"},"north":{"type":"wall","width":15,"height":3,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-4.6,"width":3.69,"height":2.36,"sill":0.15},{"kind":"window","x":0.21,"width":3.54,"height":2.1,"sill":0.34}]},"west":{"type":"wall","width":10.64,"height":3,"depth":0.18,"cladding":"timber","openings":[{"kind":"window","x":-2.02,"width":3.9,"height":2.36,"sill":0.15},{"kind":"window","x":3.87,"width":2.38,"height":2.36,"sill":0.15}]},"east":{"type":"wall","width":10.64,"height":3,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-3.9,"width":2.29,"height":2.36,"sill":0.15},{"kind":"window","x":3.69,"width":2.4,"height":2.36,"sill":0.15}]},"flight":{"type":"stair","width":1.42,"run":4.93,"rise":3.2,"steps":18},"entrance":{"type":"wall","width":15,"height":3,"depth":0.18,"cladding":"fins","openings":[{"kind":"window","x":-4.62,"width":4.55,"height":2.36,"sill":0.15},{"kind":"door","x":0,"width":1.86,"height":2.51,"sill":0},{"kind":"window","x":5.85,"width":2.49,"height":2.36,"sill":0.15}]},"deck":{"type":"floor","width":15,"depth":11,"thickness":0.2,"finish":"boards","void":{"width":1.44,"depth":4.93,"x":1.35,"z":-0.72}},"guard":{"type":"rail","width":4.93,"height":1.08,"style":"glass"},"return":{"type":"rail","width":1.62,"height":1.08,"style":"glass"},"ridge":{"type":"wall","width":15,"height":2.8,"depth":0.18,"cladding":"timber","openings":[{"kind":"window","x":-0.44,"width":4.6,"height":2.05,"sill":0.32},{"kind":"window","x":5.42,"width":2.75,"height":2.36,"sill":0.15}]},"sunrise":{"type":"wall","width":8.74,"height":2.8,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-2.27,"width":3.64,"height":1.51,"sill":0.96},{"kind":"window","x":2.63,"width":2.37,"height":2.36,"sill":0.15}]},"sunset":{"type":"wall","width":8.74,"height":2.8,"depth":0.18,"cladding":"fins","openings":[{"kind":"window","x":2.86,"width":2.49,"height":2.36,"sill":0.15}]},"bedroom":{"type":"wall","width":8.74,"height":2.8,"depth":0.18,"cladding":"plaster","openings":[{"kind":"passage","x":2.91,"width":1.46,"height":2.44,"sill":0}]},"spa":{"type":"wall","width":5.32,"height":2.8,"depth":0.18,"cladding":"timber","openings":[{"kind":"passage","x":-0.72,"width":1.32,"height":2.44,"sill":0}]},"backdrop":{"type":"wall","width":3.8,"height":2.8,"depth":0.18,"cladding":"plaster","openings":[]},"loggia":{"type":"wall","width":15,"height":2.8,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-4.61,"width":4.02,"height":2.36,"sill":0.15},{"kind":"slider","x":0.73,"width":3.75,"height":2.49,"sill":0},{"kind":"window","x":5.27,"width":3.18,"height":2.36,"sill":0.15}]},"balcony":{"type":"rail","width":14.92,"height":1.08,"style":"pickets"},"side":{"type":"rail","width":1.868,"height":1.08,"style":"glass"},"canopy":{"type":"roof","width":15,"depth":9.1,"thickness":0.24,"style":"butterfly","overhang":1.11}},"rooms":[{"id":"garden","origin":[0,0,0],"items":[{"id":"path","ref":"costa-kiri-site","at":[0,0,0],"exterior":true},{"id":"pines","ref":"costa-kiri-screen","at":[0,0,0],"exterior":true},{"id":"maple","ref":"costa-kiri-acer","at":[-6.39,-0.191,8],"yaw":35,"exterior":true}]},{"id":"lower-shell","origin":[0,0,0],"items":[{"id":"plinth","ref":"plinth","at":[0,0,0]},{"id":"north","ref":"north","at":[0,0,-5.41],"yaw":180},{"id":"west","ref":"west","at":[-7.41,0,0],"yaw":-90},{"id":"east","ref":"east","at":[7.41,0,0],"yaw":90},{"id":"entrance","ref":"entrance","at":[0,0,5.41]}]},{"id":"kitchen","origin":[-4.9,0,-2.27],"items":[{"id":"fridge","ref":"costa-nido-fridge","at":[-1.894,0,-3.043]},{"id":"sink","ref":"costa-nido-sink","at":[-0.544,0,-3.043]},{"id":"range","ref":"costa-nido-range","at":[0.956,0,-3.043]},{"id":"oven","ref":"costa-nido-oven","at":[1.931,0,-3.043]},{"id":"table","ref":"costa-dining","at":[0,0,0]},{"id":"pendant","ref":"costa-kiri-cocoon","at":[0,0.2,0]}]},{"id":"living","origin":[0,0,0],"items":[{"id":"alcove","ref":"costa-kiri-tokonoma","at":[-7.311,0,1.81],"yaw":90},{"id":"sofa","ref":"costa-nido-sofa","at":[-1.83,0,2.41],"yaw":-90},{"id":"rug","ref":"costa-nido-tables","at":[-4.57,0,2.4],"yaw":90},{"id":"lamp","ref":"costa-nido-lamp","at":[-2.5,0,4.33],"yaw":-146}]},{"id":"fireside","origin":[4.9,0,0.02],"items":[{"id":"hearth","ref":"costa-alto-hearth","at":[2.411,0,0],"yaw":-90},{"id":"settle","ref":"costa-nido-sofa","at":[-1.91,0,0],"yaw":90},{"id":"low-table","ref":"costa-nido-tables","at":[0.38,0,0],"yaw":-90},{"id":"display","ref":"costa-nido-display","at":[-1.43,0,5.29],"yaw":180}]},{"id":"circulation","origin":[0,0,0],"items":[{"id":"flight","ref":"flight","at":[1.35,0,-0.72]},{"id":"deck","ref":"deck","at":[0,3.2,0]},{"id":"guard","ref":"guard","at":[0.569,3.2,-0.72],"yaw":90},{"id":"twin","ref":"guard","at":[2.131,3.2,-0.72],"yaw":90},{"id":"return","ref":"return","at":[1.35,3.2,1.81]}]},{"id":"upper-shell","origin":[0,3.2,0],"items":[{"id":"ridge","ref":"ridge","at":[0,0,-5.41],"yaw":180},{"id":"sunrise","ref":"sunrise","at":[7.41,0,-0.95],"yaw":-90},{"id":"sunset","ref":"sunset","at":[-7.41,0,-0.95],"yaw":90},{"id":"bedroom","ref":"bedroom","at":[-1.43,0,-0.95],"yaw":90},{"id":"spa","ref":"spa","at":[3.43,0,-2.66],"yaw":-90},{"id":"backdrop","ref":"backdrop","at":[5.42,0,0.09]},{"id":"loggia","ref":"loggia","at":[0,0,3.41]},{"id":"balcony","ref":"balcony","at":[0,0,5.419]},{"id":"side","ref":"side","at":[-7.409,0,4.434],"yaw":90},{"id":"end","ref":"side","at":[7.409,0,4.434],"yaw":90},{"id":"canopy","ref":"canopy","at":[0,2.8,-0.95]}]},{"id":"suite","origin":[0,3.2,0],"items":[{"id":"bed","ref":"costa-nido-bed","at":[-7.311,0,0.62],"yaw":90},{"id":"near","ref":"costa-nido-bedside","at":[-7.01,0,1.98],"yaw":90},{"id":"far","ref":"costa-nido-bedside","at":[-7.01,0,-0.74],"yaw":90},{"id":"robe","ref":"costa-nido-wardrobe","at":[-2.75,0,-5.31]},{"id":"drape","ref":"costa-nido-curtains","at":[-4.68,0,3.309],"yaw":180}]},{"id":"bathing","origin":[0,3.2,0],"items":[{"id":"shower","ref":"costa-nido-shower","at":[4.31,0,-5.312]},{"id":"basin","ref":"costa-nido-basin","at":[4.22,0,-0.009],"yaw":180},{"id":"wc","ref":"costa-nido-toilet","at":[5.19,0,-0.009],"yaw":180},{"id":"bath","ref":"costa-kiri-ofuro","at":[6.545,0,-3.416],"yaw":-90},{"id":"bench","ref":"costa-kiri-wash","at":[6.545,0,-3.416],"yaw":-90}]},{"id":"reading","origin":[0,3.2,0],"items":[{"id":"chaise","ref":"costa-nido-sofa","at":[5.3,0,0.19]},{"id":"reading-light","ref":"costa-nido-lamp","at":[6.99,0,0.32],"yaw":-27}]}],"assembly":{"start":500,"step":350,"lift":1.4,"order":["plinth","north","west","east","fridge","sink","range","oven","table","pendant","alcove","sofa","rug","lamp","hearth","settle","low-table","display","flight","entrance","deck","guard","twin","return","ridge","sunrise","sunset","bedroom","spa","backdrop","bed","near","far","robe","drape","shower","basin","wc","bath","bench","chaise","reading-light","loggia","balcony","side","end","canopy"]},"lights":[{"at":[-4.87,2.02,-2.25],"intensity":4.6,"color":"#ffdeba"},{"at":[-4.1,2.44,2.23],"intensity":5.8,"color":"#ffdeba"},{"at":[5.48,1.98,-0.2],"intensity":5.2,"color":"#ffdeba"},{"at":[0.3,2.54,3.86],"intensity":5.8,"color":"#ffdeba"},{"at":[-4.84,5.49,0.41],"intensity":5.7,"color":"#ffdeba"},{"at":[5.7,5.46,-3.48],"intensity":4.8,"color":"#ffdeba"},{"at":[0.12,5.46,-2.4],"intensity":4.8,"color":"#ffdeba"},{"at":[5.84,5.34,2.1],"intensity":4.5,"color":"#ffdeba"}],"shots":[{"name":"Garden to dining","ms":5500,"from":[6,17,13],"end":[2,12,10],"to":[0,0.7,0],"fov":53},{"name":"Flight","ms":3000,"from":[-7,8,10],"end":[-4,9,13],"to":[0,1,0],"fov":55},{"name":"Private rooms","ms":6000,"from":[-6,17,12],"end":[3,19,10],"to":[0,3,0],"fov":53},{"name":"Lantern roof","ms":4000,"from":[13,12,17],"end":[7,7,17],"to":[0,3,0],"fov":49},{"name":"Arrival","ms":2500,"from":[-0.21,1.62,9.73],"end":[0.02,1.57,6.96],"to":[0.24,1.45,2.2],"fov":58},{"name":"Kitchen","ms":2500,"from":[-1.04,1.59,0.56],"end":[-1.76,1.46,0.06],"to":[-4.86,1.31,-3.28],"fov":57},{"name":"Lounge","ms":2500,"from":[-2.12,1.45,-0.16],"end":[-3.37,1.32,-0.33],"to":[-4.96,1.06,2.99],"fov":63},{"name":"Hearth","ms":2500,"from":[3.86,1.59,3.64],"end":[4.43,1.33,2.61],"to":[6.59,1.2,0.1],"fov":60},{"name":"Stair","ms":2500,"from":[0.048,1.48,4.46],"end":[1.29,1.51,2.65],"to":[1.33,1.68,-0.73],"fov":60},{"name":"Ascent","ms":2000,"from":[1.35,2.48,0.45],"end":[1.35,4.58,-3.02],"to":[1.35,4.38,-5.11],"fov":64},{"name":"Suite","ms":2000,"from":[-2.18,4.71,-2.47],"end":[-2.03,4.54,-1.42],"to":[-6.31,4.12,0.83],"fov":56},{"name":"Bath","ms":2000,"from":[3.98,4.76,-1.22],"end":[4.52,4.59,-1.48],"to":[6.47,3.92,-3.4],"fov":55},{"name":"Veranda","ms":3500,"from":[-1.84,1.73,12.85],"end":[-8.36,5.29,17.19],"to":[0,2.89,1.5],"fov":54}],"variants":[{"id":"clay","name":"Casa Senda · Clay","colors":{"plaster":"#f5d7b8","timber":"#8a5144","stone":"#b75c3a","floor":"#bcab8b","metal":"#283636"},"roof":"flat","move":[{"id":"sofa","at":[-4.2,0,4.97],"yaw":180},{"id":"rug","at":[-4.2,0,2.6],"yaw":180},{"id":"lamp","at":[-2.25,0,4.66],"yaw":-112},{"id":"table","at":[0.39,0,0.18],"yaw":45},{"id":"pendant","at":[0.39,0.2,0.18]}]}]},{"version":1,"id":"studio","name":"Reading bay","colors":{"timber":"#b07346","accent":"#6b8780"},"parts":{"base":{"type":"floor","width":4.8,"depth":3.6,"thickness":0.22,"finish":"boards"},"back":{"type":"wall","width":4.8,"depth":0.18,"height":2.8,"cladding":"timber","openings":[{"kind":"window","x":0,"width":3.2,"height":1.3,"sill":1.12}]},"wing":{"type":"wall","width":3.42,"depth":0.18,"height":2.8,"cladding":"stone","openings":[]},"eaves":{"type":"roof","width":4.8,"depth":3.6,"thickness":0.2,"style":"flat","overhang":0.42}},"rooms":[{"id":"structure","origin":[0,0,0],"items":[{"id":"floor","ref":"base","at":[0,0,0]},{"id":"rear","ref":"back","at":[0,0,-1.71]},{"id":"west","ref":"wing","at":[-2.31,0,0.09],"yaw":90},{"id":"east","ref":"wing","at":[2.31,0,0.09],"yaw":-90},{"id":"cover","ref":"eaves","at":[0,2.8,0]}]},{"id":"lounge","origin":[0,0,-1.6],"items":[{"id":"seat","ref":"costa-nido-sofa","at":[0,0,0]},{"id":"light","ref":"costa-nido-lamp","at":[1.81,0,0.34],"yaw":-25}]}],"assembly":{"start":200,"step":800,"lift":0.56,"order":["rear","west","east","seat","light","cover"]},"lights":[{"at":[1.48,1.89,-0.54],"color":"#ffe3bd","intensity":4.5}],"shots":[{"name":"Assembly","ms":5400,"from":[2.5,4.2,7],"end":[0.41,2.6,6.6],"to":[0,1.35,0],"fov":48},{"name":"Reading","ms":2600,"from":[-0.76,1.4,3.64],"end":[0.1,1.17,2.51],"to":[0.16,1.24,-1.21],"fov":52}]},{"version":1,"id":"alameda","name":"Senda · Alameda","colors":{"plaster":"#ecdfc9","timber":"#ad6541","shade":"#573025","stone":"#c8c1aa","metal":"#243c3b","trim":"#d0a971","accent":"#884535","floor":"#e2cdb6"},"parts":{"plinth":{"type":"floor","width":15,"depth":11,"thickness":0.26,"finish":"stone"},"north":{"type":"wall","width":15,"height":3,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-4.6,"width":3.69,"height":2.36,"sill":0.15},{"kind":"window","x":0.21,"width":3.54,"height":2.1,"sill":0.34}]},"west":{"type":"wall","width":10.64,"height":3,"depth":0.18,"cladding":"timber","openings":[{"kind":"window","x":-2.02,"width":3.9,"height":2.36,"sill":0.15},{"kind":"window","x":3.87,"width":2.38,"height":2.36,"sill":0.15}]},"east":{"type":"wall","width":10.64,"height":3,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-3.9,"width":2.29,"height":2.36,"sill":0.15},{"kind":"window","x":3.69,"width":2.4,"height":2.36,"sill":0.15}]},"flight":{"type":"stair","width":1.42,"run":4.93,"rise":3.2,"steps":18},"entrance":{"type":"wall","width":15,"height":3,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-4.62,"width":4.08,"height":2.36,"sill":0.15},{"kind":"door","x":0,"width":2.02,"height":2.51,"sill":0},{"kind":"window","x":5.85,"width":2.49,"height":2.36,"sill":0.15}]},"deck":{"type":"floor","width":15,"depth":11,"thickness":0.2,"finish":"boards","void":{"width":1.44,"depth":4.93,"x":1.35,"z":-0.72}},"guard":{"type":"rail","width":4.93,"height":1.08,"style":"glass"},"return":{"type":"rail","width":1.62,"height":1.08,"style":"glass"},"ridge":{"type":"wall","width":15,"height":2.8,"depth":0.18,"cladding":"fins","openings":[{"kind":"window","x":-0.44,"width":4.6,"height":2.05,"sill":0.32},{"kind":"window","x":5.42,"width":2.75,"height":2.36,"sill":0.15}]},"sunrise":{"type":"wall","width":8.74,"height":2.8,"depth":0.18,"cladding":"stone","openings":[{"kind":"window","x":-2.27,"width":3.64,"height":1.51,"sill":0.96},{"kind":"window","x":2.63,"width":2.37,"height":2.36,"sill":0.15}]},"sunset":{"type":"wall","width":8.74,"height":2.8,"depth":0.18,"cladding":"fins","openings":[{"kind":"window","x":2.86,"width":2.49,"height":2.36,"sill":0.15}]},"bedroom":{"type":"wall","width":8.74,"height":2.8,"depth":0.18,"cladding":"plaster","openings":[{"kind":"passage","x":2.91,"width":1.46,"height":2.44,"sill":0}]},"spa":{"type":"wall","width":5.32,"height":2.8,"depth":0.18,"cladding":"timber","openings":[{"kind":"passage","x":-0.72,"width":1.32,"height":2.44,"sill":0}]},"backdrop":{"type":"wall","width":3.8,"height":2.8,"depth":0.18,"cladding":"plaster","openings":[]},"loggia":{"type":"wall","width":15,"height":2.8,"depth":0.18,"cladding":"fins","openings":[{"kind":"window","x":-4.61,"width":4.02,"height":2.36,"sill":0.15},{"kind":"slider","x":0.73,"width":4.31,"height":2.49,"sill":0},{"kind":"window","x":5.27,"width":3.18,"height":2.03,"sill":0.48}]},"balcony":{"type":"rail","width":14.92,"height":1.08,"style":"glass"},"side":{"type":"rail","width":1.868,"height":1.08,"style":"glass"},"canopy":{"type":"roof","width":15,"depth":9.1,"thickness":0.24,"style":"flat","overhang":1.33}},"rooms":[{"id":"garden","origin":[0,0,0],"items":[{"id":"path","ref":"costa-kiri-site","at":[0,0,0],"exterior":true},{"id":"pines","ref":"costa-kiri-screen","at":[0,0,0],"exterior":true},{"id":"maple","ref":"costa-kiri-acer","at":[-6.39,-0.191,8],"yaw":35,"exterior":true}]},{"id":"lower-shell","origin":[0,0,0],"items":[{"id":"plinth","ref":"plinth","at":[0,0,0]},{"id":"north","ref":"north","at":[0,0,-5.41],"yaw":180},{"id":"west","ref":"west","at":[-7.41,0,0],"yaw":-90},{"id":"east","ref":"east","at":[7.41,0,0],"yaw":90},{"id":"entrance","ref":"entrance","at":[0,0,5.41]}]},{"id":"kitchen","origin":[-4.9,0,-2.27],"items":[{"id":"fridge","ref":"costa-nido-fridge","at":[-1.894,0,-3.043]},{"id":"sink","ref":"costa-nido-sink","at":[-0.544,0,-3.043]},{"id":"range","ref":"costa-nido-range","at":[0.956,0,-3.043]},{"id":"oven","ref":"costa-nido-oven","at":[1.931,0,-3.043]},{"id":"table","ref":"costa-dining","at":[0.39,0,0.18],"yaw":45},{"id":"pendant","ref":"costa-kiri-cocoon","at":[0.39,0.2,0.18]}]},{"id":"living","origin":[0,0,0],"items":[{"id":"alcove","ref":"costa-kiri-tokonoma","at":[-7.311,0,1.81],"yaw":90},{"id":"sofa","ref":"costa-nido-sofa","at":[-4.2,0,4.97],"yaw":180},{"id":"rug","ref":"costa-nido-tables","at":[-4.2,0,2.6],"yaw":180},{"id":"lamp","ref":"costa-nido-lamp","at":[-2.25,0,4.66],"yaw":-112}]},{"id":"fireside","origin":[4.9,0,0.02],"items":[{"id":"hearth","ref":"costa-alto-hearth","at":[2.411,0,0],"yaw":-90},{"id":"settle","ref":"costa-nido-sofa","at":[-1.91,0,0],"yaw":90},{"id":"low-table","ref":"costa-nido-tables","at":[0.38,0,0],"yaw":-90},{"id":"display","ref":"costa-nido-display","at":[-1.43,0,5.29],"yaw":180}]},{"id":"circulation","origin":[0,0,0],"items":[{"id":"flight","ref":"flight","at":[1.35,0,-0.72]},{"id":"deck","ref":"deck","at":[0,3.2,0]},{"id":"guard","ref":"guard","at":[0.569,3.2,-0.72],"yaw":90},{"id":"twin","ref":"guard","at":[2.131,3.2,-0.72],"yaw":90},{"id":"return","ref":"return","at":[1.35,3.2,1.81]}]},{"id":"upper-shell","origin":[0,3.2,0],"items":[{"id":"ridge","ref":"ridge","at":[0,0,-5.41],"yaw":180},{"id":"sunrise","ref":"sunrise","at":[7.41,0,-0.95],"yaw":-90},{"id":"sunset","ref":"sunset","at":[-7.41,0,-0.95],"yaw":90},{"id":"bedroom","ref":"bedroom","at":[-1.43,0,-0.95],"yaw":90},{"id":"spa","ref":"spa","at":[3.43,0,-2.66],"yaw":-90},{"id":"backdrop","ref":"backdrop","at":[5.42,0,0.09]},{"id":"loggia","ref":"loggia","at":[0,0,3.41]},{"id":"balcony","ref":"balcony","at":[0,0,5.419]},{"id":"side","ref":"side","at":[-7.409,0,4.434],"yaw":90},{"id":"end","ref":"side","at":[7.409,0,4.434],"yaw":90},{"id":"canopy","ref":"canopy","at":[0,2.8,-0.95]}]},{"id":"suite","origin":[0,3.2,0],"items":[{"id":"bed","ref":"costa-nido-bed","at":[-7.311,0,0.62],"yaw":90},{"id":"near","ref":"costa-nido-bedside","at":[-7.01,0,1.98],"yaw":90},{"id":"far","ref":"costa-nido-bedside","at":[-7.01,0,-0.74],"yaw":90},{"id":"robe","ref":"costa-nido-wardrobe","at":[-2.75,0,-5.31]},{"id":"drape","ref":"costa-nido-curtains","at":[-4.68,0,3.309],"yaw":180}]},{"id":"bathing","origin":[0,3.2,0],"items":[{"id":"shower","ref":"costa-nido-shower","at":[4.31,0,-5.312]},{"id":"basin","ref":"costa-nido-basin","at":[4.22,0,-0.009],"yaw":180},{"id":"wc","ref":"costa-nido-toilet","at":[5.19,0,-0.009],"yaw":180},{"id":"bath","ref":"costa-kiri-ofuro","at":[6.545,0,-3.416],"yaw":-90},{"id":"bench","ref":"costa-kiri-wash","at":[6.545,0,-3.416],"yaw":-90}]},{"id":"reading","origin":[0,3.2,0],"items":[{"id":"chaise","ref":"costa-nido-sofa","at":[5.3,0,0.19]},{"id":"reading-light","ref":"costa-nido-lamp","at":[6.99,0,0.32],"yaw":-27}]}],"assembly":{"start":250,"step":180,"lift":1.28,"order":["plinth","north","west","east","fridge","sink","range","oven","table","pendant","alcove","sofa","rug","lamp","hearth","settle","low-table","display","flight","entrance","deck","guard","twin","return","ridge","sunrise","sunset","bedroom","spa","backdrop","bed","near","far","robe","drape","shower","basin","wc","bath","bench","chaise","reading-light","loggia","balcony","side","end","canopy"]},"lights":[{"at":[-4.87,2.02,-2.25],"intensity":4.6,"color":"#ffdeba"},{"at":[-4.1,2.44,2.23],"intensity":5.8,"color":"#ffdeba"},{"at":[5.48,1.98,-0.2],"intensity":5.2,"color":"#ffdeba"},{"at":[0.3,2.54,3.86],"intensity":5.8,"color":"#ffdeba"},{"at":[-4.84,5.49,0.41],"intensity":5.7,"color":"#ffdeba"},{"at":[5.7,5.46,-3.48],"intensity":4.8,"color":"#ffdeba"},{"at":[0.12,5.46,-2.4],"intensity":4.8,"color":"#ffdeba"},{"at":[5.84,5.34,2.1],"intensity":4.5,"color":"#ffdeba"}],"shots":[{"name":"Courtyard","ms":3500,"from":[-6.54,16.1,14.2],"end":[3.1,13.66,14.18],"to":[0,0.917,0.91],"fov":51},{"name":"Upper deck","ms":3000,"from":[7.3,16.54,10.8],"end":[1.9,14.6,11.5],"to":[0,3.33,0],"fov":55},{"name":"Lantern","ms":3500,"from":[12,10.4,17.69],"end":[5.72,5.11,17.83],"to":[0,3.1,0.73],"fov":49},{"name":"Savia","ms":3000,"from":[0.48,1.03,16.11],"end":[1.61,1.25,16.74],"to":[4.67,0.283,13.21],"fov":44,"focus":[4.67,0.304,13.21]},{"name":"Entry","ms":2500,"from":[-0.04,1.55,10.14],"end":[0.02,1.45,5.82],"to":[0.38,1.36,1.16],"fov":54},{"name":"Lunch","ms":2500,"from":[-1.31,1.52,0.39],"end":[-2.75,1.39,-0.24],"to":[-4.72,1.32,-3.25],"fov":57},{"name":"Living","ms":2500,"from":[-1.41,1.6,0.32],"end":[-2.71,1.39,0.2],"to":[-5.39,1.16,3.08],"fov":60},{"name":"Bedroom","ms":2000,"from":[-2.03,4.78,-1.95],"end":[-2.44,4.49,-0.2],"to":[-6.33,4.06,0.8],"fov":56},{"name":"Street","ms":3500,"from":[-2.171,1.15,14.69],"end":[-6.575,4.34,20.91],"to":[0.8,2.39,3.73],"fov":49,"focus":[1.27,2.43,4.22]}],"setting":"street"}]}</script>
 <script>
-function createValidator(schema){
-  const requireValue=(condition,path,message)=>{if(!condition)throw new TypeError(path+' · '+message)}
-
-  // Interpret the subset used in the bundled, closed JSON schema. Read the
-  // schema from this package only. Recipes contain data, never module paths.
-  function validate(rule,v,path){
-    const check=(ok,message)=>requireValue(ok,path,message)
-    if(rule.oneOf){
-      const selected=rule.oneOf.find(r=>r.properties.type.const===v?.type)
-      check(selected,'unknown part type')
-      return validate(selected,v,path)
-    }
-    if(rule.enum)return check(rule.enum.includes(v),'expected '+rule.enum.join(' or '))
-    if('const' in rule)return check(v===rule.const,'expected '+rule.const)
-    switch(rule.type){
-      case 'array':
-        check(Array.isArray(v)&&v.length>=rule.minItems&&v.length<=rule.maxItems,'invalid list length')
-        for(let i=0;i<v.length;i++)validate(rule.items,v[i],path+'['+i+']')
-        break
-      case 'object':
-        check(v!==null&&typeof v==='object'&&!Array.isArray(v),'expected object')
-        for(const k of rule.required??[])check(Object.hasOwn(v,k),'missing '+k)
-        if(rule.propertyNames)check(Object.keys(v).length>=rule.minProperties&&Object.keys(v).length<=rule.maxProperties,'part count')
-        for(const [k,value] of Object.entries(v)){
-          if(rule.propertyNames)validate(rule.propertyNames,k,path+' key')
-          const child=rule.propertyNames?rule.additionalProperties:Object.hasOwn(rule.properties,k)&&rule.properties[k]
-          check(child,'unexpected field '+k)
-          validate(child,value,path+'.'+k)
+function createValidator(schema) {
+    const requireValue = (condition, path, message) => { if (!condition)
+        throw new TypeError(path + ' · ' + message); };
+    // Interpret the subset used in the bundled, closed JSON schema. Read the
+    // schema from this package only. Recipes contain data, never module paths.
+    function validate(rule, v, path) {
+        function check(ok, message) { requireValue(ok, path, message); }
+        if (rule.oneOf) {
+            const name = v && typeof v === 'object' && 'type' in v ? v.type : undefined;
+            const selected = rule.oneOf.find(r => r.properties?.type?.const === name);
+            check(selected, 'unknown part type');
+            return validate(selected, v, path);
         }
-        break
-      case 'string':
-        check(typeof v==='string'&&(rule.pattern?new RegExp(rule.pattern).test(v):v.length>=rule.minLength&&v.length<=rule.maxLength),'invalid string')
-        break
-      case 'integer':
-      case 'number':
-        check(Number.isFinite(v)&&v>=rule.minimum&&v<=rule.maximum&&(rule.type!=='integer'||Number.isInteger(v)),
-          'expected '+rule.type+' between '+rule.minimum+' and '+rule.maximum)
-        break
-      case 'boolean':check(typeof v==='boolean','expected boolean');break
-      default:throw Error('Unsupported schema rule')
-    }
-  }
-  function validatePart(id,s){
-    const check=(ok,message)=>requireValue(ok,'parts.'+id,message)
-    if(s.type==='wall'){
-      let edge=-s.width/2
-      for(const a of [...s.openings].sort((a,b)=>a.x-b.x)){
-        check(a.x-a.width/2>=edge+.049999&&a.x+a.width/2<=s.width/2-.049999,'openings need 50 mm between edges')
-        check(a.height+a.sill<=s.height-.049999,'opening exceeds head')
-        if(a.kind!=='window')check(a.sill===0&&a.height>=2.1,'entry needs sill 0 and height ≥ 2.1 m')
-        if(a.kind==='slider')check(a.width>=1.98,'slider needs a wider bay')
-        if(a.kind==='door')check(a.width>=1.04,'door needs a wider bay')
-        edge=a.x+a.width/2
-      }
-    }
-    if(s.type==='floor'&&s.void){
-      const cut=s.void
-      check(Math.abs(cut.x)+cut.width/2<=s.width/2-.1&&Math.abs(cut.z)+cut.depth/2<=s.depth/2-.1,'floor void must leave a 100 mm border')
-    }
-    if(s.type==='stair'){
-      const riser=s.rise/s.steps,tread=s.run/(s.steps-1)
-      check(riser>=.14&&riser<=.19&&tread>=.25&&tread<=.35,'expected riser 140–190 mm and tread 250–350 mm')
-    }
-  }
-  function rotate([x,y,z],yaw=0){
-    const a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
-    return [c*x+s*z,y,c*z-s*x]
-  }
-  const add=(a,b)=>a.map((v,i)=>+(v+b[i]).toFixed(6))
-
-  // Initial validation also checks every named alternative, including ones
-  // that are not selected for this export.
-  function resolveRecipe(input,available,variant){
-    validate(schema,input,'recipe')
-    const recipe=structuredClone(input)
-    const {parts,rooms,assembly,shots}=recipe
-    const unique=(list,path)=>requireValue(list.length===new Set(list).size,path,'duplicate ID')
-    const ids=rooms.flatMap(r=>r.items.map(i=>i.id))
-    unique(ids,'placements')
-    unique(rooms.map(r=>r.id),'rooms')
-    unique(assembly.order,'assembly.order')
-    requireValue(ids.length<=160,'placements','maximum 160')
-    for(const id of assembly.order)requireValue(ids.includes(id),'assembly.order','unknown '+id)
-    const duration=shots.reduce((s,a)=>s+a.ms,0)
-    requireValue(assembly.start+assembly.step*assembly.order.length<duration&&duration<=120000,'assembly','check shot duration and last step')
-    for(const shot of shots){
-      const a=shot.from.map((v,i)=>v-shot.to[i]),b=shot.end.map((v,i)=>v-(shot.focus??shot.to)[i])
-      const d=b.map((v,i)=>v-a[i]),dot=(p,q)=>p.reduce((s,n,i)=>s+n*q[i],0)
-      const t=Math.min(1,Math.max(0,-dot(a,d)/(dot(d,d)||1)))
-      requireValue(Math.hypot(...a.map((v,i)=>v+t*d[i]))>.1,shot.name,'camera crosses target')
-    }
-    for(const [id,s] of Object.entries(parts)){
-      requireValue(!id.startsWith('costa-'),'parts','costa- prefix reserved for assets')
-      validatePart(id,s)
-    }
-    const variants=recipe.variants??[]
-    unique(variants.map(v=>v.id),'variants')
-    for(const v of variants){
-      unique(v.move.map(m=>m.id),v.id)
-      for(const m of v.move)requireValue(ids.includes(m.id),v.id,'unknown placement '+m.id)
-    }
-    const option=variants.find(v=>v.id===variant)
-    if(variant!==undefined)requireValue(option,'variants','unknown '+variant)
-    if(option){
-      recipe.name=option.name
-      Object.assign(recipe.colors,option.colors)
-      if(option.roof)for(const p of Object.values(parts))if(p.type==='roof')p.style=option.roof
-    }
-    const items=rooms.flatMap(r=>r.items.map(base=>{
-      const item={...base,...option?.move.find(m=>m.id===base.id)}
-      requireValue(Object.hasOwn(parts,item.ref)||available.has(item.ref),item.id,'unknown reference '+item.ref)
-      return {...item,room:r.id,at:add(r.origin,rotate(item.at,r.yaw)),yaw:(r.yaw??0)+(item.yaw??0)}
-    }))
-    return {recipe,items,duration}
-  }
-  return {resolveRecipe,rotate,add}
-}
-function checkPlacement(plan,models){
-  // A blocking result is about the specified datum or measured bounds.
-  // The kit cannot determine the support feet or exact silhouette of a GLB.
-  const problems=[]
-  const tolerance=.015
-  const near=(a,b)=>Math.abs(a-b)<=tolerance
-  const error=(p,message)=>problems.push({id:p.id,message,level:'error'})
-  const warn=(p,message)=>problems.push({id:p.id,message:'Approx. '+message,level:'warning'})
-
-  // Local axes are (cos,-sin) and (sin,cos) in the XZ plan. Keep rotated
-  // footprints instead of expanding to world-aligned boxes at every turn.
-  function point(r,x,z){
-    return {x:r.x+r.c*x+r.s*z,z:r.z-r.s*x+r.c*z}
-  }
-  function rect(r,w,d,x=0,z=0){
-    return {...point(r,x,z),c:r.c,s:r.s,w,d}
-  }
-  function contains(r,q,pad=tolerance){
-    const x=q.x-r.x,z=q.z-r.z
-    return Math.abs(r.c*x-r.s*z)<=r.w/2+pad&&Math.abs(r.s*x+r.c*z)<=r.d/2+pad
-  }
-  function overlaps(a,b,margin=tolerance){
-    // Separating axes of both rectangles. Tangency is allowed.
-    const c=Math.abs(a.c*b.c+a.s*b.s),s=Math.abs(a.s*b.c-a.c*b.s)
-    const dx=2*(a.x-b.x),dz=2*(a.z-b.z),m=2*margin
-    return Math.abs(dx*a.c-dz*a.s)<a.w+b.w*c+b.d*s-m&&
-      Math.abs(dx*a.s+dz*a.c)<a.d+b.w*s+b.d*c-m&&
-      Math.abs(dx*b.c-dz*b.s)<b.w+a.w*c+a.d*s-m&&
-      Math.abs(dx*b.s+dz*b.c)<b.d+a.w*s+a.d*c-m
-  }
-  const vertical=(a,b)=>Math.min(a.top,b.top)-Math.max(a.bottom,b.bottom)>tolerance
-  const floors=[],walls=[],roofs=[],stairs=[],rails=[],contents=[]
-
-  for(const {id,ref,at,yaw=0,exterior} of plan.items){
-    const a=yaw*Math.PI/180
-    const origin={x:at[0],z:at[2],c:Math.cos(a),s:Math.sin(a)}
-    const y=at[1],part=plan.recipe.parts[ref]
-    if(!part){
-      // Exterior site and canopy bounds intentionally surround the house.
-      if(exterior)continue
-      const model=models[ref]
-      if(!model){warn({id},'check skipped. Model dimensions unavailable.');continue}
-      // The GLB origin is centred on its ground plane. Its contact datum
-      // can be elsewhere, e.g. the back edge, wall mount or pendant drop.
-      const {size:[w,h,d],pivot:[x,dy,z]}=model
-      contents.push({...rect(origin,w,d,x,z),id,ref,y,origin,bottom:y+dy,top:y+dy+h})
-      continue
-    }
-    const {type,width,depth,thickness,height,run,rise}=part
-    const p={...rect(origin,width,depth??run??.08),id,part,y,bottom:y,top:y+(height??rise??thickness)}
-    if(type==='floor'){
-      p.bottom=y-thickness
-      p.top=y
-      const v=part.void
-      p.panels=[rect(p,p.w,p.d)]
-      if(v){
-        p.hole=rect(p,v.width,v.depth,v.x,v.z)
-        // Modelling four solid strips catches narrow overlaps that a
-        // centre test misses, including stairs that miss the cut by 2 cm.
-        const left=v.x-v.width/2,right=v.x+v.width/2
-        const back=v.z-v.depth/2,front=v.z+v.depth/2
-        p.panels=[
-          rect(p,width/2+left,depth,(left-width/2)/2),
-          rect(p,width/2-right,depth,(right+width/2)/2),
-          rect(p,v.width,depth/2+back,v.x,(back-depth/2)/2),
-          rect(p,v.width,depth/2-front,v.x,(front+depth/2)/2)
-        ]
-      }
-      floors.push(p)
-    }else if(type==='wall')walls.push(p)
-    else if(type==='roof')roofs.push(p)
-    else if(type==='stair')stairs.push(p)
-    else if(type==='rail')rails.push(p)
-  }
-
-  const supports=(f,q)=>contains(f,q)&&(!f.hole||!contains(f.hole,q,-tolerance))
-  const slabHits=(f,r)=>f.panels.some(panel=>overlaps(panel,r))
-  const ceilings=[...floors,...roofs]
-  function floorCheck(p){
-    const level=floors.filter(f=>near(f.y,p.y))
-    if(!level.length){
-      error(p,'No floor at the placement height.')
-      return
-    }
-    const supported=q=>level.some(f=>supports(f,q))
-    const cut=level.find(f=>f.hole&&overlaps(f.hole,p))
-    if(!supported(p)){
-      error(p,cut&&contains(cut.hole,p)?'Centre lies over the floor opening.':'Centre lies outside the floor.')
-      return
-    }
-    // Support may come from adjacent slabs. Test the perimeter too, but
-    // overhangs and intentionally recessed furniture are advisory.
-    for(const u of [-.5,0,.5])for(const v of [-.5,0,.5]){
-      if(!supported(point(p,p.w*u,p.d*v))){
-        warn(p,'footprint extends '+(cut?'over the floor opening.':'past the floor edge.'))
-        return
-      }
-    }
-    if(cut&&!level.some(f=>f!==cut&&overlaps(f,p)))warn(p,'footprint spans a floor opening.')
-  }
-
-  for(const p of [...walls,...rails,...stairs])floorCheck(p)
-  const fittings=new Set(['costa-nido-slider','costa-nido-veranda','costa-nido-sash'])
-  for(const p of contents){
-    // A ceiling-hung pendant and a wall-hung washlet do not touch the
-    // slab. Check the mounting surface rather than the GLB minimum Y.
-    if(p.ref==='costa-kiri-cocoon'){
-      if(!ceilings.some(f=>near(f.bottom,p.top)&&supports(f,p)))error(p,'Pendant top misses the ceiling.')
-      continue
-    }
-    if(fittings.has(p.ref)&&!walls.some(w=>vertical(w,p)&&contains(w,p.origin,.045)))
-      warn(p,'opening insert is away from the wall.')
-    if(p.ref==='costa-nido-sash')continue
-    floorCheck(p)
-    if(['costa-nido-toilet','costa-nido-towel'].includes(p.ref)&&
-      !walls.some(w=>vertical(w,p)&&contains(w,p.origin,.045)))warn(p,'mounting point is away from the wall.')
-    const above=ceilings.find(f=>f.bottom>p.y+tolerance&&p.top>f.bottom+tolerance&&
-      (f.panels?slabHits(f,p):overlaps(f,p)))
-    if(above)error(p,'Model bounds exceed the underside of '+above.id+'.')
-  }
-  for(const roof of roofs){
-    if(!walls.some(w=>near(w.top,roof.y)&&overlaps(w,roof)))
-      error(roof,'No wall head meets the roof base.')
-  }
-  for(const f of floors){
-    if(floors.some(b=>b.y<f.bottom&&overlaps(b,f))&&
-      !walls.some(w=>near(w.top,f.bottom)&&slabHits(f,w)))
-      warn(f,'upper slab has no wall head at its underside.')
-  }
-
-  // Use the actual open configuration of the Trazo wall builder. Windows
-  // and the parked portions of sliders remain barriers in the plan.
-  const obstacles=[...contents,...rails,...stairs,...walls]
-  for(const wall of walls){
-    const above=ceilings.find(f=>f.bottom>wall.y+tolerance&&wall.top>f.bottom+tolerance&&
-      (f.panels?slabHits(f,wall):overlaps(f,wall)))
-    if(above)error(wall,'Wall head crosses the underside of '+above.id+'.')
-    const paths=[]
-    for(const {x,width:w,height,kind} of wall.part.openings){
-      if(kind==='window')continue
-      const single=kind==='door'&&w<=1.35
-      const span=kind==='slider'?(w-.072)/2:kind==='passage'?w:single?w-.12:Math.min(w,2.48)-.168
-      const centre=x-(single?.024:0)
-      const route=rect(wall,span,wall.d,centre)
-      const approach=rect(wall,Math.min(.8,span-.06),wall.d+.76,centre)
-      const leaves=[]
-      if(kind==='door'){
-        const opening=Math.min(w,2.48)-.072
-        const length=opening/(single?1:2)-.01
-        for(const s of single?[1]:[-1,1]){
-          leaves.push(rect(wall,.048,length,x+s*(opening-.048)/2,-wall.d/2+.037+length/2))
+        if (rule.enum)
+            return check(rule.enum.includes(v), 'expected ' + rule.enum.join(' or '));
+        if ('const' in rule)
+            return check(v === rule.const, 'expected ' + rule.const);
+        switch (rule.type) {
+            case 'array':
+                check(Array.isArray(v) && v.length >= (rule.minItems ?? 0) && v.length <= (rule.maxItems ?? Infinity), 'invalid list length');
+                if (!rule.items)
+                    throw Error('Missing item rule');
+                for (let i = 0; i < v.length; i++)
+                    validate(rule.items, v[i], path + '[' + i + ']');
+                break;
+            case 'object':
+                check(v !== null && typeof v === 'object' && !Array.isArray(v), 'expected object');
+                for (const k of rule.required ?? [])
+                    check(Object.hasOwn(v, k), 'missing ' + k);
+                if (rule.propertyNames)
+                    check(Object.keys(v).length >= (rule.minProperties ?? 0) && Object.keys(v).length <= (rule.maxProperties ?? Infinity), 'part count');
+                for (const [k, value] of Object.entries(v)) {
+                    if (rule.propertyNames)
+                        validate(rule.propertyNames, k, path + ' key');
+                    const child = rule.propertyNames ? rule.additionalProperties : rule.properties && Object.hasOwn(rule.properties, k) && rule.properties[k];
+                    check(child && typeof child === 'object', 'unexpected field ' + k);
+                    validate(child, value, path + '.' + k);
+                }
+                break;
+            case 'string':
+                check(typeof v === 'string' && (rule.pattern ? new RegExp(rule.pattern).test(v) : v.length >= (rule.minLength ?? 0) && v.length <= (rule.maxLength ?? Infinity)), 'invalid string');
+                break;
+            case 'integer':
+            case 'number':
+                check(typeof v === 'number' && Number.isFinite(v) && v >= (rule.minimum ?? -Infinity) && v <= (rule.maximum ?? Infinity) && (rule.type !== 'integer' || Number.isInteger(v)), 'expected ' + rule.type + ' between ' + rule.minimum + ' and ' + rule.maximum);
+                break;
+            case 'boolean':
+                check(typeof v === 'boolean', 'expected boolean');
+                break;
+            default: throw Error('Unsupported schema rule');
         }
-      }
-      paths.push({kind,route,approach,leaves,top:wall.y+height-(kind==='passage'?0:.048)})
     }
-    for(const p of obstacles){
-      if(p===wall||!vertical(wall,p)||fittings.has(p.ref))continue
-      const inWall=overlaps(wall,p)
-      const door=paths.find(b=>p.bottom<b.top-tolerance&&overlaps(b.route,p))
-      if(door){
-        error(p,'Footprint blocks the '+door.kind+' in '+wall.id+'.')
-      }else if(inWall&&!p.part){
-        if(contains(wall,p)||overlaps(wall,p,.064))error(p,'Model bounds cross wall '+wall.id+'.')
-        else warn(p,'footprint touches wall '+wall.id+'.')
-      }else if(inWall&&p.part?.type==='stair'){
-        error(p,'Stair footprint crosses wall '+wall.id+'.')
-      }else if(inWall&&p.part?.type==='wall'&&p.id<wall.id&&
-        Math.abs(p.c*wall.s-p.s*wall.c)<.001&&overlaps(wall,p,.07)){
-        error(wall,'Wall overlaps the run of '+p.id+'.')
-      }else{
-        const close=paths.find(b=>p.bottom<b.top-tolerance&&
-          (overlaps(b.approach,p)||b.leaves.some(r=>overlaps(r,p))))
-        if(close)warn(p,'footprint may obstruct the '+close.kind+' at '+wall.id+'.')
-      }
+    function validatePart(id, s) {
+        const check = (ok, message) => requireValue(ok, 'parts.' + id, message);
+        if (s.type === 'wall') {
+            let edge = -s.width / 2;
+            for (const a of [...s.openings].sort((a, b) => a.x - b.x)) {
+                check(a.x - a.width / 2 >= edge + .049999 && a.x + a.width / 2 <= s.width / 2 - .049999, 'openings need 50 mm between edges');
+                check(a.height + a.sill <= s.height - .049999, 'opening exceeds head');
+                if (a.kind !== 'window')
+                    check(a.sill === 0 && a.height >= 2.1, 'entry needs sill 0 and height ≥ 2.1 m');
+                if (a.kind === 'slider')
+                    check(a.width >= 1.98, 'slider needs a wider bay');
+                if (a.kind === 'door')
+                    check(a.width >= 1.04, 'door needs a wider bay');
+                edge = a.x + a.width / 2;
+            }
+        }
+        if (s.type === 'floor' && s.void) {
+            const cut = s.void;
+            check(Math.abs(cut.x) + cut.width / 2 <= s.width / 2 - .1 && Math.abs(cut.z) + cut.depth / 2 <= s.depth / 2 - .1, 'floor void must leave a 100 mm border');
+        }
+        if (s.type === 'stair') {
+            const riser = s.rise / s.steps, tread = s.run / (s.steps - 1);
+            check(riser >= .14 && riser <= .19 && tread >= .25 && tread <= .35, 'expected riser 140–190 mm and tread 250–350 mm');
+        }
     }
-  }
-
-  for(const flight of stairs){
-    const upper=floors.filter(f=>near(f.y,flight.top))
-    if(!upper.length){
-      error(flight,'Stair rise misses the upper floor level.')
-      continue
+    function rotate([x, y, z], yaw = 0) {
+        const a = yaw * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+        return [c * x + s * z, y, c * z - s * x];
     }
-    // The last rise is at local -run/2. Check the opening, the first
-    // 300 mm of the landing and the guards across the arrival route.
-    const landing=rect(flight,flight.w-.1,.3,0,-flight.d/2-.15)
-    const clash=upper.find(f=>slabHits(f,flight))
-    if(clash)error(flight,'Stair does not fit the opening in '+clash.id+'.')
-    const foot=rect(flight,flight.w-.1,.3,0,flight.d/2+.15)
-    const exits=[-.5,0,.5].flatMap(i=>[.145,-.145].map(z=>point(landing,i*landing.w,z)))
-    if(exits.some(q=>!upper.some(f=>supports(f,q))))error(flight,'No landing at the upper stair exit.')
-    for(const p of [...rails,...walls,...contents]){
-      if(p.top<=flight.y+tolerance||p.bottom>=flight.top+1.98)continue
-      if(p.top>flight.top+tolerance&&overlaps(landing,p))
-        error(p,'Footprint blocks the landing of '+flight.id+'.')
-      else if(p.bottom<flight.y+1.98&&overlaps(foot,p))
-        error(p,'Footprint blocks the foot of '+flight.id+'.')
-      else if(!p.part&&overlaps(flight,p)){
-        // Objects can fit under the high end. Only call it a conflict
-        // when the tread at the model centre runs through its bounds.
-        const {steps,rise,run}=flight.part
-        const z=(p.x-flight.x)*flight.s+(p.z-flight.z)*flight.c
-        const tread=flight.y+(1+Math.floor((.5-z/run)*(steps-1)))*rise/steps
-        if(contains(flight,p,-.08)&&p.top>tread-tolerance&&p.bottom<tread+tolerance)
-          error(p,'Model bounds cross a tread of '+flight.id+'.')
-        else warn(p,'footprint may obstruct stair '+flight.id+'.')
-      }
+    const add = (a, b) => {
+        const sum = (i) => +(a[i] + b[i]).toFixed(6);
+        return [sum(0), sum(1), sum(2)];
+    };
+    // Initial validation also checks every named alternative, including ones
+    // that are not selected for this export.
+    function checkRecipe(input) { validate(schema, input, 'recipe'); }
+    function resolveRecipe(input, available, variant) {
+        checkRecipe(input);
+        const recipe = structuredClone(input);
+        const { parts, rooms, assembly, shots } = recipe;
+        const unique = (list, path) => requireValue(list.length === new Set(list).size, path, 'duplicate ID');
+        const ids = rooms.flatMap(r => r.items.map(i => i.id));
+        unique(ids, 'placements');
+        unique(rooms.map(r => r.id), 'rooms');
+        unique(assembly.order, 'assembly.order');
+        requireValue(ids.length <= 160, 'placements', 'maximum 160');
+        for (const id of assembly.order)
+            requireValue(ids.includes(id), 'assembly.order', 'unknown ' + id);
+        const duration = shots.reduce((s, a) => s + a.ms, 0);
+        requireValue(assembly.start + assembly.step * assembly.order.length < duration && duration <= 120000, 'assembly', 'check shot duration and last step');
+        for (const shot of shots) {
+            const a = shot.from.map((v, i) => v - shot.to[i]), b = shot.end.map((v, i) => v - (shot.focus ?? shot.to)[i]);
+            const d = b.map((v, i) => v - a[i]), dot = (p, q) => p.reduce((s, n, i) => s + n * q[i], 0);
+            const t = Math.min(1, Math.max(0, -dot(a, d) / (dot(d, d) || 1)));
+            requireValue(Math.hypot(...a.map((v, i) => v + t * d[i])) > .1, shot.name, 'camera crosses target');
+        }
+        for (const [id, s] of Object.entries(parts)) {
+            requireValue(!id.startsWith('costa-'), 'parts', 'costa- prefix reserved for assets');
+            validatePart(id, s);
+        }
+        const variants = recipe.variants ?? [];
+        unique(variants.map(v => v.id), 'variants');
+        for (const v of variants) {
+            unique(v.move.map(m => m.id), v.id);
+            for (const m of v.move)
+                requireValue(ids.includes(m.id), v.id, 'unknown placement ' + m.id);
+        }
+        const option = variants.find(v => v.id === variant);
+        if (variant !== undefined)
+            requireValue(option, 'variants', 'unknown ' + variant);
+        if (option) {
+            recipe.name = option.name;
+            Object.assign(recipe.colors, option.colors);
+            if (option.roof)
+                for (const p of Object.values(parts))
+                    if (p.type === 'roof')
+                        p.style = option.roof;
+        }
+        const items = rooms.flatMap(r => r.items.map(base => {
+            const item = { ...base, ...option?.move.find(m => m.id === base.id) };
+            requireValue(Object.hasOwn(parts, item.ref) || available.has(item.ref), item.id, 'unknown reference ' + item.ref);
+            return { ...item, room: r.id, at: add(r.origin, rotate(item.at, r.yaw)), yaw: (r.yaw ?? 0) + (item.yaw ?? 0) };
+        }));
+        return { recipe, items, duration };
     }
-  }
-
-  // A small edge overlap can be intentional. Flag coincident centres or
-  // deep overlaps only. The bathing kit wraps the tub and the table set
-  // contains an oversized rug, so neither fills its own bounds.
-  const loose=contents.filter(p=>!fittings.has(p.ref)&&
-    p.ref!=='costa-kiri-wash'&&p.ref!=='costa-nido-tables')
-  for(let i=0;i<loose.length;i++)for(let j=0;j<i;j++){
-    const p=loose[i],other=loose[j]
-    if(vertical(p,other)&&contains(p,other,-.02)&&contains(other,p,-.02))
-      warn(p,'footprint overlaps '+other.id+'.')
-  }
-  return problems.sort((a,b)=>Number(a.level==='warning')-Number(b.level==='warning'))
+    return { resolveRecipe, rotate, add };
 }
-function terrace(design,depth){
-  const items=new Map(design.rooms.flatMap(r=>r.items).map(i=>[i.id,i]))
-  const p=design.parts
-  const round=n=>+n.toFixed(5)
-  if(!['trazo','alameda'].includes(design.id)||
-    !['deck','loggia','sunrise','sunset','bedroom','side','end','canopy','drape'].every(id=>items.has(id))||
-    !['loggia','sunrise','sunset','bedroom'].every(id=>p[id]?.type==='wall'&&items.get(id).ref===id)||
-    p.deck?.type!=='floor'||p.side?.type!=='rail'||p.canopy?.type!=='roof')return null
-  const loggia=items.get('loggia')
-  const deck=items.get('deck')
-  const origin=id=>design.rooms.find(r=>r.items.includes(items.get(id)))
-  if(origin('deck').yaw||origin('loggia').yaw||deck.yaw||loggia.yaw||
-     !['sunrise','sunset','bedroom'].every(id=>Math.abs(items.get(id).yaw)===90))return null
-  const edge=origin('deck').origin[2]+deck.at[2]+p.deck.depth/2
-  const current=round(edge-origin('loggia').origin[2]-loggia.at[2]-p.loggia.depth/2)
-  if(depth===undefined)return current
-  const move=current-depth
-  for(const id of ['loggia','drape'])items.get(id).at[2]=round(items.get(id).at[2]+move)
-  for(const id of ['sunrise','sunset','bedroom','side','end','canopy']){
-    const item=items.get(id)
-    item.at[2]=round(item.at[2]+move/2)
-  }
-  p.side.width=round(p.side.width-move)
-  p.canopy.depth=round(p.canopy.depth+move)
-  for(const id of ['sunrise','sunset','bedroom']){
-    const part=p[id]
-    part.width=round(part.width+move)
-    for(const bay of part.openings)bay.x=round(bay.x+move/2*Math.sign(items.get(id).yaw))
-  }
-  return depth
+function checkPlacement(plan, models) {
+    // A blocking result is about the specified datum or measured bounds.
+    // The kit cannot determine the support feet or exact silhouette of a GLB.
+    const problems = [];
+    const tolerance = .015;
+    const near = (a, b) => Math.abs(a - b) <= tolerance;
+    const error = (p, message) => problems.push({ id: p.id, message, level: 'error' });
+    const warn = (p, message) => problems.push({ id: p.id, message: 'Approx. ' + message, level: 'warning' });
+    // Local axes are (cos,-sin) and (sin,cos) in the XZ plan. Keep rotated
+    // footprints instead of expanding to world-aligned boxes at every turn.
+    function point(r, x, z) {
+        return { x: r.x + r.c * x + r.s * z, z: r.z - r.s * x + r.c * z };
+    }
+    function rect(r, w, d, x = 0, z = 0) {
+        return { ...point(r, x, z), c: r.c, s: r.s, w, d };
+    }
+    function contains(r, q, pad = tolerance) {
+        const x = q.x - r.x, z = q.z - r.z;
+        return Math.abs(r.c * x - r.s * z) <= r.w / 2 + pad && Math.abs(r.s * x + r.c * z) <= r.d / 2 + pad;
+    }
+    function overlaps(a, b, margin = tolerance) {
+        // Separating axes of both rectangles. Tangency is allowed.
+        const c = Math.abs(a.c * b.c + a.s * b.s), s = Math.abs(a.s * b.c - a.c * b.s);
+        const dx = 2 * (a.x - b.x), dz = 2 * (a.z - b.z), m = 2 * margin;
+        return Math.abs(dx * a.c - dz * a.s) < a.w + b.w * c + b.d * s - m &&
+            Math.abs(dx * a.s + dz * a.c) < a.d + b.w * s + b.d * c - m &&
+            Math.abs(dx * b.c - dz * b.s) < b.w + a.w * c + a.d * s - m &&
+            Math.abs(dx * b.s + dz * b.c) < b.d + a.w * s + a.d * c - m;
+    }
+    const vertical = (a, b) => Math.min(a.top, b.top) - Math.max(a.bottom, b.bottom) > tolerance;
+    const floors = [], walls = [], roofs = [], stairs = [], rails = [], contents = [];
+    for (const { id, ref, at, yaw = 0, exterior } of plan.items) {
+        const a = yaw * Math.PI / 180;
+        const origin = { x: at[0], z: at[2], c: Math.cos(a), s: Math.sin(a) };
+        const y = at[1], part = plan.recipe.parts[ref];
+        if (!part) {
+            // Exterior site and canopy bounds intentionally surround the house.
+            if (exterior)
+                continue;
+            const model = models[ref];
+            if (!model) {
+                warn({ id }, 'check skipped. Model dimensions unavailable.');
+                continue;
+            }
+            // The GLB origin is centred on its ground plane. Its contact datum
+            // can be elsewhere, e.g. the back edge, wall mount or pendant drop.
+            const { size: [w, h, d], pivot: [x, dy, z] } = model;
+            contents.push({ ...rect(origin, w, d, x, z), id, ref, y, origin, bottom: y + dy, top: y + dy + h });
+            continue;
+        }
+        const { type, width } = part;
+        const depth = 'depth' in part ? part.depth : type === 'stair' ? part.run : .08;
+        const height = 'height' in part ? part.height : type === 'stair' ? part.rise : part.thickness;
+        const volume = { ...rect(origin, width, depth), id, y, bottom: y, top: y + height };
+        if (type === 'floor') {
+            const p = { ...volume, panels: [], bottom: y - part.thickness };
+            p.top = y;
+            const v = part.void;
+            p.panels = [rect(p, p.w, p.d)];
+            if (v) {
+                p.hole = rect(p, v.width, v.depth, v.x, v.z);
+                // Modelling four solid strips catches narrow overlaps that a
+                // centre test misses, including stairs that miss the cut by 2 cm.
+                const left = v.x - v.width / 2, right = v.x + v.width / 2;
+                const back = v.z - v.depth / 2, front = v.z + v.depth / 2;
+                p.panels = [
+                    rect(p, width / 2 + left, depth, (left - width / 2) / 2),
+                    rect(p, width / 2 - right, depth, (right + width / 2) / 2),
+                    rect(p, v.width, depth / 2 + back, v.x, (back - depth / 2) / 2),
+                    rect(p, v.width, depth / 2 - front, v.x, (front + depth / 2) / 2)
+                ];
+            }
+            floors.push(p);
+        }
+        else if (type === 'wall')
+            walls.push({ ...volume, part });
+        else if (type === 'roof')
+            roofs.push(volume);
+        else if (type === 'stair')
+            stairs.push({ ...volume, part });
+        else if (type === 'rail')
+            rails.push({ ...volume, part });
+    }
+    const supports = (f, q) => contains(f, q) && (!f.hole || !contains(f.hole, q, -tolerance));
+    const slabHits = (f, r) => f.panels.some(panel => overlaps(panel, r));
+    const ceilings = [...floors, ...roofs];
+    function floorCheck(p) {
+        const level = floors.filter(f => near(f.y, p.y));
+        if (!level.length) {
+            error(p, 'No floor at the placement height.');
+            return;
+        }
+        const supported = (q) => level.some(f => supports(f, q));
+        const cut = level.find(f => f.hole && overlaps(f.hole, p));
+        if (!supported(p)) {
+            error(p, cut?.hole && contains(cut.hole, p) ? 'Centre lies over the floor opening.' : 'Centre lies outside the floor.');
+            return;
+        }
+        // Support may come from adjacent slabs. Test the perimeter too, but
+        // overhangs and intentionally recessed furniture are advisory.
+        for (const u of [-.5, 0, .5])
+            for (const v of [-.5, 0, .5]) {
+                if (!supported(point(p, p.w * u, p.d * v))) {
+                    warn(p, 'footprint extends ' + (cut ? 'over the floor opening.' : 'past the floor edge.'));
+                    return;
+                }
+            }
+        if (cut && !level.some(f => f !== cut && overlaps(f, p)))
+            warn(p, 'footprint spans a floor opening.');
+    }
+    for (const p of [...walls, ...rails, ...stairs])
+        floorCheck(p);
+    const fittings = new Set(['costa-nido-slider', 'costa-nido-veranda', 'costa-nido-sash']);
+    for (const p of contents) {
+        // A ceiling-hung pendant and a wall-hung washlet do not touch the
+        // slab. Check the mounting surface rather than the GLB minimum Y.
+        if (p.ref === 'costa-kiri-cocoon') {
+            if (!ceilings.some(f => near(f.bottom, p.top) && supports(f, p)))
+                error(p, 'Pendant top misses the ceiling.');
+            continue;
+        }
+        if (fittings.has(p.ref) && !walls.some(w => vertical(w, p) && contains(w, p.origin, .045)))
+            warn(p, 'opening insert is away from the wall.');
+        if (p.ref === 'costa-nido-sash')
+            continue;
+        floorCheck(p);
+        if (['costa-nido-toilet', 'costa-nido-towel'].includes(p.ref) &&
+            !walls.some(w => vertical(w, p) && contains(w, p.origin, .045)))
+            warn(p, 'mounting point is away from the wall.');
+        const above = ceilings.find(f => f.bottom > p.y + tolerance && p.top > f.bottom + tolerance &&
+            (f.panels ? slabHits(f, p) : overlaps(f, p)));
+        if (above)
+            error(p, 'Model bounds exceed the underside of ' + above.id + '.');
+    }
+    for (const roof of roofs) {
+        if (!walls.some(w => near(w.top, roof.y) && overlaps(w, roof)))
+            error(roof, 'No wall head meets the roof base.');
+    }
+    for (const f of floors) {
+        if (floors.some(b => b.y < f.bottom && overlaps(b, f)) &&
+            !walls.some(w => near(w.top, f.bottom) && slabHits(f, w)))
+            warn(f, 'upper slab has no wall head at its underside.');
+    }
+    // Use the actual open configuration of the Trazo wall builder. Windows
+    // and the parked portions of sliders remain barriers in the plan.
+    const obstacles = [...contents, ...rails, ...stairs, ...walls];
+    for (const wall of walls) {
+        const above = ceilings.find(f => f.bottom > wall.y + tolerance && wall.top > f.bottom + tolerance &&
+            (f.panels ? slabHits(f, wall) : overlaps(f, wall)));
+        if (above)
+            error(wall, 'Wall head crosses the underside of ' + above.id + '.');
+        const paths = [];
+        for (const { x, width: w, height, kind } of wall.part.openings) {
+            if (kind === 'window')
+                continue;
+            const single = kind === 'door' && w <= 1.35;
+            const span = kind === 'slider' ? (w - .072) / 2 : kind === 'passage' ? w : single ? w - .12 : Math.min(w, 2.48) - .168;
+            const centre = x - (single ? .024 : 0);
+            const route = rect(wall, span, wall.d, centre);
+            const approach = rect(wall, Math.min(.8, span - .06), wall.d + .76, centre);
+            const leaves = [];
+            if (kind === 'door') {
+                const opening = Math.min(w, 2.48) - .072;
+                const length = opening / (single ? 1 : 2) - .01;
+                for (const s of single ? [1] : [-1, 1]) {
+                    leaves.push(rect(wall, .048, length, x + s * (opening - .048) / 2, -wall.d / 2 + .037 + length / 2));
+                }
+            }
+            paths.push({ kind, route, approach, leaves, top: wall.y + height - (kind === 'passage' ? 0 : .048) });
+        }
+        for (const p of obstacles) {
+            if (p === wall || !vertical(wall, p) || fittings.has(p.ref))
+                continue;
+            const inWall = overlaps(wall, p);
+            const door = paths.find(b => p.bottom < b.top - tolerance && overlaps(b.route, p));
+            if (door) {
+                error(p, 'Footprint blocks the ' + door.kind + ' in ' + wall.id + '.');
+            }
+            else if (inWall && !p.part) {
+                if (contains(wall, p) || overlaps(wall, p, .064))
+                    error(p, 'Model bounds cross wall ' + wall.id + '.');
+                else
+                    warn(p, 'footprint touches wall ' + wall.id + '.');
+            }
+            else if (inWall && p.part?.type === 'stair') {
+                error(p, 'Stair footprint crosses wall ' + wall.id + '.');
+            }
+            else if (inWall && p.part?.type === 'wall' && p.id < wall.id &&
+                Math.abs(p.c * wall.s - p.s * wall.c) < .001 && overlaps(wall, p, .07)) {
+                error(wall, 'Wall overlaps the run of ' + p.id + '.');
+            }
+            else {
+                const close = paths.find(b => p.bottom < b.top - tolerance &&
+                    (overlaps(b.approach, p) || b.leaves.some(r => overlaps(r, p))));
+                if (close)
+                    warn(p, 'footprint may obstruct the ' + close.kind + ' at ' + wall.id + '.');
+            }
+        }
+    }
+    for (const flight of stairs) {
+        const upper = floors.filter(f => near(f.y, flight.top));
+        if (!upper.length) {
+            error(flight, 'Stair rise misses the upper floor level.');
+            continue;
+        }
+        // The last rise is at local -run/2. Check the opening, the first
+        // 300 mm of the landing and the guards across the arrival route.
+        const landing = rect(flight, flight.w - .1, .3, 0, -flight.d / 2 - .15);
+        const clash = upper.find(f => slabHits(f, flight));
+        if (clash)
+            error(flight, 'Stair does not fit the opening in ' + clash.id + '.');
+        const foot = rect(flight, flight.w - .1, .3, 0, flight.d / 2 + .15);
+        const exits = [-.5, 0, .5].flatMap(i => [.145, -.145].map(z => point(landing, i * landing.w, z)));
+        if (exits.some(q => !upper.some(f => supports(f, q))))
+            error(flight, 'No landing at the upper stair exit.');
+        for (const p of [...rails, ...walls, ...contents]) {
+            if (p.top <= flight.y + tolerance || p.bottom >= flight.top + 1.98)
+                continue;
+            if (p.top > flight.top + tolerance && overlaps(landing, p))
+                error(p, 'Footprint blocks the landing of ' + flight.id + '.');
+            else if (p.bottom < flight.y + 1.98 && overlaps(foot, p))
+                error(p, 'Footprint blocks the foot of ' + flight.id + '.');
+            else if (!p.part && overlaps(flight, p)) {
+                // Objects can fit under the high end. Only call it a conflict
+                // when the tread at the model centre runs through its bounds.
+                const { steps, rise, run } = flight.part;
+                const z = (p.x - flight.x) * flight.s + (p.z - flight.z) * flight.c;
+                const tread = flight.y + (1 + Math.floor((.5 - z / run) * (steps - 1))) * rise / steps;
+                if (contains(flight, p, -.08) && p.top > tread - tolerance && p.bottom < tread + tolerance)
+                    error(p, 'Model bounds cross a tread of ' + flight.id + '.');
+                else
+                    warn(p, 'footprint may obstruct stair ' + flight.id + '.');
+            }
+        }
+    }
+    // A small edge overlap can be intentional. Flag coincident centres or
+    // deep overlaps only. The bathing kit wraps the tub and the table set
+    // contains an oversized rug, so neither fills its own bounds.
+    const loose = contents.filter(p => !fittings.has(p.ref) &&
+        p.ref !== 'costa-kiri-wash' && p.ref !== 'costa-nido-tables');
+    for (let i = 0; i < loose.length; i++)
+        for (let j = 0; j < i; j++) {
+            const p = loose[i], other = loose[j];
+            if (vertical(p, other) && contains(p, other, -.02) && contains(other, p, -.02))
+                warn(p, 'footprint overlaps ' + other.id + '.');
+        }
+    return problems.sort((a, b) => Number(a.level === 'warning') - Number(b.level === 'warning'));
+}
+function terrace(design, depth) {
+    const items = new Map(design.rooms.flatMap(r => r.items).map(i => [i.id, i]));
+    const p = design.parts;
+    const round = (n) => +n.toFixed(5);
+    if (!['trazo', 'alameda'].includes(design.id) ||
+        !['deck', 'loggia', 'sunrise', 'sunset', 'bedroom', 'side', 'end', 'canopy', 'drape'].every(id => items.has(id)) ||
+        !['loggia', 'sunrise', 'sunset', 'bedroom'].every(id => p[id]?.type === 'wall' && items.get(id)?.ref === id) ||
+        p.loggia?.type !== 'wall' || p.deck?.type !== 'floor' || p.side?.type !== 'rail' || p.canopy?.type !== 'roof')
+        return null;
+    const get = (id) => { const value = items.get(id); if (!value)
+        throw Error('Missing terrace item ' + id); return value; };
+    const loggia = get('loggia');
+    const deck = get('deck');
+    const origin = (id) => { const room = design.rooms.find(r => r.items.includes(get(id))); if (!room)
+        throw Error('Missing room ' + id); return room; };
+    if (origin('deck').yaw || origin('loggia').yaw || deck.yaw || loggia.yaw ||
+        !['sunrise', 'sunset', 'bedroom'].every(id => Math.abs(get(id).yaw ?? NaN) === 90))
+        return null;
+    const edge = origin('deck').origin[2] + deck.at[2] + p.deck.depth / 2;
+    const current = round(edge - origin('loggia').origin[2] - loggia.at[2] - p.loggia.depth / 2);
+    if (depth === undefined)
+        return current;
+    const move = current - depth;
+    for (const id of ['loggia', 'drape'])
+        get(id).at[2] = round(get(id).at[2] + move);
+    for (const id of ['sunrise', 'sunset', 'bedroom', 'side', 'end', 'canopy']) {
+        const item = get(id);
+        item.at[2] = round(item.at[2] + move / 2);
+    }
+    p.side.width = round(p.side.width - move);
+    p.canopy.depth = round(p.canopy.depth + move);
+    for (const id of ['sunrise', 'sunset', 'bedroom']) {
+        const part = p[id];
+        if (part.type !== 'wall')
+            throw Error('Expected terrace wall ' + id);
+        part.width = round(part.width + move);
+        for (const bay of part.openings)
+            bay.x = round(bay.x + move / 2 * Math.sign(get(id).yaw ?? 0));
+    }
+    return depth;
 }
 function drawPlan(svg,plan,models,{upper,selected,issues=[],pick,compact=false}){
   const {recipe,items}=plan,doc=svg.ownerDocument

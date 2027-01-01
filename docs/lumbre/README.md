@@ -44,7 +44,7 @@ The enclosed footprint is 12 × 9 m. Balcony, eaves and foundations bring the sh
 | 27 | Bath | Rain head, shower screen, tub filler and basin |
 | 30 | Water garden | Pool, pergola and terrace opening |
 
-The [shot list](../../src/lumbre-views.js) contains the exact camera and target coordinates, fields of view and durations. Edit those values and regenerate the project, or edit keys in Stage. The contact sheet labels the start of each take. The façade and bedroom use the final frame of their take.
+The [shot list](../../src/lumbre-views.ts) contains the exact camera and target coordinates, fields of view and durations. Edit those values and regenerate the project, or edit keys in Stage. The contact sheet labels the start of each take. The façade and bedroom use the final frame of their take.
 
 ## Replay the checks
 

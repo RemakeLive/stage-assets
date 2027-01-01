@@ -1,4 +1,4 @@
-import type { StageDocument } from '@remakelive/stage-engine'
+import type { AssemblyDocument as StageDocument } from './schema'
 import source from './Motor.vue?raw'
 
 const objects = {

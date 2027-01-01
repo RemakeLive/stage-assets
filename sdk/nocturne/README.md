@@ -12,7 +12,7 @@ node --test sdk/nocturne/nocturne.test.mjs
 node sdk/nocturne/preview.mjs
 ```
 
-The last command is optional and needs Playwright Chromium. Set `CHROMIUM` to use an installed browser. Both scripts accept a destination folder as their first argument. By default the files go under `test-results/night/`, outside Pages. The [generator](generate.mjs) writes eight GLBs and a local `catalog.json` with IDs, clips, material names, rest bounds, triangle counts, bytes and SHA-256. The [preview tool](preview.mjs) reads those binaries back and renders three JPEG sheets. The columns show the front, profile, three-quarter view and a frame of the last clip. Each view is fitted separately.
+The last command is optional and needs Playwright Chromium. Set `CHROMIUM` to use an installed browser. Both scripts accept a destination folder as their first argument. By default the files go under `test-results/night/`, outside Pages. The [generator](generate.mts) writes eight GLBs and a local `catalog.json` with IDs, clips, material names, rest bounds, triangle counts, bytes and SHA-256. The [preview tool](preview.mts) reads those binaries back and renders three JPEG sheets. The columns show the front, profile, three-quarter view and a frame of the last clip. Each view is fitted separately.
 
 ## Stage 3D
 
@@ -32,6 +32,8 @@ Choose **3D → Import GLB**, select a file and use **Frame selection** (`F`) to
 For a suspended pose, put a pilot and a canopy at the same position, rotation and uniform scale. Set the pilot to clip 3 and the canopy to clip 0. These clips are visual loops. The cords and gloves move independently. Stride is in place. Animate world travel in the host editor.
 
 ## Editing in Three.js
+
+The pack command compiles the SDK. For direct imports after editing a `.mts` file, run `bun run compile` from the repository root.
 
 ```js
 import {pilot} from './cast.mjs'

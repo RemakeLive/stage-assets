@@ -17,7 +17,7 @@ Pick a thumbnail to start from a complete preset, or use **Pattern** to keep the
 
 The original public names are aliases for the common fauna SDK. These examples and controls apply to cats and dogs.
 
-From the repository root after `bun install --frozen-lockfile`, run the example as an ES module with Node 22 or later. The SDK itself imports only Three.js and the existing domestic shape builder.
+From the repository root after `bun install --frozen-lockfile` and `bun run compile`, run the example as an ES module with Node 22 or later. The SDK itself imports only Three.js and the existing domestic shape builder.
 
 ```js
 import {writeFile} from 'node:fs/promises'

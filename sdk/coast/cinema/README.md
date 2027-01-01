@@ -18,7 +18,7 @@ Both columns are browser renders at 3.6 seconds. Each pair shares vertical FOV, 
 
 ## SDK
 
-Use the pinned Three.js version and a dedicated renderer. The beach controls the shadow map, tone mapping, exposure, clipping planes and render targets. Sizes are in metres with Y up and mean sea level at zero.
+Run `bun run compile` at the repository root before importing the SDK. Use the pinned Three.js version and a dedicated renderer. The beach controls the shadow map, tone mapping, exposure, clipping planes and render targets. Sizes are in metres with Y up and mean sea level at zero.
 
 ```js
 import { WebGLRenderer } from 'three'

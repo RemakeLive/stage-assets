@@ -20,6 +20,7 @@ Use Node 24, Bun 1.4.4, Chromium with WebGL 2 and the dependency versions from t
 
 ```sh
 bun install --frozen-lockfile
+bun run compile
 npm install --prefix test-results/validation --ignore-scripts gltf-validator@2.0.0-dev.3.10
 node scripts/hanami/year-stage.mjs --catalog
 bun run test
