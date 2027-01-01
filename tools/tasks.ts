@@ -46,6 +46,7 @@ const tasks: Record<string, string[][]> = {
   'pack:breeze': [['node', 'scripts/hanami/breeze-pack.mjs']],
   'pack:hanami': [['node', 'scripts/hanami/pack.mjs']],
   'pack:costa': [['node', 'scripts/costa/pack.mjs']],
+  modularize: [['python3', 'scripts/costa/modularize.py']],
   test: [
     ['node', 'scripts/downloads.mjs'],
     [

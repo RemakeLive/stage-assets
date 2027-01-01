@@ -55,6 +55,7 @@ Run from the repository root with Bun 1.4.4 and Node 24.22.3. The generator uses
 ```sh
 bun install --frozen-lockfile
 bun run generate
+bun run modularize   # refresh the modular compositions over the regenerated GLBs (docs/modular-buildings.md)
 bun run dev -- --host 127.0.0.1 --port 4190
 # In a second terminal
 export CHROMIUM=/usr/bin/chromium

@@ -56,6 +56,8 @@ In [Spring breeze](docs/hanami/breeze.md), compare the wind controls, inspect th
 
 175 original CC0 models in metres.
 
+Every building in the catalog is also a [modular composition](docs/modular-buildings.md): atomic shared pieces assembled by placement, never baked groups. Download the modular composition from any building in the gallery, or rebuild them with `bun run modularize`.
+
 [![Casa Senda · timber and stone under a butterfly roof](public/assets/costa-trazo.webp)](docs/trazo/README.md)
 
 **Trazo** builds an editable two-storey house from a [JSON recipe](public/recipes/trazo.json). Open the [light project](docs/downloads.md#costa-trazo-lite-tour) to see 47 pieces settle in 40.5 seconds. Compare the [Clay variant](docs/downloads.md#costa-trazo-clay-tour) at the same time. Use **Edit plan** to change the layout in the gallery and **Build in steps** to save a partial prefab. The [JavaScript SDK](sdk/architecture/README.md), [English video guide](scripts/costa/trazo-guide.md) and [matched views](docs/trazo/README.md) cover rebuilding, editing and performance.
