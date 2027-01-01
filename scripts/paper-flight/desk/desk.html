@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paper Flight · Sync desk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #efede7;
+      color: #1e1d1a;
+      margin: 0;
+      font:
+        14px system-ui,
+        sans-serif;
+      --ink: #1e1d1a;
+      --rule: #ccc9bf;
+      --accent: #90452d;
+    }
+    main {
+      max-width: 1392px;
+      margin: auto;
+      padding: 0 3.3vw 24px;
+    }
+    header,
+    .row,
+    .controls,
+    .mixer,
+    .step,
+    .title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header {
+      height: 84px;
+    }
+    h1 {
+      font-size: 27px;
+      letter-spacing: -1.3px;
+      font-weight: 650;
+      margin: 0;
+    }
+    .title svg {
+      width: 41px;
+    }
+    small,
+    output,
+    .mono {
+      font:
+        12px ui-monospace,
+        monospace;
+      white-space: nowrap;
+    }
+    small {
+      color: #635f55;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 30px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+    }
+    #film {
+      aspect-ratio: 16/9;
+      background: #f8f4ec;
+      box-shadow: 0 1px 2px #0001;
+    }
+    .controls {
+      margin-top: 18px;
+    }
+    button,
+    select {
+      font:
+        550 14px system-ui,
+        sans-serif;
+      color: inherit;
+      cursor: pointer;
+      background: none;
+      border: 1px solid #bcb8ab;
+      border-radius: 7px;
+      min-height: 39px;
+      padding: 7px 13px;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--ink);
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    button.dark {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+    button.dark:hover {
+      background: #383731;
+    }
+    button[aria-pressed='true'] {
+      color: #fff;
+      background: #76432e;
+      border-color: #76432e;
+    }
+    #play {
+      min-width: 112px;
+    }
+    #event {
+      width: 100%;
+      margin: 13px 0 9px;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .group {
+      border-top: 1px solid var(--rule);
+      padding-top: 16px;
+    }
+    h2 {
+      font-size: 16px;
+      letter-spacing: -0.45px;
+      margin: 0;
+      font-weight: 650;
+    }
+    label {
+      display: block;
+    }
+    .mixer {
+      margin-top: 12px;
+    }
+    .mixer button {
+      width: 100px;
+      min-height: 32px;
+      padding: 3px 6px;
+      font-size: 13px;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      accent-color: var(--ink);
+      margin: 0;
+      cursor: pointer;
+    }
+    .mixer output {
+      width: 43px;
+      text-align: right;
+    }
+    #reset,
+    #cueList {
+      border: 0;
+      min-height: 22px;
+      padding: 0;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #offset {
+      width: 100%;
+      display: block;
+      margin: 12px auto;
+    }
+    .exports button {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .exports {
+      margin-top: auto;
+    }
+    #wave {
+      height: 88px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .bar {
+      margin: 22px 0 10px;
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+    }
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+    }
+    .ticks small {
+      font-size: 11px;
+    }
+    .numerals {
+      font:
+        15px ui-monospace,
+        monospace;
+    }
+    p {
+      margin: 10px 0;
+      color: #625e54;
+      font-size: 12px;
+      line-height: 1.48;
+    }
+    #cueInfo {
+      font:
+        12px ui-monospace,
+        monospace;
+      color: var(--accent);
+    }
+    #notice {
+      color: var(--accent);
+      min-height: 18px;
+    }
+    .controls small {
+      display: block;
+    }
+    footer {
+      margin-top: 13px;
+    }
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .exports {
+        margin: 0;
+      }
+      main {
+        max-width: 850px;
+      }
+      .title svg {
+        width: 28px;
+      }
+      header {
+        height: 64px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .controls {
+        flex-wrap: wrap;
+      }
+      .step {
+        gap: 6px;
+      }
+    }
+    @media (max-width: 600px) {
+      aside {
+        display: flex;
+      }
+      header > small,
+      .controls > small,
+      .hide {
+        display: none;
+      }
+      header {
+        height: 54px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .step button {
+        min-width: 30px;
+        padding: 0 9px;
+      }
+      #play {
+        min-width: 86px;
+      }
+      .numerals {
+        font-size: 12px;
+      }
+      .ticks small:nth-child(even) {
+        display: none;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="title">
+        <svg viewBox="0 0 140 180" aria-hidden="true">
+          <g fill="currentColor" transform="translate(-60) skewX(-15)">
+            <path d="M120 180 60 0 160 40Z" />
+            <path d="M120 180 200 0 210 60Z" />
+          </g>
+        </svg>
+        <h1>Paper Flight <span style="font-weight: 370"> / Sync desk</span></h1>
+      </div>
+      <small>STAGE 3D &nbsp; / &nbsp; 60 FPS &nbsp; / &nbsp; 48 kHz</small>
+    </header>
+    <div class="grid">
+      <section>
+        <canvas id="film" width="1280" height="720"></canvas>
+        <div class="controls">
+          <div class="step">
+            <button id="play" class="dark">Play</button
+            ><button id="prev" aria-label="Previous frame">←</button
+            ><button id="next" aria-label="Next frame">→</button>
+          </div>
+          <small>SPACE &nbsp; ← &nbsp; →</small><output class="numerals" id="clock">00:00:00</output>
+        </div>
+        <div class="bar row">
+          <h2>Waveform</h2>
+          <small id="frame">F 0000 / 1320</small>
+        </div>
+        <canvas id="wave" width="2400" height="200" aria-label="Playhead"></canvas>
+        <div class="ticks" id="ticks"></div>
+      </section>
+      <aside>
+        <div class="group">
+          <div class="row">
+            <h2>22 cues</h2>
+            <button id="cueList">CSV</button>
+          </div>
+          <select id="event" aria-label="Cue"></select>
+          <div class="row">
+            <span id="cueInfo"></span><button id="loop" aria-pressed="false">Loop cue</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="row">
+            <h2>Mix</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div id="tracks"></div>
+          <p>Click a track name to mute it.</p>
+        </div>
+        <div class="group">
+          <label for="offset" class="row"
+            ><h2>Audio offset</h2>
+            <output id="delay"></output></label
+          ><input id="offset" type="range" min="-12" max="12" value="0" />
+          <p>Move left to advance the sound. Each step shifts the mix by one frame.</p>
+        </div>
+        <div class="exports">
+          <button id="saveWave">Download WAV</button
+          ><button class="dark" id="saveDoc">Save Stage project</button>
+        </div>
+      </aside>
+    </div>
+    <footer class="row">
+      <p id="notice" role="status">Loading models and stems…</p>
+      <small class="hide">VIZE &nbsp; / &nbsp; INDEPENDENT STUDY</small>
+    </footer>
+  </main>
+  <script type="module">
+    const model = DATA_MODEL
+    const recipe = DATA_SCORE
+    const stems = DATA_STEMS
+    window.paperProject = model
+
+    try {
+      await import('data:text/javascript;base64,DATA_ENGINE')
+      DESK_JS
+    } catch (error) {
+      document.getElementById('notice').textContent = 'Could not load the viewer. Check WebGL 2 support.'
+      console.error(error)
+    }
+  </script>
+</html>

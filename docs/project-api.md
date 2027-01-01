@@ -53,9 +53,9 @@ The publisher emits `api/v2/NOTICES.txt` for the MIT and OFL notices and `api/v2
 
 When `tours` is exactly `"tours.json"`, fetch `/stage-assets/api/v2/tours.json` from the same publisher. This UTF-8 directory has `version: 2` and a `projects` array of Stage 3D entries. Apply the same 64 KiB index limit and 64-project combined limit. Replace the Stage 3D list with these rows while retaining the Vue projects and blocks. Keep the original list if the supplement is unavailable. Request payloads and model files only when opening a project.
 
-The [publisher](../scripts/project-api.mjs) derives the directory from every project in [the portable catalog](../public/assets/catalog.json). It checks the source length and SHA-256 before extracting scene data. The 17 catalog tours plus the sunrise and pond variants and three beach projects make 22 entries. The original `costa-tour` and the sunrise variant `costa` are distinct. The spring study `hanami-light-tour` retains the existing ID `hanami`. The pond variant keeps `hanami-pond`.
+The [publisher](../scripts/project-api.mjs) derives the directory from every project in [the portable catalog](../public/assets/catalog.json) and additional generated scenes. It checks the source length and SHA-256 before extracting scene data. The 17 catalog tours plus the sunrise and pond variants, three beach projects and Paper Flight make 23 entries. The original `costa-tour` and the sunrise variant `costa` are distinct. The spring study `hanami-light-tour` retains the existing ID `hanami`. The pond variant keeps `hanami-pond`.
 
-Each portable catalog row carries `tour: {id, name}` in the supplement. Use these original values for search and lookup alongside the editor ID and localized titles. The two generated variants omit `tour`.
+Each portable catalog row carries `tour: {id, name}` in the supplement. Use these original values for search and lookup alongside the editor ID and localized titles. The additional generated scenes omit `tour`.
 
 Rows without `format` use the same v1 filenames, paths and bytes as before. These rows may carry `credits.characters` with the original adapter URL and MIT license. Treat credits as attribution text.
 
@@ -89,6 +89,16 @@ Inspect the JPEGs in `dist-pack/previews` and copy the desired images to `exampl
 The v1 index at `/stage-assets/api/v1/projects.json` retains `version: 1` and a `projects` list of Stage 3D rows only. The main v2 index includes those exact rows and refers to the same files. Costa, the original Hanami spring walk and the ten-fish pond montage remain available. The larger [annual garden](hanami/year.md) appears in the supplemental tour directory.
 
 Decoded v1 JSON contains only `version` (1), `name`, integer `width` and `height` (1–4096), `background` (#RRGGBB), `duration` and `props`. Allowed props are empty `actors`, `shots` (1–1024), `objects` (1–2048), optional `lighting`, `atmosphere`, `atmosphereKeys` and `captions`. The reader validates these and supplies the local adapter. The v1 protocol never delivers component source, modules or executable shaders.
+
+### Paper Flight · Vize
+
+Search **Project → Examples** for `paper-flight` to open this independent 22-second study at 1920 × 1080. Select a wing to inspect its embedded GLB animation or edit the camera keys. In compatible editors, choose **Enable audio** to hear the original sound effects. Earlier readers can open the silent scene. See the [scene recipe](../scripts/paper-flight/project.mjs) and [local rebuild instructions](paper-flight/README.md#rebuild).
+
+### Optional synchronized audio
+
+Only a standalone v1 scene can use the optional `audio` reference in its `api/v2/tours.json` row. Keep both base indexes and the compressed scene unchanged when adding or updating audio. The supplement carries exactly `{file, bytes, sha256}` for the MP3 at `api/v2/<id>-<sha256>.mp3`. Eligible scenes have no `format`, run for at most 120 seconds and are independent of sequence chapters. Allow up to 8 MiB for the MP3 and 12 MiB for the compressed scene and audio together.
+
+Review the recording and pin its full SHA-256 in [the publisher](../scripts/project-api.mjs). Use a single MPEG-1 Layer III stream at 32, 44.1 or 48 kHz with an optional plain ID3v2.3 or ID3v2.4 tag up to 64 KiB. The publisher checks complete frames and allows three frames for encoder delay, headers and padding. On open, the editor verifies the bytes and embeds a looping `soundtrack` clip at time zero. Check the join by ear, seek, save and reopen the JSON, then test exported HTML offline.
 
 ## Beach examples
 

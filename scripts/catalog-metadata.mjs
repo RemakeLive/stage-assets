@@ -34,16 +34,19 @@ export function exampleMetadata(document, samples, tags = []) {
   ])
 }
 
-export function sceneMetadata(document, assets, outdoors) {
+export function sceneMetadata(document, assets, outdoors, audio) {
   const {objects, shots, shaderPack} = document.scenes[0].layers[0].props
-  const models = new Set(objects.filter(o => o.kind === 'model' && o.glb).map(o => o.glb))
+  const placements = objects.filter(o => o.kind === 'model' && o.glb)
+  const models = new Set(placements.map(o => o.glb))
   const voxel = [...models].some(glb => {
     const hash = createHash('sha256').update(Buffer.from(glb, 'base64')).digest('hex')
     return /\bvoxel\b/i.test(assets.get(hash)?.style ?? '')
   })
   return metadata(document, [
+    ...(audio ? [{id:'audio', en:'Audio', es:'Audio'}] : []),
     ...(shots.length > 1 ? [{id:'camera', en:'Multiple camera keys', es:'Varias claves de cámara'}] : []),
     ...(models.size ? [{id:'glb', en:'GLB models', es:'Modelos GLB'}] : []),
+    ...(placements.some(o => o.animation?.enabled) ? [{id:'model-animation', en:'Animated models', es:'Modelos animados'}] : []),
     ...(voxel ? [{id:'voxel', en:'Voxels', es:'Vóxeles'}] : []),
     ...(shaderPack ? [{id:'shader', en:'Shaders', es:'Sombreadores'}] : []),
     ...(outdoors ? [{id:'outdoors', en:'Animated outdoors', es:'Exterior animado'}] : []),

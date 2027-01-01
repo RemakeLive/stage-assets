@@ -17,6 +17,43 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const text = s => typeof s === 'string' && s.trim().length && s.length <= 160
 const identity = ({id, name}) => ({id, name})
 
+// Keep the reviewed original MP3 intact, including its gapless playback headers.
+// This checks the transport and nominal duration without decoding any samples.
+export function audioReference({id, editor, format, duration, bytes}, data, expected) {
+  assert.match(id, /^[a-z][a-z0-9-]{0,47}$/)
+  assert(editor === 'stage-3d' && format === undefined)
+  assert(Number.isInteger(duration) && duration >= 16 && duration <= 120000)
+  assert(Buffer.isBuffer(data) && data.length >= 96 && data.length <= 8 * 1024 ** 2)
+  assert(Number.isInteger(bytes) && bytes > 0 && bytes + data.length <= 12 * 1024 ** 2)
+  const sha256 = sha(data)
+  assert.equal(sha256, expected, 'Unexpected audio revision for ' + id)
+
+  let offset = 0, rate, frames = 0
+  if (data.toString('latin1', 0, 3) === 'ID3') {
+    assert([3,4].includes(data[3]) && data.readUInt16BE(4) === 0)
+    for (const part of data.subarray(6, 10)) {
+      assert(part < 128)
+      offset = offset * 128 + part
+    }
+    assert(offset <= 65536)
+    offset += 10
+  }
+  // MPEG-1 Layer III carries 1152 samples per frame, even at variable bit rates.
+  const rates = [44100,48000,32000]
+  const kbps = [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]
+  while (offset < data.length) {
+    assert(offset + 4 <= data.length && (data.readUInt16BE(offset) & 0xfffe) === 0xfffa)
+    const info = data[offset + 2], bitrate = kbps[info >> 4]
+    const hz = rates[(info >> 2) & 3]
+    assert(bitrate && hz && (!rate || rate === hz))
+    rate = hz
+    offset += Math.floor(144000 * bitrate / hz) + ((info >> 1) & 1)
+    frames++
+  }
+  assert(offset === data.length && frames && Math.abs(frames - duration * rate / 1152000) <= 3)
+  return {file:id + '-' + sha256 + '.mp3', bytes:data.length, sha256}
+}
+
 export function encodeProject({id, title, description, data, expected, tour, assets}) {
   assert.match(id, /^[a-z][a-z0-9-]{0,47}$/)
   for (const field of [title, description]) assert(text(field.en) && text(field.es))
@@ -72,6 +109,7 @@ export function encodeProject({id, title, description, data, expected, tour, ass
 
 async function publish() {
   const {makePond} = await import('./hanami/pond-stage.mjs')
+  const {makeFlight} = await import('./paper-flight/project.mjs')
   const {data:pond} = await makePond()
   const {projects: catalog, assets: models} = JSON.parse(await readFile(new URL('public/assets/catalog.json', root)))
   const assets = new Map(models.map(row => [row.sha256, row]))
@@ -102,6 +140,19 @@ async function publish() {
       climate:garden,
       expected:'19220d7fa7ea5d3c0470887027033f656b8c0773c3398285675e712a7c4a72e1',
     },
+    {
+      id:'paper-flight', title:{en:'Paper Flight · Vize',es:'Vuelo de papel · Vize'},
+      description:{
+        en:'Follow a sheet of paper as it folds into wings. Edit the motion and camera in this independent Vize study.',
+        es:'Una hoja de papel se pliega y forma dos alas. Edita el movimiento y la cámara en este estudio independiente de Vize.',
+      },
+      image:'docs/paper-flight/preview.webp', data:makeFlight(),
+      audio:{
+        path:'scripts/paper-flight/art/mix.mp3',
+        sha256:'5ce4bbb89b68ed42c48ba816a067f8c3e7777afeab35a18eb31e53391ed04805',
+      },
+      expected:'47cd9764c4ea1434af89c304d335c769b67a7ee2d4d689566daf512eaae2309e',
+    },
   ]
   await mkdir(dest,{recursive:true})
   await mkdir(tours,{recursive:true})
@@ -120,7 +171,14 @@ async function publish() {
     const document = JSON.parse(row.data)
     const [scene] = document.scenes
     const outdoors = row.climate && catalogOutdoors({duration:scene.duration, props:scene.layers[0].props}, row.climate)
-    projects.push({...entry, ...sceneMetadata(document, assets, outdoors), credits, layerName, outdoors, tour:row.catalog && identity(row.catalog)})
+    let audio
+    if (row.audio) {
+      const data = await readFile(new URL(row.audio.path, root))
+      audio = audioReference(entry, data, row.audio.sha256)
+      await writeFile(new URL(audio.file, tours), data)
+    }
+    projects.push({...entry, ...sceneMetadata(document, assets, outdoors, audio),
+      credits, layerName, outdoors, audio, tour:row.catalog && identity(row.catalog)})
   }
   await manifest(dest, 'projects.json', 1, legacy)
   const represented = new Set(projects.flatMap(row => row.tour ? [row.tour.id] : []))
