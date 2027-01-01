@@ -9,11 +9,11 @@ Fifteen trees keep their positions on one garden map. The calendar controls grow
 3. Choose **14 · Yoshino**. In March, untick **Flowers**. The tree beside the other lantern keeps its flowers. Switch the layer on again. To remove just one spray, click **Pick a cluster** and then click a decoration in the canopy. The inspector reports its anchor number. **Restore tree** resets that tree's masks, removals and local offset. The brush selects decorations along the ray and may reach through intervening wood.
 4. Select **23 · Nara** in October to see acorns. Select **24 · Matsu** in January to see persistent needles. Use **Selected tree** to frame a specimen, then **Explore** to inspect it up close. Layer counts refer to visible instances, not individual leaves inside a spray.
 5. Change the **Tree offset** to stagger one tree by up to 20 days. **Latitude** (30–44° N), **Temperature** (−4 to +4 °C from the baseline) and **Season shift** (±30 days) change the calendar across the grove. A positive shift delays growth. The two shortcuts follow the flowering and autumn windows of the first Yoshino.
-6. Switch between **Botanical** and **Voxel**. They share dates, locations and tree controls. Their wood and attachment grids differ, so individual removals stay with their style. **Light** reduces spray complexity, shadow size and litter, and skips reflected water and extra shrub leaves.
+6. Switch between **Botanical** and **Voxel**. They share dates, locations and tree controls. Their wood and attachment grids differ, so individual removals stay with their style. **Light** reduces spray complexity, shadow size, reflection resolution and litter density, and skips the extra shrub leaves.
 
 ## Keep the edits
 
-- **Save plan** stores the date, style, tree edits, climate, frost and wind. **Open plan** restores them. Camera, playback speed and quality remain local viewing controls. Use this file to keep editing the year.
+- **Save plan** stores the date, style, tree edits, climate, sky, water clarity, frost and wind. Older v1 plans open in daylight at 72% clarity. **Open plan** restores them. Camera, playback speed and quality remain local viewing controls. Use this file to keep editing the year.
 - **Tree GLB** saves the current tree pose in local metres, Y up, with separate named meshes for the active attached layers. It omits the static garden, airborne particles, litter, camera and shader motion. A dormant tree may export only wood. Wind deformation is sampled at the chosen date. Small tone differences can arise from reducing vertex colours to normalized bytes.
 - **Wood** saves the same undecorated rest GLB on any date. **Anchors** supplies the matching wood SHA-256, site list, cultivar recipe, joint hierarchy and placement. Each site is an array of joint index, local X/Y/Z in metres, azimuth in radians, spray radius or voxel edge length in metres, and lift. Index from zero. For voxel trees, `outward[i]` points from a cell toward a free face. Place small organs half an edge along that vector. A null vector marks an interior cell. Do not recenter or resize the wood independently.
 - **Save PNG** captures the canvas. Resetting the garden or reloading the page discards unsaved edits.
@@ -47,7 +47,7 @@ For a custom Stage animation, replace the sample path with the plan saved by the
 node scripts/hanami/year-stage.mjs --plan ../example-plan.json
 ```
 
-Open **test-results/year/custom.stage.json** in Stage. The example delays spring and hides one tree’s flowers. The exporter transfers latitude, temperature, global and individual offsets, wind and each tree’s flower, foliage and falling masks. Litter is shared by the grove and disappears when every tree’s litter switch is off. The timeline always starts on 1 January and uses botanical trees. The plan retains individual removals, buds, fruit, selected date, voxel style and frost for the browser editor. To carry a single removal into Stage as a static pose, use **Tree GLB** instead.
+Open **test-results/year/custom.stage.json** in Stage. The example delays spring and hides one tree’s flowers. The exporter transfers latitude, temperature, global and individual offsets, wind and each tree’s flower, foliage and falling masks. Litter is shared by the grove and disappears when every tree’s litter switch is off. The timeline always starts on 1 January and uses botanical trees. If the saved plan includes Sky, its chosen date sets a single editable Stage palette with sky, horizon, fog, sun colour, sun power and exposure. The viewer retains individual removals, buds, fruit, selected date, voxel style, frost, moving light, clouds and water clarity. To carry a single removal into Stage as a static pose, use **Tree GLB** instead.
 
 The standard rebuild writes **dist/recipes/year.html** and **dist/assets/hanami-year.stage.json**. See **source/docs/hanami/phenology.md** for the event windows, sources and assumptions. The included original GLBs, catalog, layout and camera code reconstruct the input scene. Three.js and Vite are pinned. Use the included release checks before modifying the recipes. Intentional edits can change the release hashes.
 
@@ -75,7 +75,13 @@ Choose **Koi pond** in the gallery or the calendar's Camera list. Press **Play**
 ![Native light spring walk with the new koi pond](pond.webp)
 ![Matching block fish in the calendar's Light renderer](pond-voxel.webp)
 
-The clock drives a choreographed loop. The fish do not run a collision or ecological simulation. Tests sample both swept silhouettes 3,601 times against the shoreline, bridge corridor, bed and other fish. Lilies and petals remain at the surface. The browser blends two body shapes per fish, phases the light on the scales and uses a translucent reflection in High. Light skips the reflection pass. The browser renders ten extra mesh draws before shadows and reflections.
+The clock drives a choreographed loop. The fish do not run a collision or ecological simulation. Tests sample both swept silhouettes 3,601 times against the shoreline, bridge corridor, bed and other fish. Lilies and petals remain at the surface. The browser blends two body shapes per fish. **Koi pond** keeps the eastern close-up. Switch to **Entire pond** to see the ten swimmers together or **Water’s edge** for a low view of the bridge and its reflection.
+
+**Sky** selects Daylight, Sunset, Overcast or Moonlight. The [atmosphere module](../../sdk/atmosphere/README.md) drives the directional light, its shadow, ambient colour, mist and reflection from the same absolute time. Daylight follows a seasonal arc adjusted by latitude. The low sun and moon are framed for the garden. These are artistic presets. Change **Water clarity** to reveal or soften the gravel and submerged stones. Both High and Light use the [shared optical water module](../../sdk/shared/water.md) with the calendar's actual sky, foliage and bridge. Wave normals, warped caustics and a depth-aware refracted image replace the static ripple marks. The damp line and reeds stay attached to the bank. The garden retains its original stylized geometry and plant designs.
+
+The matched views below show the previous calendar on the left and the new one on the right at the same instant on March 30. The close-up, waterline and overhead views use matching perspective cameras. The old calendar uses its free camera for the latter two.
+
+![Koi, bridge reflections and all ten swimmers before and after the new water pass](pond-optics.webp)
 
 **Year · Stage** retains a botanical garden with ten independently editable groups. Each carries a body and a pivoted tail. Stage interpolates 100 ms transform keys and holds the last millisecond to avoid spinning through a full revolution at the seam. The continuous body wave, voxel toggle, moving highlights and reflection pass belong to the WebGL calendar. This works without any engine or shader API change.
 
@@ -98,6 +104,10 @@ With the built gallery served at `CATALOG_URL` and the Stage 3D scene editor at 
 
 ```sh
 node scripts/hanami/pond-browser-test.mjs
+POND_ISOLATE=1 node scripts/hanami/pond-browser-test.mjs
+node scripts/hanami/pond-capture.mjs
+node scripts/hanami/pond-capture.mjs --movie
+ffmpeg -framerate 20 -i test-results/pond/frames/%04d.png -an -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart Hanami-Pond.mp4
 node scripts/hanami/year-browser-test.mjs
 node scripts/hanami/year-stage-test.mjs
 node scripts/costa/stage-test.mjs --tour --hanami-pond --play 11330 12450 13300

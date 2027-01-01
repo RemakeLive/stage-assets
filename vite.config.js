@@ -12,7 +12,10 @@ import {portable} from './scripts/costa/trazo-portable.mjs'
 
 // Dev serves the same self-contained HTML as the static build and the ZIP.
 const editor={
-  name:'trazo-offline-editor',
+  name:'recipe-editors',
+  config(){
+    return {build:{rolldownOptions:{input:['index.html','recipes/motion.html','recipes/costa.html']}}}
+  },
   configureServer(server){
     for(const [path,render] of [['pet-studio',portablePets],['trazo-editor',portable],['hanami',nursery],['breeze',garden],['year',calendar]])
     server.middlewares.use('/recipes/'+path+'.html',async(req,res,next)=>{
@@ -25,7 +28,6 @@ const editor={
 }
 export default defineConfig({
   base:'./',plugins:[vize(),editor,stageDownloads,coast,detailAssets],
-  build:{rolldownOptions:{input:['index.html','recipes/costa.html']}},
   // Only the eligible species list is needed on the catalog page.
   define:{__FAUNA_SPECIES__:JSON.stringify(profiles.map(p=>p.species))}
 })

@@ -14,6 +14,10 @@ Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-com
 
 [Shorelines](sdk/coast/cinema/README.md) adds three cinematic beaches with waterline, aerial and moving camera views. Open **Cinematic beaches** in the gallery.
 
+### Fauna / Motion Studio
+
+Choose **Animate in Motion Studio** on an animal preview to play, scrub and download animated GLBs. The [motion SDK](sdk/motion/README.md) also returns local transforms at any absolute time for all 36 species.
+
 ### Fauna / Detailed
 
 [Inspect the detailed studies](docs/fauna/detail.md) of a domestic shorthair in two coats, a bay horse, a breeding mallard and a Kohaku koi. Choose **Detailed fauna** in the gallery to compare compact and high-detail GLBs, view a close-up or start a turntable.
@@ -29,6 +33,8 @@ Open **Pet Studio** to paint 38 patterns across 12 species, adjust cat and dog s
 [![A red footbridge framed by spring cherries in Stage](public/assets/hanami-park.webp)](docs/hanami/README.md)
 
 Choose **Explore the year** to grow and shed foliage on the same 15 trees. Pick a blossom to detach it, save the garden plan, or regenerate editable crown animation in Stage. [Year editor and source kit](docs/hanami/year.md) · [Four seasons](docs/hanami/year-natural.webp) · [Voxel views](docs/hanami/year-voxel.webp) · [Playback checks](docs/hanami/year-review.md)
+
+Choose **Koi pond** to watch ten fish under the [shared optical water](sdk/shared/water.md). Try **Water’s edge** at sunset and **Entire pond** in daylight. [Compare the matched cameras](docs/hanami/pond-optics.webp).
 
 Choose **Grow a tree** in the catalog to create a cherry, pine or oak, change its seed and season and download a textured GLB. The [Hanami guide](docs/hanami/README.md) covers 14 original tree presets, nine park modules, wind, petal trails, shader ZIPs and the [light](docs/downloads.md#hanami-light-tour), [botanical](docs/downloads.md#hanami-camera-tour) and [voxel](docs/downloads.md#hanami-voxel-tour) Stage projects.
 

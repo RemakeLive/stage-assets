@@ -4,7 +4,7 @@ import {Reflector} from 'three/addons/objects/Reflector.js'
 // Instanced bark and blossoms use the same world-space motion in both
 // passes. All vertices of a limb share one hierarchy matrix. Secondary
 // motion follows the spray UVs and fades at the point of attachment.
-export function animate(mesh,time,wind,{palette,stride=0,flowers=false,grass=false}={}){
+export function animate(mesh,time,wind,{palette,stride=0,flowers=false,grass=false,seasonal=false}={}){
   const {map,alphaTest,side}=mesh.material
   mesh.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map,alphaTest,side})
   const intro=`uniform float seconds, power;
@@ -31,7 +31,7 @@ export function animate(mesh,time,wind,{palette,stride=0,flowers=false,grass=fal
     `:''}
   `
   for(const material of [mesh.customDepthMaterial,mesh.material]){
-    material.customProgramCacheKey=()=>[stride,flowers,grass].join('-')
+    material.customProgramCacheKey=()=>[stride,flowers,grass,seasonal].join('-')
     material.onBeforeCompile=shader=>{
       shader.uniforms.seconds=time;shader.uniforms.power=wind
       if(palette)shader.uniforms.poses={value:palette}
@@ -47,10 +47,10 @@ export function animate(mesh,time,wind,{palette,stride=0,flowers=false,grass=fal
       // the eye looks through blossoms into the key light.
       if(flowers&&material===mesh.material)shader.fragmentShader=shader.fragmentShader.replace(
         '#include <opaque_fragment>',`
-        vec3 sun=normalize(mat3(viewMatrix)*vec3(-9.,12.,-6.));
+        vec3 sun=${seasonal?'directionalLights[0].direction':'normalize(mat3(viewMatrix)*vec3(-9.,12.,-6.))'};
         float through=pow(max(dot(-normalize(vViewPosition),sun),0.),3.);
         float wrapped=max(0.,.22-.78*dot(normal,sun));
-        outgoingLight+=diffuseColor.rgb*vec3(1.,.74,.59)*(.12+.72*through)*wrapped;
+        outgoingLight+=diffuseColor.rgb*${seasonal?'directionalLights[0].color*.27':'vec3(1.,.74,.59)'}*(.12+.72*through)*wrapped;
         #include <opaque_fragment>`)
     }
   }
@@ -97,10 +97,10 @@ export function water(mesh,clock,period=0,clear=false){
   return pond
 }
 
-export function lights(scene){
+export function lights(scene,withSky=true){
   scene.background=new T.Color(0xffeee1)
   scene.fog=new T.FogExp2(0xf8e6df,.036)
-  const sky=new T.Mesh(new T.SphereGeometry(134,30,20),new T.ShaderMaterial({
+  if(withSky)scene.add(new T.Mesh(new T.SphereGeometry(134,30,20),new T.ShaderMaterial({
     side:T.BackSide,depthWrite:false,
     vertexShader:`varying vec3 v;
       void main(){v=position-cameraPosition;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -112,14 +112,14 @@ export function lights(scene){
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
-  }))
+  })))
   const sun=new T.DirectionalLight(0xffe2bd,3.5)
   sun.position.set(-9,12,-6)
   sun.castShadow=true
   sun.shadow.mapSize.set(2048,2048)
   Object.assign(sun.shadow.camera,{left:-17,right:17,bottom:-16,top:16,near:.1,far:45})
   sun.shadow.normalBias=.019;sun.shadow.bias=-.00029;sun.shadow.radius=2
-  scene.add(sky,sun,new T.HemisphereLight(0xf2f6ff,0xe7c5ad,1.62))
+  scene.add(sun,new T.HemisphereLight(0xf2f6ff,0xe7c5ad,1.62))
   return sun
 }
 

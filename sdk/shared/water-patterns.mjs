@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import * as T from 'three'
-import { seed } from '../../shared/geometry.mjs'
+import { seed } from './geometry.mjs'
 
 // One tile for wind-driven normals, fBm, grain and a cellular foam network.
 // Every octave wraps, including the neighbouring cells across the tile boundary.

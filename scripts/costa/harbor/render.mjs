@@ -2,7 +2,7 @@
 import * as T from 'three'
 import { createSky, applyLighting, createProbe } from '../../../sdk/atmosphere/index.mjs'
 import { sunrise } from './sunrise.mjs'
-import { patterns } from '../../../sdk/coast/cinema/patterns.mjs'
+import { patterns } from '../../../sdk/shared/water-patterns.mjs'
 import { ocean, sand, background } from '../../../sdk/coast/cinema/surface.mjs'
 import { release } from '../../../src/studio.js'
 import { framing, offsetZ } from './camera.mjs'

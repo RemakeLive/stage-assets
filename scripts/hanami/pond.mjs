@@ -28,7 +28,7 @@ export function bed(root){
   root.add(new T.Mesh(g,new T.MeshStandardMaterial({name:'Pool floor',vertexColors:true,roughness:1})))
 }
 
-export function shoal(scene){
+export function shoal(scene,wakes){
   const clock={value:0},sets=[]
   const models=new Map()
   for(const voxel of [false,true]){
@@ -69,6 +69,11 @@ export function shoal(scene){
       m.visible=j===Number(voxel)
       if(!m.visible)continue
       const {phase,position,yaw}=swim(i,cycle)
+      if(wakes){
+        const [x,y,z]=position
+        const lift=T.MathUtils.smoothstep(y,-.48,-.315)
+        wakes[i].set(x-.11*Math.sin(yaw),z-.11*Math.cos(yaw),.008+.043*lift)
+      }
       m.position.fromArray(position)
       m.rotation.y=yaw
       m.morphTargetInfluences[0]=Math.sin(phase)

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import * as T from 'three'
+import { waterOptics } from '../../shared/water-optics.mjs'
 
 // Concentrate triangles on the intertidal strip and extend to the horizon.
 function axis(min, max, steps, outside) {
@@ -84,14 +85,14 @@ export function sand(env, grain) {
   mesh.receiveShadow = true
   return mesh
 }
-const common = `
+const common = waterOptics + `
 uniform sampler2D baseMap,depths,reflectionMap,pattern;
 uniform vec2 dimensions;
 uniform vec3 sun,skyline,sunlight;
 uniform float seconds,energy;
 float rangeAt(vec2 uv){
  float d=texture2D(depths,uv).x;
- return .12*1800./(1800.-d*(1800.-.12));
+ return viewRange(d,vec2(.12,1800.));
 }
 float wash(vec2 p){
  return .13*energy*sin(seconds*1.26+.39*p.x+.65*sin(.69*p.x))+.046*sin(2.42*seconds-.92*p.x)+.017*cos(3.52*p.x-seconds);
@@ -227,25 +228,23 @@ export function ocean(env, uniforms) {
   vec2 chop=((a.rg-.5)*.25+(b.rg-.5)*.21+(c.rg-.5)*.135+(fine.rg-.5)*.084)*roughness;
   N=normalize(N+vec3(chop.x,0.,chop.y));
   float nv=clamp(dot(N,V),.0,1.);
-  float fresnel=.021+.94*pow(1.-nv,5.);
+  float fresnel=waterFresnel(nv);
   vec3 R=reflect(-V,N);
   // Reject refracted samples that cross foreground silhouettes.
   vec2 bend=N.xz*min(.036,path*.009);
-  vec2 through=clamp(uv+bend,.001,.999);
-  float optical=rangeAt(through)-range;
-  if(optical<=.0||abs(optical-path)>max(.45,.4*path)){through=uv;optical=path;}
+  float optical;
+  vec2 through=refractedUV(depths,vec2(.12,1800.),uv,bend,range,path,.45,optical);
   vec3 floorColour=texture2D(baseMap,through).rgb;
   vec2 bedPoint=p-V.xz*min(6.,optical);
   vec2 warp=(texture2D(pattern,bedPoint*.084+vec2(.02*t)).rg-.5)*.068;
   float caustic=texture2D(pattern,bedPoint*.18+warp+vec2(.014*t,.021*t)).a;
   caustic+=texture2D(pattern,bedPoint*.12-warp+vec2(-.022*t,.018*t)).a;
   floorColour*=1.+caustic*.5*smoothstep(.16,1.,path);
-  vec3 attenuation=exp(-extinction*max(.0,optical));
+  vec3 attenuation=transmission(extinction,optical);
   vec3 scatter=mix(lagoon,deepColour,smoothstep(2.,26.,shoreDistance))*(.62+.46*max(.0,dot(N,sun)));
   vec3 submerged=mix(scatter,floorColour,attenuation);
   submerged*=1.-.15*smoothstep(.4,2.8,shoreDistance)*(1.-smoothstep(2.8,7.,shoreDistance));
-  vec2 mirror=vec2(uv.x,1.-uv.y)+vec2(N.z*.074,N.x*.145);
-  vec3 reflection=texture2D(reflectionMap,clamp(mirror,.001,.999)).rgb;
+  vec3 reflection=reflectedLight(reflectionMap,uv,vec2(N.z*.074,N.x*.145));
   float distanceFog=1.-exp(-pow(max(range,0.)*fogPower,2.));
   float waveShade=.85+.23*dot(N,sun)+.12*(a.b-.5);
   vec3 surface=mix(submerged*waveShade,reflection,fresnel);

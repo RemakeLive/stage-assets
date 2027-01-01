@@ -1,9 +1,14 @@
+import {gardenLight} from './pond-light.mjs'
+import {lacquer,lanterns} from './pond-joinery.mjs'
+import {createStillWater} from '../../sdk/shared/still-water.mjs'
+import {pondBed} from './pond-bed.mjs'
 import {shoal} from './pond.mjs'
+import {school} from './school.mjs'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {loadGarden,grove} from './year-grove.mjs'
 import {settings,readPlan,wrap,layers,season} from './year-life.mjs'
-import {lights,water,understory,weather} from './breeze-shading.mjs'
+import {lights,understory,weather} from './breeze-shading.mjs'
 import {matched,cameraAt,duration} from './year-camera.mjs'
 import {exportTree} from './year-export.mjs'
 
@@ -33,7 +38,9 @@ async function init(){
   const orbit=new OrbitControls(camera,canvas)
   orbit.enabled=false;orbit.maxDistance=35;orbit.maxPolarAngle=Math.PI*.545
   const loaded=await loadGarden(data),time={value:0},power={value:1}
-  const sun=lights(scene),baseColors=[],winterGrass={value:0},rime={value:0}
+  const sun=lights(scene,false),lightAt=gardenLight(scene,sun,renderer)
+  let irradiance=1
+  const baseColors=[],winterGrass={value:0},rime={value:0}
   function annualGrass(mat){
     const compile=mat.onBeforeCompile.bind(mat)
     mat.customProgramCacheKey=()=>'year-'+mat.name
@@ -61,31 +68,34 @@ async function init(){
       m.castShadow=!item.id.includes('ridges')
       m.receiveShadow=true
       if(name==='Jade pond')pond=m
+      if(item.id==='hanami-bridge'&&name==='Glaze 0')lacquer(mat)
       if(name==='grass 0'&&item.id==='hanami-garden')hedge=understory(m)
       if(['stone 0','grass 0'].includes(name))weather(mat)
       if(name==='Moss lawn')mat.color.set(0xbed0a7)
       if(name==='Moss lawn'||name.startsWith('grass')){annualGrass(mat);baseColors.push([mat,mat.color.clone()])}
     })
   }
-  const mirror=water(pond,time,duration,true)
+  const bed=pondBed(scene)
+  const lamps=lanterns(scene,data.static)
+  const wakes=school.map(()=>new T.Vector3())
+  const pool=createStillWater(renderer,pond,{level:-.18,sources:wakes})
+  renderer.shadowMap.autoUpdate=false
   pond.castShadow=false
-  const swim=shoal(scene)
-  scene.add(mirror,hedge)
+  const swim=shoal(scene,wakes)
+  scene.add(hedge)
   const garden=grove(scene,data,loaded,time,power)
   let plan=settings(),light=false,playing=false,picking=false
   function resize(w,h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   function quality(value){
     light=value==='light'
     el('quality').value=value
-    pond.visible=light;mirror.visible=hedge.visible=!light
+    hedge.visible=!light
     const n=light?1024:2048
     if(sun.shadow.mapSize.x!==n){
       sun.shadow.mapSize.set(n,n);sun.shadow.map?.dispose();sun.shadow.map=null
     }
     resize(light?800:1280,light?450:720)
   }
-  const cold=new T.Color(0xa9bcce),warm=new T.Color(0xffd595)
-  const sky=new T.Color(0xe8d2ac),ice=new T.Color(0xcddfe9)
   const brown=new T.Color(0xb39a65),snowTint=new T.Color(0xf1ffff)
   function weatherAt(d){
     const u=d/365,a=u*Math.PI*2
@@ -95,15 +105,11 @@ async function init(){
     const snow=plan.frost?s.snow:0
     const winter=.5+.5*Math.cos(a-.08)
     winterGrass.value=.76*winter**3;rime.value=snow*.61
-    sun.position.set(-8.8,15.3-6*winter,-6.6+4*Math.sin(a))
-    sun.color.copy(warm).lerp(cold,winter*.67).lerp(white,.3*s.fresh)
-    sun.intensity=3.85-.46*winter
-    scene.fog.color.copy(sky).lerp(ice,winter)
-    scene.fog.density=.032+snow*.014
+    irradiance=lightAt(plan.sky,u,snow,light,plan.climate.latitude)
     for(const [mat,base] of baseColors)
       mat.color.copy(base).lerp(brown,.64*winter).lerp(snowTint,snow).multiplyScalar(1+snow*1.8)
   }
-  const white=new T.Color(),target=new T.Vector3()
+  const target=new T.Vector3()
   const id=()=>tree.value
   const current=()=>garden.trees.get(id())[plan.style]
   const config=()=>plan.trees[id()]??={}
@@ -112,10 +118,14 @@ async function init(){
     plan.day=wrap(day)
     const d=plan.day
     weatherAt(d)
+    lamps(plan.sky)
+    bed(light,plan.style==='voxel')
     swim(d/365,plan.style==='voxel')
     garden.draw(plan,light)
     if(view.value!=='free'){
       const shot=view.value==='pond'?{from:[5.27,2.93,2.37],to:[4.15,-.34,0],fov:47}:
+        view.value==='school'?{from:[0,8.8,2.6],to:[0,-.35,0],fov:47}:
+        view.value==='bank'?{from:[6.71,.36,1.56],to:[1.5,1.16,-.78],fov:62}:
         view.value==='tour'?cameraAt(d/365*duration):matched
       camera.position.fromArray(shot.from)
       target.fromArray(shot.to)
@@ -127,9 +137,13 @@ async function init(){
       camera.fov=shot.fov;camera.updateProjectionMatrix();camera.lookAt(target)
       orbit.target.copy(target)
     }
-    renderer.info.reset()
-    renderer.render(scene,camera)
+    renderer.shadowMap.needsUpdate=true
+    renderFrame()
     status()
+  }
+  function renderFrame(){
+    renderer.info.reset()
+    pool.render(scene,camera,{cycle:plan.day/365,sun,light,irradiance,clarity:plan.clarity/100,ripples:.6+power.value*.75})
   }
   function status(){
     const m=d0.findLastIndex(d=>d<=plan.day)
@@ -153,6 +167,9 @@ async function init(){
     }
     el('wind').checked=plan.wind;el('frost').checked=plan.frost
     el('style').value=plan.style
+    el('sky').value=plan.sky
+    el('clarity').value=plan.clarity
+    el('clarityValue').textContent=plan.clarity+'%'
   }
   function play(v){playing=v;el('play').textContent=v?'Pause':'Play'}
   function seek(d){play(false);draw(d)}
@@ -172,6 +189,8 @@ async function init(){
   }
   el('play').onclick=()=>play(!playing)
   el('scrub').oninput=e=>seek(+e.target.value)
+  el('sky').onchange=e=>{plan.sky=e.target.value;seek()}
+  el('clarity').oninput=e=>{plan.clarity=+e.target.value;seek()}
   el('style').onchange=e=>{plan.style=e.target.value;seek()}
   el('quality').onchange=e=>{quality(e.target.value);seek()}
   for(const k of ['wind','frost'])el(k).onchange=e=>{plan[k]=e.target.checked;seek()}
@@ -245,7 +264,7 @@ async function init(){
   if(location.hash==='#pond')view.value='pond'
   quality(innerWidth<800?'light':'fine')
   draw()
-  window.year={draw,play,load,resize,quality,garden,renderer,camera,scene,plan:()=>plan}
+  window.year={draw,renderFrame,play,load,resize,quality,garden,renderer,camera,scene,plan:()=>plan}
   let last=performance.now()
   renderer.setAnimationLoop(now=>{
     const dt=Math.max(0,now-last);last=now

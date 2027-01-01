@@ -5,7 +5,7 @@ import {Group, SphereGeometry, Vector3} from 'three'
 import {chunk} from '../../../sdk/shared/png.mjs'
 import {seed} from '../../../sdk/shared/geometry.mjs'
 import {smooth} from '../../../sdk/coast/field.mjs'
-import {patterns} from '../../../sdk/coast/cinema/patterns.mjs'
+import {patterns} from '../../../sdk/shared/water-patterns.mjs'
 import {accessor} from '../../accessor.mjs'
 import {bay} from '../bay.mjs'
 

@@ -11,9 +11,10 @@ export function random(seed,index,salt=0){
   x=Math.imul(x^(x>>>15),0x846ca68b)
   return ((x^(x>>>16))>>>0)/4294967296
 }
+export const skies=['day','sunset','overcast','night']
 export function settings(){
   return {version:1,day:89,climate:{latitude:35.68,warmth:0,shift:0},
-    style:'natural',wind:true,frost:true,trees:{}}
+    sky:'day',clarity:72,style:'natural',wind:true,frost:true,trees:{}}
 }
 export function readPlan(input,data){
   const p=settings()
@@ -24,6 +25,12 @@ export function readPlan(input,data){
   }
   p.day=wrap(range(input.day,0,365))
   p.style=input.style
+  // Earlier v1 saves have no environment settings.
+  if('sky' in input){
+    if(!skies.includes(input.sky))throw Error('Unknown sky preset')
+    p.sky=input.sky
+  }
+  if('clarity' in input)p.clarity=range(input.clarity,0,100)
   for(const [k,a,b] of [['latitude',30,44],['warmth',-4,4],['shift',-30,30]])
     p.climate[k]=range(input.climate[k],a,b)
   for(const k of ['wind','frost']){

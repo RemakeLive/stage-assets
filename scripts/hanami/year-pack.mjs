@@ -14,6 +14,7 @@ import {ornament} from './ornaments.mjs'
 import {walkModels} from './walks.mjs'
 import {buildYear} from './year-data.mjs'
 import {settings} from './year-life.mjs'
+import {gardenPalette} from './pond-light.mjs'
 
 await ensureDownloads()
 const dir='dist/assets/',files=new Map()
@@ -69,7 +70,7 @@ for(const species of ['sakura','pine','oak']){
   }
 }
 add('placements.json',JSON.stringify({trees,columns:['joint','x','y','z','azimuth','radius','lift']},null,2))
-add('example-plan.json',JSON.stringify({...settings(),day:316,climate:{latitude:38,warmth:-1,shift:12},
+add('example-plan.json',JSON.stringify({...settings(),sky:'sunset',day:316,climate:{latitude:38,warmth:-1,shift:12},
   trees:{'tree-14':{offset:6,flowers:false,removed:['natural/leaves/37']}}},null,2))
 for(const file of ['pond-stage.mjs','year-data.mjs','year-page.mjs','year-view.mjs','year-stage.mjs','year.html','phenology.test.mjs','year.test.mjs'])
   await include('scripts/hanami/'+file)
@@ -77,13 +78,18 @@ const {dependencies:{three},devDependencies:{vite}}=JSON.parse(await readFile('p
 add('source/package.json',JSON.stringify({private:true,type:'module',
   scripts:{build:'node scripts/hanami/year-stage.mjs --catalog && node scripts/hanami/year-page.mjs',
     'pond:light':'node scripts/hanami/pond-stage.mjs',
-    test:'node --test scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs'},dependencies:{three,vite}},null,2)+'\n')
+    test:'node --test scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs sdk/atmosphere/sky.test.mjs sdk/atmosphere/stage.test.mjs'},dependencies:{three,vite}},null,2)+'\n')
 add('source/public/assets/catalog.json',await readFile('public/assets/catalog.json'))
 for(const {entry,glb} of (await walkModels({onlyCamera:true})).values())
   add('source/public/assets/'+entry.model,glb)
 for(const file of ['LICENSE','ASSET-LICENSE.md'])add(file,await readFile(file))
-for(const image of ['pond.webp','pond-voxel.webp'])add(image,await readFile('docs/hanami/'+image))
-add('README.md',await readFile('docs/hanami/year.md'))
+for(const image of ['pond.webp','pond-voxel.webp','pond-optics.webp'])add(image,await readFile('docs/hanami/'+image))
+add('README.md',(await readFile('docs/hanami/year.md','utf8')).replaceAll('](../../','](source/'))
+add('source/sdk/shared/water.md',(await readFile('sdk/shared/water.md','utf8'))
+  .replace('../../docs/hanami/year.md','../../../README.md')
+  .replace('../coast/cinema/README.md','https://github.com/RemakeLive/stage-assets/tree/main/sdk/coast/cinema'))
+add('source/sdk/atmosphere/README.md',await readFile('sdk/atmosphere/README.md'))
+for(const test of ['sky','stage'])await include('sdk/atmosphere/'+test+'.test.mjs')
 add('source/docs/hanami/phenology.md',await readFile('docs/hanami/phenology.md'))
 add('SHA256SUMS',[...files].map(([path,b])=>sha256(b)+'  '+path+'\n').join(''))
 const packed=zipSync(Object.fromEntries(files),{level:6,mtime:new Date(2020,0,1)})
@@ -99,8 +105,14 @@ if(verify){
   const cwd=root+'source'
   for(const args of [['scripts/hanami/pond-stage.mjs'],['scripts/hanami/year-stage.mjs','--catalog'],['scripts/hanami/year-page.mjs'],
     ['scripts/hanami/year-stage.mjs','--plan','../example-plan.json'],
-    ['--test','scripts/hanami/phenology.test.mjs','scripts/hanami/year.test.mjs']])
+    ['--test','scripts/hanami/phenology.test.mjs','scripts/hanami/year.test.mjs','sdk/atmosphere/sky.test.mjs','sdk/atmosphere/stage.test.mjs']])
     execFileSync(process.execPath,args,{cwd,stdio:'inherit'})
+  const props=b=>JSON.parse(b).scenes[0].layers[0].props
+  const prior=props(await readFile(dir+'hanami-year.stage.json'))
+  const expected=gardenPalette(JSON.parse(files.get('example-plan.json')),prior.atmosphere)
+  const custom=props(await readFile(cwd+'/test-results/year/custom.stage.json'))
+  assert.deepEqual(custom.atmosphere,expected.atmosphere)
+  assert.deepEqual(custom.lighting,{...prior.lighting,...expected.lighting})
   for(const file of [dir+'hanami-year.stage.json','dist/recipes/year.html'])
     assert.equal(sha256(await readFile(cwd+'/'+file)),sha256(await readFile(file)),file)
 }

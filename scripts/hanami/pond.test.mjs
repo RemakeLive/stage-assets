@@ -3,7 +3,10 @@ import {test} from 'node:test'
 import {readFile} from 'node:fs/promises'
 import {school,swim} from './school.mjs'
 import {animals,swimming} from '../animals/fish.mjs'
-import {bank} from './park-land.mjs'
+import {Box3,Group,Matrix4,Plane,Triangle,Vector3} from 'three'
+import {bank,landscape} from './park-land.mjs'
+import {bed} from './pond.mjs'
+import {pondBed} from './pond-bed.mjs'
 import {addSchool} from './pond-keys.mjs'
 
 const shoreline=Array.from({length:112},(_,i)=>bank(i*Math.PI/56).map(n=>n*.93))
@@ -19,7 +22,48 @@ function within(x,z,r){
   return inside
 }
 
-test('both styles remain submerged, inside the bank and apart across the looping year',()=>{
+function checkShallows(){
+  const root=new Group()
+  landscape(root,false)
+  bed(root)
+  pondBed(root)
+  const rocks=root.getObjectByName('Submerged cobbles')
+  const matrix=new Matrix4()
+  rocks.geometry.computeBoundingBox()
+  const boxes=Array.from({length:rocks.count},(_,i)=>{
+    rocks.getMatrixAt(i,matrix)
+    return rocks.geometry.boundingBox.clone().applyMatrix4(matrix)
+  })
+  const {index,attributes}=root.children.find(m=>m.material?.name==='Pool floor').geometry
+  const faces=[]
+  for(let j=0;j<index.count;j+=3){
+    const tri=new Triangle().setFromAttributeAndIndices(attributes.position,index.getX(j),index.getX(j+1),index.getX(j+2))
+    const plane=tri.getPlane(new Plane()),n=plane.normal
+    if(n.y<0)plane.negate()
+    const box=new Box3().setFromPoints([tri.a,tri.b,tri.c])
+    tri.a.y=tri.b.y=tri.c.y=0
+    faces.push({tri,plane,box,gradient:Math.hypot(n.x,n.z)})
+  }
+  const center=new Vector3(),foot=new Vector3(),near=new Vector3()
+  return (x,y,z,r,h)=>{
+    center.set(x,0,z)
+    foot.set(x,y-h,z)
+    for(const box of boxes){
+      near.set(x,y,z).clamp(box.min,box.max)
+      assert.ok((near.x-x)**2+(near.z-z)**2>r*r,'Cobble inside swept radius')
+    }
+    // For each overlapping face, the entire bottom disk must be above
+    // either its highest vertex or the inclined plane containing it.
+    for(const {tri,plane,box:{min,max},gradient} of faces){
+      if(max.y<foot.y||max.x<x-r||min.x>x+r||max.z<z-r||min.z>z+r)continue
+      if(tri.closestPointToPoint(center,near).distanceToSquared(center)>r*r)continue
+      assert.ok(plane.distanceToPoint(foot)>r*gradient,'Raised bed inside swept envelope')
+    }
+  }
+}
+
+test('both styles remain submerged, above the shallows, inside the bank and apart across the looping year',()=>{
+  const clear=checkShallows()
   // Conservative swept radii include both shape deltas at maximum weight.
   const dims=school.map(([id,k])=>{
     let r=0,h=0
@@ -42,6 +86,9 @@ test('both styles remain submerged, inside the bank and apart across the looping
     const now=school.map((_,i)=>swim(i,step/3600).position)
     for(const [i,[x,y,z]] of now.entries()){
       const {r,h}=dims[i]
+      // Maximum centre speed <39 m/cycle. The nearest of 3,600 samples
+      // is within 6 mm, covered by the extra centimetre on each axis.
+      clear(x,y,z,r+.01,h+.01)
       assert.ok(Math.abs(x)-r>1.5&&within(x,z,r+.1))
       assert.ok(y+h<-.19&&y-h>-.7,JSON.stringify({i,y,h,step}))
       for(let j=0;j<i;j++)minimum=Math.min(minimum,Math.hypot(now[j][0]-x,now[j][2]-z)-r-dims[j].r)

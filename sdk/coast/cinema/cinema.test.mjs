@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createBeach } from './index.mjs'
 import { location, locations, shots, framing } from './location.mjs'
-import { patterns } from './patterns.mjs'
+import { patterns } from '../../shared/water-patterns.mjs'
 
 test('coastal environments retain source seeds, scale and camera headings', () => {
   assert.equal(locations.length, 3)
