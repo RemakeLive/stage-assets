@@ -68,6 +68,22 @@ bun run build:api
 
 The tests cover hinge registration, quaternion steps, clip endpoints, scene data and the MP3 reference. Check the fold, fan and landing in Studio and the exported player.
 
+## Optional sync desk
+
+The [desk](../../scripts/paper-flight/desk/build.mjs) is an offline authoring tool. To build it, set `STAGE` to a trusted checkout of [Stage Engine](https://github.com/RemakeLive/stage-engine/tree/4cfeb54af5826052715cc1a54d2935d61235baff) with the 3D extension. Install its dependencies and the Stage Assets workspace dependencies. Run the following from the Stage Assets root. The optional smoke test needs a Playwright Chromium install or a `CHROMIUM` executable path.
+
+```sh
+STAGE=/path/to/stage-engine node scripts/paper-flight/desk/build.mjs
+node scripts/paper-flight/desk/check-desk.mjs
+```
+
+Open `test-results/paper-flight/mix-desk.html` locally with WebGL 2 enabled. The file contains the native Stage renderer, the generated project with the original poster, and the three lossless stems. It stays outside the Pages build.
+
+- Select a cue, step with the arrow keys or drag the waveform. Use **Loop cue** for a short audition.
+- Click a track name to mute it. Set the gain sliders and advance or delay the whole mix by up to 12 frames. The preview clock follows Web Audio. A 5 ms taper applies to isolated cue playback only.
+- Download the CSV, a stereo 24-bit WAV or an editable Stage file with all 22 markers and the full-length WAV mix. Offsets wrap across the loop. Picture motion and markers stay fixed. The meters use individual stem energy and do not model phase cancellation.
+- The Chromium test checks offline loading, a sample-exact default mix, frame stepping, a one-frame delay, the last cue at maximum advance, reset and a narrow viewport.
+
 ## Artwork
 
 The two paths and three wake strokes follow [Vize’s SVG](https://github.com/nglmercer/vize/blob/750ff517717517595d3ac07824adac6f18d0c53a/assets/logo.svg). Copyright © 2026 ubugeeei, [MIT](../../scripts/paper-flight/Vize-LICENSE). This independent example has no affiliation with or endorsement from Vize. The name and mark identify Vize. No trademark rights are granted.
