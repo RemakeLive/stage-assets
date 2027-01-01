@@ -59,6 +59,8 @@ Rows without `format` use the same v1 filenames, paths and bytes as before. Thes
 
 Rows with `format: "models-v2"` use `api/v2/<id>-<sha256>.bin` and `api/v2/<id>.webp`. The compressed limit is 24 MiB. Limit decoded and expanded JSON to 48 MiB each. The decoded object contains `version: 2`, the same scene fields as v1, `models`, optional `credits` and optional `grade`. The [encoder](../scripts/tour-api.mjs) matches the exact version, varying and fragment of a [known effect](../scripts/hanami/grade.mjs). It emits only the original name and a preset of `diffusion` or `paper`. Unknown effects fail the build. Use the editor's own effect implementations.
 
+Use the supplemental row’s optional `layerName` as the editable layer label. The project keeps its localized menu title.
+
 Each model object's zero-based `modelIndex` selects a unique GLB in `models`. Keep every instance's ID, hierarchy, transform and keyframes. A table entry is either a base64 string or a reference containing `file`, `bytes` and `sha256`. For each reference, accept only a filename matching `/^(?:[a-z0-9]+-)*[a-z0-9]+\.glb$/`. Fetch the raw binary from `/stage-assets/assets/<file>` using the fixed publisher. Verify the length and SHA-256 before converting to base64. The row's `assetBytes` equals the sum of all referenced file lengths, including zero when all models are inline. The transfer total is `bytes + assetBytes`.
 
 Share at most eight files per project, selected by descending size from identical gallery models of at least 512 KiB. Enforce 8 MiB per decoded GLB and 32 MiB across all placements, counting repeated instances. Restore each model object's `glb` and remove `modelIndex` when creating the editable document. This keeps saved projects self-contained.

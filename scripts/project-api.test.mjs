@@ -74,7 +74,7 @@ test('the tour directory reconstructs every verified portable project, including
   assert.equal(new Set([...projects.map(p => p.id), ...index.projects.filter(p => p.editor === 'stage-2d')
     .map(p => p.id)]).size, projects.length + index.projects.length - legacy.length)
   assert.equal(projects.filter(row => row.tour).length, catalog.projects.length)
-  for (const {credits, tour, ...row} of projects.filter(p => !p.format)) {
+  for (const {credits, tour, layerName, ...row} of projects.filter(p => !p.format)) {
     assert.deepEqual(row, legacy.find(item => item.id === row.id))
     assert(credits.characters.license.startsWith('MIT License'))
   }
@@ -105,6 +105,7 @@ test('the tour directory reconstructs every verified portable project, including
     const source = JSON.parse(original)
     for (const key of ['name', 'width', 'height', 'background']) assert.equal(scene[key], source[key])
     assert.equal(scene.duration, source.scenes[0].duration)
+    assert.equal(row.layerName, source.scenes[0].layers[0].name)
     assert.deepEqual(scene.credits ?? row.credits, source.credits)
     assert(!scene.components && !scene.props.shaderPack)
     assert(!raw.includes('"source":') && !raw.includes('"fragment":'))

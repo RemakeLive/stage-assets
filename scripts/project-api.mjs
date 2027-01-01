@@ -29,7 +29,8 @@ export function encodeProject({id, title, description, data, expected, tour, ass
   const [{duration, layers}] = scenes
   assert(Number.isInteger(duration) && duration >= 16 && duration <= 3600000)
   assert.equal(layers.length, 1)
-  const [{component, props}] = layers
+  const [{component, props, name:layerName}] = layers
+  if (layerName !== undefined) assert(text(layerName))
   assert.equal(component, 'Characters')
   const keys = ['actors','objects','shots','lighting','atmosphere','atmosphereKeys','captions']
   if (tour) keys.push('shaderPack')
@@ -58,7 +59,7 @@ export function encodeProject({id, title, description, data, expected, tour, ass
   const body = gzipSync(source, {level: 9})
   assert(body.length <= (tour ? 24 : 12) * 1024 ** 2 && source.length <= (tour ? 48 : 32) * 1024 ** 2)
   const sha256 = sha(body)
-  return {body, shared, credits, entry: {
+  return {body, shared, credits, layerName, entry: {
     ...(tour && {format:'models-v2', assetBytes:shared.reduce((total, ref) => total + ref.bytes, 0)}),
     id, editor:'stage-3d', title, description, duration,
     thumbnail:id+'.webp', file:id+'-'+sha256+'.bin',
@@ -101,9 +102,9 @@ async function publish() {
   const legacy = []
   const projects = []
   for (const row of entries) {
-    const {entry, credits} = await save(row, dest, await readFile(new URL(row.image, root)))
+    const {entry, credits, layerName} = await save(row, dest, await readFile(new URL(row.image, root)))
     legacy.push(entry)
-    projects.push({...entry, credits, tour:row.catalog && identity(row.catalog)})
+    projects.push({...entry, credits, layerName, tour:row.catalog && identity(row.catalog)})
   }
   await manifest(dest, 'projects.json', 1, legacy)
   const represented = new Set(projects.flatMap(row => row.tour ? [row.tour.id] : []))
@@ -116,8 +117,8 @@ async function publish() {
       es: 'Edita la escena y sus ' + shots + ' planos de cámara.',
     }
     const row = {id, title:{en:name, es:name}, description, data, expected:tour.sha256, tour, assets}
-    const {entry} = await save(row, tours, await preview(tour, data, assets))
-    projects.push({...entry, tour:identity(tour)})
+    const {entry, layerName} = await save(row, tours, await preview(tour, data, assets))
+    projects.push({...entry, layerName, tour:identity(tour)})
   }
   await manifest(tours, 'tours.json', 2, projects)
 }
