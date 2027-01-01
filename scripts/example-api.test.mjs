@@ -106,3 +106,26 @@ test('reject unsafe IDs, unreviewed changes, invalid timing, remote audio and in
   assert.throws(() => encodeBlock('alert', {...block, signal:{name:'a'.repeat(129),data:{}}}))
   assert.throws(() => encodeBlock('alert', {...block, source:'a'.repeat(2 * MiB)}))
 })
+
+test('directory metadata is optional, bounded and stable independently of the payload', async () => {
+  const {metadata, exampleMetadata} = await import('./catalog-metadata.mjs')
+  const tag = {id:'topic-art', en:'Art', es:'Arte'}
+  assert.deepEqual(metadata({}), {})
+  assert.deepEqual(metadata({width:480.5, height:270}), {dimensions:{width:480.5, height:270}})
+  assert.deepEqual(metadata({}, [tag]), {tags:[tag]})
+  assert.throws(() => metadata({width:1}))
+  assert.throws(() => metadata({width:16385, height:1}))
+  assert.throws(() => metadata({}, [tag,tag]))
+  assert.throws(() => metadata({}, [{...tag, es:' '}]))
+  assert.throws(() => metadata({}, [{...tag, id:'bad/id'}]))
+  assert.throws(() => exampleMetadata({scenes:[]}, [], ''))
+  assert.throws(() => exampleMetadata({scenes:[]}, [], [{...tag, id:'audio'}]))
+  for (const entry of projects) {
+    const {document} = await decode(entry)
+    assert.deepEqual(entry.dimensions, {width:document.width, height:document.height})
+    const ids = (entry.tags ?? []).map(t => t.id)
+    assert.deepEqual(ids, [...new Set(ids)].sort())
+    assert.equal(ids.includes('multi-scene'), document.scenes.length > 1)
+    assert.equal(ids.includes('audio'), document.scenes.some(scene => scene.audio?.length))
+  }
+})

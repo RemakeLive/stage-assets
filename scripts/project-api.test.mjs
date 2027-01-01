@@ -75,10 +75,12 @@ test('the tour directory reconstructs every verified portable project, including
   assert.equal(new Set([...projects.map(p => p.id), ...index.projects.filter(p => p.editor === 'stage-2d')
     .map(p => p.id)]).size, projects.length + index.projects.length - legacy.length)
   assert.equal(projects.filter(row => row.tour).length, catalog.projects.length)
-  for (const {credits, tour, layerName, outdoors, ...row} of projects.filter(p => !p.format)) {
+  for (const {credits, tour, layerName, outdoors, dimensions, tags, ...row} of projects.filter(p => !p.format)) {
     assert.deepEqual(row, legacy.find(item => item.id === row.id))
+    assert(tags.some(tag => tag.id === "reflections"))
     assert(credits.characters.license.startsWith('MIT License'))
     const data = JSON.parse(gunzipSync(await load(row.file)))
+    assert.deepEqual(dimensions, {width:data.width, height:data.height})
     const harbor = row.id === 'costa'
     assert.equal(outdoors.version, 1)
     assert.equal(outdoors.cycleMs, row.duration)
@@ -272,6 +274,17 @@ test('new catalog IDs use data-only payloads and reject invalid models, tracks, 
   ]) assert.throws(() => encode(change))
 })
 
+test('baked voxel styles come from catalog hashes, never the project name', async () => {
+  const {sceneMetadata} = await import('./catalog-metadata.mjs')
+  const source = Buffer.from('model')
+  const props = {objects:[{kind:'model',glb:source.toString('base64')}],shots:[]}
+  const doc = {name:'Voxel',scenes:[{layers:[{props}]}]}
+  const models = new Map()
+  assert.deepEqual(sceneMetadata(doc, models).tags.map(t => t.id), ['glb'])
+  models.set(createHash('sha256').update(source).digest('hex'), {style:'Garden / Voxel'})
+  assert.deepEqual(sceneMetadata(doc, models).tags.map(t => t.id), ['glb','voxel'])
+})
+
 test('Three Shores uses verified source scenes, matching camera cuts and a warm transition', async () => {
   const load = file => readFile(new URL('../v2/' + file, dir))
   const {projects, sequences} = JSON.parse(await load('tours.json'))
@@ -292,7 +305,10 @@ test('Three Shores uses verified source scenes, matching camera cuts and a warm 
   assert.equal(row.duration, chapters.reduce((n, c) => n + c.duration, 0))
   for (const [i, chapter] of chapters.entries()) {
     const {project, shots, duration, fadeIn, fadeOut} = chapter
-    assert.deepEqual(project, projects.find(p => p.id === project.id))
+    const {dimensions, tags, ...source} = projects.find(p => p.id === project.id)
+    assert.deepEqual(dimensions, row.dimensions)
+    assert(tags.some(tag => tag.id === 'reflections'))
+    assert.deepEqual(project, source)
     assert.equal(project.format, undefined)
     assert(duration <= project.duration && fadeIn + fadeOut <= duration)
     assert.equal(shots[0].at, 0)

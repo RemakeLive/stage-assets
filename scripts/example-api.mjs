@@ -1,3 +1,4 @@
+import {exampleMetadata} from './catalog-metadata.mjs'
 // Only reviewed, local TypeScript recipes run at publication time. Vue files
 // stay raw source strings for Stage's compiler and sandboxed player.
 import assert from 'node:assert/strict'
@@ -33,7 +34,7 @@ function durationOf({scenes, sequence}) {
   return duration
 }
 
-export function encodeExample({id, category, description}, {default: document, samples = [], start}) {
+export function encodeExample({id, category, description, tags}, {default: document, samples = [], start}) {
   assert.match(id, idPattern)
   assert(labels(category) && labels(description))
   for (const data of start === undefined ? [document] : [document, start]) {
@@ -48,7 +49,7 @@ export function encodeExample({id, category, description}, {default: document, s
   if (start !== undefined) durationOf(start)
   assert(Array.isArray(samples) && samples.every(sample => text(sample.signal)))
   const title = {en: document.name, es: document.name}
-  const metadata = {id, editor: 'stage-2d', title, category, description, duration: durationOf(document)}
+  const metadata = {id, editor: 'stage-2d', title, category, description, duration: durationOf(document), ...exampleMetadata(document, samples, tags)}
   return encode(metadata, {version: 1, document, samples, start})
 }
 
@@ -139,6 +140,11 @@ async function publish({includeScenes, inspect}) {
     assert(tours.version === 2 && tours.projects.every(p => p.editor === 'stage-3d'))
     const all = [...projects, ...tours.projects, ...(tours.sequences ?? [])].map(p => p.id)
     assert(new Set(all).size === all.length && all.length <= 64)
+  }
+  const tags = new Map()
+  for (const project of index.projects) for (const tag of project.tags ?? []) {
+    if (tags.has(tag.id)) assert.deepEqual(tags.get(tag.id), tag, "Conflicting tag " + tag.id)
+    tags.set(tag.id, tag)
   }
   const ids = index.projects.map(p => p.id)
   assert(new Set(ids).size === ids.length && ids.length <= 64 && index.blocks.length <= 64)

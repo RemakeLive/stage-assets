@@ -7,6 +7,7 @@ const overlay = labels('Overlay', 'Overlay')
 export const projects = [
   {
     id: 'engine', category: scene,
+    tags: [{id:'topic-mechanics', ...labels('Mechanics', 'Mecánica')}],
     description: labels('Assemble a motor and adjust its parts and camera.', 'Monta un motor y ajusta sus piezas y la cámara.'),
   },
   {
@@ -35,6 +36,7 @@ export const projects = [
   },
   {
     id: 'yoru', category: scene,
+    tags: [{id:'topic-festival', ...labels('Festival', 'Festival')}],
     description: labels('Build a night festival with lanterns, petals and type.', 'Crea un festival nocturno con faroles, pétalos y tipografía.'),
   },
   {

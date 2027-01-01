@@ -105,3 +105,16 @@ The [generator](../scripts/coast/beaches.mjs) uses the Coast Studio location, te
 Stage applies the supplemental `outdoors` data to animate cloud cover, sunlight, ripples and planar reflections. Older v1 readers retain the camera and foam tracks with static sky and sea materials. Depth colour and wet sand are baked into the geometry. Coast Studio's custom refraction and caustics shader stays in the standalone viewer. No executable effects are downloaded from the catalog.
 
 To check a local Pages build, point the editor at the built API, open each card and seek to 1.5, 9.6 and 17.5 seconds. Rename a model, undo and redo, then reopen the saved JSON and play the exported HTML offline. Check for the same three views and the sea binding in `props.atmosphere.outdoors.water`.
+
+## Optional discovery fields in v2
+
+Vue rows in `projects.json` and scene rows in `tours.json` can include either field independently. Both are display hints. They leave v1, package checksums, thumbnails, credits and the source documents unchanged. The sibling `sequences` array in `tours.json` carries its own display hints. The [Three Shores](beaches/README.md) recipe omits directory hints from embedded chapter references so that changes to discovery metadata preserve its digest.
+
+| Field | Meaning |
+| --- | --- |
+| `dimensions` | Original canvas width and height, each a finite number in [1, 16384]. Compute the aspect ratio from the pair. |
+| `tags` | Up to 12 unique labels sorted by stable ASCII ID. Each label has `id` matching `^[a-z][a-z0-9-]{0,31}$` and trimmed `en` and `es` text of 1–40 characters without ASCII controls. |
+
+The publisher derives tags from scene count, audio clips, sample signals, camera keys, models, shader packs and outdoor settings. Voxel style requires a matching catalog GLB hash. A Vue recipe may add curated topics in `examples/catalog.mjs`, for example `tags: [{id:'topic-mechanics', en:'Mechanics', es:'Mecánica'}]`. Use the same translations for an ID across projects. Unknown facts may be omitted. A missing tag does not imply that the editor lacks a capability.
+
+Publish this index first, then the Studio filter UI. Older v2 readers ignore the new fields. New readers must accept mixed revisions and missing hints during rollout.
