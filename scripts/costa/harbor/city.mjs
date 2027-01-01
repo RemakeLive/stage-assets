@@ -46,14 +46,19 @@ export async function city(env) {
     g.setIndex(indices)
   })
   root.add(bay)
-  const materials = new Set()
+  const materials = new Map()
   root.traverse(o => {
     if (!o.isMesh) return
     const mat = o.material
     o.castShadow = !mat.transparent
     o.receiveShadow = true
-    if (materials.has(mat)) return
-    materials.add(mat)
+    // glTF textures can finish in any order. Sorting the opaque batches by
+    // Three material IDs changes which coplanar trim wins after a reload.
+    // Use the prefab traversal order and keep depth sorting for glazing.
+    const firstUse = !materials.has(mat)
+    if (firstUse) materials.set(mat,materials.size + 1)
+    if (!mat.transparent) o.renderOrder = materials.get(mat)
+    if (!firstUse) return
     if (mat.transparent) mat.depthWrite = false
     if (/glaz|glass|guard/i.test(mat.name)) {
       mat.roughness = .095
