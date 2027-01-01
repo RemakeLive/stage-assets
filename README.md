@@ -8,6 +8,12 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ## Collections
 
+### Coast Studio
+
+[Explore 15 coasts and fluids](sdk/coast/README.md) or open **Coast Studio** from the gallery. Draw a shoreline, combine water and terrain styles, then save a recipe or a static GLB.
+
+[Shorelines](sdk/coast/cinema/README.md) adds three cinematic beaches with waterline, aerial and moving camera views. Open **Cinematic beaches** in the gallery.
+
 ### Fauna / Detailed
 
 [Inspect the detailed studies](docs/fauna/detail.md) of a domestic shorthair in two coats, a bay horse, a breeding mallard and a Kohaku koi. Choose **Detailed fauna** in the gallery to compare compact and high-detail GLBs, view a close-up or start a turntable.
