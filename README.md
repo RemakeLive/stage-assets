@@ -1,10 +1,10 @@
 # Stage Assets
 
-A collection of original, portable 3D assets for Stage 3D and any glTF-compatible renderer.
+Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-compatible renderers.
 
 [Build the self-contained Stage downloads](docs/downloads.md) with `bun run build`. The gallery and offline kits keep the same filenames.
 
-[Publish an editable project](docs/project-api.md) through the versioned Stage 3D catalog.
+[Explore the Vue sources](examples/) · [Publish an editable project or block](docs/project-api.md) · [Rebuild previews](docs/project-api.md#refresh-thumbnails)
 
 ## Collections
 
@@ -24,7 +24,7 @@ Choose **Animate in Motion Studio** on an animal preview to play, scrub and down
 
 ### Fauna / Low poly and voxel
 
-Open **Pet Studio** in the gallery to change cat and dog shapes, paint 14 coats and download individual textured GLBs. The [SDK and offline editor](sdk/pets/README.md) work independently of the 72 catalog entries.
+Open **Pet Studio** to paint 38 patterns across 12 species, adjust cat and dog silhouettes and export a GLB, color atlas, region mask or recipe. The [fauna SDK](sdk/fauna/README.md) powers the [offline editor](sdk/pets/README.md) in both low-poly and voxel styles. The 72 original catalog models remain available independently.
 
 [Browse all 36 species](docs/fauna/README.md) in paired styles, including six animated fish. Use **Browse animals** in the gallery for filters, previews and independent GLB downloads.
 

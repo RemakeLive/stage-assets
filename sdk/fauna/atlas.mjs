@@ -1,16 +1,31 @@
 // SPDX-License-Identifier: MIT
 import {Box3,Color,Vector3} from 'three'
-import {masks,proportions} from './anatomy.mjs'
-import {makeCoat} from './coat.mjs'
-
-const labels = new Map(Object.entries(masks).map(([name,c])=>
-  [new Color(c).toArray().map(v=>Math.round(v*255)).join(),name]))
+// ID colors are intermediate labels in the sculptor's normalized Uint8 buffer.
+// Compare after conversion, because distinct sRGB values can quantize together.
+export function maskLabels(masks) {
+  const labels=new Map()
+  for (const [name,c] of Object.entries(masks)) {
+    if (!Number.isInteger(c) || c<0 || c>0xffffff || c===0x010101) throw Error('Invalid mask ID '+name)
+    const key=new Color(c).toArray().map(v=>Math.round(v*255)).join()
+    if (labels.has(key)) throw Error('Ambiguous mask ID '+name)
+    labels.set(key,name)
+  }
+  if (!labels.size) throw Error('Expected at least one region')
+  return labels
+}
 const round = n=>Math.round(n*1e5)/1e5
 
 // Welded index components have a single normal and a single semantic label.
 // Project each component onto the plane that discards its largest normal axis.
-function chartsFor(mesh,offset,unit) {
+function chartsFor(mesh,offset,unit,labels) {
   const g=mesh.geometry, {position,normal,color}=g.attributes
+  const triple=(a,type)=>a?.isBufferAttribute && a.itemSize===3 && a.array instanceof type && a.count===position.count
+  if (!triple(position,Float32Array) || !triple(normal,Float32Array) ||
+      !position.array.every(Number.isFinite) || !normal.array.every(Number.isFinite) ||
+      !triple(color,Uint8Array) || !color.normalized ||
+      !(g.index?.array instanceof Uint16Array) || g.index.itemSize!==1 || g.index.count%3 ||
+      g.index.array.some(i=>i>=position.count))
+    throw Error('Expected indexed flat geometry with normalized RGB8 masks')
   const parent=Array.from({length:position.count},(_,i)=>i)
   function root(i) {
     while(parent[i]!==i) i=parent[i]=parent[parent[i]]
@@ -31,9 +46,13 @@ function chartsFor(mesh,offset,unit) {
   const uv=new Float32Array(position.count*2)
   return [...groups.values()].map(ids=>{
     const i=ids[0]
-    const mask=labels.get(color.array.slice(3*i,3*i+3).join())
+    const key=color.array.slice(3*i,3*i+3)
+    const mask=labels.get(key.join())
     if (!mask) throw Error('Missing semantic mask')
     const n=new Vector3().fromBufferAttribute(normal,i).toArray()
+    if(Math.abs(Math.hypot(...n)-1)>.0001 ||
+       ids.some(j=>key.some((value,k)=>color.array[3*j+k]!==value || Math.abs(normal.array[3*j+k]-n[k])>.00001)))
+      throw Error('A UV island requires one mask and one flat normal')
     const major=n.map(Math.abs)
     const d=major.indexOf(Math.max(...major)), u=(d+1)%3,v=(d+2)%3
     const points=ids.map(j=>new Vector3().fromBufferAttribute(position,j)
@@ -61,18 +80,32 @@ function pack(charts,size,voxel) {
       x+=c.w+4
       row=Math.max(row,c.h+4)
     }
-    if(y+row<=size) return density
+    if(y+row<=size && charts.every(c=>c.left+c.w+2<=size)) return density
   }
   throw Error('Atlas too small for this anatomy')
 }
 
-export function unwrap(model,r) {
-  const unit=proportions(r).meters
+export function unwrap(model,r,profile) {
+  const unit=profile.meters(r)
+  if (!Number.isFinite(unit) || unit<=0) throw Error('Invalid design cell size')
+  const labels=maskLabels(profile.masks)
   // Body is the design origin in XZ. The sculptor grounds feet on Y=0.
-  const body=model.getObjectByName('Body').position
+  model.updateMatrixWorld(true)
+  const body=model.getObjectByName('Body')?.getWorldPosition(new Vector3())
+  if (!body) throw Error('Missing Body pivot')
   const offset=new Vector3(-body.x,0,-body.z)
   const charts=[]
-  model.traverse(o=>{if(o.isMesh) charts.push(...chartsFor(o,offset,unit))})
+  model.traverse(o=>{
+    // The writer serializes translations only. Reject lossy adapters early.
+    if (o.isSkinnedMesh || o.isInstancedMesh || o.animations.length ||
+        (o.isMesh && Object.keys(o.geometry.morphAttributes).length))
+      throw Error('Only static rigid parts are supported')
+    if (o.quaternion.x || o.quaternion.y || o.quaternion.z ||
+        o.scale.x!==1 || o.scale.y!==1 || o.scale.z!==1 || (!o.isMesh && o.position.lengthSq()!==0))
+      throw Error('Only translated rigid parts are supported')
+    if(o.isMesh) charts.push(...chartsFor(o,offset,unit,labels))
+  })
+  if (!charts.length) throw Error('Model has no paintable surfaces')
   const size=r.resolution, voxel=r.style==='voxel'
   const density=pack(charts,size,voxel)
   for(const c of charts) {
@@ -99,9 +132,8 @@ export function samplePoint(c,i,j,voxel) {
   return p
 }
 
-export function paint({charts,size,voxel},r) {
-  const color=makeCoat(r)
-  const pixels=new Uint8Array(size*size*3)
+export function paint({charts,size,voxel},color,backgroundByte=0) {
+  const pixels=new Uint8Array(size*size*3).fill(backgroundByte)
   for(const c of charts) {
     for(let j=-2;j<c.h+2;j++) for(let i=-2;i<c.w+2;i++) {
       const k=3*((c.top+j)*size+c.left+i)
@@ -110,6 +142,7 @@ export function paint({charts,size,voxel},r) {
       const point=samplePoint(c,voxel?Math.min(c.w-1,Math.max(i,0)):i,
         voxel?Math.min(c.h-1,Math.max(j,0)):j,voxel)
       const rgb=color(c.mask,...point)
+      if (!Number.isInteger(rgb) || rgb<0 || rgb>0xffffff) throw Error('Missing paint for '+c.mask)
       pixels[k]=rgb>>>16
       pixels[k+1]=rgb>>>8
       pixels[k+2]=rgb

@@ -1,4 +1,5 @@
 import {detailAssets} from './scripts/fauna-detail/vite.mjs'
+import {profiles} from './sdk/fauna/index.mjs'
 import {portablePets} from './sdk/pets/portable.mjs'
 import {stageDownloads} from './scripts/vite-downloads.mjs'
 import {defineConfig} from 'vite'
@@ -25,4 +26,8 @@ const editor={
     })
   },
 }
-export default defineConfig({base:'./',plugins:[vize(),editor,stageDownloads,coast,detailAssets]})
+export default defineConfig({
+  base:'./',plugins:[vize(),editor,stageDownloads,coast,detailAssets],
+  // Only the eligible species list is needed on the catalog page.
+  define:{__FAUNA_SPECIES__:JSON.stringify(profiles.map(p=>p.species))}
+})

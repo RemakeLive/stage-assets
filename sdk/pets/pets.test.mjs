@@ -5,7 +5,8 @@ import {inflateSync} from 'node:zlib'
 import {Box3,Vector3} from 'three'
 import {anatomy,masks} from './anatomy.mjs'
 import {makeCoat} from './coat.mjs'
-import {unwrap,samplePoint,paint} from './atlas.mjs'
+import {unwrap,samplePoint,paint} from '../fauna/atlas.mjs'
+import {getProfile} from '../fauna/index.mjs'
 import {generatePet,normalize,createPet,coats,presets,shapes,sha256} from './index.mjs'
 
 const styles=['lowpoly','voxel']
@@ -71,7 +72,7 @@ test('all silhouettes are grounded and have named joints. Every shape control ch
       if(name.startsWith('Ear')) assert.equal(part.parent.name,'Head')
       if(/^(Fore|Hind)/.test(name)) assert.ok(Math.abs(new Box3().setFromObject(part,true).min.y)<1e-5)
     }
-    hashes.add(JSON.stringify(unwrap(model,r).dimensions))
+    hashes.add(JSON.stringify(unwrap(model,r,getProfile(r.species)).dimensions))
     const base=geometry(generatePet(r).glb)
     for(const alt of [{size:.7},{ears:r.ears==='floppy'?'pointed':'floppy'},{muzzle:r.muzzle==='long'?'short':'long'},
       {tail:r.tail==='curl'?'swept':'curl'},{fur:r.fur==='long'?'short':'long'},{build:r.build==='stocky'?'slender':'stocky'}])
@@ -83,9 +84,9 @@ test('all silhouettes are grounded and have named joints. Every shape control ch
 test('UV charts are disjoint including gutters, map back to shared spatial points, and preserve voxel edge colors',()=>{
   for (const style of styles) for(const resolution of [256,512,1024]) {
     const r=normalize({species:'dog',pattern:'merle',shape:'shepherd',style,resolution})
-    const a=unwrap(anatomy(r),r)
+    const a=unwrap(anatomy(r),r,getProfile(r.species))
     const occupied=new Uint8Array(resolution**2)
-    const pixels=paint(a,r)
+    const pixels=paint(a,makeCoat(r))
     const rgb=(i,j)=>pixels.slice((j*resolution+i)*3,(j*resolution+i)*3+3).join()
     const colors=new Map(),points=new Map()
     let checked=0
@@ -119,14 +120,14 @@ test('UV charts are disjoint including gutters, map back to shared spatial point
 
 test('palette edits respect the semantic masks and reject malformed recipes',()=>{
   const r=normalize({pattern:'tuxedo'})
-  const atlas=unwrap(anatomy(r),r)
+  const atlas=unwrap(anatomy(r),r,getProfile(r.species))
   const used=new Set(atlas.charts.map(c=>c.mask))
   for (const key of Object.keys(masks)) if(key!=='tongue') assert.ok(used.has(key),key)
   const a=makeCoat(r),b=makeCoat({...r,palette:Array(4).fill('#cc1144')})
   for (const id of ['eye','nose','glint','iris','inner','tongue']) assert.equal(a(id,0,0,0),b(id,0,0,0))
   assert.notEqual(a('coat',0,10,0),b('coat',0,10,0))
   assert.notEqual(a('coat',0,10,0),a('foot',0,1,0))
-  for(const bad of [{size:0},{size:Infinity},{seed:1.5},{seed:-1},{species:'horse'},{pattern:'merle'},
+  for(const bad of [{size:0},{size:Infinity},{seed:1.5},{seed:-1},{species:'otter'},{pattern:'merle'},
     {resolution:513},{style:'other'},{palette:['red']},{shape:'toString'},{ears:'anything'}])
     assert.throws(()=>normalize(bad))
 })

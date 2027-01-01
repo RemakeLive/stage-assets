@@ -17,6 +17,8 @@ h1{font:600 31px Georgia,serif;letter-spacing:-1px}
 h2{font-size:16px}
 .brand{display:flex;align-items:center;gap:15px}
 .brand span{font:bold 13px system-ui;letter-spacing:2px;border-right:1px solid #b8bcb4;padding:6px 15px 6px 0;color:var(--green)}
+.species-field{display:flex;align-items:center;gap:13px;color:var(--green)}
+#species{font-weight:600;background:#e6efe9;color:var(--green);border-color:#c2d6cc;width:155px;padding:10px 14px;border-radius:12px}
 button,input,select{font:inherit;color:inherit;cursor:pointer;min-width:0}
 button{border:1px solid var(--line);border-radius:11px;background:#fff;min-height:40px;padding:8px 15px;font-weight:600}
 button:hover,button:focus-visible,select:hover{border-color:var(--green)}
@@ -28,7 +30,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(355px,375px);gap:22
 .stage{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 47% 38%,#f9eedb,#e9d6b4);height:clamp(395px,59vh,650px)}
 canvas{width:100%;height:100%;display:block;touch-action:none}
 #viewReset{position:absolute;right:17px;top:17px;border:0;background:#fffcf2cc;font-size:13px}
-#name{position:absolute;top:20px;left:23px;font:600 25px Georgia,serif;pointer-events:none}
+#name{position:absolute;top:20px;left:23px;font:600 25px Georgia,serif;pointer-events:none;max-width:calc(100% - 142px)}
+#group{position:absolute;top:54px;left:23px;pointer-events:none;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#6c5b44;font-weight:600}
 #info,.hint{position:absolute;bottom:17px;font-size:12px;color:#514633;pointer-events:none}
 #info{left:20px;font-variant-numeric:tabular-nums}
 .hint{right:20px}
@@ -37,10 +40,19 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 #tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px;margin-top:10px}
 #tiles button{font-size:12px;font-weight:550;background:#f1eee5;min-width:0;padding:2px 0 10px;overflow:hidden;border:2px solid transparent}
 #tiles button[aria-pressed=true]{border-color:#1e6557;background:#e0ebe1}
-.mini{background-image:url(data:image/webp;base64,SPRITE);background-size:700% 400%;aspect-ratio:1;width:min(100%,100px);margin:auto;display:block}
+.mini{background-image:url(data:image/webp;base64,SPRITE);background-size:var(--sprite-size);aspect-ratio:1;width:min(100%,100px);margin:auto;display:block}
+.swatches{display:none}
+#tiles.compact{display:flex;gap:10px;flex-wrap:wrap}
+.compact button{position:relative;text-align:left}
+#tiles.compact button{width:calc(50% - 5px);max-width:242px;padding:0 10px;font-size:14px;display:grid;grid-template-columns:45% 1fr;grid-template-rows:1fr 1fr;align-items:end;column-gap:10px;overflow-wrap:anywhere}
+.compact .mini{grid-row:1/3;align-self:center}
+.compact .swatches{align-self:start;display:flex;gap:4px;margin-top:7px}
+.swatches span{display:block;width:15%;max-width:16px;aspect-ratio:1;border-radius:50%;border:1px solid #0001}
 aside{background:#fff;border-radius:22px;padding:20px;border:1px solid var(--line)}
 aside section+section{border-top:1px solid #e9e9e4;margin-top:17px;padding-top:17px}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px;margin-top:12px}
+#morph:empty{display:none}
+.scale-field{margin-top:13px}
 label{display:grid;align-content:start;gap:5px;font-size:13px;font-weight:600;color:#485450}
 select,input[type=number]{width:100%;border:1px solid var(--line);background:white;padding:9px;border-radius:9px;font-weight:450;font-size:14px;color:#182e30;min-height:40px}
 input[type=range]{accent-color:var(--green);margin:9px 0 0;width:100%}
@@ -54,18 +66,27 @@ input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}
 .seed button{padding:0 10px;line-height:1.1;font-size:18px}
 .link{min-height:unset;padding:0;border:none;font-size:13px;color:var(--green);font-weight:650}
 .exports{margin-top:14px;gap:6px}
-.exports button{padding:11px 10px;font-size:13px}
+.exports button{padding:11px 8px;font-size:13px}
+#open{display:block}
+.static-note{font-size:12px;color:#65726e;margin-top:8px}
+#resolution{max-width:100%}
 .primary{flex:1;border-color:var(--green)}
 footer{display:flex;justify-content:space-between;gap:16px;padding:20px 2px 24px}
 #status{font-size:12px;margin-top:9px;min-height:18px;overflow-wrap:anywhere}
 #status.error{color:#ad3c29}
 @media(max-width:1040px){#tiles{grid-template-columns:repeat(4,1fr)}.hint{display:none}}
-@media(max-width:820px){main{grid-template-columns:1fr;gap:17px}header{padding:14px 0}header,main,footer{width:94%}.stage{height:clamp(300px,75vw,475px)}h1{font-size:24px}.brand span{display:none}.switch button{min-width:54px;font-size:14px;padding:7px 10px}#name{font-size:20px;top:16px;left:14px}#viewReset{right:12px;top:10px;min-height:32px;padding:6px 9px}.gallery{margin-top:13px}.gallery p{font-size:12px}.mini{max-width:74px}#tiles button{font-size:11px;padding-bottom:6px}#tiles{gap:5px}#info{left:14px;bottom:10px;font-size:11px}aside{padding:16px}footer{flex-wrap:wrap}}
+@media(max-width:820px){
+#species{width:110px;padding:9px 10px}
+.species-field{gap:7px}
+#group{top:41px;left:14px;font-size:10px}
+#name{max-width:calc(100% - 110px)}
+#tiles.compact button{max-width:204px;min-height:74px;padding:0 5px;column-gap:3px;font-size:12px}
+main{grid-template-columns:1fr;gap:17px}header{padding:14px 0}header,main,footer{width:94%}.stage{height:clamp(300px,75vw,475px)}h1{font-size:24px}.brand span{display:none}.switch button{min-width:54px;font-size:14px;padding:7px 10px}#name{font-size:20px;top:16px;left:14px}#viewReset{right:12px;top:10px;min-height:32px;padding:6px 9px}.gallery{margin-top:13px}.gallery p{font-size:12px}.mini{max-width:74px}#tiles button{font-size:11px;padding-bottom:6px}#tiles{gap:5px}#info{left:14px;bottom:10px;font-size:11px}aside{padding:16px}footer{flex-wrap:wrap}}
 @media(max-width:820px) and (min-height:690px){
 main>div{display:contents}.stage{position:sticky;top:0;z-index:2;height:clamp(235px,35vh,320px)}
 .gallery{margin:0}
 }
-@media(max-width:365px){#tiles{grid-template-columns:repeat(3,1fr)}.gallery p{display:none}.exports button{font-size:12px;padding-inline:7px}}
+@media(max-width:365px){.species-field span,#group{display:none}#tiles.compact button{display:flex;flex-direction:column;align-items:center;padding:2px 0 9px}.compact .swatches{display:none}#tiles{grid-template-columns:repeat(3,1fr)}.gallery p{display:none}.exports button{font-size:12px;padding-inline:5px}#resolution{font-size:12px}}
 #open{margin-top:9px}
 [disabled]{opacity:.56;cursor:default}
 </style>
@@ -73,17 +94,17 @@ main>div{display:contents}.stage{position:sticky;top:0;z-index:2;height:clamp(23
 <body>
 <header>
 <div class="brand"><span>STAGE</span><h1>Pet Studio</h1></div>
-<div class="switch" id="species" aria-label="Species"><button data-value="cat">Cats</button><button data-value="dog">Dogs</button></div>
+<label class="species-field"><span>Species</span><select id="species" aria-label="Species"></select></label>
 </header>
 <main>
 <div>
 <div class="stage">
-<canvas aria-label="Interactive 3D pet. Drag to orbit and pinch or scroll to zoom."></canvas>
-<div id="name"></div><button id="viewReset">Reset view</button>
+<canvas aria-label="Interactive 3D animal. Drag to orbit and pinch or scroll to zoom."></canvas>
+<div id="name"></div><div id="group"></div><button id="viewReset">Reset view</button>
 <div id="info"></div><div class="hint">Drag to rotate · Scroll to zoom</div>
 </div>
 <section class="gallery">
-<div class="row"><h2>Coat presets</h2><p>Choose a starting look</p></div>
+<div class="row"><h2>Pattern presets</h2><p>Choose a starting look</p></div>
 <div id="tiles"></div>
 </section>
 </div>
@@ -92,11 +113,12 @@ main>div{display:contents}.stage{position:sticky;top:0;z-index:2;height:clamp(23
 <div class="row"><h2>Style</h2><div class="switch" id="style"><button data-value="lowpoly">Low poly</button><button data-value="voxel">Voxel</button></div></div>
 </section>
 <section>
-<div class="row"><h2>Silhouette</h2><button class="link" id="reset">Reset pet</button></div>
+<div class="row"><h2>Silhouette</h2><button class="link" id="reset">Reset animal</button></div>
 <div class="fields" id="morph"></div>
+<label class="scale-field"><span>Scale <output id="scale"></output></span><input type="range" id="size" min=".5" max="1.6" step="any"></label>
 </section>
 <section>
-<div class="row"><h2>Coat</h2><button class="link" id="defaults">Restore colors</button></div>
+<div class="row"><h2 id="surface"></h2><button class="link" id="defaults">Restore colors</button></div>
 <div class="fields">
 <label>Pattern<select id="pattern"></select></label>
 <label>Seed<span class="seed"><input id="seed" type="number" min="0" max="4294967295" step="1"><button id="shuffle" title="New seed" aria-label="New seed">↻</button></span></label>
@@ -104,10 +126,11 @@ main>div{display:contents}.stage{position:sticky;top:0;z-index:2;height:clamp(23
 <div id="colors"></div>
 </section>
 <section>
-<div class="row"><h2>Texture size</h2><label><select id="resolution" aria-label="Texture size"><option value="256">256 × 256</option><option value="512">512 × 512</option><option value="1024">1024 × 1024</option></select></label></div>
-<div class="exports"><button id="save" class="primary">Download GLB</button><button id="png">PNG</button><button id="json">Recipe</button></div>
+<div class="row"><h2>Texture size</h2><label><select id="resolution" aria-label="Texture size"><option value="256">Light · 256 × 256</option><option value="512">Standard · 512 × 512</option><option value="1024">Hero · 1024 × 1024</option></select></label></div>
+<div class="exports"><button id="save" class="primary">Download GLB</button><button id="png" title="Download the color texture">PNG</button><button id="mask" title="Download the region map">Mask PNG</button><button id="json">Recipe</button></div>
 <button class="link" id="open">Open a saved recipe</button><input hidden id="file" type="file" accept=".json,application/json">
 <p id="status" role="status"></p>
+<p class="static-note">Editable variants are static. Animation clips remain with the original catalog models.</p>
 </section>
 </aside>
 </main>

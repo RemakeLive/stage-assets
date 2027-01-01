@@ -9,7 +9,11 @@
         "vue": "3.5.48",
       },
       "devDependencies": {
+        "@fontsource-variable/archivo": "6.0.0",
+        "@fontsource-variable/manrope": "6.0.0",
+        "@fontsource/bodoni-moda": "6.0.0",
         "@playwright/test": "1.66.1",
+        "@remakelive/stage-engine": "https://github.com/RemakeLive/stage-engine/releases/download/stage-engine-v0.1.1/remakelive-stage-engine-0.1.1.tgz",
         "@vizejs/vite-plugin": "0.928.0",
         "@windrust/wasm": "https://github.com/RemakeLive/windrust/releases/download/v0.2.0/windrust-wasm-0.2.0.tgz",
         "vite": "8.4.4",
@@ -33,6 +37,12 @@
     "@babel/parser": ["@babel/parser@7.29.21", "", { "dependencies": { "@babel/types": "^7.29.20" }, "bin": { "parser": "bin/babel-parser.js" } }, "sha512-PBD4t1z/yythmTKxpfqMBzoILri96GfWiGk/oB9N6D9dRdX+8MRgv7SWuS2JKGMgqzPv8OmCRjQndxa0y9km7Q=="],
 
     "@babel/types": ["@babel/types@7.29.20", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.20", "@babel/helper-validator-identifier": "^7.29.20" } }, "sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg=="],
+
+    "@fontsource-variable/archivo": ["@fontsource-variable/archivo@6.0.0", "", {}, "sha512-dWLt400bTsv722kvSHbtY82TljY6zreUEJijKQtJfbrR3hv9jO/xknO0wrYQegcWAe0Ymf3HGjjJ6cuAb01QyA=="],
+
+    "@fontsource-variable/manrope": ["@fontsource-variable/manrope@6.0.0", "", {}, "sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ=="],
+
+    "@fontsource/bodoni-moda": ["@fontsource/bodoni-moda@6.0.0", "", {}, "sha512-COl0fOhRD3D+2J0Jv+OULmgvVxfnnbOWeppg8A3Yk0RaL4epbLWQUbxAiUr/4L2ow+KTIFwml2WkbSrE5yeTZQ=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
@@ -86,6 +96,8 @@
 
     "@playwright/test": ["@playwright/test@1.66.1", "", { "dependencies": { "playwright": "1.66.1" }, "bin": { "playwright": "cli.js" } }, "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA=="],
 
+    "@remakelive/stage-engine": ["@remakelive/stage-engine@https://github.com/RemakeLive/stage-engine/releases/download/stage-engine-v0.1.1/remakelive-stage-engine-0.1.1.tgz", { "dependencies": { "@babel/parser": "7.29.21", "@tiktools/overlay-sdk": "https://github.com/RemakeLive/tiktools-plugin-sdk/releases/download/overlay-sdk-v0.2.0/tiktools-overlay-sdk-0.2.0.tgz", "@vizejs/wasm": "0.928.0", "@windrust/wasm": "https://github.com/RemakeLive/windrust/releases/download/v0.2.0/windrust-wasm-0.2.0.tgz" }, "peerDependencies": { "vue": "3.5.48" }, "bin": { "stage-engine": "./dist/cli.js" } }, "sha512-RvV3PEqBPwgl1mQdidP0vy+6yrcBZ0tgD04M2VQBEijoALE08wo1KR6bmGOAS6/uuN0m43IIxptifVhMa6P4hQ=="],
+
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.5.1", "", { "os": "android", "cpu": "arm" }, "sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ=="],
 
     "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.5.1", "", { "os": "android", "cpu": "arm64" }, "sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw=="],
@@ -120,6 +132,8 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.0.1", "", {}, "sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw=="],
 
+    "@tiktools/overlay-sdk": ["@tiktools/overlay-sdk@https://github.com/RemakeLive/tiktools-plugin-sdk/releases/download/overlay-sdk-v0.2.0/tiktools-overlay-sdk-0.2.0.tgz", { "bin": { "tiktools-overlay": "local.mjs" } }, "sha512-ddGZqMLvH3wDigpMlgZnQEIz1iG+LX8+F+VnYMKuKMnvme2Rz5BRxfJok30tk2DjUUAynnCfEQcWXliWiECyVA=="],
+
     "@typescript/typescript-darwin-arm64": ["@typescript/typescript-darwin-arm64@7.0.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA=="],
 
     "@typescript/typescript-darwin-x64": ["@typescript/typescript-darwin-x64@7.0.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA=="],
@@ -153,6 +167,8 @@
     "@vizejs/unplugin": ["@vizejs/unplugin@0.928.0", "", { "dependencies": { "@vizejs/native": "0.928.0", "oxc-transform": "0.157.0", "unplugin": "3.7.0" }, "peerDependencies": { "webpack": "^4.46.0 || ^5.0.0" }, "optionalPeers": ["webpack"] }, "sha512-WtmCX8/a8EyY9yZ11HE29JR363wAaTpdy10LMduwcAaAlerG5TQeiG+TfR+TqRpaAW6bEycUk+xUrBwuDJ9hKA=="],
 
     "@vizejs/vite-plugin": ["@vizejs/vite-plugin@0.928.0", "", { "dependencies": { "@rolldown/pluginutils": "1.0.1", "@vizejs/native": "0.928.0", "@vizejs/unplugin": "0.928.0", "jsonc-parser": "^3.3.1", "picomatch": "4.0.7", "tinyglobby": "0.2.17", "vize": "0.928.0" }, "peerDependencies": { "vite": "^7.3.0 || ^8.0.0", "vite-plus": ">=0.2.3" }, "optionalPeers": ["vite-plus"], "bin": { "vize-vp-task": "./dist/internal/vite-plus-task.mjs" } }, "sha512-nmnZ+Ls1SXQ4b1vX5dKM9KEuZ/xkPgom6bWI6xXeqWSvgDBkNd2gyKfzZsRNdCUdioTpisT9gzswr0XmwkSW3Q=="],
+
+    "@vizejs/wasm": ["@vizejs/wasm@0.928.0", "", {}, "sha512-9R4G79/ztNCu4FOJaWC45p+rN0TrF1m5EnhJptaZm6F5TvY1mMdrPFa/y1tJV7HftACy73uqENIQx7VGJCL5EA=="],
 
     "@vue/compiler-core": ["@vue/compiler-core@3.5.48", "", { "dependencies": { "@babel/parser": "^7.29.12", "@vue/shared": "3.5.48", "entities": "^7.0.1", "estree-walker": "^2.0.2", "source-map-js": "^1.3.0" } }, "sha512-CmXQCSb3UJMwFzkKU1fHj6q/Ab36BsNwfSmeHF1L1DRNVGwkzOhVoIFtNb3oro0E24OoZWKp2mAe/LYi3wPFjg=="],
 

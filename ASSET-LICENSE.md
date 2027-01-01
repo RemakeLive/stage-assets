@@ -7,3 +7,5 @@ All original Hanami, Spring breeze and A year in the park tree and garden geomet
 Source code remains MIT. The editor screenshot illustrates interoperability with [Stage Engine](https://github.com/RemakeLive/stage-engine).
 
 Original Coast Studio and Shorelines recipes, generated geometry, procedural textures, vertex colours, camera paths and rendered scene previews are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/legalcode). The SDK and editor source remain MIT licensed.
+
+The [Vue examples, reusable blocks and original previews](examples/) come from [Stage Engine](https://github.com/RemakeLive/stage-engine/tree/613ced8b46134ffcdcf578a926de3447ffc1c042/examples) under the [MIT license](LICENSE). The recipes synthesize their own sounds. Archivo, Bodoni Moda and Manrope retain the SIL Open Font License 1.1. The publisher copies the MIT notices for Stage and Vue and the three font licenses to `dist/api/v2/NOTICES.txt`. Include the applicable notices when redistributing these examples.
