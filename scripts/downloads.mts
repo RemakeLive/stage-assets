@@ -12,7 +12,7 @@ export const output = new URL('../dist/assets/', import.meta.url)
 export const assetURL = (name: string) =>
   new URL(name, /\.stage(?:-prefab)?\.json$/.test(name) ? output : source)
 
-export async function stageModels(rows: CatalogAsset[]) {
+export async function stageModels(rows: Pick<CatalogAsset, 'model'>[]) {
   await mkdir(output, { recursive: true })
   for (const { model } of rows) await copyFile(new URL(model, source), new URL(model, output))
 }
@@ -25,7 +25,7 @@ export async function downloads({ copied = false } = {}) {
   }
   const { writeHanami } = await import('./hanami/downloads.mjs')
   const { writeCosta } = await import('./costa/downloads.mjs')
-  const catalog = await readCatalog()
+  const catalog = await readCatalog<CatalogAsset & import('../sdk/shared/types.mjs').ModelEntry>()
   const tracked = new Set(await readdir(source))
   for (const row of [...catalog.scenes, ...catalog.projects]) {
     const name = 'prefab' in row ? row.prefab : row.file

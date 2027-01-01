@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import ts from 'typescript'
 
-// Permit only unmodified pre-migration modules and untracked compiler outputs.
+// Permit only compiler outputs alongside their TypeScript inputs.
 // Walk ignored paths too, so a broad ignore rule cannot hide a new JS input.
-const legacy = readFileSync('tools/legacy.sha256', 'utf8').trim().split('\n')
 const source = new Set(execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0'))
 const paths: string[] = []
 function walk(dir: string) {
@@ -19,7 +17,6 @@ function walk(dir: string) {
   }
 }
 walk('')
-const remaining: string[] = []
 let generated = 0
 for (const file of paths.sort()) {
   const body = readFileSync(file, 'utf8')
@@ -31,7 +28,7 @@ for (const file of paths.sort()) {
         'Invalid output ' + file,
       )
       generated++
-    } else remaining.push(createHash('sha256').update(body).digest('hex') + '  ' + file)
+    } else assert.fail('Handwritten JavaScript is not a source format: ' + file)
     continue
   }
   if (file.endsWith('.vue') || /\.d\.mts$/.test(file)) continue
@@ -43,9 +40,4 @@ for (const file of paths.sort()) {
   assert(!/@ts-(?:nocheck|ignore|expect-error)/.test(body), 'Type checking bypass in ' + file)
   inspect(tree)
 }
-assert.deepEqual(
-  remaining,
-  legacy,
-  'Migrate changed legacy code to TypeScript and remove its digest. Do not add JS sources.',
-)
-console.log(generated, 'generated modules,', remaining.length, 'frozen legacy modules')
+console.log(generated, 'generated modules, no handwritten JavaScript modules')

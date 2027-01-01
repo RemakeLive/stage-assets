@@ -19,3 +19,6 @@ dist-pack/
 /scripts/fauna-detail/**/*.mjs
 /scripts/animals/**/*.mjs
 /examples/catalog.mjs
+
+/scripts/costa/**/*.mjs
+/scripts/hanami/**/*.mjs

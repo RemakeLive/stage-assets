@@ -11,7 +11,7 @@ if(!globalThis.FileReader)Object.assign(globalThis,{FileReader:class {
   onloadend?: ()=>void
   async readAsArrayBuffer(blob:Blob){this.result=await blob.arrayBuffer();this.onloadend?.()}
 }})
-export const sha256=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex')
+export const sha256=(b:Uint8Array|string)=>createHash('sha256').update(b).digest('hex')
 export async function serialize(model:Object3D){
   const glb=await new GLTFExporter().parseAsync(model,{binary:true})
   if(!(glb instanceof ArrayBuffer))throw Error('Expected a binary glTF')
