@@ -24,6 +24,7 @@ const index: { projects: Listing[] } = JSON.parse((await read('projects.json')).
 const entry = index.projects.find((p) => p.id === 'costa')
 assert(entry, 'Costa is missing from the project index')
 const { file: binary, title, duration } = entry
+assert(typeof duration === 'number' && duration > 0, 'Costa requires a timed timeline')
 assert.match(binary, /^costa-[a-f0-9]{64}\.bin$/)
 const { props }: Payload = JSON.parse(gunzipSync(await read(binary)).toString())
 const readProps = async (file: string) => {
