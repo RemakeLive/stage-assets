@@ -158,7 +158,7 @@ async function publish({includeScenes, inspect}) {
   await preview('yoru-preview.jpg')
   const notices = await Promise.all(['LICENSE', 'node_modules/vue/LICENSE',
     'node_modules/@fontsource-variable/archivo/LICENSE', 'node_modules/@fontsource-variable/manrope/LICENSE',
-    'node_modules/@fontsource/bodoni-moda/LICENSE',
+    'node_modules/@fontsource/bodoni-moda/LICENSE', 'scripts/paper-flight/Vize-LICENSE',
   ].map(path => readFile(new URL(path, root), 'utf8')))
   await writeFile(new URL('NOTICES.txt', dest), notices.join('\n\n'))
   await writeFile(new URL('projects.json', dest), manifest)

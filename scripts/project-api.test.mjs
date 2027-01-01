@@ -1,3 +1,4 @@
+import './paper-flight/rig.test.mjs'
 import './costa/harbor/harbor.test.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -16,7 +17,7 @@ test('v1 index resolves to bounded, data-only scene payloads',async () => {
   assert(index.length <= 65536)
   const {version,projects} = JSON.parse(index)
   assert.equal(version,1)
-  for(const id of ['costa','hanami','hanami-pond',...beaches]) assert(projects.some(row=>row.id===id))
+  for(const id of ['costa','hanami','hanami-pond','paper-flight',...beaches]) assert(projects.some(row=>row.id===id))
   for(const row of projects) {
     assert.equal(row.editor,'stage-3d')
     assert.equal(row.file,row.id+'-'+row.sha256+'.bin')
@@ -70,17 +71,24 @@ test('the tour directory reconstructs every verified portable project, including
   const {version, projects} = JSON.parse(bytes)
   assert.equal(version, 2)
   const expected = catalog.projects.map(p => p.id === 'hanami-light-tour' ? 'hanami' : p.id)
-  assert.deepEqual(projects.map(p => p.id).sort(), [...expected, 'costa', 'hanami-pond', ...beaches].sort())
+  assert.deepEqual(projects.map(p => p.id).sort(), [...expected, 'costa', 'hanami-pond', 'paper-flight', ...beaches].sort())
   const assets = new Map(catalog.assets.map(row => [row.sha256, row]))
   assert.equal(new Set([...projects.map(p => p.id), ...index.projects.filter(p => p.editor === 'stage-2d')
     .map(p => p.id)]).size, projects.length + index.projects.length - legacy.length)
   assert.equal(projects.filter(row => row.tour).length, catalog.projects.length)
   for (const {credits, tour, layerName, outdoors, dimensions, tags, ...row} of projects.filter(p => !p.format)) {
     assert.deepEqual(row, legacy.find(item => item.id === row.id))
-    assert(tags.some(tag => tag.id === "reflections"))
     assert(credits.characters.license.startsWith('MIT License'))
     const data = JSON.parse(gunzipSync(await load(row.file)))
     assert.deepEqual(dimensions, {width:data.width, height:data.height})
+    if (row.id === 'paper-flight') {
+      assert.equal(outdoors, undefined)
+      assert.equal(tour, undefined)
+      assert.equal(layerName, 'Paper Flight')
+      assert.deepEqual(tags.map(t => t.id), ['camera', 'glb', 'model-animation'])
+      continue
+    }
+    assert(tags.some(tag => tag.id === "reflections"))
     const harbor = row.id === 'costa'
     assert.equal(outdoors.version, 1)
     assert.equal(outdoors.cycleMs, row.duration)
@@ -188,6 +196,41 @@ test('the tour directory reconstructs every verified portable project, including
   }
 })
 
+test('Paper Flight keeps the editable camera and self-contained animated models in the v1 envelope', async () => {
+  const {makeFlight} = await import('./paper-flight/project.mjs')
+  const source = JSON.parse(makeFlight())
+  const {projects} = JSON.parse(await readFile(new URL('../v2/tours.json', dir)))
+  const row = projects.find(p => p.id === 'paper-flight')
+  assert.equal(row.format, undefined)
+  assert.deepEqual(row.title, {en:'Paper Flight · Vize', es:'Vuelo de papel · Vize'})
+  assert.deepEqual(row.credits, source.credits)
+  const raw = gunzipSync(await readFile(new URL(row.file, dir)), {maxOutputLength:32 * 1024 ** 2})
+  const {version, name, width, height, duration, props} = JSON.parse(raw)
+  assert.deepEqual([version, name, width, height, duration], [1, row.title.en, 1920, 1080, 22000])
+  assert(isDeepStrictEqual(props, source.scenes[0].layers[0].props), 'Changed model, track or shot')
+  assert(!raw.includes('"source":') && !raw.includes('"fragment":'))
+  assert(props.shots.length > 1 && props.shots[0].at === 0)
+  for (const [i, shot] of props.shots.entries()) {
+    if (i) assert(shot.at > props.shots[i - 1].at)
+    assert.notDeepEqual(shot.from, shot.to)
+  }
+  const models = props.objects.filter(o => o.kind === 'model')
+  assert(models.some(o => o.id.startsWith('fold-left') && o.animation?.enabled))
+  for (const {id, glb, animation} of models) {
+    const bytes = Buffer.from(glb, 'base64')
+    assert(bytes.length <= 8 * 1024 ** 2, id)
+    assert.equal(bytes.toString('ascii', 0, 4), 'glTF')
+    assert.equal(bytes.readUInt32LE(4), 2)
+    assert.equal(bytes.readUInt32LE(8), bytes.length)
+    const model = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
+    for (const buffer of model.buffers) assert(!('uri' in buffer), id)
+    for (const image of model.images ?? []) {
+      if (image.uri !== undefined) assert.match(image.uri, /^data:image\/(png|jpeg|webp);base64,/i)
+    }
+    if (animation?.enabled) assert(model.animations?.[animation.clip]?.channels.length, id)
+  }
+})
+
 test('new catalog IDs use data-only payloads and reject invalid models, tracks, grades and credits', () => {
   const id = 'new-tour'
   const title = {en:'Demo', es:'Demo'}
@@ -283,6 +326,17 @@ test('baked voxel styles come from catalog hashes, never the project name', asyn
   assert.deepEqual(sceneMetadata(doc, models).tags.map(t => t.id), ['glb'])
   models.set(createHash('sha256').update(source).digest('hex'), {style:'Garden / Voxel'})
   assert.deepEqual(sceneMetadata(doc, models).tags.map(t => t.id), ['glb','voxel'])
+})
+
+test('the animated model label follows enabled clips on GLB placements only', async () => {
+  const {sceneMetadata} = await import('./catalog-metadata.mjs')
+  const model = {kind:'model', glb:'Z2xURg==', animation:{enabled:false}}
+  const props = {objects:[model], shots:[]}
+  const doc = {scenes:[{layers:[{props}]}]}
+  const labels = () => sceneMetadata(doc, new Map()).tags.map(tag => tag.id)
+  assert.deepEqual(labels(), ['glb'])
+  model.animation.enabled = true
+  assert.deepEqual(labels(), ['glb', 'model-animation'])
 })
 
 test('Three Shores uses verified source scenes, matching camera cuts and a warm transition', async () => {

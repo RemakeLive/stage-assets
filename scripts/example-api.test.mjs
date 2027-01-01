@@ -69,7 +69,7 @@ test('v2 preserves the original source projects, sample signals and reusable blo
     assert(block.source.trim())
   }
   const notices = await load('dist/api/v2/NOTICES.txt')
-  for (const notice of ['MIT License', 'Archivo Project', 'Manrope', 'Bodoni']) assert(notices.includes(notice))
+  for (const notice of ['MIT License', 'Archivo Project', 'Manrope', 'Bodoni', 'Copyright (c) 2026 ubugeeei']) assert(notices.includes(notice))
   assert.deepEqual(await load('dist/api/v2/yoru-preview.jpg'), await load('examples/previews/yoru-preview.jpg'))
 })
 

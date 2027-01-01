@@ -72,6 +72,7 @@ export function encodeProject({id, title, description, data, expected, tour, ass
 
 async function publish() {
   const {makePond} = await import('./hanami/pond-stage.mjs')
+  const {makeFlight} = await import('./paper-flight/project.mjs')
   const {data:pond} = await makePond()
   const {projects: catalog, assets: models} = JSON.parse(await readFile(new URL('public/assets/catalog.json', root)))
   const assets = new Map(models.map(row => [row.sha256, row]))
@@ -101,6 +102,15 @@ async function publish() {
       image:'docs/hanami/pond.webp', data:pond,
       climate:garden,
       expected:'19220d7fa7ea5d3c0470887027033f656b8c0773c3398285675e712a7c4a72e1',
+    },
+    {
+      id:'paper-flight', title:{en:'Paper Flight · Vize',es:'Vuelo de papel · Vize'},
+      description:{
+        en:'Follow a sheet of paper as it folds into wings. Edit the motion and camera in this independent Vize study.',
+        es:'Una hoja de papel se pliega y forma dos alas. Edita el movimiento y la cámara en este estudio independiente de Vize.',
+      },
+      image:'docs/paper-flight/preview.webp', data:makeFlight(),
+      expected:'37de028c5fb2f4277b82cf3954cd5fad70b89a79dafba2338be50f06b024bd67',
     },
   ]
   await mkdir(dest,{recursive:true})

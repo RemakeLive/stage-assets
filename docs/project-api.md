@@ -90,6 +90,10 @@ The v1 index at `/stage-assets/api/v1/projects.json` retains `version: 1` and a 
 
 Decoded v1 JSON contains only `version` (1), `name`, integer `width` and `height` (1–4096), `background` (#RRGGBB), `duration` and `props`. Allowed props are empty `actors`, `shots` (1–1024), `objects` (1–2048), optional `lighting`, `atmosphere`, `atmosphereKeys` and `captions`. The reader validates these and supplies the local adapter. The v1 protocol never delivers component source, modules or executable shaders.
 
+### Paper Flight · Vize
+
+Search **Project → Examples** for `paper-flight` to open this independent 22-second study at 1920 × 1080. Select a wing to inspect its embedded GLB animation or edit the camera keys. The [recipe](../scripts/paper-flight/project.mjs) generates the native Stage 3D scene. The catalog version is silent because the v1 envelope has no audio track. [Rebuild the project with original sound effects](paper-flight/README.md#rebuild) for local playback. The supplemental directory derives the bilingual `model-animation` tag from enabled model clips.
+
 ## Beach examples
 
 Choose **Project → Examples**, search for a title or ID and select its card. Each link opens the editable 1920 × 1080 project. Use **Save as JSON** to keep editing and **Export HTML** for offline playback.
