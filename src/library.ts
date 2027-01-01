@@ -90,6 +90,27 @@ export function projects(core: Index, tours: Index) {
   }
   return index
 }
+// These lists are editorial overrides. The live directory owns discovery.
+const arranged = new Set([...selection, ...archive.flatMap((section) => section.ids)])
+export function projectGroups(index: ReturnType<typeof projects>, archived: boolean, query = '') {
+  const filter = query.trim().toLowerCase()
+  const sections = archived
+    ? archive
+    : [
+        { label: '', reason: '', ids: selection },
+        { label: 'More projects', reason: '', ids: [...index.keys()].filter((id) => !arranged.has(id)) },
+      ]
+  return sections
+    .map((section) => ({
+      label: section.label,
+      reason: section.reason,
+      rows: section.ids.flatMap((id) => {
+        const row = index.get(id)
+        return row && (id + ' ' + row.title.en).toLowerCase().includes(filter) ? [row] : []
+      }),
+    }))
+    .filter((section) => section.rows.length)
+}
 export const picks = [
   'hanami-sakura',
   'costa-savia',

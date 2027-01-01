@@ -3,11 +3,17 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
-import { archive, engine, featured, selection, studios } from '../src/library.js'
+import { engine, featured, projectGroups, projects, studios, type Index } from '../src/library.js'
 import type { Catalog } from '../src/catalog.js'
 
 const site = process.env.CATALOG_URL ?? 'http://127.0.0.1:4191/'
 const catalog: Catalog = JSON.parse(await readFile('dist/assets/catalog.json', 'utf8'))
+const directory = projects(
+  JSON.parse(await readFile('dist/api/v2/projects.json', 'utf8')),
+  JSON.parse(await readFile('dist/api/v2/tours.json', 'utf8')),
+)
+const idsFor = (archived: boolean) =>
+  projectGroups(directory, archived).flatMap((group) => group.rows.map((row) => row.id))
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM,
   args: ['--enable-unsafe-swiftshader'],
@@ -79,8 +85,8 @@ try {
   await page.getByRole('dialog').waitFor({ state: 'hidden' })
   assert(await opener.evaluate((el) => el === document.activeElement), 'Return focus to asset')
   for (const [path, ids] of [
-    ['projects', selection],
-    ['archive', archive.flatMap((group) => group.ids)],
+    ['projects', idsFor(false)],
+    ['archive', idsFor(true)],
   ] as const) {
     await link(path === 'projects' ? 'Projects' : 'Project archive').click()
     await page
@@ -128,7 +134,32 @@ try {
   await page.locator('article').first().waitFor()
   assert.equal(await page.locator('article').count(), catalog.assets.filter((a) => a.compact).length)
   assert.deepEqual(errors, [])
-  // Only this final recovery test intercepts a request.
+  // Exercise future discovery in an isolated page, without publishing a fixture.
+  const future = await browser.newPage()
+  for (const file of ['projects', 'tours']) {
+    await future.route('**/api/v2/' + file + '.json', async (route) => {
+      const response = await route.fetch()
+      const data: Index = await response.json()
+      const shared = data.projects.find((row) => row.id === 'hanami')
+      assert(shared)
+      data.projects.push({ ...shared, id: 'fixture-garden', title: { en: 'Unlisted garden' } })
+      await route.fulfill({ response, json: data })
+    })
+  }
+  await future.goto(site + '#projects')
+  const extra = future
+    .locator('section')
+    .filter({ has: future.getByRole('heading', { name: 'More projects' }) })
+  const fixture = extra.locator('a[href$="#fixture-garden"]')
+  await fixture.first().waitFor()
+  assert.equal(await fixture.count(), 1)
+  await future.getByLabel('Search projects').fill('unlisted garden')
+  assert.equal(await future.locator('.work').count(), 1)
+  assert.equal(await fixture.getAttribute('href'), engine + '#fixture-garden')
+  await future.getByLabel('Search projects').fill('does-not-match')
+  assert.equal(await fixture.count(), 0)
+  await future.close()
+  // Only recovery intercepts a request on the original page.
   await page.route('**/assets/catalog.json', (r) => r.fulfill({ status: 503 }), { times: 1 })
   await page.reload()
   await button('Try again').click()

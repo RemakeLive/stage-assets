@@ -22,7 +22,7 @@ Use **Assets** to search by name, ID, species, category or style. Expand the cat
 
 ## Editorial policy
 
-Update [the display lists](../../src/library.ts) when adding a new example. Each unique ID in the combined version 2 directories must belong to one group. Reordering a list changes website placement. It does not change project files, API order or hashes.
+New IDs from either directory automatically appear once in **More projects**, including sequences. Search matches title and ID. Change [the optional display lists](../../src/library.ts) to promote or archive a project. Reordering a list changes website placement. It does not change project files, API order or hashes.
 
 | Placement | IDs | Reason |
 | --- | --- | --- |
@@ -57,4 +57,4 @@ node scripts/browser-test.mjs
 node scripts/voxel-browser-test.mjs
 ```
 
-The build checks ID coverage, the selected models, project and studio images, portable files and initial module preloads. The browser probe checks keyboard navigation, the download digest, both project lists, image decoding, narrow layouts, a legacy link and retry after an injected 503. No request is intercepted before that last recovery check.
+The build checks ID coverage, the selected models, project and studio images, portable files and initial module preloads. The browser probe checks keyboard navigation, the download digest, both project lists, image decoding, narrow layouts, a legacy link and retry after an injected 503. A separate browser context injects an unknown shared ID into both directories to check discovery and deduplication. The original page only intercepts the final recovery check.

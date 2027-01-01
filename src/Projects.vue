@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
-import { engine, projects, archive, selection, type Index } from './library.js'
+import { engine, projects, projectGroups, type Index } from './library.js'
 import type { Project } from './catalog.js'
 import Icon from './Icon.vue'
 const props = defineProps<{ archived: boolean; downloads: Project[] }>()
@@ -28,18 +28,12 @@ async function load() {
 onMounted(load)
 onBeforeUnmount(() => abort.abort())
 const groups = computed(() => {
-  const filter = query.value.trim().toLowerCase()
-  const sections = props.archived ? archive : [{ label: '', reason: '', ids: selection }]
-  return sections
-    .map((group) => ({
-      ...group,
-      rows: group.ids.flatMap((id) => {
-        const row = index.value?.get(id)
-        if (!row || !(id + ' ' + row.title.en).toLowerCase().includes(filter)) return []
-        return [{ ...row, download: props.downloads.find((p) => p.id === id) }]
-      }),
-    }))
-    .filter((group) => group.rows.length)
+  if (!index.value) return []
+  const files = new Map(props.downloads.map((file) => [file.id, file]))
+  return projectGroups(index.value, props.archived, query.value).map((group) => ({
+    ...group,
+    rows: group.rows.map((row) => ({ ...row, download: files.get(row.id) })),
+  }))
 })
 </script>
 <template>
@@ -66,7 +60,7 @@ const groups = computed(() => {
   <section v-for="group in groups" :key="group.label">
     <div v-if="group.label" class="subhead">
       <h2>{{ group.label }}</h2>
-      <p>{{ group.reason }}</p>
+      <p v-if="group.reason">{{ group.reason }}</p>
     </div>
     <div class="showcase">
       <div v-for="row in group.rows" :key="row.id" class="work">
