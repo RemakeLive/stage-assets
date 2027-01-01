@@ -271,3 +271,40 @@ test('new catalog IDs use data-only payloads and reject invalid models, tracks, 
     (_, d) => { d.scenes[0].audio = [{}] },
   ]) assert.throws(() => encode(change))
 })
+
+test('Three Shores uses verified source scenes, matching camera cuts and a warm transition', async () => {
+  const load = file => readFile(new URL('../v2/' + file, dir))
+  const {projects, sequences} = JSON.parse(await load('tours.json'))
+  const row = sequences.find(p => p.id === 'three-shores')
+  assert.equal(row.format, 'sequence-v1')
+  assert.equal(row.editor, 'stage-3d')
+  const compressed = await load(row.file)
+  assert.equal(compressed.length, row.bytes)
+  assert.equal(digest(compressed), row.sha256)
+  assert((await load(row.thumbnail)).length > 0)
+  const data = gunzipSync(compressed, {maxOutputLength: 256 * 1024})
+  assert.equal(data.length, row.jsonBytes)
+  const {version, chapters, background} = JSON.parse(data)
+  assert.equal(version, 1)
+  assert.equal(background, '#fff1da')
+  assert.deepEqual(chapters.map(c => c.project.id), beaches)
+  assert.equal(row.assetBytes, chapters.reduce((n, c) => n + c.project.bytes, 0))
+  assert.equal(row.duration, chapters.reduce((n, c) => n + c.duration, 0))
+  for (const [i, chapter] of chapters.entries()) {
+    const {project, shots, duration, fadeIn, fadeOut} = chapter
+    assert.deepEqual(project, projects.find(p => p.id === project.id))
+    assert.equal(project.format, undefined)
+    assert(duration <= project.duration && fadeIn + fadeOut <= duration)
+    assert.equal(shots[0].at, 0)
+    assert.equal(shots.at(-1).at, duration - 1)
+    const next = chapters[(i + 1) % chapters.length]
+    assert.deepEqual({...shots.at(-1), at:0}, next.shots[0])
+    assert.equal(!!fadeOut, !!next.fadeIn)
+    for (const [j, key] of shots.entries()) {
+      assert(!j || shots[j - 1].at < key.at)
+      assert(key.fov >= 10 && key.fov <= 100)
+      for (const p of [key.from,key.to]) assert(p.length === 3 && p.every(Number.isFinite))
+    }
+  }
+  assert(chapters[1].fadeOut && chapters[2].fadeIn)
+})

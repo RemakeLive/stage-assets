@@ -137,7 +137,7 @@ async function publish({includeScenes, inspect}) {
     index.tours = 'tours.json'
     const tours = JSON.parse(await readFile(new URL(index.tours, dest)))
     assert(tours.version === 2 && tours.projects.every(p => p.editor === 'stage-3d'))
-    const all = [...projects, ...tours.projects].map(p => p.id)
+    const all = [...projects, ...tours.projects, ...(tours.sequences ?? [])].map(p => p.id)
     assert(new Set(all).size === all.length && all.length <= 64)
   }
   const ids = index.projects.map(p => p.id)

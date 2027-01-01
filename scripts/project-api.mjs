@@ -1,3 +1,4 @@
+import {shorelineSequence} from './coast/shoreline-sequence.mjs'
 // Publish data, never an adapter, scripts or executable shaders. Keep existing
 // full, portable Stage downloads separate from the editor discovery protocol.
 import {createHash} from 'node:crypto'
@@ -133,7 +134,12 @@ async function publish() {
     const {entry, layerName} = await save(row, tours, await preview(tour, data, assets))
     projects.push({...entry, layerName, tour:identity(tour)})
   }
-  await manifest(tours, 'tours.json', 2, projects)
+  const {entry, body} = shorelineSequence(projects)
+  const image = await readFile(new URL('docs/beaches/' + entry.thumbnail, root))
+  assert(image.length <= 512 * 1024 && image.toString('latin1',8,12) === 'WEBP')
+  await writeFile(new URL(entry.thumbnail, tours), image)
+  await writeFile(new URL(entry.file, tours), body)
+  await manifest(tours, 'tours.json', 2, projects, [entry])
 }
 
 async function readTour({id, name, file, bytes, shots}) {
@@ -193,10 +199,11 @@ async function save(row, directory, image) {
   return result
 }
 
-async function manifest(directory, file, version, projects) {
+async function manifest(directory, file, version, projects, sequences) {
+  const all = projects.concat(sequences ?? [])
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length, 'Duplicate tour ID')
-  const json = JSON.stringify({version, projects}, null, 2)+'\n'
-  assert(projects.length <= 64 && Buffer.byteLength(json) <= 64 * 1024)
+  const json = JSON.stringify({version, projects, sequences}, null, 2)+'\n'
+  assert(all.length <= 64 && Buffer.byteLength(json) <= 64 * 1024)
   await writeFile(new URL(file, directory), json)
 }
 
