@@ -103,6 +103,13 @@ async function publish() {
   ]
   await mkdir(dest,{recursive:true})
   await mkdir(tours,{recursive:true})
+  const {beach}=await import('./coast/beaches.mjs')
+  const {credits}=JSON.parse(data)
+  for(const [id,expected] of Object.entries({
+    cove:'dfca7cb278ccca7edfe58efa29d62eef924d8373c68ab61a55863dcc8d99f7e1',
+    basalt:'32c70e9d3acd204ea6c1fdf74a63ae5e73958bac5168f7a94c5d581daeee858b',
+    cape:'8999f80dc76a5968c1b5ca970efc1c3ff40dc1697240e3431143d9395a19eec0',
+  }))entries.push({...await beach(id,credits),expected})
   const legacy = []
   const projects = []
   for (const row of entries) {
