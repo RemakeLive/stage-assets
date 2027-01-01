@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { PerspectiveCamera, Quaternion, Vector3 } from 'three'
 import { stock, vertexId, basis } from './dart.mjs'
 import { length, width, panels, point, state, weights, V } from './folds.mjs'
-import { shots, travel, receiver, waterLevel, lakeStart, lakeEnd } from './flight.mjs'
+import { shots, travel, receiver } from './flight.mjs'
 import { events, times, cue, durationMs, totalFrames, sampleAt } from './score.mjs'
 import { layerMarkers } from './cue-sheet.mjs'
 
@@ -129,7 +129,6 @@ test('serialized animation tracks stay on the frame grid and loop through equiva
     const glb = Buffer.from(object.glb, 'base64')
     const end = 20 + glb.readUInt32LE(12)
     const {
-      nodes,
       accessors,
       bufferViews,
       animations: [clip],
@@ -142,7 +141,7 @@ test('serialized animation tracks stay on the frame grid and loop through equiva
     }
     for (const {
       sampler,
-      target: { path, node },
+      target: { path },
     } of clip.channels) {
       const track = clip.samplers[sampler]
       const keys = get(track.input),
@@ -153,32 +152,12 @@ test('serialized animation tracks stay on the frame grid and loop through equiva
       assert.ok(keys.every((t, j) => !j || t > keys[j - 1]))
       assert.ok(values.every(Number.isFinite))
       assert.equal(stride, { weights: 16, rotation: 4, translation: 3 }[path])
-      const name = nodes[node].name
-      if (track.interpolation === 'STEP') {
-        assert.ok(['Desk', 'Evening lake'].includes(name))
-        assert.deepEqual(
-          [...keys],
-          [0, Math.fround((lakeStart - 0.5) / 1000), Math.fround((lakeEnd - 0.5) / 1000), 22],
-        )
-        const active = name === 'Desk' ? [0, -260, 0, 0] : [-260, 0, -260, -260]
-        assert.deepEqual(
-          [...values],
-          active.flatMap((y) => [0, y, 0]),
-        )
-        continue
-      }
       let previous
       for (const [j, t] of keys.entries()) {
         const f = Math.round(t * 60)
         assert.ok(Math.abs(t - times[f]) < 2e-6)
         const sample = values.subarray(j * stride, (j + 1) * stride)
-        if (/^(Light current|Wave) /.test(name)) {
-          assert.equal(path, 'translation')
-          assert.ok(sample.every((value) => Math.abs(value) < 0.7))
-          continue
-        }
-        assert.ok(object.id === 'dart' || ['Paper reflection', 'Daylight'].includes(name))
-        const pose = name === 'Daylight' ? receiver(times[f]) : travel(times[f])
+        const pose = object.id === 'dart' ? travel(times[f]) : receiver(times[f])
         const source = path === 'weights' ? weights(times[f]) : pose[path]
         assert.ok(sample.every((value, i) => value === Math.fround(source[i])))
         if (path === 'rotation') {
@@ -198,38 +177,4 @@ test('serialized animation tracks stay on the frame grid and loop through equiva
       }
     }
   }
-})
-
-test('a single fixed lake view frames the entire return and the mirror image', () => {
-  const launch = shots.find((s) => s.at === lakeStart)
-  const landing = shots.find((s) => s.at === lakeEnd)
-  assert.ok(launch.cut && landing.cut)
-  assert.equal(shots.filter((s) => s.at >= lakeStart && s.at < lakeEnd).length, 1)
-  const points = stock()[0].v.map(({ panel, q, face }) => point(panel, q, face, state(500, panel.side)))
-  const first = travel(lakeStart / 1000)
-  const last = travel(lakeEnd / 1000)
-  assert.deepEqual(first.translation, [0, 0, 0])
-  assert.deepEqual(last.translation, first.translation)
-  assert.ok(new Quaternion(...first.rotation).angleTo(new Quaternion(...last.rotation)) < 1e-6)
-  let reach = 0,
-    left = 0,
-    right = 0
-  for (let f = 384; f < 998; f++) {
-    const { translation, rotation } = travel(times[f])
-    reach = Math.max(reach, -translation[0])
-    left = Math.min(left, translation[2])
-    right = Math.max(right, translation[2])
-    const camera = cameraAt(times[f])
-    assert.deepEqual(camera.position.toArray(), launch.from)
-    for (const p of points) {
-      const reflected = p
-        .clone()
-        .applyQuaternion(new Quaternion(...rotation))
-        .add(V(...translation))
-      reflected.y = 2 * waterLevel - reflected.y
-      reflected.project(camera)
-      assert.ok(Math.max(Math.abs(reflected.x), Math.abs(reflected.y)) < 0.96)
-    }
-  }
-  assert.ok(reach > 25 && left < -9 && right > 9)
 })

@@ -1,4 +1,5 @@
 import './paper-flight/rig.test.mjs'
+import './paper-flight/sets/sets.test.mjs'
 import './paper-flight/score.test.mjs'
 import './costa/harbor/harbor.test.mjs'
 import {test} from 'node:test'

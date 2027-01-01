@@ -1,13 +1,10 @@
-import { lagoon, switchSet } from './lake.mjs'
 import { model } from './glb.mjs'
 import { times } from './score.mjs'
 import { receiver } from './flight.mjs'
 export function floor() {
   const g = model('Seamless studio')
   const mat = g.material('Limestone', { lit: true })
-  const desk = g.node('Desk')
-  switchSet(g, desk, false)
-  const node = g.node('Daylight', desk)
+  const node = g.node('Daylight')
   const p = [],
     n = [],
     color = [],
@@ -52,6 +49,5 @@ export function floor() {
     }
   g.mesh(node, mat, indices, [{ p, n, color }])
   g.animate(node, times, receiver)
-  lagoon(g)
   return g.finish()
 }

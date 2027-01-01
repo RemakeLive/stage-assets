@@ -128,9 +128,13 @@ export function stock() {
   caps(groups, folds)
   return groups
 }
-export function dart(print, back, notice, { fixed = false } = {}) {
+export function dart(print, back, notice, { fixed = false, faceRight = false } = {}) {
   const g = model('Paper dart', notice)
-  const root = g.node('Airframe')
+  const root = g.node(
+    'Airframe',
+    null,
+    faceRight ? { rotation: [0, -Math.SQRT1_2, 0, Math.SQRT1_2] } : {},
+  )
   const specs = [
     ['Printed face', { texture: print, lit: true, color: 0xfbfaff }],
     ['White reverse', { texture: back, lit: true, color: 0xdadce4, emissive: [0.3, 0.28, 0.25] }],
