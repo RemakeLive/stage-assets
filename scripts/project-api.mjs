@@ -5,17 +5,23 @@ import {gzipSync} from 'node:zlib'
 import {readFile, writeFile, mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+import {attribution, compactTour} from './tour-api.mjs'
+import {catalogOutdoors, garden, harbor} from './catalog-outdoors.mjs'
 
 const root = new URL('../', import.meta.url)
 const dest = new URL('dist/api/v1/', root)
+const tours = new URL('../v2/', dest)
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const text = s => typeof s === 'string' && s.trim().length && s.length <= 160
+const identity = ({id, name}) => ({id, name})
 
-export function encodeProject({id, title, description, data, expected}) {
+export function encodeProject({id, title, description, data, expected, tour, assets}) {
   assert.match(id, /^[a-z][a-z0-9-]{0,47}$/)
   for (const field of [title, description]) assert(text(field.en) && text(field.es))
   assert.equal(sha(data), expected, 'Unexpected upstream project revision for ' + id)
-  const {name, width, height, background, scenes} = JSON.parse(data)
+  const document = JSON.parse(data)
+  const credits = attribution(document)
+  const {name, width, height, background, scenes} = document
   assert(text(name) && /^#[0-9a-f]{6}$/i.test(background))
   assert([width,height].every(n => Number.isInteger(n) && n > 0 && n <= 4096))
   assert.equal(scenes.length, 1)
@@ -24,9 +30,11 @@ export function encodeProject({id, title, description, data, expected}) {
   const [{duration, layers}] = scenes
   assert(Number.isInteger(duration) && duration >= 16 && duration <= 3600000)
   assert.equal(layers.length, 1)
-  const [{component, props}] = layers
+  const [{component, props, name:layerName}] = layers
+  if (layerName !== undefined) assert(text(layerName))
   assert.equal(component, 'Characters')
   const keys = ['actors','objects','shots','lighting','atmosphere','atmosphereKeys','captions']
+  if (tour) keys.push('shaderPack')
   assert(Object.keys(props).every(key => keys.includes(key)))
   assert(Array.isArray(props.actors) && !props.actors.length)
   assert(Array.isArray(props.shots) && props.shots.length && props.shots.length <= 1024)
@@ -40,11 +48,20 @@ export function encodeProject({id, title, description, data, expected}) {
     assert(text(object.id) && !ids.has(object.id) && text(object.kind))
     ids.add(object.id)
   }
-  const source = Buffer.from(JSON.stringify({version:1, name, width, height, background, duration, props}))
+  const payload = {version:tour ? 2 : 1, name, width, height, background, duration, props}
+  let shared = []
+  if (tour) {
+    assert.equal(tour.name, name)
+    assert.equal(tour.duration, duration)
+    payload.credits = credits
+    shared = compactTour(document, payload, assets)
+  }
+  const source = Buffer.from(JSON.stringify(payload))
   const body = gzipSync(source, {level: 9})
-  assert(body.length <= 12 * 1024 ** 2 && source.length <= 32 * 1024 ** 2)
+  assert(body.length <= (tour ? 24 : 12) * 1024 ** 2 && source.length <= (tour ? 48 : 32) * 1024 ** 2)
   const sha256 = sha(body)
-  return {body, entry: {
+  return {body, shared, credits, layerName, entry: {
+    ...(tour && {format:'models-v2', assetBytes:shared.reduce((total, ref) => total + ref.bytes, 0)}),
     id, editor:'stage-3d', title, description, duration,
     thumbnail:id+'.webp', file:id+'-'+sha256+'.bin',
     encoding:'gzip', bytes:body.length, jsonBytes:source.length, sha256,
@@ -54,42 +71,126 @@ export function encodeProject({id, title, description, data, expected}) {
 async function publish() {
   const {makePond} = await import('./hanami/pond-stage.mjs')
   const {data:pond} = await makePond()
-  const data = await readFile(new URL('dist/assets/hanami-light.stage.json',root))
+  const {projects: catalog, assets: models} = JSON.parse(await readFile(new URL('public/assets/catalog.json', root)))
+  const assets = new Map(models.map(row => [row.sha256, row]))
+  assert.equal(new Set(catalog.map(row => row.id)).size, catalog.length, 'Duplicate catalog ID')
+  const light = catalog.find(row => row.id === 'hanami-light-tour')
+  assert(light, 'Missing legacy Hanami tour')
+  const data = await readTour(light)
   const entries = [
     {
       id:'costa', title:{en:'Costa · Paseo del Sol',es:'Costa · Paseo del Sol'},
       description:{en:'Walk the avenue, then explore a villa and a penthouse.',es:'Recorre la avenida y entra en una villa y un ático.'},
       image:'docs/costa/harbor.webp',
+      climate:harbor,
       data:await readFile(new URL('dist/assets/costa-harbor.stage.json', root)),
       expected:'415253c4f1152b0c3004c9e74e9fb90683b02ec8396e0a65f3f18333d59a2c8c',
     },
     {
       id:'hanami', title:{en:'Hanami · Cherry blossoms',es:'Hanami · Cerezos en flor'},
       description:{en:'Cross the garden bridge beneath falling petals.',es:'Cruza el puente del jardín bajo una lluvia de pétalos.'},
-      image:'public/assets/hanami-park.webp', data,
-      expected:'01655959b149a77772ceeccc1617932e9901fb6a3fce949993f3d4f3a08f117c',
+      image:'public/assets/hanami-park.webp', data, catalog:light,
+      climate:garden,
+      expected:light.sha256,
     },
     {
       id:'hanami-pond', title:{en:'Hanami · Koi pond',es:'Hanami · Estanque de koi'},
       description:{en:'Follow ten swimming fish in a spring garden.',es:'Sigue a diez peces en un jardín de primavera.'},
       image:'docs/hanami/pond.webp', data:pond,
+      climate:garden,
       expected:'19220d7fa7ea5d3c0470887027033f656b8c0773c3398285675e712a7c4a72e1',
     },
   ]
   await mkdir(dest,{recursive:true})
+  await mkdir(tours,{recursive:true})
+  const legacy = []
   const projects = []
   for (const row of entries) {
-    const {entry, body} = encodeProject(row)
-    assert(!projects.some(item => item.id === entry.id))
-    const image = await readFile(new URL(row.image, root))
-    assert(image.length <= 512 * 1024 && image.toString('ascii',8,12) === 'WEBP')
-    await writeFile(new URL(entry.thumbnail,dest), image)
-    await writeFile(new URL(entry.file,dest), body)
-    projects.push(entry)
+    const {entry, credits, layerName} = await save(row, dest, await readFile(new URL(row.image, root)))
+    legacy.push(entry)
+    const [scene] = JSON.parse(row.data).scenes
+    const outdoors = row.climate && catalogOutdoors({duration:scene.duration, props:scene.layers[0].props}, row.climate)
+    projects.push({...entry, credits, layerName, outdoors, tour:row.catalog && identity(row.catalog)})
   }
-  const manifest = JSON.stringify({version:1, projects}, null, 2)+'\n'
-  assert(projects.length <= 64 && Buffer.byteLength(manifest) <= 64 * 1024)
-  await writeFile(new URL('projects.json', dest), manifest)
+  await manifest(dest, 'projects.json', 1, legacy)
+  const represented = new Set(projects.flatMap(row => row.tour ? [row.tour.id] : []))
+  for (const tour of catalog) {
+    if (represented.has(tour.id)) continue
+    const data = await readTour(tour)
+    const {id, name, shots} = tour
+    const description = {
+      en: 'Edit the scene and its ' + shots + ' camera shots.',
+      es: 'Edita la escena y sus ' + shots + ' planos de cámara.',
+    }
+    const row = {id, title:{en:name, es:name}, description, data, expected:tour.sha256, tour, assets}
+    const {entry, layerName} = await save(row, tours, await preview(tour, data, assets))
+    projects.push({...entry, layerName, tour:identity(tour)})
+  }
+  await manifest(tours, 'tours.json', 2, projects)
+}
+
+async function readTour({id, name, file, bytes, shots}) {
+  assert.match(id, /^[a-z][a-z0-9-]{0,47}$/)
+  assert(text(name))
+  assert.match(file, /^[a-z][a-z0-9-]{0,47}\.stage\.json$/)
+  assert(Number.isInteger(shots) && shots > 0 && shots <= 1024)
+  assert(Number.isSafeInteger(bytes) && bytes > 0 && bytes <= 64 * 1024 ** 2)
+  const data = await readFile(new URL('dist/assets/' + file, root))
+  assert.equal(data.length, bytes, file)
+  return data
+}
+
+// Match the existing gallery art. Rehearsal and material variants share their
+// parent image. Fall back to a model actually present in the project.
+async function preview({file}, data, assets) {
+  const stem = file.split('.')[0]
+  const names = stem.split('-')
+  while (names.length) {
+    const key = names.join('-')
+    for (const suffix of ['', '-medium']) {
+      const path = 'public/assets/' + key + suffix + '.webp'
+      try {
+        const bytes = await readFile(new URL(path, root))
+        if (bytes.length <= 512 * 1024) return bytes
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+      }
+    }
+    names.pop()
+  }
+  const images = new Map()
+  for (const object of JSON.parse(data).scenes[0].layers[0].props.objects) {
+    if (object.kind !== 'model' || typeof object.glb !== 'string') continue
+    const asset = assets.get(sha(Buffer.from(object.glb, 'base64')))
+    if (asset) images.set(asset.preview, asset.bytes)
+  }
+  for (const [file] of [...images].sort((a,b) => b[1] - a[1])) {
+    assert.match(file, /^[a-z0-9-]+\.webp$/)
+    const image = await readFile(new URL('public/assets/' + file, root))
+    if (image.length <= 512 * 1024) return image
+  }
+  throw Error('Missing WebP preview for ' + stem)
+}
+
+async function save(row, directory, image) {
+  const result = encodeProject(row)
+  const {entry, body} = result
+  for (const ref of result.shared) {
+    const bytes = await readFile(new URL('dist/assets/' + ref.file, root))
+    assert.equal(bytes.length, ref.bytes, ref.file)
+    assert.equal(sha(bytes), ref.sha256, ref.file)
+  }
+  assert(image.length <= 512 * 1024 && image.toString('latin1',0,4) === 'RIFF' && image.toString('latin1',8,12) === 'WEBP')
+  await writeFile(new URL(entry.thumbnail,directory), image)
+  await writeFile(new URL(entry.file,directory), body)
+  return result
+}
+
+async function manifest(directory, file, version, projects) {
+  assert.equal(new Set(projects.map(p => p.id)).size, projects.length, 'Duplicate tour ID')
+  const json = JSON.stringify({version, projects}, null, 2)+'\n'
+  assert(projects.length <= 64 && Buffer.byteLength(json) <= 64 * 1024)
+  await writeFile(new URL(file, directory), json)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await publish()

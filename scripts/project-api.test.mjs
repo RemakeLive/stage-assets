@@ -3,8 +3,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {gunzipSync} from 'node:zlib'
+import {gunzipSync, gzipSync} from 'node:zlib'
 import {encodeProject} from './project-api.mjs'
+import {grade} from './hanami/grade.mjs'
+import {isDeepStrictEqual} from 'node:util'
 
 const dir = new URL('../dist/api/v1/',import.meta.url)
 const digest = b => createHash('sha256').update(b).digest('hex')
@@ -54,4 +56,199 @@ test('an additional ID requires no reader update, rejects bad paths, changed sou
   assert.throws(()=>encodeProject({...row,expected:'mismatch'}))
   const bad=sample({source:'unsupported'})
   assert.throws(()=>encodeProject({...row,data:bad,expected:digest(bad)}))
+})
+
+test('the tour directory reconstructs every verified portable project, including all placements and keys', async () => {
+  const load = file => readFile(new URL(file, dir))
+  const catalog = JSON.parse(await load('../../../public/assets/catalog.json'))
+  const legacy = JSON.parse(await load('projects.json')).projects
+  const index = JSON.parse(await load('../v2/projects.json'))
+  assert.equal(index.tours, 'tours.json')
+  const bytes = await load('../v2/tours.json')
+  assert(bytes.length <= 65536)
+  const {version, projects} = JSON.parse(bytes)
+  assert.equal(version, 2)
+  const expected = catalog.projects.map(p => p.id === 'hanami-light-tour' ? 'hanami' : p.id)
+  assert.deepEqual(projects.map(p => p.id).sort(), [...expected, 'costa', 'hanami-pond'].sort())
+  const assets = new Map(catalog.assets.map(row => [row.sha256, row]))
+  assert.equal(new Set([...projects.map(p => p.id), ...index.projects.filter(p => p.editor === 'stage-2d')
+    .map(p => p.id)]).size, projects.length + index.projects.length - legacy.length)
+  assert.equal(projects.filter(row => row.tour).length, catalog.projects.length)
+  for (const {credits, tour, layerName, outdoors, ...row} of projects.filter(p => !p.format)) {
+    assert.deepEqual(row, legacy.find(item => item.id === row.id))
+    assert(credits.characters.license.startsWith('MIT License'))
+    const data = JSON.parse(gunzipSync(await load(row.file)))
+    const harbor = row.id === 'costa'
+    assert.equal(outdoors.version, 1)
+    assert.equal(outdoors.cycleMs, row.duration)
+    assert.equal(outdoors.water.reflection, 'planar')
+    assert.equal(outdoors.water.object, harbor ? 'costa-bay' : 'planting-0')
+    assert.equal(outdoors.water.material, harbor ? 'material:0' : 'material:6')
+    assert.deepEqual(outdoors.dome, harbor ? {object:'costa-bay',material:'material:8'} : undefined)
+    const model = data.props.objects.find(o => o.id === outdoors.water.object)
+    const bytes = Buffer.from(model.glb, 'base64')
+    const doc = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
+    const root = doc.nodes[doc.scenes[doc.scene ?? 0].nodes[0]]
+    assert(Math.abs(root.matrix[13] + (harbor ? 0 : -.18) - outdoors.water.level) < 1e-5)
+    assert.equal(doc.materials[harbor ? 0 : 6].name, harbor ? 'Turquoise bay' : 'Jade pond')
+    if (harbor) assert.equal(doc.materials[8].name, 'Harbor sky')
+  }
+  for (const tour of catalog.projects) {
+    const id = tour.id === 'hanami-light-tour' ? 'hanami' : tour.id
+    const row = projects.find(p => p.id === id)
+    assert.deepEqual(row.tour, {id:tour.id, name:tour.name})
+    const path = id === 'hanami' ? '' : '../v2/'
+    assert.equal(row.format, path ? 'models-v2' : undefined)
+    assert.equal(row.editor, 'stage-3d')
+    assert.equal(row.duration, tour.duration)
+    assert.equal(row.thumbnail, id + '.webp')
+    const preview = await load(path + row.thumbnail)
+    assert(preview.length <= 512 * 1024 && preview.toString('ascii', 8, 12) === 'WEBP')
+    assert.equal(row.file, id + '-' + row.sha256 + '.bin')
+    const compressed = await load(path + row.file)
+    assert.equal(row.encoding, 'gzip')
+    assert.equal(compressed.length, row.bytes)
+    assert(compressed.length <= 24 * 1024 ** 2)
+    assert.equal(digest(compressed), row.sha256)
+    const raw = gunzipSync(compressed, {maxOutputLength: 48 * 1024 ** 2})
+    assert.equal(raw.length, row.jsonBytes)
+    const scene = JSON.parse(raw)
+    assert.equal(scene.version, path ? 2 : 1)
+    const original = await load('../../assets/' + tour.file)
+    assert.equal(original.length, tour.bytes)
+    assert.equal(digest(original), tour.sha256)
+    const source = JSON.parse(original)
+    for (const key of ['name', 'width', 'height', 'background']) assert.equal(scene[key], source[key])
+    assert.equal(scene.duration, source.scenes[0].duration)
+    assert.equal(row.layerName, source.scenes[0].layers[0].name)
+    assert.deepEqual(scene.credits ?? row.credits, source.credits)
+    assert(!scene.components && !scene.props.shaderPack)
+    assert(!raw.includes('"source":') && !raw.includes('"fragment":'))
+    if (path) {
+      assert.deepEqual(row.title, {en: tour.name, es: tour.name})
+      const refs = scene.models.filter(model => typeof model !== 'string')
+      assert(refs.length <= 16)
+      assert.equal(row.assetBytes, refs.reduce((total, ref) => total + ref.bytes, 0))
+      assert(row.assetBytes <= 32 * 1024 ** 2)
+      for (const ref of refs) {
+        const asset = assets.get(ref.sha256)
+        assert.match(ref.file, /^(?:[a-z0-9]+-)*[a-z0-9]+\.glb$/)
+        assert.deepEqual(ref, {file:asset.model, bytes:asset.bytes, sha256:asset.sha256})
+        assert(ref.bytes >= 128 * 1024 && ref.bytes <= 8 * 1024 ** 2)
+        const bytes = await load('../../assets/' + ref.file)
+        assert.equal(bytes.length, ref.bytes)
+        assert.equal(digest(bytes), ref.sha256)
+        scene.models[scene.models.indexOf(ref)] = bytes.toString('base64')
+      }
+      assert.equal(new Set(scene.models).size, scene.models.length)
+      const largest = scene.models.flatMap(glb => {
+        const asset = assets.get(digest(Buffer.from(glb, 'base64')))
+        if (!asset || asset.bytes < 128 * 1024) return []
+        return [{sha256:asset.sha256, cost:gzipSync(glb, {level:9}).length}]
+      }).sort((a,b) => b.cost - a.cost).slice(0,16)
+      assert.deepEqual(refs.map(r => r.sha256).sort(), largest.map(r => r.sha256).sort())
+      const used = new Set()
+      for (const object of scene.props.objects) {
+        assert(!('glb' in object))
+        if (object.kind === 'model') {
+          used.add(object.modelIndex)
+          object.glb = scene.models[object.modelIndex]
+          delete object.modelIndex
+        }
+      }
+      assert.equal(used.size, scene.models.length)
+      if (scene.grade) {
+        assert(['paper', 'diffusion'].includes(scene.grade.preset))
+        scene.props.shaderPack = {...grade(scene.grade.preset === 'paper'), name:scene.grade.name}
+      }
+    }
+    // Compare the complete hierarchy and tracks without printing megabytes of GLBs on failure.
+    assert(isDeepStrictEqual(scene.props, source.scenes[0].layers[0].props), id)
+  }
+})
+
+test('new catalog IDs use data-only payloads and reject invalid models, tracks, grades and credits', () => {
+  const id = 'new-tour'
+  const title = {en:'Demo', es:'Demo'}
+  const tour = {name:'Demo', duration:5000}
+  const encode = (change = () => {}) => {
+    const props = {actors:[], shots:[{at:0, from:[0,0,3], to:[0,0,0]}],
+      objects:[{id:'box', kind:'box', position:[1,2,3]}], shaderPack:grade()}
+    const document = {version:1, name:tour.name, width:640, height:360, background:'#101010',
+      components:{Characters:{source:'this must never be published'}},
+      scenes:[{start:'load', loop:true, duration:tour.duration, layers:[{component:'Characters', props}]}]}
+    change(props, document)
+    const data = Buffer.from(JSON.stringify(document))
+    return encodeProject({id, title, description:title, data, expected:digest(data), tour})
+  }
+  const {body, entry} = encode()
+  assert.equal(entry.id, id)
+  assert.equal(entry.format, 'models-v2')
+  assert.equal(entry.assetBytes, 0)
+  const decoded = JSON.parse(gunzipSync(body))
+  assert.deepEqual(decoded.grade, {preset:'diffusion', name:grade().name})
+  assert(!decoded.components && !decoded.props.shaderPack && !decoded.credits)
+  assert.deepEqual(decoded.models, [])
+  const track = length => Array.from({length}, (_, at) => ({
+    at, position:[0,0,0], rotation:[0,0,0], scale:[.0001,1,1000],
+  }))
+  const groups = (p, depth) => {
+    for (let i = 1; i <= depth; i++) {
+      const id = 'group-' + i
+      p.objects.at(-1).parent = id
+      p.objects.push({id, kind:'group', position:[0,0,0]})
+    }
+  }
+  assert.doesNotThrow(() => encode(p => {
+    Object.assign(p.objects[0], {visible:false, keys:track(1024), material:{opacity:0, emissive:'#22AB00', emissiveIntensity:10}})
+    groups(p, 8)
+    p.shots[0].fov = 10
+    p.shots.push({...p.shots[0], at:.25, fov:100})
+    p.atmosphereKeys = [{at:0, floor:false, fogNear:0, sky:'#000000'}]
+    p.lighting = {exposure:.3, fill:2, fog:.25}
+    p.captions = [{at:0, text:'Opening'}]
+  }))
+  assert.throws(() => encode(p => {
+    const keys = track(1024)
+    p.objects = Array.from({length:65}, (_, i) => ({...p.objects[0], id:'box-' + i, keys}))
+  }), /Too many tour transform keys/)
+  for (const change of [
+    p => { p.shaderPack.name = 'x'.repeat(101) },
+    p => { p.shaderPack.fragment += ' ' },
+    p => { p.shaderPack.version = 3 },
+    p => { p.shaderPack.varying = 'uv' },
+    p => { p.shaderPack.extra = 'unsupported' },
+    p => { p.objects[0].parent = 'box' },
+    p => { p.objects[0].parent = 'missing' },
+    p => { p.objects.push({...p.objects[0], id:'child', parent:'box'}) },
+    p => { groups(p, 9) },
+    p => { p.objects[0].id = 'x'.repeat(101) },
+    p => { p.objects[0].id = '@world' },
+    p => { p.objects[0].name = 'x'.repeat(101) },
+    p => { p.objects[0].scale = [1,0,1] },
+    p => { p.objects[0].position[0] = 1e7 },
+    p => { p.objects[0].material = {roughness:1.1} },
+    p => { p.objects[0].material = {emissive:'invalid'} },
+    p => { p.objects[0].material = {url:'external'} },
+    p => { p.objects[0].keys = track(1025) },
+    p => { p.objects[0].keys = [{...track(1)[0],scale:[1,-1,1]}] },
+    p => { p.objects = Array.from({length:9}, (_, i) => ({kind:'light', id:'l' + i, position:[0,0,0]})) },
+    p => { p.objects[0].modelIndex = 0 },
+    p => { p.objects[0].kind = 'model' },
+    p => { p.objects[0].keys = [{at:6000}] },
+    p => { p.shots.push({...p.shots[0]}) },
+    p => { p.shots[0].to = p.shots[0].from },
+    p => { p.shots[0].fov = 9 },
+    p => { p.shots[0].fov = 101 },
+    p => { p.lighting = {exposure:3} },
+    p => { p.atmosphere = {floor:'false'} },
+    p => { p.atmosphereKeys = [{at:10, fogFar:201}] },
+    p => { p.captions = [{at:-1, text:'Before start'}] },
+    p => { p.captions = [{at:0, text:'x'.repeat(8193)}] },
+    p => { p.objects[0].glb = 'invalid' },
+    p => { p.objects.push({...p.objects[0]}) },
+    (_, d) => { d.scenes[0].duration++ },
+    (_, d) => { d.credits = {characters:{url:'other', license:'MIT'}} },
+    (_, d) => { d.scenes[0].audio = [{}] },
+  ]) assert.throws(() => encode(change))
 })

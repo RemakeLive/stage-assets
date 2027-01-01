@@ -1,10 +1,10 @@
 # Editable project API
 
-The Stage Engine gallery reads `GET /stage-assets/api/v2/projects.json` from the first-party Stage Assets Pages site. The index lists [editable Vue projects](../examples/), [reusable blocks](../examples/blocks/) and Stage 3D scenes. Earlier Stage 3D clients can keep using the data-only [v1 catalog](#version-1-scenes). The [full downloads](downloads.md) remain independent.
+The Stage Engine gallery reads `GET /stage-assets/api/v2/projects.json` from the first-party Stage Assets Pages site. The index lists [editable Vue projects](../examples/), [reusable blocks](../examples/blocks/) and legacy Stage 3D scenes. Its optional `tours` field points to [all editable tours](#editable-tours). Earlier Stage 3D clients can keep using the data-only [v1 catalog](#version-1-scenes). The [full downloads](downloads.md) remain independent.
 
 ## Reproduce the Pages output
 
-Run from the repository root with Node 24 and Bun 1.4.4.
+Run from the repository root with Node 24, Bun 1.4.4 and GNU tar (`gtar` on macOS).
 
 ```sh
 bun ci
@@ -12,6 +12,8 @@ bun run test
 bun run build
 bun run build:api
 ```
+
+`build:api` checks the complete site against a 970,000,000-byte budget. It reports the sum of the unpacked files and the size of the uncompressed tar archive produced with the [Pages Linux packaging command](https://github.com/actions/upload-pages-artifact/blob/v3/action.yml). Both must fit. Allow about 1 GB of temporary space for this check.
 
 Serve `dist` over HTTPS with anonymous GET access and CORS for the editor. Serve the gzip files as opaque binary without a gzip Content-Encoding header. The editor verifies the compressed bytes before decompression. Publish through the normal Pages workflow, with the producer deployed before enabling the v2 client.
 
@@ -47,6 +49,30 @@ Projects include bilingual `description` and an integer `duration` from 16 to 3,
 
 The publisher emits `api/v2/NOTICES.txt` for the MIT and OFL notices and `api/v2/yoru-preview.jpg` for the separate Yoru download page.
 
+## Editable tours
+
+When `tours` is exactly `"tours.json"`, fetch `/stage-assets/api/v2/tours.json` from the same publisher. This UTF-8 directory has `version: 2` and a `projects` array of Stage 3D entries. Apply the same 64 KiB index limit and 64-project combined limit. Replace the Stage 3D list with these rows while retaining the Vue projects and blocks. Keep the original list if the supplement is unavailable. Request payloads and model files only when opening a project.
+
+The [publisher](../scripts/project-api.mjs) derives the directory from every project in [the portable catalog](../public/assets/catalog.json). It checks the source length and SHA-256 before extracting scene data. The 17 catalog tours plus the sunrise and pond variants make 19 entries. The original `costa-tour` and the sunrise variant `costa` are distinct. The spring study `hanami-light-tour` retains the existing ID `hanami`. The pond variant keeps `hanami-pond`.
+
+Each portable catalog row carries `tour: {id, name}` in the supplement. Use these original values for search and lookup alongside the editor ID and localized titles. The two generated variants omit `tour`.
+
+Rows without `format` use the same v1 filenames, paths and bytes as before. These rows may carry `credits.characters` with the original adapter URL and MIT license. Treat credits as attribution text.
+
+Rows with `format: "models-v2"` use `api/v2/<id>-<sha256>.bin` and `api/v2/<id>.webp`. The compressed limit is 24 MiB. Limit decoded and expanded JSON to 48 MiB each. The decoded object contains `version: 2`, the same scene fields as v1, `models`, optional `credits` and optional `grade`. The [encoder](../scripts/tour-api.mjs) matches the exact version, varying and fragment of a [known effect](../scripts/hanami/grade.mjs). It emits only the original name and a preset of `diffusion` or `paper`. Unknown effects fail the build. Use the editor's own effect implementations.
+
+Use the supplemental row’s optional `layerName` as the editable layer label. The project keeps its localized menu title.
+
+Each model object's zero-based `modelIndex` selects a unique GLB in `models`. Keep every instance's ID, hierarchy, transform and keyframes. A table entry is either a base64 string or a reference containing `file`, `bytes` and `sha256`. For each reference, accept only a filename matching `/^(?:[a-z0-9]+-)*[a-z0-9]+\.glb$/`. Fetch the raw binary from `/stage-assets/assets/<file>` using the fixed publisher. Verify the length and SHA-256 before converting to base64. The row's `assetBytes` equals the sum of all referenced file lengths, including zero when all models are inline. The transfer total is `bytes + assetBytes`.
+
+Share at most 16 files per project. Among identical gallery models of at least 128 KiB, the publisher prioritizes the largest gzip-compressed base64 strings to reduce the package size. Enforce 8 MiB per decoded GLB and 32 MiB across all placements, counting repeated instances. Restore each model object's `glb` and remove `modelIndex` when creating the editable document. This keeps saved projects self-contained.
+
+### Add a tour
+
+The supplemental row can include a version 1 `outdoors` setting. Apply it to the selected scene's base `props.atmosphere.outdoors` before validating the resulting scene. Never overwrite an authored setting. The Costa harbor, cherry blossom walk and pond use checked GLB material slots for planar reflections. Costa also hides its painted dome. The original v1 downloads and their digests remain available to earlier readers.
+
+Add a reviewed portable project to the existing [download generators](../scripts/downloads.mjs) and update the catalog with its stable ID, name, duration, camera shot count, file, byte length and digest. Use a single looping Characters layer with embedded models. Provide a WebP at `public/assets/<file-stem>.webp` up to 512 KiB. Variant names can share a parent image. The publisher also checks the medium preview when the original is too large. Run the production build and API checks above. The tests compare the directory IDs with the independent catalog and reconstruct every project, including reusable models, camera keys, object tracks and grades.
+
 ## Refresh thumbnails
 
 Use a trusted local Stage Engine checkout with `bun ci`, `bun run build` and `bun run build:playground` completed. The helper uses that build's compiler and isolated capture page with the publisher's reviewed projects. Run from Stage Assets.
@@ -60,8 +86,6 @@ Inspect the JPEGs in `dist-pack/previews` and copy the desired images to `exampl
 
 ## Version 1 scenes
 
-The v1 index at `/stage-assets/api/v1/projects.json` retains `version: 1` and a `projects` list of Stage 3D rows only. V2 includes those exact rows and refers to the same files. Costa, the original Hanami spring walk and the ten-fish pond montage are available. The larger [annual garden](hanami/year.md) uses its own editor.
-
-For a new scene, add an original Stage project and compact WebP preview (up to 512 KiB) to the inputs of [project-api.mjs](../scripts/project-api.mjs). Supply a permanent project ID, localized title and description, image path, project bytes and reviewed source SHA-256. Use one looping scene starting on load, one Characters layer, no actors and embedded models. Test both API versions.
+The v1 index at `/stage-assets/api/v1/projects.json` retains `version: 1` and a `projects` list of Stage 3D rows only. The main v2 index includes those exact rows and refers to the same files. Costa, the original Hanami spring walk and the ten-fish pond montage remain available. The larger [annual garden](hanami/year.md) appears in the supplemental tour directory.
 
 Decoded v1 JSON contains only `version` (1), `name`, integer `width` and `height` (1–4096), `background` (#RRGGBB), `duration` and `props`. Allowed props are empty `actors`, `shots` (1–1024), `objects` (1–2048), optional `lighting`, `atmosphere`, `atmosphereKeys` and `captions`. The reader validates these and supplies the local adapter. The v1 protocol never delivers component source, modules or executable shaders.
