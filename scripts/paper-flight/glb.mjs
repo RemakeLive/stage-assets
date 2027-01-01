@@ -24,6 +24,7 @@ export function model(name, notice) {
     buffers.set(key, slot)
     return slot
   }
+  const vertexColors = new Map()
   function attr(values, n, indices = false, bounds = false) {
     const data = indices ? Uint16Array.from(values) : Float32Array.from(values)
     if (!values.length || data.length % n || !data.every(Number.isFinite))
@@ -52,7 +53,15 @@ export function model(name, notice) {
   }
   function material(
     label,
-    { color = 0xffffff, texture, opacity = 1, lit = false, transparent = false, both = false } = {},
+    {
+      color = 0xffffff,
+      emissive,
+      texture,
+      opacity = 1,
+      lit = false,
+      transparent = false,
+      both = false,
+    } = {},
   ) {
     const p = {
       baseColorFactor: [16, 8, 0]
@@ -65,6 +74,7 @@ export function model(name, notice) {
       roughnessFactor: label === 'Graphite' ? 0.59 : 0.96,
     }
     const m = { name: label, pbrMetallicRoughness: p, doubleSided: both }
+    if (emissive) m.emissiveFactor = emissive
     if (texture) {
       const source = (g.images ??= []).push({ bufferView: block(texture), mimeType: 'image/png' }) - 1
       g.samplers ??= [{ wrapS: 33071, wrapT: 33071, magFilter: 9729, minFilter: 9987 }]
@@ -81,7 +91,11 @@ export function model(name, notice) {
   function mesh(id, material, indices, samples, uv) {
     const base = samples[0]
     const attributes = { POSITION: attr(base.p, 3, false, true) }
-    if (base.color) attributes.COLOR_0 = attr(base.color, 3)
+    if (base.color) {
+      const key = Buffer.from(Float32Array.from(base.color).buffer).toString('base64')
+      if (!vertexColors.has(key)) vertexColors.set(key, attr(base.color, 3))
+      attributes.COLOR_0 = vertexColors.get(key)
+    }
     if (uv) attributes.TEXCOORD_0 = attr(uv, 2)
     if (base.n) attributes.NORMAL = attr(base.n, 3)
     const primitive = { attributes, indices: attr(indices, 1, true), material }

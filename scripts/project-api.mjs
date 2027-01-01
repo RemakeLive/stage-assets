@@ -143,15 +143,15 @@ async function publish() {
     {
       id:'paper-flight', title:{en:'Paper Flight · Vize',es:'Vuelo de papel · Vize'},
       description:{
-        en:'A printed Vize page folds into a paper airplane. Edit the camera from takeoff to landing in this independent study.',
-        es:'Una página impresa de Vize se convierte en un avión de papel. Edita la cámara desde el despegue hasta el aterrizaje en este estudio independiente.',
+        en:'A printed Vize page folds into a plane, circles a mirrored lake and returns. Explore the folds in 3D.',
+        es:'Una página de Vize se pliega en un avión, da una vuelta sobre el lago y regresa. Explora los pliegues en 3D.',
       },
       image:'docs/paper-flight/preview.webp', data:makeFlight(),
       audio:{
         path:'scripts/paper-flight/art/mix.mp3',
         sha256:'e362e338165ea5cec9dc03c318b2536cdd4a5e85db747d62bfd636edb6d8940b',
       },
-      expected:'cfa9143fcf9b2c396b3b1206523981dc0bd9e2e70f6ce33851de152abb43c905',
+      expected:'321fa2055718e8561f18dde42fc091d011a743cfbd244188a4b21e72f71499e7',
     },
   ]
   await mkdir(dest,{recursive:true})

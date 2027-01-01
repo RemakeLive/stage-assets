@@ -22,12 +22,18 @@ export function makeFlight(print = file('art/public.png')) {
     objects.push(item)
   }
   add('dart', '01 · Paper airplane', dart(print, file('art/reverse.png'), notice))
-  add('studio', '02 · Daylight', floor())
+  add('studio', '02 · Mirror lake', floor())
   const background = '#d6d0c5'
   const props = {
     actors: [],
     objects,
     shots,
+    atmosphereKeys: [
+      { at: 6399 },
+      { at: 6400, fogNear: 65, fogFar: 157, sunColor: '#fff5e8', sunPower: 1.38 },
+      { at: 16632, fogNear: 65, fogFar: 157, sunColor: '#fff5e8', sunPower: 1.38 },
+      { at: 16633 },
+    ],
     lighting: { exposure: 1, fill: 1.02 },
     atmosphere: {
       floor: false,

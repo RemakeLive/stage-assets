@@ -133,7 +133,7 @@ export function dart(print, back, notice, { fixed = false } = {}) {
   const root = g.node('Airframe')
   const specs = [
     ['Printed face', { texture: print, lit: true, color: 0xfbfaff }],
-    ['Reverse ink', { texture: back, lit: true, color: 0xfffcff }],
+    ['White reverse', { texture: back, lit: true, color: 0xdadce4, emissive: [0.3, 0.28, 0.25] }],
     ['Crease', { both: true, color: 0xc7bbab, lit: false }],
     ['Cut edge', { both: true, color: 0xd5cabb, lit: false }],
   ]
