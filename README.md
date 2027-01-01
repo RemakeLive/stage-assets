@@ -8,6 +8,10 @@ A collection of original, portable 3D assets for Stage 3D and any glTF-compatibl
 
 ## Collections
 
+### Fauna / Detailed
+
+[Inspect the detailed studies](docs/fauna/detail.md) of a domestic shorthair in two coats, a bay horse, a breeding mallard and a Kohaku koi. Choose **Detailed fauna** in the gallery to compare compact and high-detail GLBs, view a close-up or start a turntable.
+
 ### Fauna / Low poly and voxel
 
 Open **Pet Studio** in the gallery to change cat and dog shapes, paint 14 coats and download individual textured GLBs. The [SDK and offline editor](sdk/pets/README.md) work independently of the 72 catalog entries.

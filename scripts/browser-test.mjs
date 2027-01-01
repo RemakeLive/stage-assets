@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises'
-const total=JSON.parse(await readFile('public/assets/catalog.json')).assets.length
+const total=JSON.parse(await readFile("scripts/fauna-detail/manifest.json")).length+JSON.parse(await readFile('public/assets/catalog.json')).assets.length
 import {chromium} from '@playwright/test'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})

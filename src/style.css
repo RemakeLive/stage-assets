@@ -103,3 +103,8 @@
 .hanami .effects{font-size:13px;margin-top:14px}
 .hanami .effects span{font-weight:600}
 .hanami .grow{display:inline-block;color:#672a40;font-weight:600;font-size:14px;padding:12px 0;margin-left:14px}
+
+.detail-controls button[aria-pressed=true]{color:#fff;background:#245441}
+.detail-controls button:disabled{opacity:.55;cursor:wait}
+@media(max-width:480px){.detail-controls button{padding:7px 9px}}
+@media(min-width:1200px){.grid.detail-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}

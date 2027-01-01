@@ -1,5 +1,7 @@
 # Fauna
 
+The [detailed studies](detail.md) add five entries to the animal gallery. This page describes the original low-poly and voxel sets.
+
 Open **Browse animals** on the gallery home page. The animal view also has a direct route at `?collection=animals#browse`. Use the art style selector for one version, then choose a habitat or search by species. Select an image to orbit the model or press the download arrow on its card. Each file works independently.
 
 ![36 species with low-poly and voxel versions, rendered from the final GLBs](animals.webp)
