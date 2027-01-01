@@ -46,7 +46,11 @@ const costa='Costa / Architecture'
 const showFeature=computed(()=>featured.value && !query.value && category.value==='All' && ['All',costa].includes(style.value))
 let setView=()=>{}
 const base=import.meta.env.BASE_URL+'assets/'
-const items=ref([]),query=ref(''),category=ref('All'),style=ref(new URLSearchParams(location.search).get('collection')==='animals'?'Animals':'All'),selected=ref(null),canvas=ref(null),error=ref(''),loading=ref(false)
+const collection=new URLSearchParams(location.search).get('collection')
+const compact=ref(false),turning=ref(false),detailView=ref('Overview')
+const detailViews=['Overview','Front','Profile','Close-up']
+const items=ref([]),query=ref(''),category=ref('All'),style=ref(collection==='animals'?'Animals':collection==='detail'?'Fauna / Detailed':'All'),selected=ref(null),canvas=ref(null),error=ref(''),loading=ref(false)
+const file=computed(()=>compact.value&&selected.value?.compact||selected.value)
 const quality=ref('medium')
 const level=computed(()=>items.value.find(a=>a.lod?.source===selected.value?.id && a.lod?.level===quality.value))
 const styles=computed(()=>['All',...new Set(items.value.map(x=>x.style))])
@@ -87,7 +91,7 @@ async function preview(asset){
       recipe=await response.json()
     }
     const [T,{GLTFLoader},{OrbitControls},studioTools]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/controls/OrbitControls.js'),import('./studio.js')]);if(current!==revision)return
-    const {studio,fit}=studioTools
+    const {studio,fit,orbitDistance}=studioTools
     release=studioTools.release
     scene=new T.Scene();renderer=new T.WebGLRenderer({canvas:canvas.value,antialias:true})
     renderer.setPixelRatio(Math.min(devicePixelRatio,asset.prefab?1:2));renderer.setClearColor('#e8e6df');renderer.toneMapping=T.ACESFilmicToneMapping
@@ -131,7 +135,7 @@ async function preview(asset){
       const data=Uint8Array.from(atob(document.glb),c=>c.charCodeAt(0))
       if(data.byteLength!==asset.bytes)throw Error('Unexpected GLB size')
       gltf=await new GLTFLoader(manager).parseAsync(data.buffer,'')
-    }else gltf=await new GLTFLoader().loadAsync(base+asset.model)
+    }else gltf=await new GLTFLoader().loadAsync(base+file.value.model)
     if(current!==revision){release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
     let swimmer
@@ -270,10 +274,20 @@ async function preview(asset){
         camera.lookAt(controls.target)
         camera.updateProjectionMatrix()
       }else{
-        camera.fov=36
-        const angle=preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:asset.direction??views[asset.id]
+        camera.fov=asset.compact?25:36
+        const angle=asset.compact&&detailView.value==='Profile'?[1,.05,0]:
+          asset.compact&&detailView.value==='Front'?[0,.03,1]:preset==='Cutaway'?[.18,3,1]:preset==='Cargo bay'?[1.1,.51,-1.6]:asset.direction??views[asset.id]
         fit(camera,model,center,span,angle)
         controls.target.copy(center)
+        if(asset.compact&&turning.value){
+          const distance=orbitDistance(camera,model,center,angle)
+          camera.position.copy(center).addScaledVector(new T.Vector3(...angle).normalize(),distance)
+        }else if(asset.compact&&detailView.value==='Close-up'){
+          const {target,direction,distance}=asset.closeup
+          controls.target.fromArray(target)
+          camera.position.copy(controls.target).addScaledVector(new T.Vector3(...direction).normalize(),
+            distance*Math.max(1,1.27/camera.aspect))
+        }
       }
       if(exploded.value&&preset==='Layers')updateBuild()
       controls.update()
@@ -289,6 +303,13 @@ async function preview(asset){
     observer=new ResizeObserver(resize);observer.observe(canvas.value);resize()
     let previous=performance.now()
     const loop=()=>{
+      if(asset.compact){
+        const now=performance.now()
+        controls.autoRotate=turning.value
+        controls.autoRotateSpeed=3
+        controls.update(Math.min(.12,(now-previous)/1000))
+        previous=now
+      }
       if(swimmer){
         const now=performance.now()
         if(swimming.value){
@@ -298,12 +319,24 @@ async function preview(asset){
         }
         previous=now
       }
-      if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/stepMs());setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}controls.update();if(dirty||reveal){renderer.render(scene,controls.object);dirty=false}frame=requestAnimationFrame(loop)};loop()
+      if(building.value){buildProgress.value=Math.min(100,(performance.now()-buildStart)/stepMs());setBuildProgress(buildProgress.value);if(buildProgress.value>=100)building.value=false}if(!asset.compact)controls.update();if(dirty||reveal){renderer.render(scene,controls.object);dirty=false}frame=requestAnimationFrame(loop)};loop()
   }catch(e){if(current===revision){dispose();dispose=()=>{};error.value='Interactive preview is unavailable. You can still download the file.'}}
   finally{if(current===revision)loading.value=false}
 }
-watch(selected,()=>{layout.value=0})
-watch([selected,quality,facade,layout],()=>preview(selected.value),{flush:'post'})
+function toggleTurntable(){
+  turning.value=!turning.value
+  if(turning.value){
+    detailView.value='Overview'
+    setView()
+  }
+}
+function animalView(name){
+  turning.value=false
+  detailView.value=name
+  setView()
+}
+watch(selected,()=>{layout.value=0;compact.value=false;turning.value=false;detailView.value='Overview'})
+watch([selected,quality,facade,layout,compact],()=>preview(selected.value),{flush:'post'})
 function escape(e){if(e.key==='Escape')selected.value=null}
 onMounted(async()=>{window.addEventListener('keydown',escape);try{const r=await fetch(base+'catalog.json');if(!r.ok)throw Error();const catalog=await r.json();items.value=catalog.assets;parks.value=(catalog.projects??[]).filter(p=>p.id.startsWith('hanami-'));trazoProjects.value=catalog.projects?.filter(p=>p.id.startsWith('costa-trazo-'))??[];kiriTour.value=catalog.projects?.find(p=>p.id==='costa-kiri-tour');kiriLite.value=catalog.projects?.find(p=>p.id==='costa-kiri-lite-tour');rehearsal.value=catalog.projects?.find(p=>p.id==='costa-patio-lite-tour');districtTour.value=catalog.projects?.find(p=>p.id==='costa-patio-tour');assemblyTour.value=catalog.projects?.find(p=>p.id==='costa-alto-tour');studioTour.value=catalog.projects?.find(p=>p.id==='costa-nido-tour');drive.value=catalog.projects?.find(p=>p.id==='costa-sol-tour');walkthrough.value=catalog.projects?.find(p=>p.id==='costa-lumbre-tour');tour.value=catalog.projects?.find(p=>p.id==='costa-tour');scenes.value=(catalog.scenes??[]).map(x=>({...x,style:costa,category:'Stage structure'}))}catch{error.value='Could not load the catalog.'}})
 onBeforeUnmount(()=>{window.removeEventListener('keydown',escape);revision++;dispose()})
@@ -311,7 +344,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 </script>
 <template>
 <header><a class="brand flex items-center" href="./"><span class="logo">S</span><b>Stage Assets</b></a><nav><a href="https://github.com/RemakeLive/stage-engine">Stage Engine <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/RemakeLive/stage-assets">GitHub <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
-<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p><a class="fauna-link" href="?collection=animals#browse">Browse animals · low poly and voxel ↓</a> · <a class="fauna-link" :href="petUrl">Open Pet Studio</a> · <a class="fauna-link" href="./recipes/coast.html">Open Coast Studio</a> · <a class="fauna-link" href="./recipes/beaches.html">Cinematic beaches</a></div><div class="edition"><span>{{collections.length}} COLLECTIONS · {{styles.length-1}} STYLES</span><b>{{collections.join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
+<main><section class="intro"><div><p class="eyebrow">ASSET LIBRARY / 01</p><h1>Build your world.</h1><p>Original, portable 3D assets. No account, no runtime dependency.</p><a class="fauna-link" href="?collection=animals#browse">Browse animals ↓</a> · <a class="fauna-link" href="?collection=detail#browse">Detailed fauna ↓</a> · <a class="fauna-link" :href="petUrl">Open Pet Studio</a> · <a class="fauna-link" href="./recipes/coast.html">Open Coast Studio</a> · <a class="fauna-link" href="./recipes/beaches.html">Cinematic beaches</a></div><div class="edition"><span>{{collections.length}} COLLECTIONS · {{styles.length-1}} STYLES</span><b>{{collections.join(' · ')}}</b><span>{{items.length}} CC0 assets · GLB</span></div></section>
 <section v-if="showParks" class="hanami" aria-label="Hanami park">
   <a href="./recipes/year.html" aria-label="Open annual garden"><img :src="base+'hanami-year.webp'" alt="The same footbridge seen through cherry blossom, summer leaves and autumn foliage"></a>
   <div><p class="eyebrow">HANAMI / BOTANICAL + VOXEL</p><h2>A year in the park</h2>
@@ -444,7 +477,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
 </section>
 </div>
 <div class="toolbar" id="browse"><label class="search"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.7"/><path d="M10 10l5 5"/></svg><input v-model="query" placeholder="Search assets" aria-label="Search assets"></label><label class="style-select"><select v-model="style" aria-label="Art style"><option value="Animals">All animals</option><option v-for="s in styles" :key="s" :value="s">{{s==='All'?'All styles':s}}</option></select></label><div class="filters"><button v-for="c in categories" :key="c" :class="{active:category===c}" :aria-pressed="category===c" @click="category=c">{{c}}</button></div><small role="status">{{filtered.length}} results</small></div>
-<div class="grid"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
+<div class="grid" :class="{'detail-grid':style==='Fauna / Detailed'}"><article v-for="a in filtered" :key="a.id"><button class="thumb" @click="selected=a" :aria-label="'Preview '+a.name"><img :src="base+a.preview" :alt="a.name" loading="lazy"><span class="badge">3D <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></span></button><div class="card flex items-center justify-between"><div><h2>{{a.name}}</h2><p>{{a.category}} · {{a.triangles.toLocaleString()}} tris</p></div><a class="download" :href="base+a.model" :download="a.model" :aria-label="'Download '+a.name">↓</a></div></article></div>
 <p v-if="filtered.length===0" class="empty">{{error||'No matching assets.'}}</p></main>
 <footer><span>Models <b>CC0 1.0</b> · Code MIT</span><a :href="base+'catalog.json'">Catalog JSON <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
 <div v-if="selected" class="backdrop" @click.self="selected=null"><section class="dialog" :class="{construction:exploded||sequential,courtyard:selected.id===court?.id||selected.id===senda?.id}" role="dialog" aria-modal="true" :aria-label="selected.name"><div class="dialog-head flex justify-between"><div><p class="eyebrow">{{selected.category}} / {{selected.style}}</p><h2>{{selected.name}}</h2></div><button aria-label="Close preview" @click="selected=null">×</button></div><div class="viewport"><canvas :ref="setCanvas" :key="quality"></canvas><p v-if="loading">Loading model…</p><p v-if="error">{{error}}</p></div><div v-if="activeTours && !loading && !error" class="tour">
@@ -476,9 +509,15 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <input id="assembly-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild">
 </div>
 <div v-if="selected.animation && !loading && !error" class="tour"><button @click="swimming=!swimming">{{swimming?'Pause swim':'Play swim'}}</button></div>
-<div v-if="selected.species==='cat'||selected.species==='dog'" class="row">
+<div v-if="selected.compact" class="tour detail-controls" role="group" aria-label="Animal preview">
+  <button :aria-pressed="!compact" @click="compact=false">High detail</button>
+  <button :aria-pressed="compact" @click="compact=true">Compact</button>
+  <button v-for="view in detailViews" :key="view" :disabled="loading||!!error" @click="animalView(view)">{{view}}</button>
+  <button :disabled="loading||!!error" :aria-pressed="turning" @click="toggleTurntable">{{turning?'Pause turntable':'Turntable'}}</button>
+</div>
+<div v-if="!selected.compact&&(selected.species==='cat'||selected.species==='dog')" class="row">
   <a class="fauna-link" :href="petUrl+'?species='+selected.species+'&style='+(selected.voxelSize?'voxel':'lowpoly')">Customize in Pet Studio</a> ·
   <a class="fauna-link" :href="petUrl" download="pet-studio.html">Offline editor ↓</a>
 </div>
-<div class="details"><div><b>{{(edition||level||selected).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||selected.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{selected.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+selected.model" :download="selected.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
+<div class="details"><div><b>{{(edition||level||file).triangles.toLocaleString()}}</b><small>Triangles</small></div><div><b>{{bytes(edition?.bytes||file.bytes)}}</b><small>{{selected.model?'GLB size':'Structure size'}}</small></div><div v-if="selected.size"><b>{{file.size.join(' × ')}}</b><small>{{selected.unit==='block'?'Blocks (W × H × D)':'Meters (W × H × D)'}}</small></div><div><b>CC0</b><small>License</small></div><a v-if="edition" class="primary" :href="edition.url" :download="edition.name">Save {{edition.label}} prefab ↓</a><a v-else-if="selected.prefab" class="primary" :href="base+selected.prefab" :download="selected.prefab">Editable Stage prefab ↓</a><a v-if="selected.id==='costa-villa' && editable" class="primary" :href="base+editable.prefab" :download="editable.prefab">Editable rooms ↓</a><a v-if="selected.model" class="primary" :href="base+file.model" :download="file.model">Download GLB ↓</a></div><div v-if="selected.composition && !loading && !error" class="build-controls"><label for="build-progress">Construction · {{buildCount}} / {{selected.blocks}} pieces</label><button class="build-play" @click="playBuild">{{building?'Pause':'Play build'}}</button><input id="build-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild"><a class="primary" :href="base+selected.composition" :download="selected.composition">Voxel composition ↓</a></div><p class="hint">Drag to rotate · Scroll to zoom · Import GLB or editable structure into Stage 3D</p></section></div>
 </template>

@@ -1,3 +1,4 @@
+import {detailAssets} from './scripts/fauna-detail/vite.mjs'
 import {portablePets} from './sdk/pets/portable.mjs'
 import {stageDownloads} from './scripts/vite-downloads.mjs'
 import {defineConfig} from 'vite'
@@ -21,4 +22,4 @@ const editor={
     })
   },
 }
-export default defineConfig({base:'./',plugins:[vize(),editor,stageDownloads,coast]})
+export default defineConfig({base:'./',plugins:[vize(),editor,stageDownloads,coast,detailAssets]})

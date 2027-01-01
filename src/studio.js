@@ -119,3 +119,26 @@ function coastSky() {
   sky.needsUpdate=true
   return sky
 }
+
+// For a horizontal orbit, maximize projected depth + padded width / height
+// over every azimuth. A cos(a) + B sin(a) has maximum hypot(A,B). One pass
+// over vertices keeps long silhouettes framed without zooming per frame.
+export function orbitDistance(camera,model,center,direction,padding=1.11) {
+  const offset=new T.Vector3(...direction).normalize()
+  const c=Math.hypot(offset.x,offset.z),s=offset.y
+  const k=padding/Math.tan(camera.fov*Math.PI/360)
+  const width=Math.hypot(c,k/camera.aspect)
+  const point=new T.Vector3()
+  let d=0
+  model.traverse(o=>{
+    if(!o.isMesh)return
+    const a=o.geometry.attributes.position
+    for(let i=0;i<a.count;i++){
+      point.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld).sub(center)
+      const radius=Math.hypot(point.x,point.z),y=point.y
+      d=Math.max(d,y*s+radius*width,
+        y*(s+k*c)+radius*Math.abs(c-k*s),y*(s-k*c)+radius*Math.abs(c+k*s))
+    }
+  })
+  return d
+}
