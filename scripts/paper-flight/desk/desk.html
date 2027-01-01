@@ -349,18 +349,5 @@
       <small class="hide">VIZE &nbsp; / &nbsp; INDEPENDENT STUDY</small>
     </footer>
   </main>
-  <script type="module">
-    const model = DATA_MODEL
-    const recipe = DATA_SCORE
-    const stems = DATA_STEMS
-    window.paperProject = model
-
-    try {
-      await import('data:text/javascript;base64,DATA_ENGINE')
-      DESK_JS
-    } catch (error) {
-      document.getElementById('notice').textContent = 'Could not load the viewer. Check WebGL 2 support.'
-      console.error(error)
-    }
-  </script>
+  <script type="module">DESK_JS</script>
 </html>

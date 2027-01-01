@@ -2,14 +2,28 @@
   "name": "stage-assets-motion",
   "private": true,
   "type": "module",
+  "types": "./index.d.mts",
   "exports": "./index.mjs",
   "scripts": {
-    "test": "node --test *.test.mjs quadrupeds/*.test.mjs"
+    "test": "(cd ../.. && bun run compile) && node --test *.test.mjs quadrupeds/*.test.mjs",
+    "prepack": "cd ../.. && bun run compile"
   },
   "dependencies": {
     "three": "0.184.0"
   },
   "devDependencies": {
     "gltf-validator": "2.0.0-dev.3.10"
-  }
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "*.mjs",
+    "*.d.mts",
+    "!*.test.*",
+    "quadrupeds/*.mjs",
+    "quadrupeds/*.d.mts",
+    "!quadrupeds/*.test.*",
+    "quadrupeds/README.md",
+    "LICENSE"
+  ]
 }

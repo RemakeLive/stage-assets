@@ -28,11 +28,11 @@ Choose **Enable audio** in a Studio version that supports [synchronized catalog 
 
 ## How the scene works
 
-- [Fold geometry](../../scripts/paper-flight/folds.mjs) starts with an 8 × 11 sheet. Each new crease cuts the paper in its already folded position. The recipe rotates the resulting panels around the crease axes with small offsets for the paper thickness.
-- [The airplane](../../scripts/paper-flight/dart.mjs) carries the printed face and white reverse, crease strips and cut edge in one GLB. The texture coordinates stay fixed to the original page. Pairs of sine and cosine weights turn the panels and their normals along circular arcs. The recipe prescribes the folds and does not simulate paper collisions.
-- [The flight path](../../scripts/paper-flight/flight.mjs) uses a moving coordinate system so the airplane stays easy to orbit. A quaternion controls its attitude. The [floor](../../scripts/paper-flight/light.mjs) moves beneath it, with bands of window light baked into the vertex colors.
+- [Fold geometry](../../scripts/paper-flight/folds.mts) starts with an 8 × 11 sheet. Each new crease cuts the paper in its already folded position. The recipe rotates the resulting panels around the crease axes with small offsets for the paper thickness.
+- [The airplane](../../scripts/paper-flight/dart.mts) carries the printed face and white reverse, crease strips and cut edge in one GLB. The texture coordinates stay fixed to the original page. Pairs of sine and cosine weights turn the panels and their normals along circular arcs. The recipe prescribes the folds and does not simulate paper collisions.
+- [The flight path](../../scripts/paper-flight/flight.mts) uses a moving coordinate system so the airplane stays easy to orbit. A quaternion controls its attitude. The [floor](../../scripts/paper-flight/light.mts) moves beneath it, with bands of window light baked into the vertex colors.
 
-Stage edits placements, material slots, clip playback and camera keys. To change the crease angles, edit the recipe and regenerate the models. The [frame score](../../scripts/paper-flight/score.mjs) places 18 cues on a common clock for picture and sound. At 48 kHz, one video frame spans exactly 800 audio samples.
+Stage edits placements, material slots, clip playback and camera keys. To change the crease angles, edit the recipe and regenerate the models. The [frame score](../../scripts/paper-flight/score.mts) places 18 cues on a common clock for picture and sound. At 48 kHz, one video frame spans exactly 800 audio samples.
 
 ## Rebuild
 
@@ -40,15 +40,16 @@ Use Node 24 and the locked Bun workspace. Run these commands from the repository
 
 ```sh
 bun install --frozen-lockfile
+bun run compile
 node --test scripts/paper-flight/rig.test.mjs scripts/paper-flight/score.test.mjs
 node scripts/paper-flight/export.mjs --foley
 ```
 
-Open `test-results/paper-flight/paper-flight.stage.json` in Stage. With `--foley`, the exporter embeds the mix and writes four 48 kHz, 24-bit stereo files beside the project. The three stems `paper.wav`, `wings.wav` and `resonance.wav` sum at unity gain to `mix.wav`. The [sound recipe](../../scripts/paper-flight/foley.mjs) synthesizes paper friction, moving air and short reflections from seeded noise and filters. It uses no recorded samples or music. Omit the flag for a silent local export.
+Open `test-results/paper-flight/paper-flight.stage.json` in Stage. With `--foley`, the exporter embeds the mix and writes four 48 kHz, 24-bit stereo files beside the project. The three stems `paper.wav`, `wings.wav` and `resonance.wav` sum at unity gain to `mix.wav`. The [sound recipe](../../scripts/paper-flight/foley.mts) synthesizes paper friction, moving air and short reflections from seeded noise and filters. It uses no recorded samples or music. Omit the flag for a silent local export.
 
-Both local exports include 18 named layer markers at the cue peaks and a [cue sheet](../../scripts/paper-flight/cue-sheet.mjs) saved as `cues.csv`. Each row lists the start, peak and end in frames, seconds and zero-based audio samples. For example, `pass` peaks at frame 608 and sample 486400. The v1 catalog scene omits these local markers.
+Both local exports include 18 named layer markers at the cue peaks and a [cue sheet](../../scripts/paper-flight/cue-sheet.mts) saved as `cues.csv`. Each row lists the start, peak and end in frames, seconds and zero-based audio samples. For example, `pass` peaks at frame 608 and sample 486400. The v1 catalog scene omits these local markers.
 
-To replace the print, pass a PNG buffer to `makeFlight` in the [project recipe](../../scripts/paper-flight/project.mjs). Use a 1600 × 2200 portrait canvas. The blank reverse comes from [reverse.png](../../scripts/paper-flight/art/reverse.png). Both images are embedded once. The [GLB writer](../../scripts/paper-flight/glb.mjs) packs the geometry, materials, print and animation tracks for standalone use.
+To replace the print, pass a PNG buffer to `makeFlight` in the [project recipe](../../scripts/paper-flight/project.mts). Use a 1600 × 2200 portrait canvas. The blank reverse comes from [reverse.png](../../scripts/paper-flight/art/reverse.png). Both images are embedded once. The [GLB writer](../../scripts/paper-flight/glb.mts) packs the geometry, materials, print and animation tracks for standalone use.
 
 If you change the sound or timing, encode a candidate MP3 from the new WAV with FFmpeg and libmp3lame.
 
@@ -57,7 +58,7 @@ ffmpeg -n -i test-results/paper-flight/mix.wav -map_metadata -1 -c:a libmp3lame 
   -b:a 128k -id3v2_version 0 -write_xing 1 test-results/paper-flight/mix.mp3
 ```
 
-Listen across the loop boundary before replacing `scripts/paper-flight/art/mix.mp3`. Review each changed file and update the corresponding digest in [the publisher](../../scripts/project-api.mjs). Rebuild the site before testing its size so stale files from earlier revisions do not count twice.
+Listen across the loop boundary before replacing `scripts/paper-flight/art/mix.mp3`. Review each changed file and update the corresponding digest in [the publisher](../../scripts/project-api.mts). Rebuild the site before testing its size so stale files from earlier revisions do not count twice.
 
 ```sh
 bun run test
@@ -69,7 +70,7 @@ The tests cover hinge registration, quaternion steps, clip endpoints, scene data
 
 ## Optional sync desk
 
-The [desk](../../scripts/paper-flight/desk/build.mjs) is an offline authoring tool. To build it, set `STAGE` to a trusted checkout of [Stage Engine](https://github.com/RemakeLive/stage-engine/tree/4cfeb54af5826052715cc1a54d2935d61235baff) with the 3D extension. Install its dependencies and the Stage Assets workspace dependencies. Run the following from the Stage Assets root. The optional smoke test needs a Playwright Chromium install or a `CHROMIUM` executable path.
+The [desk](../../scripts/paper-flight/desk/build.mts) is an offline authoring tool. To build it, set `STAGE` to a trusted checkout of [Stage Engine](https://github.com/RemakeLive/stage-engine/tree/4cfeb54af5826052715cc1a54d2935d61235baff) with the 3D extension. Install its dependencies and the Stage Assets workspace dependencies. Run `bun run compile` from the Stage Assets root before the commands below. The optional smoke test needs a Playwright Chromium install or a `CHROMIUM` executable path.
 
 ```sh
 STAGE=/path/to/stage-engine node scripts/paper-flight/desk/build.mjs
@@ -101,9 +102,10 @@ The [location recipes](../../scripts/paper-flight/sets/) are separate ten-second
 | folio | Across a pop-up city, through a paper ring to a red seal | 18 |
 | court | From a lamp over a courtyard pool to an illuminated stone desk | 22 |
 
-From the repository root after installing dependencies, run
+After installing dependencies, run these commands from the repository root.
 
 ```sh
+bun run compile
 node scripts/paper-flight/sets/export.mjs --expanded
 node scripts/paper-flight/sets/gallery.mjs
 node --test scripts/paper-flight/sets/sets.test.mjs

@@ -10,6 +10,7 @@ Run with Node 24, Bun 1.4.4 and Chromium. Set CHROMIUM to your Chromium executab
 
 ```sh
 bun install --frozen-lockfile
+bun run compile
 node scripts/hanami/breeze.mjs
 bun run test
 bun run build

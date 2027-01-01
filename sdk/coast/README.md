@@ -36,7 +36,7 @@ Use the query string `?preset=salto&still` for a paused preview at 2.5 seconds. 
 
 ## SDK
 
-Use ES modules and the repository's pinned Three.js. The mesh generator also uses `sdk/shared/geometry.mjs`. Import `catalog.mjs` or `field.mjs` alone for data or sampling without Three.js.
+After installing dependencies, run `bun run compile` at the repository root to generate the ES modules and type declarations. Use the repository's pinned Three.js. The mesh generator also uses `sdk/shared/geometry.mjs`. Import `catalog.mjs` or `field.mjs` alone for data or sampling without Three.js.
 
 ```js
 import { catalog, createCoast } from './sdk/coast/index.mjs'

@@ -2,30 +2,35 @@
   "name": "@remakelive/stage-assets",
   "version": "0.1.0",
   "private": true,
-  "workspaces": ["sdk/motion"],
+  "workspaces": [
+    "sdk/motion"
+  ],
   "type": "module",
   "packageManager": "bun@1.4.4",
   "imports": {
     "#architecture-library": "./scripts/costa/architecture-library.mjs"
   },
   "scripts": {
-    "generate": "node scripts/generate.mjs && node scripts/structures.mjs && node scripts/costa/generate.mjs && node scripts/hanami/generate.mjs && node scripts/hanami/shaders.mjs && node scripts/hanami/breeze.mjs && node scripts/hanami/year-stage.mjs --catalog && node scripts/animals/generate.mjs",
-    "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs && node scripts/hanami/portable.mjs && node scripts/hanami/breeze-page.mjs && node scripts/hanami/year-page.mjs && node sdk/pets/portable.mjs",
-    "dev": "vite",
-    "fauna:detail": "node scripts/fauna-detail/generate.mjs",
-    "pack:motion": "node scripts/animals/motion-pack.mjs",
-    "pack:nocturne": "node sdk/nocturne/generate.mjs",
-    "pack:detail": "node scripts/fauna-detail/pack.mjs",
-    "fauna:photos": "node scripts/fauna-detail/photograph.mjs",
-    "downloads": "node scripts/downloads.mjs",
-    "build:api": "node scripts/project-api.mjs && node scripts/example-api.mjs && node --test scripts/project-api.test.mjs scripts/example-api.test.mjs scripts/pages-budget.test.mjs",
-    "pond:light": "node scripts/hanami/pond-stage.mjs",
-    "pack:year": "node scripts/hanami/year-pack.mjs",
-    "pack:breeze": "node scripts/hanami/breeze-pack.mjs",
-    "pack:hanami": "node scripts/hanami/pack.mjs",
-    "pack:costa": "node scripts/costa/pack.mjs",
-    "test": "node scripts/downloads.mjs && node --test sdk/nocturne/nocturne.test.mjs scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/costa/cli.test.mjs sdk/architecture/standalone.test.mjs scripts/hanami/hanami.test.mjs scripts/hanami/breeze.test.mjs scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs scripts/hanami/pond.test.mjs scripts/animals/animals.test.mjs scripts/animals/domestic/domestic.test.mjs scripts/animals/wildlife/wildlife.test.mjs scripts/animals/wetlands/wildlife.test.mjs sdk/pets/pets.test.mjs sdk/atmosphere/sky.test.mjs sdk/atmosphere/stage.test.mjs sdk/fauna/fauna.test.mjs scripts/fauna-detail/detail.test.mjs && bun test tests/unit",
-    "build:2d": "node scripts/example-api.mjs --2d-only && node scripts/example-api.test.mjs --2d-only"
+    "generate": "bun tools/tasks.ts generate",
+    "build": "bun tools/tasks.ts build",
+    "dev": "bun tools/tasks.ts dev",
+    "fauna:detail": "bun tools/tasks.ts fauna:detail",
+    "pack:motion": "bun tools/tasks.ts pack:motion",
+    "pack:nocturne": "bun tools/tasks.ts pack:nocturne",
+    "pack:detail": "bun tools/tasks.ts pack:detail",
+    "fauna:photos": "bun tools/tasks.ts fauna:photos",
+    "downloads": "bun tools/tasks.ts downloads",
+    "build:api": "bun tools/tasks.ts build:api",
+    "pond:light": "bun tools/tasks.ts pond:light",
+    "pack:year": "bun tools/tasks.ts pack:year",
+    "pack:breeze": "bun tools/tasks.ts pack:breeze",
+    "pack:hanami": "bun tools/tasks.ts pack:hanami",
+    "pack:costa": "bun tools/tasks.ts pack:costa",
+    "test": "bun tools/tasks.ts test",
+    "build:2d": "bun scripts/compile.ts --2d-only && node scripts/example-api.mjs --2d-only && node scripts/example-api.test.mjs --2d-only",
+    "compile": "bun scripts/compile.ts",
+    "typecheck": "bun run compile && vue-tsc -p tsconfig.web.json && tsc -p tsconfig.examples.json && bun tools/vize.ts && bun tools/check-sources.ts",
+    "test:consumer": "bun tools/consumer.ts"
   },
   "dependencies": {
     "three": "0.184.0",
@@ -37,8 +42,14 @@
     "@fontsource/bodoni-moda": "6.0.0",
     "@playwright/test": "1.66.1",
     "@remakelive/stage-engine": "https://github.com/RemakeLive/stage-engine/releases/download/stage-engine-v0.1.1/remakelive-stage-engine-0.1.1.tgz",
+    "@types/bun": "1.3.11",
+    "@types/node": "22.20.8",
+    "@types/three": "0.184.0",
+    "@vizejs/native": "0.928.0",
     "@vizejs/vite-plugin": "0.928.0",
     "@windrust/wasm": "https://github.com/RemakeLive/windrust/releases/download/v0.2.0/windrust-wasm-0.2.0.tgz",
-    "vite": "8.4.4"
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vue-tsc": "3.2.5"
   }
 }

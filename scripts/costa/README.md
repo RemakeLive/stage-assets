@@ -2,6 +2,8 @@
 
 All dimensions are metres. The ground pivot is the centre of the exact X/Z bounds at minimum Y. Front faces +Z. Stage structure files use XYZ Euler angles in degrees relative to the group that Stage creates on import.
 
+Before running individual Node commands in a fresh checkout, run `bun install --frozen-lockfile` and `bun run compile` from the repository root.
+
 ## Kiri
 
 The [house](../../docs/kiri/README.md) has nine animated or editable groups, 37 placements, a [plan](../../docs/kiri/plan.png) and a [Spanish guide](kiri-guide.md). Run `node scripts/costa/pack.mjs --kiri` to include 35 GLBs, all four layout choices, two projects and the standalone JS generator with its pinned dependency. Test the three downloads with `node scripts/costa/browser-test.mjs --kiri` before `node scripts/costa/nido-pack-test.mjs --kiri`.

@@ -10,7 +10,7 @@ The optional `setting` is `garden` by default. With `street`, the project adds a
 
 ## Start small
 
-From the repository root or `source`, run the following. Install dependencies once in the extracted directory with `npm install`. Rendering and export work without a network after installation.
+In a repository checkout, run `bun install --frozen-lockfile` and `bun run compile` at the root before using the CLI or importing modules. The extracted kit already contains the compiled modules. In its `source` folder, run `npm install` once. Rendering and export work without a network after installation.
 
 ```sh
 node sdk/architecture/cli.mjs --list
@@ -45,7 +45,7 @@ console.log(result.projects,library.map(def=>def[0]))
 
 ## Reuse without the collection
 
-Copy the complete `sdk/` directory to a new project and install `three@0.184.0`. The same CLI and programmatic API can build parametric walls, floors, roofs, stairs and rails with no catalog. The default furniture list is empty outside a configured package. Version 1 keeps the `costa-` prefix for generated module IDs so existing layouts and timelines still match.
+After compiling, copy the complete `sdk/` directory to a new project and install `three@0.184.0`. The same CLI and programmatic API can build parametric walls, floors, roofs, stairs and rails with no catalog. The default furniture list is empty outside a configured package. Version 1 keeps the `costa-` prefix for generated module IDs so existing layouts and timelines still match.
 
 For a new library, register a builder for each referenced part. For example, a room item can use `{"id":"stand","ref":"plinth","at":[1,0,0]}`. Pass the library explicitly when compiling or writing the kit.
 

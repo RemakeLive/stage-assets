@@ -2,6 +2,8 @@
 
 The [coastal renderer](../coast/cinema/README.md) and [Hanami calendar](../../docs/hanami/year.md) share a packed procedural texture, perspective depth reconstruction, refraction rejection at silhouettes, channel-wise absorption, Fresnel reflectance and a planar reflection lookup. The module exports fixed GLSL functions used by the two source renderers. A project or saved garden supplies data only.
 
+In a repository checkout, run `bun run compile` at the root before importing the modules. The extracted Year kit includes the compiled files.
+
 ## A still pond
 
 ```js

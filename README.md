@@ -128,8 +128,12 @@ Import any GLB through Stage 3D → Add object → Import GLB. Models are Y-up, 
 
 ## Development
 
+Use Bun 1.4.4 and the Node version in [.node-version](.node-version). See the [typed build and compatibility notes](docs/typed-pipeline.md) for the SDK, generated files and migration status.
+
 ```sh
 bun install --frozen-lockfile
+bun run typecheck
+bun run test:consumer
 # Optional when editing model recipes
 bun run generate
 bun run dev -- --host 127.0.0.1 --port 4190

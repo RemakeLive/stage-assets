@@ -58,7 +58,7 @@ The individual car previews have a **Dashboard** camera inside each model. These
 | 13.5 s | Bread and pastries behind the counter glass |
 | 15.5 s | Pull back from the timber fins and limestone arcade |
 
-Edit the [camera keys](../../src/sol-views.js) or the [Stage model tracks](../../scripts/costa/sol-project.mjs) and run `bun run generate`. The project has no external models or textures. The shared MIT Characters adapter is included with its license.
+Edit the [camera keys](../../src/sol-views.ts) or the [Stage model tracks](../../scripts/costa/sol-project.mjs) and run `bun run generate`. The project has no external models or textures. The shared MIT Characters adapter is included with its license.
 
 ## Reproduce
 

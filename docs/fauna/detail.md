@@ -33,7 +33,7 @@ bun run pack:detail
 bun run dev
 ```
 
-To customize one model, save the following as `study.json` and run `node scripts/fauna-detail/generate.mjs study.json study.glb`. The destination must be new.
+For direct Node commands and imports, run `bun run compile` from the repository root after editing the TypeScript recipes. To customize one model, save the following as `study.json` and run `node scripts/fauna-detail/generate.mjs study.json study.glb`. The destination must be new.
 
 ```json
 {"species":"cat","seed":17,"lod":"compact","coat":"tuxedo","iris":"#88bf79","build":"slender","size":1.04}

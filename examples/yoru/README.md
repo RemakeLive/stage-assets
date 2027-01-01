@@ -20,6 +20,6 @@ The 32-second video uses frames captured by seeking the editor timeline. Camera 
 
 ## Source and notices
 
-This edition formats the recorded source, adds a WebGL error message and reuses the canvas across loops. The checked-in JSON is a portable copy for direct import. After editing the Vue files or timeline, update this portable copy alongside the review pin. The [publisher test](../../scripts/example-api.test.mjs) checks both the final document and the three starting edits.
+This edition formats the recorded source, adds a WebGL error message and reuses the canvas across loops. The checked-in JSON is a portable copy for direct import. After editing the Vue files or timeline, update this portable copy alongside the review pin. The [publisher test](../../scripts/example-api.test.mts) checks both the final document and the three starting edits.
 
 The example and Stage Engine use the [MIT license](../../LICENSE). The project embeds the MIT notices for Stage Engine and Vue and the SIL Open Font License 1.1 notices for [Bodoni Moda](https://github.com/indestructible-type/Bodoni) and [Manrope](https://github.com/googlefonts/manrope). Both fonts are bundled through Fontsource. The player needs no external models, footage or font requests.

@@ -7,3 +7,15 @@ dist-pack/
 /public/assets/costa-*.stage.json
 /public/assets/costa-*.stage-prefab.json
 /public/assets/hanami-*.stage.json
+
+# Adjacent output keeps portable recipes and imports at their established URLs.
+# tools/check-sources.ts rejects unmarked code, including ignored files.
+/sdk/**/*.d.mts
+/sdk/**/*.mjs
+/src/*.js
+/scripts/*.mjs
+/scripts/paper-flight/**/*.mjs
+/scripts/coast/**/*.mjs
+/scripts/fauna-detail/**/*.mjs
+/scripts/animals/**/*.mjs
+/examples/catalog.mjs

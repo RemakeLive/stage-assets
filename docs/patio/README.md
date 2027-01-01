@@ -35,7 +35,7 @@ In the gallery, select **Design façades** and choose **Original**, **Loggias** 
 | --- | --- | --- |
 | ![Original](original.png) | ![Loggias](loggias.png) | ![Terracotta](terracotta.png) |
 
-To author a different pattern, edit the floor strings in [patio-bays.js](../../src/patio-bays.js), then regenerate. Each row goes left to right on its own façade and the first row is the lowest residential storey. Main rows have six letters, west rows four. A = curved loggia, V = louvres, N = flower window and W = winter garden. Keep at least one placement of each type in the original layout so its GLB is available in the embedded dictionary.
+To author a different pattern, edit the floor strings in [patio-bays.ts](../../src/patio-bays.ts), then regenerate. Each row goes left to right on its own façade and the first row is the lowest residential storey. Main rows have six letters, west rows four. A = curved loggia, V = louvres, N = flower window and W = winter garden. Keep at least one placement of each type in the original layout so its GLB is available in the embedded dictionary.
 
 Each bay occupies 4 m with a 3.2 m floor pitch. The central wall faces +Z. Anchor the first six bays at X = −10, −6, −2, 2, 6 and 10, with Y = 4 and Z = −2. The west wall faces +X with yaw 90°, X = −15 and Z = 6, 2, −2 and −6. Add the panel's `placement` from the catalog to the anchor. For west bays rotate [dx, dy, dz] to [dz, dy, −dx] first. A curved loggia in the first west bay therefore sits at [−14.7425, 3.792, 6].
 
