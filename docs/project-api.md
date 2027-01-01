@@ -4,7 +4,7 @@ The Stage Engine gallery reads `GET /stage-assets/api/v2/projects.json` from the
 
 ## Reproduce the Pages output
 
-Run from the repository root with Node 24 and Bun 1.4.4.
+Run from the repository root with Node 24, Bun 1.4.4 and GNU tar (`gtar` on macOS).
 
 ```sh
 bun ci
@@ -12,6 +12,8 @@ bun run test
 bun run build
 bun run build:api
 ```
+
+`build:api` checks the complete site against a 970,000,000-byte budget. It reports the sum of the unpacked files and the size of the uncompressed tar archive produced with the [Pages Linux packaging command](https://github.com/actions/upload-pages-artifact/blob/v3/action.yml). Both must fit. Allow about 1 GB of temporary space for this check.
 
 Serve `dist` over HTTPS with anonymous GET access and CORS for the editor. Serve the gzip files as opaque binary without a gzip Content-Encoding header. The editor verifies the compressed bytes before decompression. Publish through the normal Pages workflow, with the producer deployed before enabling the v2 client.
 
@@ -63,7 +65,7 @@ Use the supplemental row’s optional `layerName` as the editable layer label. T
 
 Each model object's zero-based `modelIndex` selects a unique GLB in `models`. Keep every instance's ID, hierarchy, transform and keyframes. A table entry is either a base64 string or a reference containing `file`, `bytes` and `sha256`. For each reference, accept only a filename matching `/^(?:[a-z0-9]+-)*[a-z0-9]+\.glb$/`. Fetch the raw binary from `/stage-assets/assets/<file>` using the fixed publisher. Verify the length and SHA-256 before converting to base64. The row's `assetBytes` equals the sum of all referenced file lengths, including zero when all models are inline. The transfer total is `bytes + assetBytes`.
 
-Share at most eight files per project, selected by descending size from identical gallery models of at least 512 KiB. Enforce 8 MiB per decoded GLB and 32 MiB across all placements, counting repeated instances. Restore each model object's `glb` and remove `modelIndex` when creating the editable document. This keeps saved projects self-contained.
+Share at most 16 files per project. Among identical gallery models of at least 128 KiB, the publisher prioritizes the largest gzip-compressed base64 strings to reduce the package size. Enforce 8 MiB per decoded GLB and 32 MiB across all placements, counting repeated instances. Restore each model object's `glb` and remove `modelIndex` when creating the editable document. This keeps saved projects self-contained.
 
 ### Add a tour
 

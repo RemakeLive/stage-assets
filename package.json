@@ -17,7 +17,7 @@
     "pack:detail": "node scripts/fauna-detail/pack.mjs",
     "fauna:photos": "node scripts/fauna-detail/photograph.mjs",
     "downloads": "node scripts/downloads.mjs",
-    "build:api": "node scripts/project-api.mjs && node scripts/example-api.mjs && node --test scripts/project-api.test.mjs scripts/example-api.test.mjs",
+    "build:api": "node scripts/project-api.mjs && node scripts/example-api.mjs && node --test scripts/project-api.test.mjs scripts/example-api.test.mjs scripts/pages-budget.test.mjs",
     "pond:light": "node scripts/hanami/pond-stage.mjs",
     "pack:year": "node scripts/hanami/year-pack.mjs",
     "pack:breeze": "node scripts/hanami/breeze-pack.mjs",

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {isDeepStrictEqual} from 'node:util'
+import {gzipSync} from 'node:zlib'
 import {grade} from './hanami/grade.mjs'
 
 const MiB = 1024 ** 2
@@ -155,14 +156,15 @@ export function compactTour(document, payload, assets = new Map()) {
       const index = models.length
       indices.set(glb, {index, bytes: bytes.length})
       models.push(glb)
-      if (bytes.length >= 512 * 1024) {
+      if (bytes.length >= 128 * 1024) {
         const sha256 = createHash('sha256').update(bytes).digest('hex')
         const asset = assets.get(sha256)
         if (asset) {
           assert(asset.model.length <= 164)
           assert.match(asset.model, /^(?:[a-z0-9]+-)*[a-z0-9]+\.glb$/)
           assert.equal(asset.bytes, bytes.length)
-          candidates.push({index, file:asset.model, bytes:bytes.length, sha256})
+          const cost = gzipSync(glb, {level:9}).length
+          candidates.push({index, cost, reference:{file:asset.model, bytes:bytes.length, sha256}})
         }
       }
     }
@@ -172,11 +174,11 @@ export function compactTour(document, payload, assets = new Map()) {
     delete object.glb
     object.modelIndex = index
   }
-  // Reuse only the largest matches. Cap request count even when a scene
-  // references hundreds of distinct objects in the public asset library.
-  candidates.sort((a, b) => b.bytes - a.bytes)
+  // Rank by approximate bytes saved in the compressed payload. A large,
+  // repetitive model can cost much less to embed than a smaller textured one.
+  candidates.sort((a, b) => b.cost - a.cost)
   const shared = []
-  for (const {index, ...reference} of candidates.slice(0, 8)) {
+  for (const {index, reference} of candidates.slice(0, 16)) {
     models[index] = reference
     shared.push(reference)
   }

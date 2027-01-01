@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {gunzipSync} from 'node:zlib'
+import {gunzipSync, gzipSync} from 'node:zlib'
 import {encodeProject} from './project-api.mjs'
 import {grade} from './hanami/grade.mjs'
 import {isDeepStrictEqual} from 'node:util'
@@ -112,23 +112,26 @@ test('the tour directory reconstructs every verified portable project, including
     if (path) {
       assert.deepEqual(row.title, {en: tour.name, es: tour.name})
       const refs = scene.models.filter(model => typeof model !== 'string')
-      assert(refs.length <= 8)
+      assert(refs.length <= 16)
       assert.equal(row.assetBytes, refs.reduce((total, ref) => total + ref.bytes, 0))
       assert(row.assetBytes <= 32 * 1024 ** 2)
       for (const ref of refs) {
         const asset = assets.get(ref.sha256)
         assert.match(ref.file, /^(?:[a-z0-9]+-)*[a-z0-9]+\.glb$/)
         assert.deepEqual(ref, {file:asset.model, bytes:asset.bytes, sha256:asset.sha256})
-        assert(ref.bytes >= 512 * 1024 && ref.bytes <= 8 * 1024 ** 2)
+        assert(ref.bytes >= 128 * 1024 && ref.bytes <= 8 * 1024 ** 2)
         const bytes = await load('../../assets/' + ref.file)
         assert.equal(bytes.length, ref.bytes)
         assert.equal(digest(bytes), ref.sha256)
         scene.models[scene.models.indexOf(ref)] = bytes.toString('base64')
       }
       assert.equal(new Set(scene.models).size, scene.models.length)
-      const sizes = scene.models.map(glb => assets.get(digest(Buffer.from(glb, 'base64')))?.bytes ?? 0)
-      const largest = sizes.filter(size => size >= 512 * 1024).sort((a,b) => b-a).slice(0,8)
-      assert.deepEqual(refs.map(r => r.bytes).sort((a,b) => b-a), largest)
+      const largest = scene.models.flatMap(glb => {
+        const asset = assets.get(digest(Buffer.from(glb, 'base64')))
+        if (!asset || asset.bytes < 128 * 1024) return []
+        return [{sha256:asset.sha256, cost:gzipSync(glb, {level:9}).length}]
+      }).sort((a,b) => b.cost - a.cost).slice(0,16)
+      assert.deepEqual(refs.map(r => r.sha256).sort(), largest.map(r => r.sha256).sort())
       const used = new Set()
       for (const object of scene.props.objects) {
         assert(!('glb' in object))
