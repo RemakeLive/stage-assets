@@ -73,6 +73,11 @@ for (const species of birds) for (const prefix of ['','voxel-']) {
       foldedSpan = Math.max(foldedSpan,box.max.x-box.min.x)
     })
     visit('rest',grounded)
+    visit('walk',()=>{
+      // Include voxel talons that belong to the shin rather than the foot.
+      const y=bounds(scene).min.y
+      assert.ok(y>=-.0001 && y<.011,'walking surface clearance '+y)
+    })
     visit('land',u=>{
       const y = bounds(scene).min.y
       if (u===0) assert.ok(y>.1,'starts airborne')

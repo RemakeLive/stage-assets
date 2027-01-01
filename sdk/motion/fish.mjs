@@ -2,18 +2,20 @@
 import { Euler, Quaternion } from 'three'
 
 // Tail beats per four seconds, then local depth as a fraction of body length.
-// The parent retains its original ground offset. At rest the highest points
-// including that offset are .303 L for koi/carp and .542 L for goldfish.
+// The parent retains its original ground offset. Painted rigid fish have
+// different dorsal heights (16/36, 14/40 and 21/40 of length). Leave room
+// for pitch, roll and bob above the fin in both styles.
 const profiles = {
-  koi:      { cruise: 5, hover: 3, depth: .34 },
-  carp:     { cruise: 4, hover: 2, depth: .34 },
-  goldfish: { cruise: 7, hover: 4, depth: .58 },
+  koi:      { cruise: 5, hover: 3, depth: .34, paintedDepth: .49 },
+  carp:     { cruise: 4, hover: 2, depth: .34, paintedDepth: .39 },
+  goldfish: { cruise: 7, hover: 4, depth: .58, paintedDepth: .58 },
 }
 
-export function fishClips({species, length}) {
+export function fishClips({species, length, painted=false}) {
   if (!Object.hasOwn(profiles, species)) throw new Error('Unsupported fish species')
   if (!Number.isFinite(length) || length <= 0) throw new Error('Expected a positive length in metres')
-  const {cruise, hover, depth} = profiles[species]
+  const {cruise, hover} = profiles[species]
+  const depth = painted ? profiles[species].paintedDepth : profiles[species].depth
 
   function clip(name, beats, cruising) {
     return {

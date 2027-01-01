@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import {Quaternion,Vector3} from 'three'
+import {nodeTRS} from './glb.mjs'
 
 const drake = {Body:'$root',Neck:null,Head:null,Wing_R:'Wing right',Wing_L:'Wing left',
   Leg_R:'Leg right',Leg_L:'Leg left',Foot_R:'Foot right',Foot_L:'Foot left'}
@@ -36,15 +37,44 @@ function followLeg(doc,names,leg,lift) {
   return {pivot:foot,path:'translation',times:leg.times,values}
 }
 
+// The chicken and painted birds have a single rigid mesh from hip to toes.
+// Under X rotation, the lowest toe changes from the back to the front of
+// the foot. Offset the hip so the lower edge follows the authored lift.
+function keepSoleLevel(doc,node,rotation,lift,ankle) {
+  function bounds(index) {
+    const joint = doc.nodes[index]
+    const mesh = doc.meshes?.[joint?.mesh ?? doc.nodes[joint?.children?.[0]]?.mesh]
+    return doc.accessors?.[mesh?.primitives?.[0]?.attributes?.POSITION]
+  }
+  const position = bounds(node)
+  if (!rotation || !position?.min || !position.max) return lift
+  const {min,max} = position
+  // The owl has an offset ankle. Its level foot or the lowest block of
+  // the rotating shin can be the point of contact depending on the style.
+  const foot = ankle == null ? null : bounds(ankle)
+  const offset = foot?.min ? nodeTRS(doc.nodes[ankle]).translation : null
+  const sole = offset ? Math.min(min[1],offset[1]+foot.min[1]) : min[1]
+  const values = lift.values.slice()
+  for (let i=0; i<lift.times.length; ++i) {
+    const x = rotation.values[4*i], w = rotation.values[4*i+3]
+    const sin = 2*x*w, cos = 1-2*x*x, toe = sin>0 ? max[2] : min[2]
+    const shin = cos*min[1] - sin*toe
+    const bottom = offset ? Math.min(shin,cos*offset[1]-sin*offset[2]+foot.min[1]) : shin
+    values[3*i+1] += sole-bottom
+  }
+  return {...lift,values}
+}
+
 export function retarget(profile, doc, names) {
   const recipe = doc.extras?.recipe
-  if (profile.species !== 'chicken' && recipe?.species !== profile.species) return profile
+  const owl = profile.species === 'owl'
+  if (!owl && profile.species !== 'chicken' && recipe?.species !== profile.species) return profile
   const detail = ['hero','compact'].includes(recipe?.lod)
   const alias = detail
     ? {duck:drake}[profile.species]
     : {chicken:feathered,duck:feathered,pigeon:feathered,frog:pond,turtle:pond}[profile.species]
   const rigidFish = !names.has('Swimmer') && (names.has('Caudal') || names.has('FinR'))
-  if (!alias && !rigidFish) return profile
+  if (!alias && !rigidFish && !owl) return profile
   function adapt(clip) {
     const tracks = []
     for (const track of clip.tracks) {
@@ -57,6 +87,12 @@ export function retarget(profile, doc, names) {
       if (target === null) continue
       if (target === '$root' && pivot !== '$root' && clip.tracks.some(t=>t.pivot==='$root' && t.path===path)) continue
       const next = {...track,pivot:target}
+      if ((alias === feathered || owl) && clip.id === 'walk' && path === 'translation' && pivot.startsWith('Leg_')) {
+        const rotation = clip.tracks.find(t=>t.pivot===pivot && t.path==='rotation')
+        const ankle = owl ? names.get(pivot.replace('Leg_','Foot_')) : null
+        tracks.push(keepSoleLevel(doc,names.get(target),rotation,next,ankle))
+        continue
+      }
       if (alias === drake && path === 'rotation' && target.startsWith('Foot ')) {
         const leg = clip.tracks.find(t=>t.pivot===pivot.replace('Foot','Leg') && t.path==='rotation')
         if (leg) {

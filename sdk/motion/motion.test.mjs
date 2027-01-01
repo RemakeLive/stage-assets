@@ -44,6 +44,18 @@ test('data-only bindings support signed absolute time, held endings and clean tr
   assert.deepEqual(original,motion.exportGLB())
 })
 
+test('repeating a one-shot wraps at decimal cycle boundaries in either direction',()=>{
+  const shot = {...bow,duration:1.6,tracks:[{...tilt,times:[0,1.6]}]}
+  const {sample} = bindMotion(dog,{...profile,clips:[shot]})
+  const start = sample('bow',0)
+  for (const t of [8,-8,80,-80]) {
+    assert.deepEqual(sample('bow',t,{loop:true}),start)
+    assert.notDeepEqual(sample('bow',t-1e-7,{loop:true}),start)
+  }
+  assert.deepEqual(sample('bow',.04,{speed:-2,offset:.08,loop:true}),start)
+  assert.notDeepEqual(sample('bow',8),start)
+})
+
 test('unavailable rigs report missing joints and cannot export partial motion',()=>{
   const other = {version:1,species:'other',clips:[{...bow,tracks:[{...tilt,pivot:'Fin_L'}]}]}
   assert.deepEqual(resolveRig(dog,other).missing,['Fin_L'])

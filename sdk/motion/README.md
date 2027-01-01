@@ -44,7 +44,7 @@ const sample = createSampler(JSON.parse(await readFile('fox.motion.json','utf8')
 console.log(frame, sample('rest', 2.75, {loop:false}))
 ```
 
-For a painted pet pass `createMotion(pet.glb, pet.recipe.species)` after `generatePet(recipe)` from [Pet Studio](../pets/README.md). Animating a different coat reuses the same named joints. The SDK reads the geometry's actual rest transforms, including nonidentity scales.
+For a painted animal pass `createMotion(variant.glb, variant.recipe.species)` after `generateVariant(recipe)` from the [fauna SDK](../fauna/README.md). This works with all 38 patterns in both styles, including the original [Pet Studio](../pets/README.md) cat and dog recipes. Motion Studio offers the catalog models. Use the SDK for custom variants. The SDK reads each model's rest transforms, including nonidentity scales. Painted fish animate through their tail and fins.
 
 ### Quadruped options
 

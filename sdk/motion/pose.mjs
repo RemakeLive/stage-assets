@@ -56,6 +56,15 @@ function control(options, key) {
   return number
 }
 
+// Decimal durations can leave a remainder just short of a full cycle
+// (e.g. 8 % 1.6). A one-shot forced to repeat has different endpoints.
+export function loopTime(seconds, duration) {
+  const boundary = Math.round(seconds/duration) * duration
+  if (Math.abs(seconds-boundary) <= Number.EPSILON*Math.abs(seconds)) return 0
+  const remainder = seconds % duration
+  return remainder < 0 ? (remainder+duration) % duration : remainder
+}
+
 /** Validate and index a versioned JSON motion document once, then seek in
  * either direction without a mixer, frame cache, or access to the GLB. */
 export function createSampler(data) {
@@ -114,8 +123,7 @@ export function createSampler(data) {
     const loop = options.loop === undefined ? clip.loop : options.loop
     check(typeof loop === 'boolean', 'invalid loop')
     const elapsed = seconds*speed + offset
-    let time = loop ? elapsed % clip.duration : Math.min(clip.duration, Math.max(0, elapsed))
-    if (time < 0) time += clip.duration
+    const time = loop ? loopTime(elapsed,clip.duration) : Math.min(clip.duration, Math.max(0, elapsed))
     const result = []
     // Explicit bind values for inactive channels prevent stale overrides on clip switches.
     for (const [key,{node,name,path,rest}] of channels) {

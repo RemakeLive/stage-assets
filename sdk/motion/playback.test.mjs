@@ -3,10 +3,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {validateBytes} from 'gltf-validator'
-import {AnimationMixer,LoopOnce,LoopRepeat,Texture,Vector3} from 'three'
+import {AnimationMixer,Box3,LoopOnce,LoopRepeat,Texture,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {renderAsset,specimens} from '../../scripts/fauna-detail/index.mjs'
-import {generatePet,presets} from '../pets/index.mjs'
+import {generateVariant,presets} from '../fauna/index.mjs'
 import {createMotion} from './index.mjs'
 
 const assets=new URL('../../public/assets/',import.meta.url)
@@ -65,6 +65,25 @@ function play({scene,animations},nodes,motion,{id,duration,loop}){
   const mixer=new AnimationMixer(scene)
   const action=mixer.clipAction(clip).setLoop(LoopOnce,1).play()
   action.clampWhenFinished=true
+  if(id==='walk' && scene.getObjectByName('LegL') && ['chicken','duck','pigeon'].includes(motion.data.species)){
+    // Check sole height at every key and halfway between keys. Stop before
+    // the final key so the following playback checks still start unpaused.
+    const bounds=new Box3()
+    const steps=2*(clip.tracks[0].times.length-1)
+    for(let i=0;i<steps;i++){
+      mixer.setTime(clip.duration*i/steps)
+      const y=bounds.setFromObject(scene,true).min.y
+      assert.ok(y>=-.0001 && y<.003,'rigid bird foot contact '+y)
+    }
+  }
+  if(scene.getObjectByName('FinR') && ['koi','carp','goldfish'].includes(motion.data.species)){
+    // Painted fish use rigid fins and have taller dorsal profiles.
+    const bounds=new Box3()
+    for(let i=0;i<duration*60;i++){
+      mixer.setTime(i/60)
+      assert.ok(bounds.setFromObject(scene,true).max.y<0,id+' dorsal fin above water')
+    }
+  }
   function frame(phase){
     mixer.setTime(phase*clip.duration)
     for(const {node,path,value} of motion.sample(id,phase*duration)){
@@ -117,8 +136,10 @@ for(const specimen of specimens)for(const lod of ['hero','compact'])
     await check(glb,specimen.species)
   })
 
+// Exercise the complete painted fauna registry, including fish with rigid
+// tails and fins in place of the original catalog's morph targets.
 for(const preset of presets)for(const style of ['lowpoly','voxel'])
-  test('GLB playback · Pet Studio '+preset.pattern+' '+style,async()=>{
-    const {glb}=generatePet({...preset,style})
+  test('GLB playback · Pet Studio '+preset.species+' '+preset.pattern+' '+style,async()=>{
+    const {glb}=generateVariant({...preset,style})
     await check(glb,preset.species)
   })

@@ -2,6 +2,7 @@ import {AnimationMixer,PerspectiveCamera,Scene,WebGLRenderer} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {createMotion} from '../sdk/motion/index.mjs'
+import {loopTime} from '../sdk/motion/pose.mjs'
 import {clipEnvelope} from './motion-framing.js'
 import {studio,fit,release} from './studio.js'
 
@@ -12,7 +13,7 @@ const canvas=document.querySelector('canvas'),pivots=get('pivots')
 const query=new URLSearchParams(location.search)
 const pressed=button=>button.getAttribute('aria-pressed')==='true'
 const option=(name,id)=>new Option(name,id)
-let catalog,renderer,controls,lighting,floor,request,current,action,frame,last
+let catalog,renderer,controls,lighting,floor,request,current,action,frame,last,playback
 const scene=new Scene(),camera=new PerspectiveCamera(35)
 const render=()=>renderer.render(scene,camera)
 
@@ -59,7 +60,7 @@ function tick(now){
   const rate=Number(speed.value)*(pressed(reverse)?-1:1)
   let t=action.time+Math.max(0,now-last)/1000*rate
   last=now
-  if(pressed(loop))t=(t%duration+duration)%duration
+  if(pressed(loop))t=loopTime(t,duration)
   else if(rate>0?t>=duration:t<=0){
     pose(t)
     pause()
@@ -130,9 +131,12 @@ function clearModel(){
 
 async function load(initial=false){
   const entry=catalog.find(row=>row.id===style.value)
-  const previous=initial?query.get('clip'):clip.value
   const start=initial&&query.has('time')?Number(query.get('time')):NaN
-  const autoplay=initial?!Number.isFinite(start)&&!matchMedia('(prefers-reduced-motion: reduce)').matches:frame!=null
+  // A second selection can arrive while the previous request has already
+  // cleared the controls. Keep the last live clip and transport state.
+  if(initial)playback={previous:query.get('clip'),autoplay:!Number.isFinite(start)&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
+  else if(current)playback={previous:clip.value,autoplay:frame!=null}
+  const {previous,autoplay}=playback
   request?.abort()
   request=new AbortController()
   const {signal}=request

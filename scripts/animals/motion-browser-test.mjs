@@ -68,6 +68,19 @@ try{
   await page.click('#frame')
   await page.screenshot({path:'test-results/motion/desktop.png',fullPage:true})
 
+  await page.selectOption('#clip','run')
+  await page.click('#play')
+  await page.locator('#species').evaluate(select=>{
+    for(const id of ['horse','cat']){
+      select.value=id
+      select.dispatchEvent(new Event('change'))
+    }
+  })
+  await ready('animal-cat')
+  assert.equal(await page.inputValue('#clip'),'run')
+  assert.equal(await page.getAttribute('#play','aria-label'),'Pause')
+  await page.click('#play')
+
   await page.setViewportSize({width:390,height:844})
   await page.selectOption('#species','koi')
   await page.selectOption('#style','animal-voxel-koi')

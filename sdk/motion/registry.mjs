@@ -66,6 +66,7 @@ export function profileFor(species,doc,names,bytes,prepared) {
   if (!profile) return
   const length = profile.length * (recipe?.size ?? 1)
   const body = names.get('Body') != null ? nodeTRS(doc.nodes[names.get('Body')]).translation : [0,length*.28,0]
-  const clips = profile.build({species,length,body}).map(sampleClip)
+  const painted = recipe?.species === species && !recipe.lod
+  const clips = profile.build({species,length,body,painted}).map(sampleClip)
   return retarget({version:motionVersion,species,clips},doc,names)
 }
