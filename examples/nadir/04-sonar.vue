@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const marks = Array.from({length:120},(_,i)=>i)
 const pings = [[-105,112],[80,-172],[28,194],[-188,-38],[180,100],[-91,-110]]
 </script>

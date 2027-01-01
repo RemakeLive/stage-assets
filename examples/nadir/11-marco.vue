@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const ticks=Array.from({length:41},(_,i)=>i)
 </script>
 <template>

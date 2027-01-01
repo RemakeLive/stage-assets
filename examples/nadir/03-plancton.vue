@@ -1,11 +1,11 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted,ref } from 'vue'
-const field = ref(null)
+const field = ref<HTMLCanvasElement | null>(null)
 const count=1600
 const moving=36
-const near=ref([])
+const near=ref<import("vue").CSSProperties[]>([])
 onMounted(()=>{
-  const ctx=field.value.getContext('2d')
+  const ctx=field.value!.getContext('2d')!
   let seed=82
   function next() {
     seed=seed*16807%2147483647

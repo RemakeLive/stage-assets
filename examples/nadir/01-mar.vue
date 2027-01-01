@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const beams = [8, 18, 23, 46, 61, 75, 88]
 </script>
 <template>

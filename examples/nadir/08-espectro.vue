@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const bars=Array.from({length:47},(_,i)=>({
  delay:-(i*.137)%2+'s', height:(.3+4.6*Math.abs(Math.sin(i*.37)*Math.cos(i*.063))**1.8)+'vw'
 }))

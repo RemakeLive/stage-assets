@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const pins = [[7,34],[61,56],[92,35],[137,45],[189,17],[240,24],[294,6]]
 const line = 'M' + pins.map(point=>point.join(' ')).join(' L')
 </script>

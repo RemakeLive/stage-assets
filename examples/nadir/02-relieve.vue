@@ -1,10 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
-const field = ref(null)
+const field = ref<HTMLCanvasElement | null>(null)
 onMounted(() => {
-  const canvas = field.value
-  const ctx = canvas.getContext('2d')
-  function surface(x,z) {
+  const canvas = field.value!
+  const ctx = canvas.getContext('2d')!
+  function surface(x:number,z:number) {
     const swell = Math.cos(x*.011+z*3) * 41 + Math.cos(x*.023-z*6) * 15
     const ridge = Math.pow(Math.abs(x)/960,1.6) * (315+78*Math.sin(z*6))
     return 704+376*z - ridge + swell + 28*Math.sin(z*12+x*.007)
