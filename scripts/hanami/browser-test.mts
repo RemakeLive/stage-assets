@@ -25,6 +25,7 @@ try{
     return readFile(await item.path())
   }
   await page.goto(base)
+  await page.getByRole('link',{name:'Hanami garden'}).click()
   const parks=page.locator('.hanami')
   await parks.locator('img').evaluate(img=>{if(!(img instanceof HTMLImageElement))throw Error('Missing image');return img.decode()})
   await shot('catalog')
