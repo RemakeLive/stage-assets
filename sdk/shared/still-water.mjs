@@ -16,6 +16,9 @@ uniform vec2 planes, pixels;
 uniform vec3 extinction, body, sun, beam;
 uniform float cycle, ripples, irradiance, gloss;
 uniform bool lite;
+#if SOURCES > 0
+uniform vec3 sources[SOURCES];
+#endif
 
 // Integer windings on the noise torus and in each angular term. No history,
 // simulation ticks, or speed discontinuities at the calendar boundary.
@@ -28,7 +31,22 @@ vec2 slopes(vec2 p,float angle) {
   if(!lite)slope+=.018*(texture2D(tile,p*1.9+cycle*vec2(2.,-1.)).rg-.5);
   slope+=vec2(.009,.022)*cos(dot(p,vec2(9.,23.))+angle*11.+sin(8.*p.x-angle*4.));
   slope+=vec2(.015,-.006)*cos(dot(p,vec2(35.,-17.))-angle*19.+2.*a.x);
-  return slope*ripples;
+  slope*=ripples;
+  // Local circular disturbances are slopes only. Fade smoothly before the
+  // edge of each patch. XY stores the centre in metres, Z stores the strength.
+  #if SOURCES > 0
+  for(int i=0;i<SOURCES;i++){
+    vec2 delta=p-sources[i].xy;
+    float r2=dot(delta,delta);
+    if(r2<.36){
+      float radius=sqrt(r2);
+      float strength=smoothstep(.04,.18,radius)*(1.-smoothstep(.19,.60,radius));
+      float wave=sin(50.*radius-angle*23.+float(i)*2.39);
+      slope+=delta*(wave*strength*sources[i].z/max(radius,.04));
+    }
+  }
+  #endif
+  return slope;
 }
 
 void main(){
@@ -81,15 +99,29 @@ void main(){
 export function createStillWater(
   renderer,
   surface,
-  { level = 0, extinction = [1.51, 0.65, 0.73], colour = 0x105656, gloss = 0.046 } = {}
+  { level = 0, extinction = [1.51, 0.65, 0.73], colour = 0x105656, gloss = 0.046, sources = [] } = {}
 ) {
+  if (sources.length > 16 || !sources.every((p) => p?.isVector3))
+    throw RangeError('Expected up to 16 disturbance vectors')
   surface.updateWorldMatrix(true, false)
   const meshGeometry = surface.geometry.clone().applyMatrix4(surface.matrixWorld)
   const type = renderer.extensions.has('EXT_color_buffer_float') ? T.HalfFloatType : T.UnsignedByteType
+  // Floating-point renderability alone does not guarantee four samples.
+  const gl = renderer.getContext()
+  const supported = (format) => gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES)
+  const colourSamples = supported(type === T.HalfFloatType ? gl.RGBA16F : gl.RGBA8)
+  const depthSamples = supported(gl.DEPTH_COMPONENT24)
+  const multisamples = Math.max(0, ...colourSamples.filter((n) => n <= 4 && depthSamples.includes(n)))
+  const frustum = new T.Frustum(),
+    projection = new T.Matrix4()
+  meshGeometry.computeBoundingBox()
+  const box = meshGeometry.boundingBox
+  box.min.y = box.max.y = level
   const frame = new T.WebGLRenderTarget(1, 1, { type, depthTexture: new T.DepthTexture(1, 1) })
   const mirror = new T.WebGLRenderTarget(1, 1, { type })
   const tiles = new Map()
   const params = {
+    sources,
     bed: frame.texture,
     depthMap: frame.depthTexture,
     mirrorMap: mirror.texture,
@@ -129,6 +161,7 @@ export function createStillWater(
   const water = new T.Mesh(
     meshGeometry,
     new T.ShaderMaterial({
+      defines: { SOURCES: sources.length },
       uniforms,
       depthWrite: false,
       vertexShader: `varying vec3 point;
@@ -140,6 +173,7 @@ export function createStillWater(
       fragmentShader: fragment,
     })
   )
+  water.frustumCulled = false // cull against the shader's flat world-space footprint below
   const composite = new T.Scene()
   composite.add(copy, water)
   const reflected = new T.PerspectiveCamera(),
@@ -183,7 +217,7 @@ export function createStillWater(
     params.planes.set(camera.near, camera.far)
     params.sun.copy(sun.position).normalize()
     params.beam.copy(sun.color).multiplyScalar(sun.intensity * 0.28)
-    const samples = light ? 0 : Math.min(4, renderer.capabilities.maxSamples)
+    const samples = light ? 0 : multisamples
     if (frame.samples !== samples) {
       frame.dispose()
       frame.samples = samples
@@ -200,7 +234,9 @@ export function createStillWater(
       renderer.render(scene, camera)
       // The same light-space shadows are valid in both views.
       renderer.shadowMap.autoUpdate = false
-      water.visible = camera.position.y > level + 0.001
+      projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+      water.visible =
+        camera.position.y > level + 0.001 && frustum.setFromProjectionMatrix(projection).intersectsBox(box)
       if (water.visible) {
         reflect(camera)
         renderer.setRenderTarget(mirror)

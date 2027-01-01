@@ -2,9 +2,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {sha256} from '../costa/export.mjs'
+import {gardenPalette} from './pond-light.mjs'
 import {yearStage} from './year-stage.mjs'
 import {buildYear,stock} from './year-data.mjs'
-import {settings,layers,readPlan,season,wrap,random,openFraction} from './year-life.mjs'
+import {settings,skies,layers,readPlan,season,wrap,random,openFraction} from './year-life.mjs'
 import {ornament} from './ornaments.mjs'
 import {cameraAt} from './year-camera.mjs'
 const catalog=JSON.parse(await readFile('public/assets/catalog.json'))
@@ -125,5 +126,29 @@ test('custom climate and tree masks survive native export, including shifted fli
       assert.ok(k.scale.every(n=>Number.isFinite(n)&&n>0))
       if(o.id.startsWith('planting-'))assert.deepEqual(k.rotation,[0,0,0])
     }
+  }
+})
+
+test('pond plans restore light and clarity and accept older v1 saves',()=>{
+  const {sky,clarity,...legacy}=settings()
+  assert.deepEqual(readPlan(legacy,data),settings())
+  for(const sky of skies)for(const clarity of [0,37,100]){
+    const plan={...legacy,sky,clarity}
+    assert.deepEqual(readPlan(JSON.parse(JSON.stringify(plan)),data),plan)
+  }
+  for(const bad of [{sky:'unlisted'},{sky:null},{clarity:-1},{clarity:101},{clarity:'32'}])
+    assert.throws(()=>readPlan({...legacy,...bad},data))
+})
+
+test('projects each sky to a bounded, editable v1 palette without shader controls',()=>{
+  const previous={floor:false,fogNear:11,fogFar:53}
+  const samples=skies.map(sky=>gardenPalette({...settings(),sky},previous))
+  assert.equal(new Set(samples.map(x=>x.atmosphere.sky)).size,skies.length)
+  for(const {atmosphere:a,lighting:l} of samples){
+    assert.deepEqual(Object.keys(a).sort(),['floor','fogColor','fogFar','fogNear','horizon','sky','sunColor','sunPower'])
+    assert.deepEqual(Object.keys(l),['exposure'])
+    assert.ok(l.exposure>=.3&&l.exposure<=2&&a.sunPower>=0&&a.sunPower<=20)
+    assert.deepEqual([a.floor,a.fogNear,a.fogFar],[false,11,53])
+    for(const key of ['sky','horizon','sunColor','fogColor'])assert.match(a[key],/^#[a-f0-9]{6}$/)
   }
 })
