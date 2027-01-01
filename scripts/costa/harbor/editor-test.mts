@@ -9,6 +9,7 @@ import { resolve } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { chromium, type Browser } from '@playwright/test'
 import { preview } from 'vite'
+import { catalogOutdoors, harbor } from '../../catalog-outdoors.mjs'
 
 const [
   engine,
@@ -29,6 +30,8 @@ const readProps = async (file: string) => {
   const document: SceneDocument = JSON.parse(await readFile(file, 'utf8'))
   return document.scenes[0].layers[0].props
 }
+// Stage applies the catalog climate after verifying the portable payload.
+const atmosphere = { ...props.atmosphere, outdoors: catalogOutdoors({ props, duration }, harbor) }
 const saved = await readProps(download)
 assert.equal(hash(JSON.stringify(saved)), hash(JSON.stringify(props)), 'Download and API must match')
 await mkdir(out, { recursive: true })
@@ -145,7 +148,7 @@ async function exercise(browser: Browser, mobile: boolean) {
       for (const key of ['objects', 'lighting', 'atmosphere', 'atmosphereKeys'] as const)
         assert.equal(
           hash(JSON.stringify(result[key] ?? null)),
-          hash(JSON.stringify(props[key] ?? null)),
+          hash(JSON.stringify(key === 'atmosphere' ? atmosphere : (props[key] ?? null))),
           key,
         )
       for (const [file, expected] of [

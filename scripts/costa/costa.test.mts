@@ -1047,7 +1047,14 @@ test('Trazo · standalone form, starter and deterministic partial exports', asyn
   assert.equal(starter.duration, 8000)
   const prefab = layout(await asset('costa-trazo.stage-prefab.json'))
   const sequence = timeline(recipe, prefab)
-  const model = new T.Group().add(...prefab.objects.map(() => new T.Object3D()))
+  // Static pieces are never animated. Start each child at its authored rest position.
+  const model = new T.Group().add(
+    ...prefab.objects.map((part) => {
+      const node = new T.Object3D()
+      node.position.fromArray(part.position)
+      return node
+    }),
+  )
   assert.equal(sequence.duration, 16950)
   for (const [ms, count] of [
     [0, 0],
@@ -1067,10 +1074,8 @@ test('Trazo · standalone form, starter and deterministic partial exports', asyn
     )
     for (const obj of snapshot.objects) {
       const node = model.children[prefab.objects.findIndex((p) => p === obj)]
-      if (node.visible !== undefined) {
-        assert.equal(node.visible, true)
-        close(node.position.y, obj.position[1])
-      }
+      assert.equal(node.visible, true)
+      close(node.position.y, obj.position[1])
     }
   }
   assert.throws(() => timeline(recipe, { ...prefab, objects: [] }), /counts/)
