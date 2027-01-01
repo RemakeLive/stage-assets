@@ -58,6 +58,7 @@ try{
     console.log('24 unique live frames')
   }else{
     await page.goto(base)
+    await page.getByRole('link',{name:'Hanami garden'}).click()
     const download=async (selector:string)=>{
       const [item]=await Promise.all([page.waitForEvent('download'),page.click(selector)])
       return readFile(await item.path())

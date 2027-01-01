@@ -37,6 +37,7 @@ const tasks: Record<string, string[][]> = {
       '--test',
       'scripts/project-api.test.mjs',
       'scripts/example-api.test.mjs',
+      'scripts/gallery.test.mjs',
       'scripts/pages-budget.test.mjs',
     ],
   ],

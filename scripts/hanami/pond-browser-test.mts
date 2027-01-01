@@ -120,6 +120,7 @@ try{
   p.on('pageerror',e=>errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await p.goto(process.env.CATALOG_URL??'http://127.0.0.1:4191/')
+  await p.getByRole('link',{name:'Hanami garden'}).click()
   await p.locator('a[href$="year.html#pond"]').click()
   await p.waitForFunction(()=>window.year!==undefined)
   assert.equal(await p.inputValue('#view'),'pond')

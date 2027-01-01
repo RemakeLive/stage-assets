@@ -10,6 +10,7 @@ try{
   page.on('pageerror',e=>errors.push(e.message))
   page.setDefaultTimeout(90000)
   await page.goto(process.env.CATALOG_URL??'http://127.0.0.1:4191/')
+  await page.getByRole('link',{name:'Costa architecture'}).click()
   const open=page.getByRole('button',{name:'Build in steps',exact:true})
   const dialog=page.getByRole('dialog')
   const recipe='**/recipes/trazo.json'

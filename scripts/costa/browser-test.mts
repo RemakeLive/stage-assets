@@ -53,6 +53,7 @@ async function checkCatalog() {
       ),
     )
   await page.goto(process.env.CATALOG_URL ?? 'http://127.0.0.1:4191/')
+  await page.getByRole('link', {name:'Costa architecture'}).click()
   await button('Browse Costa ↓').click()
   assert.equal(await page.locator('article').count(), costa.length)
   await page.locator('.feature img').evaluate((el) => {

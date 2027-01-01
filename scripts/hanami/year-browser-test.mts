@@ -40,6 +40,7 @@ try{
     return doc
   }
   await p.goto(base)
+  await p.getByRole('link',{name:'Hanami garden'}).click()
   await p.getByLabel('Open annual garden').locator('img').evaluate(i=>{if(!(i instanceof HTMLImageElement))throw Error('Image required');return i.decode()})
   await snap('catalog')
   const html=await download('[download="Hanami-Year.html"]')

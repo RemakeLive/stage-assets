@@ -2,6 +2,8 @@
 
 Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-compatible renderers.
 
+[Gallery walkthrough and selection policy](docs/gallery/README.md) · [Browse projects](https://remakelive.github.io/stage-assets/#projects) · [Project archive](https://remakelive.github.io/stage-assets/#archive)
+
 [Build the self-contained Stage downloads](docs/downloads.md) with `bun run build`. The gallery and offline kits keep the same filenames.
 
 [Explore the Vue sources](examples/) · [Publish an editable project or block](docs/project-api.md) · [Rebuild previews](docs/project-api.md#refresh-thumbnails)
@@ -136,6 +138,9 @@ bun run typecheck
 bun run test:consumer
 # Optional when editing model recipes
 bun run generate
+# Prepare the local project index and covers for the gallery
+bun run build
+bun run build:api
 bun run dev -- --host 127.0.0.1 --port 4190
 # in another terminal, with Chromium installed:
 CHROMIUM=/usr/bin/chromium node scripts/previews.mjs
@@ -167,4 +172,4 @@ The version 1 plan records stable piece IDs, center positions, dimensions, mater
 
 In the gallery, choose a compatible asset, scrub Construction, or press Play build. Download **Voxel composition** for one self-contained file. The preview reads that file directly, including its embedded GLB. `sdk/voxel-composition.mjs` validates and calculates absolute-time reveal counts, while `sdk/three-voxel-reveal.mjs` reuses the exact GLB material maps in one instanced batch per material. Backward scrubbing is deterministic and requires no per-frame geometry allocation. Renderers can share the data contract without importing Three.js. The companion experimental Stage Characters importer accepts the embedded GLB and the ordered plan as a single model row. Existing Stage versions without that importer can still use the GLB. Each plan embeds its exact GLB texture source for offline use.
 
-To test the built gallery, serve `dist` at `http://127.0.0.1:4191/` and run `node scripts/browser-test.mjs` and `node scripts/voxel-browser-test.mjs` with Playwright Chromium installed. The optional `CHROMIUM` variable selects an existing executable.
+To test the built gallery, run `bun run build:api` after `bun run build`, then serve `dist` at `http://127.0.0.1:4191/` and run `node scripts/gallery-browser.mjs`, `node scripts/browser-test.mjs` and `node scripts/voxel-browser-test.mjs` with Playwright Chromium installed. The optional `CHROMIUM` variable selects an existing executable.
