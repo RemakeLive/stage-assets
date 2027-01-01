@@ -133,6 +133,12 @@ async function publish({includeScenes, inspect}) {
     const v1 = JSON.parse(await readFile(new URL('../v1/projects.json', dest)))
     assert(v1.version === 1 && v1.projects.every(p => p.editor === 'stage-3d'))
     index.projects.push(...v1.projects)
+    // Opt-in supplement. Legacy clients still see only their bounded v1 rows.
+    index.tours = 'tours.json'
+    const tours = JSON.parse(await readFile(new URL(index.tours, dest)))
+    assert(tours.version === 2 && tours.projects.every(p => p.editor === 'stage-3d'))
+    const all = [...projects, ...tours.projects].map(p => p.id)
+    assert(new Set(all).size === all.length && all.length <= 64)
   }
   const ids = index.projects.map(p => p.id)
   assert(new Set(ids).size === ids.length && ids.length <= 64 && index.blocks.length <= 64)
