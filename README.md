@@ -14,6 +14,8 @@ Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-com
 
 [Shorelines](sdk/coast/cinema/README.md) adds three cinematic beaches with waterline, aerial and moving camera views. Open **Cinematic beaches** in the gallery.
 
+Open the editable [Anse de Jade](https://remakelive.github.io/stage-engine/#beach-cove), [Raven Sound](https://remakelive.github.io/stage-engine/#beach-basalt) and [Ponta Rubra](https://remakelive.github.io/stage-engine/#beach-cape) projects in Stage 3D. See [beach examples](docs/project-api.md#beach-examples) for rendering and export details.
+
 ### Fauna / Motion Studio
 
 Choose **Animate in Motion Studio** on an animal preview to play, scrub and download animated GLBs. The [motion SDK](sdk/motion/README.md) also returns local transforms at any absolute time for all 36 species.
