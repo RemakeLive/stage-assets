@@ -8,6 +8,10 @@ Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-com
 
 ## Collections
 
+### Nocturne
+
+[Build eight original animated GLBs](sdk/nocturne/README.md) for Stage 3D, including three rigged pilots, three fictional aircraft and two parachutes. The optional pack is generated locally.
+
 ### Coast Studio
 
 [Explore 15 coasts and fluids](sdk/coast/README.md) or open **Coast Studio** from the gallery. Draw a shoreline, combine water and terrain styles, then save a recipe or a static GLB.
