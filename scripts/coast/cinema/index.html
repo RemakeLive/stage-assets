@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Shorelines · Stage Assets</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.35 system-ui,sans-serif;color-scheme:dark;background:#091316;color:#fff}
+body{margin:0}
+canvas{display:block;width:100vw;height:100dvh}
+header,footer{position:absolute;left:0;right:0;padding:26px 3vw;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{top:0;background:linear-gradient(#09131696,transparent);padding-bottom:70px}
+footer{bottom:0;flex-wrap:wrap;align-items:end;background:linear-gradient(transparent,#050e11db);padding-top:72px}
+h1{font:normal clamp(36px,5.2vw,84px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:5px 0 0}
+small,header b{letter-spacing:.17em;text-transform:uppercase;font-size:11px;font-weight:600}
+button,a,select{appearance:none;text-decoration:none;font:inherit;font-weight:550;cursor:pointer;color:inherit;border:1px solid #ffffff60;background:#101c2088;padding:10px 16px;border-radius:24px}
+option{background:#132327}
+select{background:#101c2088 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white'/%3E%3C/svg%3E") no-repeat right 13px center;padding-right:32px}
+button:hover,a:hover,select:hover{background-color:#0008}
+nav,.row,.strip{display:flex;align-items:center;gap:8px}
+.strip{width:100%;margin-top:8px;gap:15px}
+input{flex:1;width:90px;accent-color:#f2dcaf;cursor:pointer}
+output{font:14px ui-monospace,monospace;min-width:6ch}
+#play{min-width:85px;background:#fff;color:#142223}
+#stats{font:12px ui-monospace,monospace;color:#edebe7}
+#restore{position:absolute;right:14px;bottom:14px;opacity:0}
+#restore:hover,#restore:focus{opacity:1}
+[hidden],body.clean header,body.clean footer,body:not(.clean) #restore{display:none}
+#status{position:fixed;inset:45% 0 auto;text-align:center;background:#0b1618;padding:12px}
+@media(max-width:760px){
+header,footer{padding:15px 16px}
+header{padding-bottom:52px;align-items:start}
+header b,#stats{display:none}
+footer{padding-top:65px}
+button,a,select{padding:9px 10px;font-size:12px}
+select{padding-right:28px}
+nav,.row{gap:5px;flex-wrap:wrap}
+nav{justify-content:end}
+.strip{gap:9px}
+}
+</style>
+<canvas aria-label="Animated shoreline"></canvas>
+<div id="status" role="status">Preparing the coast…</div>
+<header>
+<div class="row"><b>Stage Assets &nbsp; / &nbsp; Shorelines</b><a id="editor" href="./coast.html">Coast Studio</a></div>
+<nav>
+<select id="quality" aria-label="Quality"><option value="hero">Hero</option><option value="light">Light</option></select>
+<button id="save">Save frame</button>
+<button id="hide">Hide UI</button>
+</nav>
+</header>
+<footer>
+<div><small id="caption"></small><h1></h1></div>
+<div class="row">
+<select id="location" aria-label="Beach"></select>
+<select id="shot" aria-label="Camera">
+<option value="shore">Shore</option><option value="waterline">Waterline</option>
+<option value="aerial">Aerial</option><option value="track">Dolly</option></select>
+</div>
+<div class="strip">
+<button id="play">Play</button><input id="scrub" aria-label="Time in seconds" type="range" min="0" max="60" step=".01"><output id="clock"></output><span id="stats"></span>
+</div>
+</footer>
+<button id="restore">Show UI</button>
+<!-- studio -->
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coast Studio · Stage Assets</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.4 system-ui,sans-serif;color:#143e3e;background:#f6f6f0;--line:#d2dcd4;--accent:#006e63}
+body{margin:0}
+header,main,footer{max-width:1536px;margin:auto;padding:0 3vw}
+header,footer,.row,.tools,.playback,.caption,.actions{display:flex;align-items:center;gap:12px}
+header,footer,.row,.caption{justify-content:space-between}
+header{height:88px}
+h1{font-size:23px;letter-spacing:-.055em;margin:0}
+small,footer,.note{color:#54706b;font-size:12px}
+main{display:grid;grid-template-columns:1fr 306px;gap:22px}
+section{position:relative;border-radius:24px;overflow:hidden;min-height:610px;background:radial-gradient(ellipse at 50% 45%,#f7f8ed 0%,#dfebe1 65%,#c8dfd8)}
+canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.caption{position:absolute;top:24px;left:26px;right:22px;pointer-events:none}
+.caption button{pointer-events:auto}
+h2{font-size:clamp(22px,2.4vw,38px);letter-spacing:-.05em;margin:0}
+.tag{font:bold 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:#41736c}
+button,input,select{font:inherit;color:inherit;accent-color:var(--accent);min-width:0}
+select,button,input[type=number]{border:1px solid var(--line);background:#fffefa;border-radius:10px;padding:9px 11px}
+button,select,input[type=range]{cursor:pointer}
+button{font-size:13px;font-weight:620}
+button:hover{border-color:#357e73}
+.primary{color:white;background:var(--accent);border-color:var(--accent);padding:12px 20px}
+.playback{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#fffffff0;border-radius:24px;padding:6px 16px 6px 6px;width:min(450px,92%)}
+.playback button{border-radius:24px;width:70px}
+output{font:13px ui-monospace,monospace}
+input[type=range]{flex:1;width:100%;margin:0}
+aside{border:1px solid var(--line);background:#fffefa;border-radius:22px;padding:22px}
+label{display:block;font-size:13px;font-weight:580}
+select{display:block;margin:6px 0 0;width:100%;text-transform:capitalize;font-size:14px;font-weight:450}
+#preset{text-transform:none;background:#e6f2ec;font-weight:640}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+hr{border:0;border-bottom:1px solid var(--line);margin:17px 0}
+.slider{margin-top:12px}
+.slider input{display:block;margin-top:6px}
+#seed{width:140px}
+.actions button{flex:1}
+footer{padding-top:16px;padding-bottom:20px}
+a{color:inherit}
+[hidden]{display:none}
+#message{font-size:13px;color:#8a4033}
+@media(max-width:850px){
+main{grid-template-columns:1fr;gap:12px}
+section{height:57svh;min-height:360px}
+header{height:70px}
+h1{font-size:20px}
+.caption{top:14px;left:16px;right:14px}
+.playback{bottom:12px}
+aside{padding:16px}
+footer{flex-wrap:wrap}
+.primary{padding:10px}
+#cinema{font-size:12px;max-width:88px}
+}
+
+details{margin-top:14px;font-size:13px}
+summary{cursor:pointer;font-weight:600}
+#profile{width:100%;display:block;touch-action:none;background:#b4e5da;margin-top:10px;cursor:crosshair;border-radius:8px}
+</style>
+<header>
+<div class="tools"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#006e63"/><circle cx="26" cy="12" r="4" fill="#ffda89"/><path d="M7 20q6-6 13 0t13 0M7 26q6-6 13 0t13 0" stroke="#fff" fill="none" stroke-width="2.4"/></svg>
+<div><h1>Coast Studio</h1><div class="tag">Stage Assets</div></div></div>
+<a id="cinema" href="./beaches.html">Cinematic beaches</a><button id="export" class="primary">Export GLB ↓</button>
+</header>
+<main>
+<section>
+<canvas aria-label="3D coast. Drag to orbit and scroll to zoom."></canvas>
+<div class="caption"><div><div class="tag" id="type"></div><h2></h2></div><button id="home">Reset view</button></div>
+<div class="playback"><button id="play">Pause</button><input type="range" id="time" aria-label="Time in seconds" min="0" max="60" step=".01"><output id="clock"></output></div>
+</section>
+<aside>
+<label>Preset<select id="preset"></select></label>
+<hr>
+<div class="grid">
+<label>Fluid<select id="fluid"></select></label>
+<label>Style<select id="style"></select></label>
+<label>Shoreline<select id="shape"></select></label>
+<label>Terrain<select id="beach"></select></label>
+</div>
+<details><summary>Draw a shoreline</summary>
+<p class="note">Drag across the map to set the beach edge. Choose a shoreline above to restore a preset shape.</p>
+<svg id="profile" viewBox="0 0 240 200" role="img" aria-label="Custom shoreline drawing area"><polygon fill="#f9d89b" stroke="#fff" stroke-width="3"/></svg>
+</details>
+<div id="sliders"></div>
+<hr>
+<label class="row">Seed<input id="seed" type="number" min="0" max="4294967295" step="1"></label>
+<p class="note">Drag to orbit · Scroll to zoom<br>GLB saves this frame. Save the recipe to edit and replay the scene.</p>
+<div class="actions"><button id="save">Save recipe</button><button id="open">Open recipe</button></div>
+<input id="file" type="file" hidden accept=".json">
+<div role="alert" id="message"></div>
+</aside>
+</main>
+<footer><span id="stats"></span><span>Geometry CC0 · Code MIT · <a download="coast.html" href="./coast.html" id="offline">Offline editor ↓</a></span></footer>
+<!-- studio -->
+</html>

@@ -1,6 +1,7 @@
 import {portablePets} from './sdk/pets/portable.mjs'
 import {stageDownloads} from './scripts/vite-downloads.mjs'
 import {defineConfig} from 'vite'
+import {coast} from './scripts/coast/portable.mjs'
 import vize from '@vizejs/vite-plugin'
 import {calendar} from './scripts/hanami/year-page.mjs'
 import {garden} from './scripts/hanami/breeze-page.mjs'
@@ -20,4 +21,4 @@ const editor={
     })
   },
 }
-export default defineConfig({base:'./',plugins:[vize(),editor,stageDownloads]})
+export default defineConfig({base:'./',plugins:[vize(),editor,stageDownloads,coast]})
