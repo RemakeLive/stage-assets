@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Costa at sunrise · Paseo del Sol</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#182529;color:#fffaf0;font:14px/1.35 system-ui,sans-serif}
+    canvas{display:block;width:100vw;height:100dvh}
+    header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;padding:28px 4vw}
+    header{top:0;justify-content:space-between;background:linear-gradient(#08191f9c,transparent)}
+    h1{margin:3px 0;font:400 clamp(27px,3vw,42px)/1.05 Georgia,serif;letter-spacing:-.04em}
+    small{font-size:10px;letter-spacing:.21em;text-transform:uppercase;font-weight:600}
+    footer{bottom:0;justify-content:center;background:linear-gradient(transparent,#0a191fbc)}
+    nav,section{display:flex;align-items:center;gap:8px}
+    button,select,a{background:#10252ae0;color:#fffaf0;border-radius:9px;border:1px solid #ffffff50;font:inherit;font-weight:500;cursor:pointer;padding:10px 14px;text-decoration:none}
+    button:hover,a:hover,select:hover{background:#2e4646}
+    button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffd990}
+    #play{min-width:76px;color:#18251c;background:#ffe0a7}
+    input{accent-color:#ffe0a7;width:clamp(90px,26vw,470px);cursor:pointer}
+    output{font-variant-numeric:tabular-nums;min-width:58px;text-align:right;text-shadow:0 1px 4px #000}
+    .clean header,.clean footer{display:none}
+    #status{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);background:#152831ed;padding:16px 26px;border-radius:10px}
+    @media(max-width:820px){
+      header,footer{padding:18px 14px}
+      nav{align-items:end;flex-direction:column}
+      footer{flex-wrap:wrap;gap:9px}
+      section{order:-1;width:100%;justify-content:center}
+      input{flex:1;max-width:470px}
+      button,a,select{font-size:13px;padding:10px}
+    }
+    @media(max-width:420px){footer{gap:5px} small{font-size:9px}}
+  </style>
+</head>
+<body>
+  <canvas aria-label="Sunrise over the buildings and surf of Paseo del Sol"></canvas>
+  <header>
+    <div><small>Costa &nbsp; / &nbsp; Sunrise</small><h1>Paseo del Sol</h1></div>
+    <nav><a href="../">Asset library</a><a href="../assets/costa-harbor.stage.json" download title="Editable 20-second tour with static sky and sea">Stage tour · static sea ↓</a></nav>
+  </header>
+  <footer>
+    <select id="view" aria-label="Camera">
+      <option value="strand">Waterfront</option><option value="glide">Coastal glide</option><option value="surf">Surf</option>
+      <option value="rooftop">Above the city</option><option value="tour">Tour cameras</option>
+    </select>
+    <select id="quality" aria-label="Quality"><option value="hero">High</option><option value="light">Light</option></select>
+    <section>
+      <button id="play">Play</button>
+      <input id="time" aria-label="Time in seconds" min="0" max="20" step=".001" value="0" type="range">
+      <output for="time" id="clock">0.00 s</output>
+    </section>
+    <button id="save">Save PNG</button>
+    <button id="hide" title="Tap the scene or press Escape to restore controls">Hide</button>
+  </footer>
+  <p id="status" role="status">Loading the coast…</p>
+  <script type="module" src="../scripts/costa/harbor/viewer.mjs"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import {cuts,interval} from './harbor/camera.mjs'
 import {readFile,writeFile} from 'node:fs/promises'
 import {sha256} from './export.mjs'
 
@@ -5,14 +6,6 @@ import {sha256} from './export.mjs'
 // Use the same MIT adapter as its own document factory, with attribution.
 const {source,url,license}=JSON.parse(await readFile(new URL('../../sdk/shared/stage-adapter.json',import.meta.url)))
 
-const cuts=[
-  ['costa-paseo-medium',[-10,4.6,12],[-6,2.8,10],[0,1.95,-10],37],
-  ['costa-villa',[-1.04,1.85,3.15],[-1.67,1.87,2.83],[-4.42,1.6,-1.65],63],
-  ['costa-villa',[-2.237,1.797,-.554],[-2.69,1.83,-.714],[-4.597,1.493,-3.87],54],
-  ['costa-ola-residence',[.338,1.899,-.776],[.712,1.763,-.886],[3.428,1.449,1.997],71],
-  ['costa-ola-residence',[-1.46,1.78,3.67],[-2.382,1.94,3.898],[-4.725,1.439,.517],64],
-]
-const interval=4000
 export async function tourData(dir,rows){
   const shots=[],objects=[],duration=cuts.length*interval
   for(const [i,[,from,end,to,fov]] of cuts.entries()){

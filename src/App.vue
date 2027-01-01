@@ -473,6 +473,7 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button class="primary" @click="selected=featured">Explore in 3D</button>
   <button class="browse" @click="style=costa">Browse Costa ↓</button>
   <div class="extras">
+    <a href="./recipes/costa.html">Costa at sunrise</a>
     <a v-if="tour" :href="base+tour.file" :download="tour.file">Stage tour · {{tour.duration/1000}}s · {{bytes(tour.bytes)}} ↓</a>
     <button v-if="parada" @click="selected=parada">Explore Parada 07</button>
   </div></div>

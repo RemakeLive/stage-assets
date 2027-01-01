@@ -3,6 +3,7 @@ import {writeKiriTour} from './kiri-project.mjs'
 import {writePatioTour} from './patio-project.mjs'
 import {writeAltoTour} from './alto-project.mjs'
 import {writeScenes} from './scenes.mjs'
+import {writeHarbor} from './harbor/project.mjs'
 import {writeTour} from './tour.mjs'
 import {writeHouseTour} from './lumbre-project.mjs'
 import {writeStreetTour} from './sol-project.mjs'
@@ -24,5 +25,6 @@ export async function writeCosta(dir,rows){
     await writeTrazoTour(dir,rows,true),
     await writeTrazoTour(dir,rows,true,'clay'),
   ]
+  await writeHarbor(dir)
   return {scenes,projects}
 }

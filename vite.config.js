@@ -14,7 +14,7 @@ import {portable} from './scripts/costa/trazo-portable.mjs'
 const editor={
   name:'recipe-editors',
   config(){
-    return {build:{rolldownOptions:{input:['index.html','recipes/motion.html']}}}
+    return {build:{rolldownOptions:{input:['index.html','recipes/motion.html','recipes/costa.html']}}}
   },
   configureServer(server){
     for(const [path,render] of [['pet-studio',portablePets],['trazo-editor',portable],['hanami',nursery],['breeze',garden],['year',calendar]])

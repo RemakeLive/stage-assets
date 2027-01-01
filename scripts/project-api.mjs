@@ -59,9 +59,9 @@ async function publish() {
     {
       id:'costa', title:{en:'Costa · Paseo del Sol',es:'Costa · Paseo del Sol'},
       description:{en:'Walk the avenue, then explore a villa and a penthouse.',es:'Recorre la avenida y entra en una villa y un ático.'},
-      image:'public/assets/costa-paseo.webp',
-      data:await readFile(new URL('dist/assets/costa-tour.stage.json', root)),
-      expected:'59f755957397d5980fd992f896d69a9557cbb4a356baa07d0ead0a5d07812c19',
+      image:'docs/costa/harbor.webp',
+      data:await readFile(new URL('dist/assets/costa-harbor.stage.json', root)),
+      expected:'415253c4f1152b0c3004c9e74e9fb90683b02ec8396e0a65f3f18333d59a2c8c',
     },
     {
       id:'hanami', title:{en:'Hanami · Cherry blossoms',es:'Hanami · Cerezos en flor'},

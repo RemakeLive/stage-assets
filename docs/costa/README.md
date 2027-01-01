@@ -1,5 +1,7 @@
 # Costa · camera and import checks
 
+[Costa at sunrise](harbor.md) adds a live coastal viewer and a separate editable Stage tour with static water.
+
 The stills use the actual gallery GLBs and the editable street structure. [Camera positions](../../scripts/costa/showcase.mjs) are in metres. Render them in Chromium with `CHROMIUM=/usr/bin/chromium node scripts/costa/showcase.mjs` while the gallery development server runs on port 4190. Each 1920 × 1080 still adds a screen-space ambient occlusion pass. The interactive viewer and Stage choose their own lighting.
 
 ![Paseo del Sol](street.webp)
