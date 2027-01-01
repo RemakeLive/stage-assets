@@ -33,12 +33,12 @@ export function png(size,rgb) {
 
 // Small deterministic writer for static indexed meshes, shared by browser and
 // Node. UV (0,0) is the PNG's top left. No canvas recompression or data URL.
-export function writeGLB(model,atlas,texture,recipe) {
+export function writeGLB(model,atlas,texture,recipe,material) {
   const filter=atlas.voxel?9728:9729
   const doc={
     asset:{version:'2.0',generator:'Stage Pets 1',copyright:'CC0-1.0'},
     scene:0,scenes:[{nodes:[0]}],nodes:[],meshes:[],accessors:[],bufferViews:[],
-    materials:[{name:'Coat',pbrMetallicRoughness:{baseColorTexture:{index:0},metallicFactor:0,roughnessFactor:.92}}],
+    materials:[{name:material,pbrMetallicRoughness:{baseColorTexture:{index:0},metallicFactor:0,roughnessFactor:.92}}],
     samplers:[{magFilter:filter,minFilter:filter,wrapS:33071,wrapT:33071}],
     textures:[{sampler:0,source:0}],extras:{recipe,version:1}
   }
@@ -80,7 +80,7 @@ export function writeGLB(model,atlas,texture,recipe) {
     return id
   }
   node(model)
-  doc.images=[{name:'Coat',mimeType:'image/png',bufferView:view(texture)}]
+  doc.images=[{name:material,mimeType:'image/png',bufferView:view(texture)}]
   doc.buffers=[{byteLength:bytes}]
   const json=utf8.encode(JSON.stringify(doc))
   const padding=new Uint8Array((4-json.length%4)%4).fill(32)
