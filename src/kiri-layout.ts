@@ -5,7 +5,7 @@ export const kiriOptions=['Furnished','Roof off','Unfurnished','Shut screens']
 const roof=new Set(['costa-kiri-canopy','costa-kiri-rain','costa-kiri-sedum'])
 const furniture=new Set(['costa-dining','costa-kiri-cocoon','costa-kiri-wash','costa-kiri-ofuro','costa-kiri-tokonoma'])
 export const kiriFile=(i: number)=>'costa-kiri-'+['house','cutaway','empty','closed'][i]+'.stage-prefab.json'
-export function configureKiri(doc: Prefab,rows: Asset[],i: number){
+export function configureKiri(doc: Prefab,rows: readonly Pick<Asset,'id'|'triangles'>[],i: number){
   if(!kiriOptions[i])throw Error('Unexpected Kiri option')
   const counts=new Map(rows.map(a=>[a.id,a.triangles]))
   const assets: Prefab["assets"]={},objects=[]

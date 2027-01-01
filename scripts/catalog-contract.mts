@@ -40,8 +40,8 @@ export interface Tour extends FileInfo {
   shots: number
   duration: number
 }
-export interface Catalog {
-  assets: CatalogAsset[]
+export interface Catalog<T extends CatalogAsset = CatalogAsset> {
+  assets: T[]
   projects: Tour[]
   scenes: { prefab: string; bytes: number; sha256: string }[]
 }
@@ -126,6 +126,6 @@ interface LabelsByField {
 
 // The trusted, tracked generator manifest is checked against the generated
 // portable files in downloads and against their digests again before publish.
-export async function readCatalog(): Promise<Catalog> {
+export async function readCatalog<T extends CatalogAsset = CatalogAsset>(): Promise<Catalog<T>> {
   return JSON.parse(await readFile(new URL('../public/assets/catalog.json', import.meta.url), 'utf8'))
 }
