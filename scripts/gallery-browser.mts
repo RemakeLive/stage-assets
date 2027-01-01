@@ -83,6 +83,9 @@ try {
     ['archive', archive.flatMap((group) => group.ids)],
   ] as const) {
     await link(path === 'projects' ? 'Projects' : 'Project archive').click()
+    await page
+      .getByRole('heading', { name: path === 'projects' ? 'Projects' : 'Project archive', exact: true })
+      .waitFor()
     const links = page.locator('.work > a[target]')
     await links.first().waitFor()
     assert.deepEqual(
@@ -106,7 +109,16 @@ try {
   assert.equal(await page.locator('.work').count(), studios.length)
   for (const path of ['collections', 'projects', 'archive', 'studios', 'library', 'garden', 'architecture']) {
     await page.goto(site + '#' + path)
-    await page.waitForTimeout(150)
+    const ready: Record<string, string> = {
+      collections: '.work[href="#architecture"]',
+      projects: '.work a[href$="#three-shores"]',
+      archive: '.work a[href$="#engine"]',
+      studios: '.work[href$="coast.html"]',
+      library: '.spotlight',
+      garden: '.hanami',
+      architecture: '.stories',
+    }
+    await page.locator(ready[path]).first().waitFor()
     for (const w of [320, 390, 710, 880, 1024, 1280]) {
       await page.setViewportSize({ width: w, height: 844 })
       await width()
