@@ -57,7 +57,9 @@ const group = await loadComposition('./assets/compositions/costa-villa.stage-com
 ```
 
 Los packs se descargan por fragmentos bajo demanda y se cachean; las
-geometrías y materiales se comparten entre edificios. Extraer una pieza
+geometrías y materiales se comparten entre edificios. El ejemplo
+[Zoom infinito](zoom.md) anida una composición dentro de sí misma hasta
+diez niveles y acerca la cámara en loop sin corte visible. Extraer una pieza
 suelta como GLB independiente (con sus texturas incrustadas):
 
 ```sh

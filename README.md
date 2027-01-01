@@ -56,7 +56,7 @@ In [Spring breeze](docs/hanami/breeze.md), compare the wind controls, inspect th
 
 175 original CC0 models in metres.
 
-Every building in the catalog is also a [modular composition](docs/modular-buildings.md): atomic shared pieces assembled by placement, never baked groups. Download the modular composition from any building in the gallery, or rebuild them with `bun run modularize`.
+Every building in the catalog is also a [modular composition](docs/modular-buildings.md): atomic shared pieces assembled by placement, never baked groups. Download the modular composition from any building in the gallery, or rebuild them with `bun run modularize`. See one building nested inside itself in the [infinite zoom example](docs/zoom.md).
 
 [![Casa Senda · timber and stone under a butterfly roof](public/assets/costa-trazo.webp)](docs/trazo/README.md)
 
