@@ -108,7 +108,7 @@ To check a local Pages build, point the editor at the built API, open each card 
 
 ## Optional discovery fields in v2
 
-Vue rows in `projects.json` and scene rows in `tours.json` can include either field independently. Both are display hints. They leave v1, package checksums, thumbnails, credits and the source documents unchanged.
+Vue rows in `projects.json` and scene rows in `tours.json` can include either field independently. Both are display hints. They leave v1, package checksums, thumbnails, credits and the source documents unchanged. The sibling `sequences` array in `tours.json` carries its own display hints. The [Three Shores](beaches/README.md) recipe omits directory hints from embedded chapter references so that changes to discovery metadata preserve its digest.
 
 | Field | Meaning |
 | --- | --- |
