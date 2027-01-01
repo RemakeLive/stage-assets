@@ -21,7 +21,7 @@
     "pack:breeze": "node scripts/hanami/breeze-pack.mjs",
     "pack:hanami": "node scripts/hanami/pack.mjs",
     "pack:costa": "node scripts/costa/pack.mjs",
-    "test": "node scripts/downloads.mjs && node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/costa/cli.test.mjs sdk/architecture/standalone.test.mjs scripts/hanami/hanami.test.mjs scripts/hanami/breeze.test.mjs scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs scripts/hanami/pond.test.mjs scripts/animals/animals.test.mjs scripts/animals/domestic/domestic.test.mjs scripts/animals/wildlife/wildlife.test.mjs scripts/animals/wetlands/wildlife.test.mjs sdk/pets/pets.test.mjs scripts/fauna-detail/detail.test.mjs"
+    "test": "node scripts/downloads.mjs && node --test scripts/catalog.test.mjs scripts/costa/costa.test.mjs scripts/costa/cli.test.mjs sdk/architecture/standalone.test.mjs scripts/hanami/hanami.test.mjs scripts/hanami/breeze.test.mjs scripts/hanami/phenology.test.mjs scripts/hanami/year.test.mjs scripts/hanami/pond.test.mjs scripts/animals/animals.test.mjs scripts/animals/domestic/domestic.test.mjs scripts/animals/wildlife/wildlife.test.mjs scripts/animals/wetlands/wildlife.test.mjs sdk/pets/pets.test.mjs sdk/atmosphere/sky.test.mjs sdk/atmosphere/stage.test.mjs scripts/fauna-detail/detail.test.mjs"
   },
   "dependencies": {
     "three": "0.184.0",
