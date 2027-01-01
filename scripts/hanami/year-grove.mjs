@@ -143,7 +143,7 @@ export function grove(scene,data,{objects,pixels},time,power){
     mesh.receiveShadow=true
     mesh.count=0
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
-    if(leafy&&!block)animate(mesh,time,power,{flowers:true})
+    if(leafy&&!block)animate(mesh,time,power,{flowers:true,seasonal:true})
     scene.add(mesh)
     const b={mesh,kind,refs:[]}
     pools.set(id,b)

@@ -1,5 +1,6 @@
 // Four seasons · editable Stage fallback. All source geometry and maps are
 // CC0 Hanami assets. Stage keys transforms but not individual GLB materials.
+import {gardenPalette} from './pond-light.mjs'
 import {bed} from './pond.mjs'
 import {addSchool} from './pond-keys.mjs'
 import * as T from 'three'
@@ -325,7 +326,7 @@ async function carpet(rows,garden,plan){
   }
 }
 
-export async function yearStage(plan=settings(),camera){
+export async function yearStage(plan=settings(),camera,{palette=false}={}){
   const doc=await cameraDocument(camera)
   const scene=doc.scenes[0],layer=scene.layers[0],props=layer.props
   const rows=[],sites=[]
@@ -347,6 +348,11 @@ export async function yearStage(plan=settings(),camera){
   await addSchool(rows,duration)
   doc.name=layer.name='Hanami · A year in the park'
   scene.duration=duration
+  if(palette){
+    const {atmosphere,lighting}=gardenPalette(plan,props.atmosphere)
+    props.atmosphere=atmosphere
+    Object.assign(props.lighting,lighting)
+  }
   props.objects=rows
   props.shots=shots
   const {glb:placementBytes,triangles,primitives:draws}=inventory(props)
@@ -360,14 +366,16 @@ export async function yearStage(plan=settings(),camera){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const index=process.argv.indexOf('--plan'),publish=process.argv.includes('--catalog')
   if(index>=0&&publish)throw Error('Custom plans must stay outside the release catalog')
-  let plan=settings()
+  let plan=settings(),palette=false
   if(index>=0){
     const input=JSON.parse(await readFile(process.argv[index+1]))
     plan=readPlan(input,await buildYear())
+    palette=Object.hasOwn(input,'sky')
+    if(palette)console.log('Stage uses the selected date for one sky palette. Animated clouds, moving light and pond optics stay in the WebGL editor.')
     console.log('Stage applies climate, tree offsets, wind, flowers, leaves and drifts. The litter carpet is shared.')
     console.log('Uses botanical crowns and a January start. Single sockets, fruit, buds, frost and style are editor-only.')
   }
-  const {entry,bytes}=await yearStage(plan)
+  const {entry,bytes}=await yearStage(plan,undefined,{palette})
   if(index>=0)entry.file='custom.stage.json'
   const dir=publish?'dist/assets/':'test-results/year/'
   await mkdir(dir,{recursive:true})

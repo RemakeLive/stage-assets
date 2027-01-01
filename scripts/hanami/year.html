@@ -37,6 +37,10 @@ hr{border:0;border-top:1px solid #3d5750;margin:13px 0}
 #layers{margin-top:9px}
 #stage{position:relative}
 #status{position:absolute;bottom:12px;left:12px;padding:5px 10px;background:#10201ecf;color:#f7edde;border-radius:6px;pointer-events:none}
+.environment{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding-top:14px;border-top:1px solid #385049;margin-top:12px}
+.environment label{display:flex;gap:10px;align-items:center;font-size:14px}
+.environment label:last-child{flex:1;min-width:211px}
+.environment output{min-width:5ch;text-align:right}
 footer{margin-top:18px;border-top:1px solid #35544a;padding:12px 0}
 @media(max-width:1000px){article{grid-template-columns:1fr}main{padding:14px}aside{max-width:none}.bar{padding:11px;margin-bottom:0}header{gap:10px}nav button{font-size:11px}}
 @media(max-width:440px){button,select{font-size:13px;padding:6px 8px}nav button{font-size:10px;padding:0}.row{gap:6px}#date{font-size:23px}aside{padding:14px}}
@@ -50,11 +54,17 @@ footer{margin-top:18px;border-top:1px solid #35544a;padding:12px 0}
 <div id="stage"><canvas id="screen" aria-label="A year in the park"></canvas><small id="status" role="status">Preparing the grove…</small></div>
 <div class="bar">
 <div class="row"><button id="play">Play</button><output id="date"></output>
-<select id="view" aria-label="Camera"><option value="fixed">Bridge view</option><option value="pond">Koi pond</option><option value="tour">Camera tour</option><option value="free">Explore</option><option value="focus">Selected tree</option></select>
+<select id="view" aria-label="Camera"><option value="fixed">Bridge view</option><option value="pond">Koi pond</option><option value="school">Entire pond</option><option value="bank">Water’s edge</option><option value="tour">Camera tour</option><option value="free">Explore</option><option value="focus">Selected tree</option></select>
 <select id="speed" aria-label="Playback speed"><option value="1">30 s / year</option><option value=".25">2 min / year</option><option value="-1">Reverse</option></select>
 </div>
 <input id="scrub" type="range" min="0" max="364.99" step=".01" aria-label="Day of year">
 <nav aria-label="Month"></nav>
+<div class="environment">
+<label>Sky<select id="sky" aria-label="Sky">
+<option value="day">Daylight</option><option value="sunset">Sunset</option><option value="overcast">Overcast</option><option value="night">Moonlight</option>
+</select></label>
+<label>Water clarity<input type="range" id="clarity" min="0" max="100" aria-label="Water clarity"><output id="clarityValue" for="clarity"></output></label>
+</div>
 </div>
 <div class="row"><div class="row"><button id="bloom">Peak bloom</button><button id="color">Autumn color</button><button id="reset">Reset garden</button></div>
 <div class="row"><button id="save">Save plan</button><button id="open">Open plan</button><input id="file" type="file" accept=".json" hidden></div></div>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import * as T from 'three'
 import { location, framing } from './location.mjs'
-import { patterns } from './patterns.mjs'
+import { patterns } from '../../shared/water-patterns.mjs'
 import { sky } from './sky.mjs'
 import { geology } from './geology.mjs'
 import { flora } from './flora.mjs'
