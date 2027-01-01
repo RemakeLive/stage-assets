@@ -16,6 +16,8 @@ Editable Stage projects, reusable Vue blocks and original 3D assets for glTF-com
 
 Open the editable [Anse de Jade](https://remakelive.github.io/stage-engine/#beach-cove), [Raven Sound](https://remakelive.github.io/stage-engine/#beach-basalt) and [Ponta Rubra](https://remakelive.github.io/stage-engine/#beach-cape) projects in Stage 3D. See [beach examples](docs/project-api.md#beach-examples) for rendering and export details.
 
+[Three Shores](docs/beaches/) combines those projects into a single editable, silent 24-second sequence.
+
 ### Fauna / Motion Studio
 
 Choose **Animate in Motion Studio** on an animal preview to play, scrub and download animated GLBs. The [motion SDK](sdk/motion/README.md) also returns local transforms at any absolute time for all 36 species.
