@@ -6,6 +6,15 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {sha256} from '../../sdk/shared/export.mjs'
 import {species,assets,encode} from './generate.mjs'
 
+// Run the motion checks with the existing CI animal suite.
+import '../../sdk/motion/motion.test.mjs'
+import '../../sdk/motion/glb.test.mjs'
+import '../../sdk/motion/playback.test.mjs'
+import '../../sdk/motion/wetlands.test.mjs'
+import '../../sdk/motion/quadrupeds/contact.test.mjs'
+import '../../sdk/motion/quadrupeds/bake.test.mjs'
+import '../../sdk/motion/quadrupeds/stage.test.mjs'
+
 test('each animal ships in two deterministic, grounded, standalone styles',async()=>{
   const catalog=JSON.parse(await readFile(new URL('catalog.json',assets)))
   const rows=catalog.assets.filter(a=>a.id.startsWith('animal-'))

@@ -11,7 +11,10 @@ import {portable} from './scripts/costa/trazo-portable.mjs'
 
 // Dev serves the same self-contained HTML as the static build and the ZIP.
 const editor={
-  name:'trazo-offline-editor',
+  name:'recipe-editors',
+  config(){
+    return {build:{rolldownOptions:{input:['index.html','recipes/motion.html']}}}
+  },
   configureServer(server){
     for(const [path,render] of [['pet-studio',portablePets],['trazo-editor',portable],['hanami',nursery],['breeze',garden],['year',calendar]])
     server.middlewares.use('/recipes/'+path+'.html',async(req,res,next)=>{

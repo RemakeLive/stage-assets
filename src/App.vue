@@ -508,6 +508,9 @@ function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MiB':(n/1024).toFixe
   <button class="build-play" @click="playBuild">{{building?'Pause':'Play assembly'}}</button>
   <input id="assembly-progress" type="range" min="0" max="100" v-model.number="buildProgress" @input="updateBuild">
 </div>
+<div v-if="selected.species" class="row">
+  <a class="fauna-link" :href="'./recipes/motion.html?asset='+selected.id+(compact&&selected.compact?'-compact':'')">Animate in Motion Studio</a>
+</div>
 <div v-if="selected.animation && !loading && !error" class="tour"><button @click="swimming=!swimming">{{swimming?'Pause swim':'Play swim'}}</button></div>
 <div v-if="selected.compact" class="tour detail-controls" role="group" aria-label="Animal preview">
   <button :aria-pressed="!compact" @click="compact=false">High detail</button>

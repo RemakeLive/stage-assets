@@ -2,6 +2,7 @@
   "name": "@remakelive/stage-assets",
   "version": "0.1.0",
   "private": true,
+  "workspaces": ["sdk/motion"],
   "type": "module",
   "packageManager": "bun@1.4.4",
   "imports": {
@@ -12,6 +13,7 @@
     "build": "node scripts/styles.mjs && vite build && node scripts/costa/trazo-portable.mjs && node scripts/hanami/portable.mjs && node scripts/hanami/breeze-page.mjs && node scripts/hanami/year-page.mjs && node sdk/pets/portable.mjs",
     "dev": "vite",
     "fauna:detail": "node scripts/fauna-detail/generate.mjs",
+    "pack:motion": "node scripts/animals/motion-pack.mjs",
     "pack:detail": "node scripts/fauna-detail/pack.mjs",
     "fauna:photos": "node scripts/fauna-detail/photograph.mjs",
     "downloads": "node scripts/downloads.mjs",
