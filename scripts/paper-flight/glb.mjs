@@ -1,7 +1,5 @@
 // Small deterministic binary writer for indexed paper patches and transform clips.
-// Coordinates in the artwork are pixels at z=0. One scene unit = 100 px.
-export const unit = (p) => p.map((x) => x * 0.01)
-export function model(name, notice, resetAt) {
+export function model(name, notice) {
   const clip = { name: 'Flight', extras: { loop: true }, channels: [], samplers: [] }
   const g = {
     asset: { version: '2.0', generator: 'Stage Assets • Fold', copyright: notice },
@@ -113,7 +111,8 @@ export function model(name, notice, resetAt) {
     const keep = times
       .map((_, i) => i)
       .filter(
-        (i) => !i || i === rows.length - 1 || !equal(rows[i], rows[i - 1]) || !equal(rows[i], rows[i + 1]),
+        (i) =>
+          !i || i === rows.length - 1 || !equal(rows[i], rows[i - 1]) || !equal(rows[i], rows[i + 1]),
       )
     const selected = keep.map((i) => times[i])
     const key = selected.join()
@@ -125,14 +124,6 @@ export function model(name, notice, resetAt) {
   }
   function animate(id, times, evaluate) {
     const rows = times.map(evaluate)
-    // Rewind offstage transforms while their parent is hidden. glTF uses
-    // spherical interpolation for the final quaternion segment, too.
-    if (resetAt !== undefined) {
-      const stop = times.indexOf(resetAt)
-      if (stop < 1 || stop >= times.length - 1) throw Error('Missing rewind time')
-      times = [...times.slice(0, stop + 1), times.at(-1)]
-      rows.splice(stop + 1, rows.length, rows[0])
-    }
     for (const key of Object.keys(rows[0]))
       track(
         id,

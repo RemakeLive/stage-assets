@@ -92,7 +92,7 @@ Decoded v1 JSON contains only `version` (1), `name`, integer `width` and `height
 
 ### Paper Flight · Vize
 
-Search **Project → Examples** for `paper-flight` to open this independent 22-second study at 1920 × 1080. Select a wing to inspect its embedded GLB animation or edit the camera keys. In compatible editors, choose **Enable audio** to hear the original sound effects. Earlier readers can open the silent scene. See the [scene recipe](../scripts/paper-flight/project.mjs) and [local rebuild instructions](paper-flight/README.md#rebuild).
+Search **Project → Examples** for `paper-flight` to open this independent 22-second study at 1920 × 1080. Select the paper airplane to inspect its folding animation, orbit the model to see both prints or edit the camera keys. In compatible editors, choose **Enable audio** to hear the original sound effects. Earlier readers can open the silent scene. See the [scene recipe](../scripts/paper-flight/project.mjs) and [local rebuild instructions](paper-flight/README.md#rebuild).
 
 ### Optional synchronized audio
 

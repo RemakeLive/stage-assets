@@ -1,4 +1,5 @@
 import './paper-flight/rig.test.mjs'
+import './paper-flight/score.test.mjs'
 import './costa/harbor/harbor.test.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -217,7 +218,8 @@ test('Paper Flight keeps the editable camera and self-contained animated models 
     assert.notDeepEqual(shot.from, shot.to)
   }
   const models = props.objects.filter(o => o.kind === 'model')
-  assert(models.some(o => o.id.startsWith('fold-left') && o.animation?.enabled))
+  assert.deepEqual(models.map(o => o.id), ['dart', 'studio'])
+  assert(models.every(o => o.animation?.enabled))
   for (const {id, glb, animation} of models) {
     const bytes = Buffer.from(glb, 'base64')
     assert(bytes.length <= 8 * 1024 ** 2, id)
@@ -226,6 +228,16 @@ test('Paper Flight keeps the editable camera and self-contained animated models 
     assert.equal(bytes.readUInt32LE(8), bytes.length)
     const model = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
     for (const buffer of model.buffers) assert(!('uri' in buffer), id)
+    if (id === 'dart') {
+      const art = ['public.png', 'reverse.png']
+      const bin = 28 + bytes.readUInt32LE(12)
+      assert.equal(model.images.length, art.length)
+      for (const [i, image] of model.images.entries()) {
+        const {byteOffset, byteLength} = model.bufferViews[image.bufferView]
+        const expected = await readFile(new URL('./paper-flight/art/' + art[i], import.meta.url))
+        assert(bytes.subarray(bin + byteOffset, bin + byteOffset + byteLength).equals(expected), art[i])
+      }
+    }
     for (const image of model.images ?? []) {
       if (image.uri !== undefined) assert.match(image.uri, /^data:image\/(png|jpeg|webp);base64,/i)
     }

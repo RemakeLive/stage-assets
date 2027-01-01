@@ -1,187 +1,208 @@
-// Paper Flight · physical Foley. Every gesture is bounded by its picture cue.
-// No sample bank, background loop, encoder or browser dependency.
-import { events, sampleRate as rate, totalFrames, sampleAt, smooth } from './score.mjs'
-const { PI, sin, cos, sqrt, exp, round, abs, max, min, tanh } = Math
-const length = sampleAt(totalFrames),
-  full = 2 ** 23 - 1
-const array = (n) => new Float64Array(n)
-const stereo = () => [array(length), array(length)]
-const ease = (x) => smooth(max(0, min(1, x)))
+// Dry paper, moving air, and a very short diffuse return from the sheet.
+// Every texture comes from a fresh distribution of small, irregular slips.
+// The only clock is the frame score. No recordings, oscillators or backing bed.
+import { events, totalFrames, sampleRate as rate, sampleAt } from './score.mjs'
+const { abs, sqrt, exp, max, min, round, floor } = Math
+const samples = sampleAt(totalFrames),
+  frame = sampleAt(1),
+  full = 8388607
+const vector = (n) => new Float64Array(n)
+const stereo = (n) => [vector(n), vector(n)]
+const clamp = (x) => min(1, max(0, x))
+const ease = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x))
 const bell = (x) => exp(-x * x)
-function generator(name) {
-  let seed = 5381
-  for (const c of name) seed = Math.imul(seed, 33) ^ c.charCodeAt(0)
+function stream(key) {
+  let s = 4711
+  for (const char of key) s = Math.imul(16777619, s ^ char.charCodeAt(0))
   return () => {
-    seed ^= seed << 13
-    seed ^= seed >>> 17
-    seed ^= seed << 5
-    return (seed >>> 0) / 4294967296
+    s = (s + 0x6d2b79f5) | 0
+    let x = Math.imul(s ^ (s >>> 15), s | 1)
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61)
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296
   }
 }
-// Damped modes with matched bandwidth compensation. Centre frequencies move
-// with the bend. Two poles after each mode keep fibre noise soft above 5 kHz.
-function mode(hz, q) {
-  let x = 0,
-    y = 0,
-    u = 0,
-    v = 0,
-    a,
-    b,
-    c,
-    l = 0,
-    r = 0
-  const limit = 1 - exp((-2 * PI * min(5400, hz * 2.6)) / rate)
-  return (drive, i, warp = 1) => {
-    if (!(i & 31)) {
-      const w = (hz * warp * 2 * PI) / rate,
-        k = sin(w) / (2 * q)
-      a = sqrt(k / (1 + k))
-      b = (2 * cos(w)) / (1 + k)
-      c = (k - 1) / (1 + k)
-    }
-    const next = a * (drive - y) + b * u + c * v
-    y = x
-    x = drive
-    v = u
-    u = next
-    l += limit * (next - l)
-    r += limit * (l - r)
-    return r
+// A grain is the pressure gradient of a rounded displacement. Its two
+// halves cancel at DC. Different widths give a broad, non-ringing texture.
+const grains = Array.from({ length: 100 }, (_, j) => {
+  const w = (rate / (2 * Math.PI * 5600)) * 2 ** (j / 16),
+    r = Math.ceil(4 * w)
+  return Float64Array.from({ length: 2 * r + 1 }, (_, k) => {
+    const x = (k - r) / w
+    return x * exp(-0.5 * x * x)
+  })
+})
+function surface(n, rng, low, high, overlap) {
+  const a = vector(n)
+  const count = round((n * overlap * Math.sqrt(low * high) * 2 * Math.PI) / rate)
+  let power = 0
+  for (let j = 0; j < count; j++) {
+    const bin = round(16 * Math.log2(5600 / (low * (high / low) ** rng())))
+    const stamp = grains[bin],
+      start = floor(rng() * n) - (stamp.length >> 1)
+    const force = (rng() - 0.5) * (0.5 + rng())
+    for (let k = max(0, -start); k < min(stamp.length, n - start); k++) a[start + k] += stamp[k] * force
   }
+  for (const x of a) power += x * x
+  const gain = sqrt(n / power)
+  for (let i = 0; i < n; i++) a[i] *= gain
+  return a
 }
-// A field of overlapping micro-bends. Each fibre lets go at a different
-// load. Bell-shaped forces excite the surface without digital edges.
-function fibres(n, random) {
-  const a = array(n)
-  for (let i = 0; i < n; i += round(rate * (0.002 + 0.023 * random() ** 2))) {
-    const w = rate * (0.0018 + 0.0055 * random()),
-      strength = 0.25 + random() ** 3
-    for (let j = max(0, i - round(3 * w)); j < min(n, i + 3 * w); j++) a[j] += strength * bell((i - j) / w)
+// Neighbouring fibres yield in groups. Large slips are rarer and longer
+// than the soft friction that keeps the quieter parts of a fold connected.
+function grainLoad(n, rng) {
+  const a = vector(n)
+  for (let i = 0; i < n; i += round(rate * (0.001 + 0.024 * rng() ** 2))) {
+    const size = rng() ** 3,
+      w = rate * (0.0013 + 0.009 * size + 0.006 * rng())
+    for (let k = max(0, i - round(3 * w)); k < min(n, i + 3 * w); k++)
+      a[k] += (0.14 + size) * bell((k - i) / w)
   }
   return a
 }
-// Relative materials, footprint of the pressure accent and stereo spread.
-//             stock   air  body    attack    decay    width
-const materials = {
-  lift: [0.98, 0.32, 0.37, 0.065, 0.119, 0.23],
-  crease: [0.98, 0.12, 0.53, 0.011, 0.04, 0.13],
-  flight: [0.3, 0.96, 0.46, 0.081, 0.116, 0.47],
-  pass: [0.15, 0.98, 0.67, 0.104, 0.155, 0.57],
-  trace: [0.74, 0.23, 0.14, 0.042, 0.079, 0.3],
-  land: [0.85, 0.14, 0.82, 0.016, 0.056, 0.16],
-  letter: [0.52, 0.08, 0.43, 0.012, 0.029, 0.08],
-  release: [0.92, 0.6, 0.37, 0.055, 0.109, 0.37],
+// Relative paper skin, air, body scatter, perspective and close-mic RMS.
+const material = {
+  lift: [0.92, 0.32, 0.36, 0.23, 0.208],
+  crease: [1, 0.085, 0.33, 0.12, 0.258],
+  spread: [0.94, 0.32, 0.43, 0.24, 0.212],
+  flight: [0.19, 1, 0.28, 0.56, 0.148],
+  land: [0.91, 0.34, 0.47, 0.23, 0.218],
+  release: [0.98, 0.26, 0.34, 0.2, 0.237],
+  settle: [0.91, 0.24, 0.36, 0.14, 0.188],
 }
-function gesture({ name, kind, start, peak, end, pan, gain }, buses) {
-  const [stock, wind, weight, rise, decay, width] = materials[kind]
-  const random = generator(name)
-  const base = sampleAt(start),
-    n = sampleAt(end) - base,
-    center = sampleAt(peak) - base
-  const contact = ['crease', 'land', 'letter'].includes(kind)
-  const rush = kind === 'pass',
-    etch = kind === 'trace',
-    fold = kind === 'crease'
-  const bright = name === 'light',
-    size = 0.88 + 0.24 * random() + (kind === 'letter' ? 0.29 : 0)
-  const grain = fibres(n, random),
-    bend = mode(368, 2.3),
-    scuff = mode(960, 1.1),
-    tip = mode(2740, 1.35)
-  const tooth = mode(4320, 1.6)
-  const lip = mode(1060, 1.05),
-    air = mode(302, 0.92),
-    buffet = mode(158, 1.27)
-  const hollow = mode(87, 2.3),
-    wood = mode(194, 3.2),
-    speckle = mode(33, 0.9)
-  const draft = mode(455, 0.85),
-    over = mode(1690, 1.1)
-  const wet = [array(n), array(n), array(n)]
-  const left = round(rate * (0.008 + 0.005 * random())),
-    right = round(rate * (0.014 + 0.005 * random()))
-  const side = pan < 0 ? -1 : 1,
-    rumble = [0, 0, 0]
-  const scale = gain * (kind === 'letter' ? 0.89 : etch ? 0.78 : 1)
-  for (let i = 0; i < n; i++) {
-    const t = (i - center) / rate,
-      u = (i - center) / (i < center ? center : n - center)
-    const motion = (1 - u * u) ** 3
-    const focus = bell(t / (t < 0 ? rise : decay))
-    const force = bell(t / (t < 0 ? 0.008 : 0.016))
-    const a = (random() - 0.5) * 3.464,
-      b = (random() - 0.5) * 3.464
-    const texture = tanh(0.62 * grain[i])
-    const rough = tanh(speckle(a, i))
-    const depth = rush ? (bright ? ease(0.55 + u * 1.6) : 1 - ease(0.6 + u * 1.8)) : 1
-    const pitch = size * (1.04 - (rush ? 0.39 : 0.18) * u + 0.058 * rough)
-    const rub =
-      0.55 * bend(a, i, pitch) +
-      0.58 * scuff(b, i, pitch) +
-      (0.25 + 0.31 * texture) * tip(a, i, pitch) +
-      (0.05 + 0.25 * texture + (etch ? 0.14 : 0)) * tooth(b, i, pitch)
-    // The pen brushes the surface in three passes. The centre pass leads.
-    const contactFriction = (0.36 - 0.25 * ease(0.5 + t * 24)) * motion
-    const nib = etch ? 0.47 + 0.44 * bell((u + 0.49) / 0.16) + 0.32 * bell((u - 0.47) / 0.15) : 1
-    const unfolding =
-      kind === 'release' ? 0.75 + 0.35 * bell((u + 0.32) / 0.11) + 0.33 * bell((u - 0.25) / 0.09) : 1
-    const tension =
-      motion * unfolding * (contact ? contactFriction + (fold ? 0.39 : 0.17) * bell(t / 0.105) : 0.63 * nib)
-    const paper =
-      stock *
-      rub *
-      ((0.6 + 0.85 * texture) * tension +
-        (0.5 + 0.42 * texture) * focus +
-        (contact ? (0.5 + 0.2 * texture) * force : 0))
-    const edge = lip(b, i, pitch) * (0.1 + 0.21 * depth)
-    const trail = air(a, i, pitch) * (0.39 + 0.28 * depth) + 0.57 * buffet(b, i, pitch) + edge
-    const pressure = motion * (0.53 + 0.07 * rough) + 0.47 * focus
-    const wings = wind * trail * pressure * (rush ? 0.82 + 0.23 * depth : 1)
-    // A low, irregular displacement of the sheet and soft table. The short
-    // pressure wave decays faster than the body, without a sustained pitch.
-    const load = 0.83 * hollow(b, i, pitch) + 0.43 * wood(a, i, pitch)
-    const resonance =
-      weight *
-      (load * ((contact ? 0.12 : 0.47) * motion + 0.63 * focus) +
-        (contact ? 0.84 : 0.21) *
-          sin(2 * PI * size * (124 * t - 270 * t * t)) *
-          bell(t / (t < 0 ? 0.006 : 0.018)))
-    const diffuse =
-      width *
-      ((0.64 * draft(a, i, pitch) + 0.28 * over(b, i, pitch)) *
-        (contact ? 0.12 * motion + 0.58 * focus : pressure))
-    const p = max(-0.96, min(0.96, pan + 0.56 * side * width * u))
-    const dry = [paper, wings, resonance]
-    const meet = contact ? 1 : 0.94 + 0.49 * bell(t / 0.013)
-    // Air builds more rapidly before the maximum wing velocity.
-    const gust = kind === 'flight' ? 0.73 + 0.27 * ease((t + 0.024) / 0.02) + 0.085 * rough * ease(t * 12) : 1
-    // Early lateral reflections follow the moving source. The centre stays
-    // stable in mono. The envelope closes before the next breath.
-    const gate = ease(i / (0.035 * rate)) * ease((n - 1 - i) / (0.056 * rate))
-    for (let channel = 0; channel < 3; channel++) {
-      const v = wet[channel],
-        bus = buses[channel]
-      rumble[channel] += 0.0041 * (dry[channel] - rumble[channel])
-      const drySignal = dry[channel] - rumble[channel]
-      v[i] = drySignal
-      const near = channel === 2 ? 0.33 : 1
-      const spread = diffuse * (channel === 0 ? stock : channel === 1 ? wind : 0.06 * weight)
-      const amp = gate * scale * meet * gust
-      const g = p * near
-      bus[0][base + i] +=
-        amp *
-        (sqrt(1 - g) * (drySignal + spread) + 0.117 * (v[i - left] ?? 0) - 0.059 * (v[i - 2 * right] ?? 0))
-      bus[1][base + i] +=
-        amp *
-        (sqrt(1 + g) * (drySignal - spread) + 0.129 * (v[i - right] ?? 0) - 0.055 * (v[i - 2 * left] ?? 0))
-    }
+function textures(event, n) {
+  const { kind, name } = event,
+    rng = stream(name)
+  const pitch = 0.9 + 0.21 * rng()
+  const field = (lo, hi, d) => surface(n, rng, lo * pitch, hi * pitch, d)
+  return {
+    fibre: field(950, 2420, 1.55),
+    dust: field(2120, 4720, 0.83),
+    sheet: field(330, 880, 2.46),
+    air: field(142, 620, 3.55),
+    edge: field(490, 1190, 2.57),
+    body: field(94, 328, 3.52),
+    cross: field(305, kind === 'flight' ? 805 : 1930, 2.22),
+    grip: grainLoad(n, rng),
+    haze: grainLoad(n, rng),
+    flex: 0.76 + 0.53 * rng(),
+    shear: 0.74 + 0.48 * rng(),
+    depth: 0.87 + 0.21 * rng(),
   }
 }
-function wav([l, r]) {
-  const bytes = length * 6,
-    b = Buffer.alloc(bytes + 44)
+function imprint(event, field, offset) {
+  const { start, end, peak, pan, name, kind } = event
+  const [skin, wind, scatter, width] = material[kind]
+  const { fibre, dust, sheet, air, edge, body, cross, grip, haze, flex, shear, depth } = field
+  const length = sampleAt(end - start),
+    at = sampleAt(peak - start)
+  const fold = kind === 'crease',
+    opening = kind === 'release',
+    fly = kind === 'flight'
+  const sliding = kind === 'land' || kind === 'settle',
+    pass = name === 'pass'
+  const near = round(rate * 0.0063 * depth),
+    far = round(rate * 0.0148 * depth)
+  const paper = stereo(length),
+    wings = stereo(length),
+    resonance = stereo(length)
+  const reflected = vector(length)
+  const direction = pan < 0 ? -1 : 1
+  let soft = 0
+  for (let i = 0; i < length; i++) {
+    const j = i + offset,
+      t = (i - at) / rate,
+      u = (i - at) / (i < at ? at : length - at),
+      distance = abs(u)
+    const v = ease(1 - distance)
+    const hold = bell(t / (flex * (t < 0 ? 0.019 : 0.032)))
+    const glide = bell(t / (shear * (t < 0 ? 0.107 : 0.148)))
+    const slip = Math.min(1.5, grip[j]),
+      flow = Math.min(1.5, haze[j])
+    // The corner is drawn forward, then pinched. Opening releases the
+    // stress first and carries more of the rub on the way back.
+    const travel = fold
+      ? 0.67 - 0.56 * ease(0.5 + t * 15)
+      : opening
+        ? 0.22 + 0.53 * ease(0.5 + t * 9)
+        : 0.73
+    const roll = fold ? 0.27 * glide + 0.51 * hold : opening ? 0.34 * glide + 0.28 * hold : 0.32 * glide
+    const moving = v ** 1.53
+    const load = (moving * travel + roll) * (0.7 + 0.47 * slip)
+    const contact = (0.57 + 0.12 * flow) * sheet[j] + (0.4 + 0.26 * slip) * fibre[j]
+    const flecks = dust[j] * (0.068 + 0.24 * slip) * (sliding ? 0.67 : 1)
+    const surface = skin * load * (contact + flecks)
+    const speed = pass ? v ** 2.4 : moving
+    const stream = wind * (0.65 * speed + 0.37 * glide) * (0.82 + 0.2 * flow)
+    const breeze = stream * (0.84 * air[j] + (0.26 - 0.12 * u) * edge[j])
+    // A short diffuse return carries the low part of the same gesture.
+    // The motion never excites a pitched or sustained resonator.
+    const echo = scatter * (0.52 * moving + 0.37 * glide + 0.12 * hold) * body[j]
+    soft += 0.094 * (surface + 0.37 * breeze - soft)
+    reflected[i] = soft
+    const panDrift = direction * (fly ? 0.57 : 0.16) * u
+    const p = max(-0.95, min(0.95, pan + panDrift))
+    const left = sqrt(1 - p),
+      right = sqrt(1 + p)
+    const spread = width * cross[j]
+    const gate = ease(i / (rate * 0.03)) * ease((length - 1 - i) / (rate * 0.04))
+    paper[0][i] = gate * left * (surface + spread * skin * load)
+    paper[1][i] = gate * right * (surface - spread * skin * load)
+    wings[0][i] = gate * left * (breeze + spread * stream)
+    wings[1][i] = gate * right * (breeze - spread * stream)
+    resonance[0][i] =
+      gate * (echo + 0.26 * (reflected[i - near] ?? 0) - 0.145 * (reflected[i - 2 * far] ?? 0))
+    resonance[1][i] =
+      gate * (echo + 0.24 * (reflected[i - far] ?? 0) - 0.135 * (reflected[i - 3 * near] ?? 0))
+  }
+  return [paper, wings, resonance]
+}
+// Slide the natural slip pattern underneath a fixed gesture until a strong
+// patch coincides with the designed pressure maximum. Avoid adding a hit.
+function place(event, targets) {
+  const { start, peak, end, kind, gain } = event
+  if (!(start >= 0 && start < peak && peak < end && end <= totalFrames && material[kind] && gain >= 0))
+    throw Error('Check the sound cue ' + event.name)
+  const length = sampleAt(end - start),
+    center = sampleAt(peak - start)
+  const parts = 48,
+    span = sampleAt(2),
+    field = textures(event, length + parts * span)
+  let best
+  for (let offset = 0; offset < parts * span; offset += span) {
+    const tracks = imprint(event, field, offset)
+    let here = 0,
+      elsewhere = 0,
+      high = 0
+    for (let m = -center; m < length - center; m += frame) {
+      let sum = 0
+      for (let i = max(0, center + m - frame / 2); i < min(length, center + m + frame / 2); i++) {
+        for (let c = 0; c < 2; c++) {
+          const a = tracks[0][c][i] + tracks[1][c][i] + tracks[2][c][i]
+          sum += a * a
+          high = max(high, abs(a))
+        }
+      }
+      if (m === 0) here = sum
+      else elsewhere = max(elsewhere, sum)
+    }
+    const score = here / elsewhere,
+      rms = sqrt(here / (2 * frame))
+    if (!best || score > best.score) best = { tracks, score, rms }
+    if (score > 1.23 && high / rms < 4.05) break
+  }
+  const level = (material[kind][4] * gain) / best.rms
+  for (let k = 0; k < targets.length; k++)
+    for (let ch = 0; ch < 2; ch++) {
+      const dest = targets[k][ch],
+        source = best.tracks[k][ch]
+      for (let i = 0; i < length; i++) dest[sampleAt(start) + i] += source[i] * level
+    }
+}
+function wave(stereo) {
+  const size = samples * 6,
+    b = Buffer.alloc(44 + size)
   b.write('RIFF')
-  b.writeUInt32LE(bytes + 36, 4)
+  b.writeUInt32LE(36 + size, 4)
   b.write('WAVEfmt ', 8)
   b.writeUInt32LE(16, 16)
   b.writeUInt16LE(1, 20)
@@ -191,34 +212,30 @@ function wav([l, r]) {
   b.writeUInt16LE(6, 32)
   b.writeUInt16LE(24, 34)
   b.write('data', 36)
-  b.writeUInt32LE(bytes, 40)
-  for (let i = 0; i < length; i++) {
-    b.writeIntLE(l[i], 44 + 6 * i, 3)
-    b.writeIntLE(r[i], 47 + 6 * i, 3)
-  }
+  b.writeUInt32LE(size, 40)
+  for (let i = 0; i < samples; i++)
+    for (let ch = 0; ch < 2; ch++) b.writeIntLE(stereo[ch][i], 44 + i * 6 + ch * 3, 3)
   return b
 }
 export function foley() {
-  const paper = stereo(),
-    wings = stereo(),
-    resonance = stereo(),
-    mix = stereo()
-  const buses = [paper, wings, resonance]
-  for (const event of events) gesture(event, buses)
-  // The three integer stems reconstruct the master exactly. Stereo-linked
-  // soft headroom preserves the pan of large pressure changes.
-  const gain = 0.304
-  for (let i = 0; i < length; i++) {
-    const h =
-      gain *
-      max(abs(paper[0][i] + wings[0][i] + resonance[0][i]), abs(paper[1][i] + wings[1][i] + resonance[1][i]))
-    const factor = gain * full * (h > 0.44 ? (0.44 + 0.247 * tanh((h - 0.44) / 0.247)) / h : 1)
-    for (const bus of buses)
-      for (let c = 0; c < 2; c++) {
-        const v = round(bus[c][i] * factor)
-        bus[c][i] = v
-        mix[c][i] += v
+  const buses = [stereo(samples), stereo(samples), stereo(samples)]
+  for (const e of events) place(e, buses)
+  const mix = stereo(samples)
+  let peak = 0
+  for (let ch = 0; ch < 2; ch++)
+    for (let i = 0; i < samples; i++) {
+      const a = buses[0][ch][i],
+        b = buses[1][ch][i],
+        c = buses[2][ch][i]
+      peak = max(peak, abs(a), abs(b), abs(c), abs(a + b + c))
+    }
+  const master = full * min(1, 0.686 / peak)
+  for (let ch = 0; ch < 2; ch++)
+    for (let i = 0; i < samples; i++)
+      for (const bus of buses) {
+        const q = round(master * bus[ch][i])
+        mix[ch][i] += q
+        bus[ch][i] = q
       }
-  }
-  return { paper: wav(paper), wings: wav(wings), resonance: wav(resonance), mix: wav(mix) }
+  return { paper: wave(buses[0]), wings: wave(buses[1]), resonance: wave(buses[2]), mix: wave(mix) }
 }

@@ -1,15 +1,12 @@
 import { readFileSync } from 'node:fs'
-import { wing } from './sheet.mjs'
-import { wake } from './traces.mjs'
-import { atelier } from './atelier.mjs'
-import { negative } from './negative.mjs'
-import { shots } from './motion.mjs'
+import { dart } from './dart.mjs'
+import { floor } from './light.mjs'
+import { shots } from './flight.mjs'
 import { durationMs } from './score.mjs'
-import { shade, title } from './studio.mjs'
 const file = (name) => readFileSync(new URL(name, import.meta.url))
 const notice = file('Vize-LICENSE').toString()
 const adapter = JSON.parse(file('../../sdk/shared/stage-adapter.json'))
-export function makeFlight(print = file('art/poster.png')) {
+export function makeFlight(print = file('art/public.png')) {
   const objects = []
   function add(id, name, glb, animated = true) {
     const item = {
@@ -24,27 +21,22 @@ export function makeFlight(print = file('art/poster.png')) {
     if (animated) item.animation = { enabled: true, clip: 0, rate: 1, phaseMs: 0, loop: true }
     objects.push(item)
   }
-  add('fold-left', '01 · Broad wing', wing(-1, print, notice))
-  add('fold-right', '02 · Tapered wing', wing(1, print, notice))
-  add('flow', '03 · Ink traces', wake(notice))
-  add('iris', '04 · Negative and fan', negative(notice))
-  add('wordmark', '05 · Vize', title(file('art/glyphs.png')))
-  add('shade', '06 · Soft shadow', shade(file('art/soft.png')))
-  add('atelier', '07 · Rolled paper backdrop', atelier())
-  const background = '#f3f0e8'
+  add('dart', '01 · Paper airplane', dart(print, file('art/reverse.png'), notice))
+  add('studio', '02 · Daylight', floor())
+  const background = '#d6d0c5'
   const props = {
     actors: [],
     objects,
     shots,
-    lighting: { exposure: 1, fill: 1.12 },
+    lighting: { exposure: 1, fill: 1.02 },
     atmosphere: {
       floor: false,
       sky: background,
       horizon: background,
       fogColor: background,
-      fogNear: 90,
-      fogFar: 150,
-      sunPower: 2.9,
+      fogNear: 24,
+      fogFar: 54,
+      sunPower: 1.3,
       sunColor: '#fffbf4',
     },
   }
