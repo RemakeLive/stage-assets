@@ -74,9 +74,24 @@ test('the tour directory reconstructs every verified portable project, including
   assert.equal(new Set([...projects.map(p => p.id), ...index.projects.filter(p => p.editor === 'stage-2d')
     .map(p => p.id)]).size, projects.length + index.projects.length - legacy.length)
   assert.equal(projects.filter(row => row.tour).length, catalog.projects.length)
-  for (const {credits, tour, layerName, ...row} of projects.filter(p => !p.format)) {
+  for (const {credits, tour, layerName, outdoors, ...row} of projects.filter(p => !p.format)) {
     assert.deepEqual(row, legacy.find(item => item.id === row.id))
     assert(credits.characters.license.startsWith('MIT License'))
+    const data = JSON.parse(gunzipSync(await load(row.file)))
+    const harbor = row.id === 'costa'
+    assert.equal(outdoors.version, 1)
+    assert.equal(outdoors.cycleMs, row.duration)
+    assert.equal(outdoors.water.reflection, 'planar')
+    assert.equal(outdoors.water.object, harbor ? 'costa-bay' : 'planting-0')
+    assert.equal(outdoors.water.material, harbor ? 'material:0' : 'material:6')
+    assert.deepEqual(outdoors.dome, harbor ? {object:'costa-bay',material:'material:8'} : undefined)
+    const model = data.props.objects.find(o => o.id === outdoors.water.object)
+    const bytes = Buffer.from(model.glb, 'base64')
+    const doc = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)))
+    const root = doc.nodes[doc.scenes[doc.scene ?? 0].nodes[0]]
+    assert(Math.abs(root.matrix[13] + (harbor ? 0 : -.18) - outdoors.water.level) < 1e-5)
+    assert.equal(doc.materials[harbor ? 0 : 6].name, harbor ? 'Turquoise bay' : 'Jade pond')
+    if (harbor) assert.equal(doc.materials[8].name, 'Harbor sky')
   }
   for (const tour of catalog.projects) {
     const id = tour.id === 'hanami-light-tour' ? 'hanami' : tour.id

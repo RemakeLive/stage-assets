@@ -69,6 +69,8 @@ Share at most 16 files per project. Among identical gallery models of at least 1
 
 ### Add a tour
 
+The supplemental row can include a version 1 `outdoors` setting. Apply it to the selected scene's base `props.atmosphere.outdoors` before validating the resulting scene. Never overwrite an authored setting. The Costa harbor, cherry blossom walk and pond use checked GLB material slots for planar reflections. Costa also hides its painted dome. The original v1 downloads and their digests remain available to earlier readers.
+
 Add a reviewed portable project to the existing [download generators](../scripts/downloads.mjs) and update the catalog with its stable ID, name, duration, camera shot count, file, byte length and digest. Use a single looping Characters layer with embedded models. Provide a WebP at `public/assets/<file-stem>.webp` up to 512 KiB. Variant names can share a parent image. The publisher also checks the medium preview when the original is too large. Run the production build and API checks above. The tests compare the directory IDs with the independent catalog and reconstruct every project, including reusable models, camera keys, object tracks and grades.
 
 ## Refresh thumbnails

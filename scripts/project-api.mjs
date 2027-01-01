@@ -6,6 +6,7 @@ import {readFile, writeFile, mkdir} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {attribution, compactTour} from './tour-api.mjs'
+import {catalogOutdoors, garden, harbor} from './catalog-outdoors.mjs'
 
 const root = new URL('../', import.meta.url)
 const dest = new URL('dist/api/v1/', root)
@@ -81,6 +82,7 @@ async function publish() {
       id:'costa', title:{en:'Costa · Paseo del Sol',es:'Costa · Paseo del Sol'},
       description:{en:'Walk the avenue, then explore a villa and a penthouse.',es:'Recorre la avenida y entra en una villa y un ático.'},
       image:'docs/costa/harbor.webp',
+      climate:harbor,
       data:await readFile(new URL('dist/assets/costa-harbor.stage.json', root)),
       expected:'415253c4f1152b0c3004c9e74e9fb90683b02ec8396e0a65f3f18333d59a2c8c',
     },
@@ -88,12 +90,14 @@ async function publish() {
       id:'hanami', title:{en:'Hanami · Cherry blossoms',es:'Hanami · Cerezos en flor'},
       description:{en:'Cross the garden bridge beneath falling petals.',es:'Cruza el puente del jardín bajo una lluvia de pétalos.'},
       image:'public/assets/hanami-park.webp', data, catalog:light,
+      climate:garden,
       expected:light.sha256,
     },
     {
       id:'hanami-pond', title:{en:'Hanami · Koi pond',es:'Hanami · Estanque de koi'},
       description:{en:'Follow ten swimming fish in a spring garden.',es:'Sigue a diez peces en un jardín de primavera.'},
       image:'docs/hanami/pond.webp', data:pond,
+      climate:garden,
       expected:'19220d7fa7ea5d3c0470887027033f656b8c0773c3398285675e712a7c4a72e1',
     },
   ]
@@ -104,7 +108,9 @@ async function publish() {
   for (const row of entries) {
     const {entry, credits, layerName} = await save(row, dest, await readFile(new URL(row.image, root)))
     legacy.push(entry)
-    projects.push({...entry, credits, layerName, tour:row.catalog && identity(row.catalog)})
+    const [scene] = JSON.parse(row.data).scenes
+    const outdoors = row.climate && catalogOutdoors({duration:scene.duration, props:scene.layers[0].props}, row.climate)
+    projects.push({...entry, credits, layerName, outdoors, tour:row.catalog && identity(row.catalog)})
   }
   await manifest(dest, 'projects.json', 1, legacy)
   const represented = new Set(projects.flatMap(row => row.tour ? [row.tour.id] : []))
