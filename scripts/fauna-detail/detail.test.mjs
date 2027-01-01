@@ -63,6 +63,10 @@ function check(glb,entry){
     for(const p of json.meshes[node.mesh]?.primitives??[]){
       const a=p.attributes,m=json.materials[p.material]
       const positions=accessor(json,bin,a.POSITION),normals=accessor(json,bin,a.NORMAL)
+      if(a.COLOR_0!=null){
+        const color=accessor(json,bin,a.COLOR_0)
+        assert.ok(color.every(x=>x>=0&&x<=1))
+      }
       const indices=accessor(json,bin,p.indices)
       assert.ok(indices.every(i=>3*i<positions.length))
       assert.equal(indices.length%3,0)
@@ -105,6 +109,10 @@ for(const [i,specimen] of specimens.entries()){
   }
 }
 test('recipe controls are explicit, bounded and editable',async()=>{
+  for(const coat of ['#ffffff','#ff6600']){
+    const {entry,glb}=await generate({species:'horse',lod:'compact',coat})
+    check(glb,{...entry,model:'Custom horse '+coat})
+  }
   const recipe={species:'horse',lod:'compact',coat:'#864830',blaze:false,girth:.94,seed:42}
   const {entry}=await generate(recipe)
   assert.notEqual(entry.sha256,manifest[1].compact.sha256)

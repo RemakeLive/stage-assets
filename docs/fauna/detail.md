@@ -52,7 +52,7 @@ The 336-entry source catalog is unchanged. Vite joins it with the five reviewed 
 
 ## Verification and image production
 
-Run from the repository root. For the last two browser tests, point the URLs at a running gallery and the Spanish Stage scene editor respectively. The optional validator installs under a disposable directory. The turntable encoder needs FFmpeg with H.264 support.
+Run from the repository root. Point the browser tests at a running asset gallery and a Spanish Stage editor. Use the final command for a Stage version that opens with the project gallery. Use the preceding Stage command for the older editor with a blank scene picker. The optional validator installs under a disposable directory. The turntable encoder needs FFmpeg with H.264 support.
 
 ```sh
 bun run test
@@ -67,6 +67,7 @@ node scripts/fauna-detail/sheets.mjs
 node scripts/fauna-detail/turntable.mjs
 CATALOG_URL=http://127.0.0.1:4191/ node scripts/fauna-detail/browser-test.mjs
 STAGE_URL='http://127.0.0.1:4187/?view=scene' node scripts/fauna-detail/stage-test.mjs
+STAGE_URL=http://127.0.0.1:4262/ node scripts/fauna-detail/stage-test.mjs --gallery
 ```
 
 The review pipeline reloads the GLBs with Three.js GLTFLoader in Chromium. It writes the WebP thumbnails to `public/assets`, with full review stills and a silent 25-second orbit reel under `test-results/detail`. Browser versions may produce slightly different pixels. The binary reproducibility gate covers the GLBs. The packer verifies all files after extracting the generated ZIP.

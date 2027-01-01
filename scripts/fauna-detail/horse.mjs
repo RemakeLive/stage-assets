@@ -236,7 +236,8 @@ export function build({seed=17,lod='hero',coat='#91472a',girth=1,blaze=true}={})
       const k=p.length/3
       for(const i of g.index.array)index.push(i+k)
       for(const [array,key] of [[p,'position'],[n,'normal'],[uv,'uv'],[c,'color']])
-        for(const v of g.attributes[key].array)array.push(v)
+        // Highlights can push saturated custom coats above the glTF RGB limit.
+        for(const v of g.attributes[key].array)array.push(key==='color'?clamp(v):v)
     }
     const geom=geometry(p,index,uv,c)
     geom.setAttribute('normal',new T.Float32BufferAttribute(n,3))

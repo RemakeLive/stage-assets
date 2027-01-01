@@ -5,22 +5,42 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {sha256} from '../../sdk/shared/export.mjs'
 const rows=JSON.parse(await readFile('scripts/fauna-detail/manifest.json'))
-const dir='test-results/detail/'
+const gallery=process.argv.includes('--gallery')
+const dir=gallery?'test-results/detail/gallery/':'test-results/detail/'
 await mkdir(dir,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--enable-unsafe-swiftshader']})
 try{
   const p=await browser.newPage({locale:'es-ES',viewport:{width:1440,height:940}})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
+  // Only the scratch scene in this isolated context can be replaced.
+  p.on('dialog',async dialog=>{
+    if(dialog.type()==='confirm'&&dialog.message()==='¿Reemplazar cambios sin guardar?')await dialog.accept()
+    else{errors.push(dialog.message());await dialog.dismiss()}
+  })
   p.setDefaultTimeout(45000)
   await p.goto(process.env.STAGE_URL??'http://127.0.0.1:4187/?view=scene')
   const button=name=>p.getByRole('button',{name,exact:true})
   const ready=()=>p.locator('main[aria-busy="false"]').waitFor()
+  let blank
+  if(gallery){
+    // The newer gallery opens saved projects. Reuse the verified component
+    // from a built document and start every test with an empty scene.
+    const {components}=JSON.parse(await readFile('dist/assets/hanami-light.stage.json'))
+    const project={version:1,name:'Fauna',width:1920,height:1080,background:'#cfe0ea',components,
+      scenes:[{id:'main',start:'load',loop:true,duration:10000,layers:[{id:'characters',
+        component:'Characters',props:{actors:[],objects:[],shots:[{at:0,from:[0,7,17],to:[0,2,0],fov:42}]}}]}]}
+    blank={name:'study.stage.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))}
+    await p.getByLabel('Abrir un proyecto guardado').setInputFiles(blank)
+  }
   await ready()
   await p.context().setOffline(true)
   async function clear(){
-    await button('Ejemplos').click()
-    await button('Escena vacía').click()
+    if(gallery)await p.getByLabel('Abrir documento').setInputFiles(blank)
+    else{
+      await button('Ejemplos').click()
+      await button('Escena vacía').click()
+    }
     await ready()
   }
   async function check(asset){
