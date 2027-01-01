@@ -1,211 +1,99 @@
-import { model, unit } from './glb.mjs'
-import { frames, scale, flight, rot, ease, windowed, mix, rad, folding } from './motion.mjs'
-import { weight, px } from './sheet.mjs'
+import { Quaternion } from 'three'
+import { unit, model } from './glb.mjs'
+import { bank, flight, flap, folding, rot, scale, V } from './motion.mjs'
+import { times, frameAt, cue, ramp, progress } from './score.mjs'
+import { pose } from './sheet.mjs'
 
-function plane(g, id, material, w, h) {
-  g.mesh(
-    id,
-    material,
-    [0, 1, 2, 0, 2, 3],
-    [{ p: [-w, -h, w, -h, w, h, -w, h].flatMap((x, i) => (i % 2 ? [x / 200, 0] : [x / 200])) }],
-    [0, 1, 1, 1, 1, 0, 0, 0],
-  )
-}
-export function cyclorama(texture) {
-  const g = model('Light table')
-  plane(g, g.node('Ivory', null, { translation: [0, 0, -12] }), g.material('Ivory', { texture }), 3100, 1780)
-  return g.finish()
-}
-export function shade(texture) {
-  const g = model('Shadow'),
-    m = g.material('Penumbra', { texture, transparent: true, opacity: 0.36 })
-  const time = frames()
-  for (let i = 0; i < 2; i++) {
-    const n = g.node('Umbra' + i)
-    plane(g, n, m, 1000, 1000)
-    g.animate(n, time, (t) => {
-      const {
-        translation: [x, y, z],
-        scale: [s],
-      } = flight(t)
-      const f = folding(t, 1)
-      const on = 1 - ease(t, 5.55, 6.21) + windowed(t, 13.32, 14.1, 17.21, 17.93) + ease(t, 19.24, 19.9)
-      const a = Math.max(0.0001, on) * s
-      const w = mix(19, 9.4, f) * (1 + z * 0.032)
-      return {
-        translation: [
-          1.35 * x + (i ? 1 : -1) * mix(4, 1.2, f) * s + 0.41,
-          1.25 * y - s * mix(1.5, 1.07, f) - z * 0.24,
-          -9 + i * 0.2,
-        ],
-        scale: [(w * a) / 10, (a * mix(16, 12, f)) / 10, 0.1],
-        rotation: rot(0, 0, -8 + f * 27).toArray(),
-      }
-    })
-  }
-  return g.finish()
-}
+// A softly bent print strip per glyph. Its leading edge touches down on
+// the same integer video frame that drives the corresponding sound.
 export function title(texture) {
-  const g = model('Wordmark', undefined, 20),
-    id = g.node('Logotype')
-  plane(g, id, g.material('Ink', { texture, transparent: true }), 820, 420)
-  g.animate(id, frames(), (t) => {
-    const arrive = ease(t, 17.33, 18.1),
-      depart = ease(t, 19.16, 19.74)
-    return {
-      translation: unit([258 + 230 * (1 - arrive) + 384 * depart, -5 - 110 * (1 - arrive) + 230 * depart, 0]),
-      rotation: rot(75 * (1 - arrive) - 88 * depart, 14 * (1 - arrive), 0).toArray(),
-      scale: scale(Math.max(0.00001, 0.785 * arrive * (1 - depart))),
-    }
-  })
-  return g.finish()
-}
-
-// A negative working drawing on the recto. Rulers and paths are meshes
-// parented to the same turn as the sheet, registered in local print space.
-function drawing(g, root, time) {
-  const ivory = g.material('Porcelain', { color: 0xf7f3ea }),
-    pencil = g.material('Silverpoint', { color: 0x76746b })
-  const p = (x, y) => [(x - Math.tan(15 * rad) * y - px - 65) * 3.56, (90 - y) * 3.56]
-  const o = p(120, 180),
-    a = p(60, 0),
-    b = p(160, 40),
-    c = p(200, 0),
-    d = p(210, 60)
-  let i = 0
-  function line(P, Q, w, start, end, mat = ivory, off = 9.44) {
-    const dx = Q[0] - P[0],
-      dy = Q[1] - P[1],
-      len = Math.hypot(dx, dy)
-    const id = g.node('Rule' + i++, root, { rotation: rot(0, 0, Math.atan2(dy, dx) / rad).toArray() })
-    plane(g, id, mat, len, w)
-    g.animate(id, time, (t) => {
-      const build = ease(t, start, end),
-        erase = ease(t, off, off + 0.53)
+  const g = model('Signature', undefined, 21),
+    material = g.material('Letterpress', { texture, transparent: true })
+  const dividers = [0, 312, 389, 580, 820]
+  for (const [i, letter] of [...'Vize'].entries()) {
+    const n = g.node('Glyph' + letter),
+      a = dividers[i],
+      b = dividers[i + 1]
+    const uv = [],
+      index = [],
+      N = 16
+    const samples = [0, 1].map((curl) => {
+      const p = []
+      for (let j = 0; j <= N; j++) {
+        const v = j / N
+        for (const x of [a, b]) {
+          const y = (v - 0.5) * 420
+          p.push(...unit([x - (a + b) / 2, y + curl * 24 * Math.sin(v * Math.PI), curl * 119 * (1 - v) ** 2]))
+          if (!curl) uv.push((x + 24 + i * 48) / 1012, 1 - v)
+        }
+        const k = j * 2
+        if (!curl && j < N) index.push(k, k + 1, k + 2, k + 2, k + 1, k + 3)
+      }
+      return { p }
+    })
+    g.mesh(n, material, index, samples, uv)
+    const beat = cue[letter]
+    g.animate(n, times, (t) => {
+      const f = frameAt(t),
+        u = ramp(f, beat.peak - 21, beat.peak),
+        v = ramp(f, 1150 - i * 3, 1187 - i * 3)
+      const bend = 1 - u + v
+      const s = 0.79
       return {
         translation: unit([
-          P[0] + (dx * (build + erase)) / 2,
-          P[1] + (dy * (build + erase)) / 2,
-          mat === ivory ? 4 : 2,
+          259 + s * ((a + b) / 2 - 410) + 26 * (1 - u) + 57 * v,
+          -6 - 116 * (1 - u) + 114 * v,
+          64 * bend,
         ]),
-        scale: [Math.max(0.00001, build - erase), Math.max(0.00001, 1 - erase), 1],
+        rotation: rot(27 * (1 - u) - 36 * v, -26 * bend, -8 * bend).toArray(),
+        scale: scale(Math.max(0.000001, s * u * (1 - v))),
+        weights: [bend],
       }
     })
   }
-  for (const [k, [x, y]] of [a, b, d, c, o].entries()) {
-    line([-880, y], [880, y], 1.5, 6.91 + k * 0.07, 7.66 + k * 0.07, pencil, 8.34 + k * 0.095)
-    line(
-      [x - 135 - y * 0.268, -505],
-      [x + 135 - y * 0.268, 505],
-      1.6,
-      7.03 + k * 0.075,
-      7.76 + k * 0.075,
-      pencil,
-      8.57 + k * 0.075,
-    )
-  }
-  for (const [j, [x, y]] of [a, b, o, c, d].entries()) {
-    line([x - 14, y], [x + 14, y], 2.5, 7.18 + j * 0.09, 7.52 + j * 0.09, ivory, 8.54 + j * 0.07)
-    line([x, y - 14], [x, y + 14], 2.5, 7.18 + j * 0.09, 7.52 + j * 0.09, ivory, 8.54 + j * 0.07)
-  }
-  for (const [k, [P, Q]] of [
-    [o, a],
-    [o, c],
-    [a, b],
-    [c, d],
-    [b, o],
-    [d, o],
-  ].entries())
-    line(P, Q, 4, 7.23 + k * 0.108, 7.88 + k * 0.127)
-  for (const [j, [A, B]] of [
-    [b, a],
-    [d, c],
-  ].entries()) {
-    const id = g.node('Stencil' + j, root)
-    const pts = [],
-      indices = [],
-      rows = []
-    for (let r = 0; r <= 9; r++) {
-      const row = []
-      for (let c = 0; c <= 9 - r; c++)
-        row.push(pts.push(o.map((v, k) => v + ((A[k] - v) * r) / 9 + ((B[k] - v) * c) / 9)) - 1)
-      rows.push(row)
-    }
-    for (let i = 0; i < 9; i++)
-      for (let k = 0; k < 9 - i; k++) {
-        indices.push(rows[i][k], rows[i + 1][k], rows[i][k + 1])
-        if (i + k < 8) indices.push(rows[i + 1][k], rows[i + 1][k + 1], rows[i][k + 1])
-      }
-    g.mesh(
-      id,
-      ivory,
-      indices,
-      Array.from({ length: 11 }, (_, m) => {
-        const k = (0.00086 * m) / 10
-        return {
-          p: pts.flatMap(([x, y]) =>
-            unit([k ? Math.sin(x * k) / k : x, y, k ? (Math.cos(x * k) - 1) / k + 6 : 6]),
-          ),
-        }
-      }),
-    )
-    g.animate(id, time, (t) => {
-      const u = Math.max(0.00001, windowed(t, 8.38 + j * 0.18, 9.16 + j * 0.14, 10.56, 10.86))
-      return {
-        weights: weight(Math.sin(Math.PI * ease(t, 9.77, 10.91)), 10),
-        scale: [u, u, 1],
-        translation: unit([(1 - u) * o[0], (1 - u) * o[1], 0]),
-      }
-    })
-  }
+  return g.finish()
 }
 
-export function reverse(notice) {
-  const g = model('Reverse', notice, 20),
-    time = frames(),
-    root = g.node('Page')
-  const front = g.material('Soft black', { color: 0x181816 })
-  const back = g.material('Blank stock', { color: 0xf5f2ea })
-  // Curl a ruled strip on a circular arc. Both faces have a finite offset.
-  const N = 44,
-    M = 10,
-    index = []
-  for (let j = 0; j < N; j++) {
-    const k = 2 * j
-    index.push(k, k + 2, k + 1, k + 1, k + 2, k + 3)
-  }
-  for (const side of [1, -1]) {
-    const samples = []
-    for (let m = 0; m <= M; m++) {
-      const p = []
-      for (let j = 0; j <= N; j++)
-        for (const y of [-600, 600]) {
-          const x = 2110 * (j / N - 0.5),
-            k = (0.00086 * m) / M
-          p.push(...unit([k ? Math.sin(x * k) / k : x, y, k ? (Math.cos(x * k) - 1) / k + side : side]))
-        }
-      samples.push({ p })
+// Project all four moving triangles onto a common receiver. The material
+// is a filtered triangular footprint. Four basis deltas carry the columns
+// of the time-varying 2D projection, including shear and foreshortening.
+function cast(p, root, hinge, depth) {
+  p.multiplyScalar(0.01)
+    .applyQuaternion(new Quaternion(...hinge.rotation))
+    .add(V(...hinge.translation))
+  p.multiplyScalar(root.scale[0])
+    .applyQuaternion(new Quaternion(...root.rotation))
+    .add(V(...root.translation))
+  const d = (23.5 - depth) / (23.5 - p.z)
+  return V((p.x + 0.13 + 0.21 * p.z) * d, (p.y - 0.23 - 0.32 * p.z) * d, depth)
+}
+export function shade(texture) {
+  const g = model('Penumbra')
+  const m = g.material('Soft umber', { texture, opacity: 0.24, transparent: true, both: true })
+  const corners = [
+    [-0.5, -0.5],
+    [1.5, -0.5],
+    [1.5, 1.5],
+    [-0.5, 1.5],
+  ]
+  const samples = [-1, 0, 1, 2, 3].map((k) => ({
+    p: corners.flatMap(([x, y]) => [k === 0 ? x : k === 2 ? y : 0, k === 1 ? x : k === 3 ? y : 0, 0]),
+  }))
+  let i = 0
+  for (const side of [-1, 1])
+    for (const leaf of [false, true]) {
+      const n = g.node('Projection' + i),
+        depth = -4.91 + 0.036 * i++
+      g.mesh(n, m, [0, 1, 2, 0, 2, 3], samples, [0, 0, 1, 0, 1, 1, 0, 1])
+      g.animate(n, times, (t) => {
+        const root = flight(t),
+          hinge = bank(t, side)
+        const point = pose(side, leaf, folding(t, side), (flap(t - 0.077, side) - 0.64 * flap(t, side)) / 33)
+        const p = cast(point(0, 0), root, hinge, depth)
+        const a = cast(point(1, 0), root, hinge, depth).sub(p)
+        const b = cast(point(0, 1), root, hinge, depth).sub(p)
+        return { translation: p.toArray(), weights: [a.x, a.y, b.x, b.y] }
+      })
     }
-    const id = g.node(side === 1 ? 'Obsidian' : 'Stock', root)
-    g.mesh(id, side === 1 ? front : back, side === 1 ? index : [...index].reverse(), samples)
-    g.animate(id, time, (t) => ({ weights: weight(Math.sin(Math.PI * ease(t, 9.77, 10.91)), M) }))
-  }
-  g.animate(root, time, (t) => {
-    const turn = ease(t, 9.77, 10.91),
-      arc = Math.sin(Math.PI * turn)
-    const sweep = ease(t, 6.05, 6.99),
-      slide = ease(t, 12.94, 13.97)
-    const on = windowed(t, 5.65, 6.05, 13.98, 14.28)
-    const z = 21.1 * (1 - ease(t, 7.2, 7.93)) - 5.4 - arc * 5
-    const s = (23.5 - z) / 23.5
-    return {
-      translation: [(1 - sweep) * 26 * s - slide * 24, -slide * 1.4, z],
-      scale: [1, 1 + 1.4 * (1 - ease(t, 6.91, 7.3)), 1].map(
-        (x) => x * Math.max(0.00001, on * s * (1 - 0.21 * arc)),
-      ),
-      rotation: rot(0, 180 * turn, -22 * (1 - ease(t, 6.71, 7.04)) + arc * 12 + slide * 9).toArray(),
-    }
-  })
-  drawing(g, root, time)
   return g.finish()
 }

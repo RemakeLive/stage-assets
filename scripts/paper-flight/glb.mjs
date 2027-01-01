@@ -14,12 +14,16 @@ export function model(name, notice, resetAt) {
     accessors: [],
   }
   const chunks = []
+  const buffers = new Map()
   let length = 0
   function block(data) {
+    const key = data.toString('base64')
+    if (buffers.has(key)) return buffers.get(key)
     const slot = g.bufferViews.push({ buffer: 0, byteOffset: length, byteLength: data.length }) - 1
     const padding = Buffer.alloc(-data.length & 3)
     chunks.push(data, padding)
     length += data.length + padding.length
+    buffers.set(key, slot)
     return slot
   }
   function attr(values, n, indices = false, bounds = false) {
@@ -60,7 +64,7 @@ export function model(name, notice, resetAt) {
         })
         .concat(opacity),
       metallicFactor: 0,
-      roughnessFactor: label === 'Graphite' ? 0.66 : 0.96,
+      roughnessFactor: label === 'Graphite' ? 0.59 : 0.96,
     }
     const m = { name: label, pbrMetallicRoughness: p, doubleSided: both }
     if (texture) {
@@ -79,6 +83,7 @@ export function model(name, notice, resetAt) {
   function mesh(id, material, indices, samples, uv) {
     const base = samples[0]
     const attributes = { POSITION: attr(base.p, 3, false, true) }
+    if (base.color) attributes.COLOR_0 = attr(base.color, 3)
     if (uv) attributes.TEXCOORD_0 = attr(uv, 2)
     if (base.n) attributes.NORMAL = attr(base.n, 3)
     const primitive = { attributes, indices: attr(indices, 1, true), material }
@@ -102,7 +107,7 @@ export function model(name, notice, resetAt) {
     g.nodes[id].mesh = g.meshes.push({ primitives: [primitive] }) - 1
   }
   const inputs = new Map()
-  function track(id, path, times, rows) {
+  function track(id, path, times, rows, interpolation = 'LINEAR') {
     // Hold still periods without adding hundreds of duplicate keys.
     const equal = (a, b) => a.every((x, i) => Math.fround(x) === Math.fround(b[i]))
     const keep = times
@@ -115,7 +120,7 @@ export function model(name, notice, resetAt) {
     if (!inputs.has(key)) inputs.set(key, attr(selected, 1, false, true))
     const values = keep.flatMap((i) => rows[i])
     const output = attr(values, path === 'weights' ? 1 : path === 'rotation' ? 4 : 3)
-    const sampler = clip.samplers.push({ input: inputs.get(key), output }) - 1
+    const sampler = clip.samplers.push({ input: inputs.get(key), output, interpolation }) - 1
     clip.channels.push({ sampler, target: { node: id, path } })
   }
   function animate(id, times, evaluate) {

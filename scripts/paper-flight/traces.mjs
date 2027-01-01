@@ -1,6 +1,7 @@
+import { cue, frameAt, ramp } from './score.mjs'
 import { Quaternion } from 'three'
 import { model, unit } from './glb.mjs'
-import { frames, flight, windowed, ease, rad, bank, V } from './motion.mjs'
+import { frames, flight, windowed, ease, rad, bank, V, flap } from './motion.mjs'
 import { px } from './sheet.mjs'
 
 // Three closed elliptical tubes with rounded tips. Two quadrature shapes
@@ -36,8 +37,8 @@ export function wake(notice) {
           p.push(
             ...unit([
               (width * u - skew * v) * 3.9,
-              -v * 3.9 + bend * 61 * Math.sin(phase),
-              Math.sin(a) * r * 3.9 + bend * 47 * Math.cos(phase),
+              -v * 3.9 + bend * 93 * Math.sin(phase),
+              Math.sin(a) * r * 3.9 + bend * 53 * Math.cos(phase),
             ]),
           )
           if (!basis && j < N) {
@@ -51,12 +52,16 @@ export function wake(notice) {
     })
     g.mesh(id, material, index, samples)
     g.animate(id, time, (t) => {
+      const f = frameAt(t)
       const on =
-        windowed(t, 3.04 + i * 0.094, 3.79 + i * 0.094, 6.19, 6.61) +
-        windowed(t, 12.13 + i * 0.046, 12.65 + i * 0.046, 19.12 - i * 0.055, 19.75 - i * 0.055)
-      const flex = windowed(t, 4.09, 4.91, 6.16, 6.83) + windowed(t, 13.37, 14.74, 17.02, 17.95)
-      const reach = flex * (1.08 + 0.32 * Math.sin(4.17 * t))
-      const phase = t * 6.8
+        ramp(f, cue.draw.start + 4 * i, cue.draw.peak + 5 * i) * (1 - ramp(f, 348, 371)) +
+        ramp(f, 718 + i * 4, 760 + i * 4) *
+          (1 - ramp(f, cue.open.start - 12 + i * 3, cue.open.start + 20 + i * 3))
+      const flex =
+        ramp(f, cue.takeoff.start, 269) * (1 - ramp(f, 338, 370)) +
+        ramp(f, 710, 742) * (1 - ramp(f, 960, cue.touch.peak))
+      const reach = flex * (0.94 + 0.27 * Math.sin(4.17 * t))
+      const phase = t * 5.4 + flap(t, 1) * 0.013
       const width = Math.max(0.00001, ease(on, 0, 0.25))
       // Follow the lift of the tapered wing. The free ends relax downstream.
       const pin = V(-65 * 3.9, -90 * 3.9, 0)

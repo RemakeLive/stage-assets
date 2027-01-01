@@ -42,44 +42,46 @@ export function normals(positions, indices) {
   }
   return out.map((n) => n.normalize())
 }
+export const halfWidth = (425 * 2912) / 1832
 const skew = Math.tan(15 * rad)
 export const px = 120 - 180 * skew
 const mark = (x, y) => V(x - skew * y - px, 180 - y, 0).multiplyScalar(3.9)
 export function pose(side, leaf, f, flex = 0) {
-  const shape = ease(f, 0.05, 0.96),
-    angle = ease(f, 0, 0.98) * Math.PI
+  const shape = ease(f, 0.18, 0.97),
+    angle = Math.PI * (side < 0 ? ease(f, 0, 0.839) : ease(f, 0.254, 1))
   const pivot = V(-65 * 3.9 * shape, mix(-425, -90 * 3.9, shape), 0)
-  const A = V(side * 710, 850).lerp(side < 0 ? mark(60, 0) : mark(210, 60), shape)
+  const A = V(side * halfWidth, 850).lerp(side < 0 ? mark(60, 0) : mark(210, 60), shape)
   const B = V(0, 850).lerp(side < 0 ? mark(160, 40) : mark(200, 0), shape)
   const axis = A.clone().normalize()
   const foot = axis.clone().multiplyScalar(B.dot(axis))
   // Rotate from the real corner's rest radius to its reflected position.
   // The footprint contracts as the rectangular stock becomes the mark.
-  const start = V(side * 710, 0, 0)
+  const start = V(side * halfWidth, 0, 0)
   const foot0 = axis.clone().multiplyScalar(start.dot(axis))
   const d0 = start.clone().sub(foot0),
     d1 = B.clone().sub(foot)
   const corner = foot0.lerp(foot, shape).add(
     d0
       .normalize()
-      .multiplyScalar(mix((710 * 850) / Math.hypot(710, 850), d1.length(), shape))
+      .multiplyScalar(mix((halfWidth * 850) / Math.hypot(halfWidth, 850), d1.length(), shape))
       .applyAxisAngle(axis, -side * angle),
   )
   const direction = leaf ? corner : B
   return (a, b) => {
     const p = pivot.clone().addScaledVector(A, a).addScaledVector(direction, b)
-    const camber = Math.sin(Math.PI * f) * (0.55 + 0.45 * Math.cos(Math.PI * f))
-    const x = p.x / 710,
+    const camber = Math.sin(Math.PI * f) * (0.68 + 0.32 * Math.cos(Math.PI * f))
+    const x = p.x / halfWidth,
       y = p.y / 850
-    p.z += camber * (120 * x * x + 37 * Math.sin(3 * y + 2 * x) + 9 * x)
+    p.z +=
+      camber * (92 * x * x + 42 * Math.sin(3 * y + 2 * x) + 19 * x) + (1 - shape) * (31 * x * x - 13 * x * y)
     // Keep the reverse face above the print after the fold closes.
     if (leaf) {
       // The pin sits on the printed face, not in the middle of the stock.
-      // Closed leaves stack a caliper plus 0.1 px apart at the binding.
-      p.z += 0.72 * (1 - Math.cos(angle)) + b * (1.12 * shape + camber * 42 * Math.sin(Math.PI * (a + b)))
+      // Closed leaves stack one caliper plus clearance apart.
+      p.z += 1.04 * (1 - Math.cos(angle)) + b * (1.12 * shape + camber * 42 * Math.sin(Math.PI * (a + b)))
     }
-    // Both faces evaluate identical torsion on the crease.
-    p.z += flex * (a * a * 68 + 27 * a * b - 9 * b * b + 69 * Math.min(a, b))
+    // The two faces use the same twist at the pin.
+    p.z += flex * (a * a * 104 + 18 * a * b - 13 * b * b + 52 * Math.min(a, b))
     return p
   }
 }
@@ -91,9 +93,9 @@ export function wing(side, art, notice) {
   const g = model('Wing', notice),
     root = g.node('Travel'),
     pivot = g.node('Hinge', root)
-  const front = g.material('Offset print', { texture: art, lit: true, color: 0xf9f7fb })
-  const reverse = g.material('Graphite', { lit: true, color: 0x1d1c1b })
-  const rim = g.material('Cut edge', { color: 0x716d64, both: true })
+  const front = g.material('Offset print', { texture: art, lit: true, color: 0xf8f5fa })
+  const reverse = g.material('Graphite', { lit: true, color: 0x191918 })
+  const rim = g.material('Cut edge', { color: 0x56554f, both: true })
   const time = frames(),
     steps = 26
   g.animate(root, time, flight)
@@ -103,7 +105,7 @@ export function wing(side, art, notice) {
     const base = pose(side, leaf, 0)
     const uv = points.flatMap(([a, b]) => {
       const p = base(a, b)
-      return [0.5 + p.x / 1420, 0.5 - p.y / 850]
+      return [0.5 + p.x / (2 * halfWidth), 0.5 - p.y / 850]
     })
     const edge = []
     for (let i = 0; i < boundary.length; i++) {
@@ -127,7 +129,7 @@ export function wing(side, art, notice) {
           unit(
             p
               .clone()
-              .addScaledVector(ns[j], sign * 0.67)
+              .addScaledVector(ns[j], sign * 0.98)
               .toArray(),
           ),
         )
@@ -156,7 +158,7 @@ export function wing(side, art, notice) {
       )
       g.animate(id, time, (t) => {
         const w = weight(folding(t, side), steps),
-          flex = flap(t - 0.079, side) / 55
+          flex = (flap(t - 0.077, side) - flap(t, side) * 0.64) / 33
         w[steps - 1] -= flex
         return { weights: w.concat(flex) }
       })

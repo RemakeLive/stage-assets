@@ -1,12 +1,15 @@
 // Stage's v1 index carries only visual data. This local export also supports
 // the optional Foley mix without changing the discovery protocol.
 import { mkdirSync, writeFileSync } from 'node:fs'
+import { cueSheet, layerMarkers } from './cue-sheet.mjs'
 import { makeFlight } from './project.mjs'
 const dir = new URL('../../test-results/paper-flight/', import.meta.url)
 mkdirSync(dir, { recursive: true })
 const save = (file, data) => writeFileSync(new URL(file, dir), data)
 const doc = JSON.parse(makeFlight())
 doc.scenes[0].layers[0].props.background = doc.background
+doc.scenes[0].layers[0].markers = layerMarkers()
+save('cues.csv', cueSheet())
 if (process.argv.includes('--foley')) {
   const { foley } = await import('./foley.mjs')
   const buses = foley()

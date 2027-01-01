@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { wing } from './sheet.mjs'
 import { wake } from './traces.mjs'
-import { cyclorama, shade, title, reverse } from './studio.mjs'
+import { atelier } from './atelier.mjs'
+import { negative } from './negative.mjs'
+import { shots } from './motion.mjs'
+import { durationMs } from './score.mjs'
+import { shade, title } from './studio.mjs'
 const file = (name) => readFileSync(new URL(name, import.meta.url))
 const notice = file('Vize-LICENSE').toString()
 const adapter = JSON.parse(file('../../sdk/shared/stage-adapter.json'))
@@ -23,32 +27,10 @@ export function makeFlight(print = file('art/poster.png')) {
   add('fold-left', '01 · Broad wing', wing(-1, print, notice))
   add('fold-right', '02 · Tapered wing', wing(1, print, notice))
   add('flow', '03 · Ink traces', wake(notice))
-  add('proof', '04 · Reverse and construction', reverse(notice))
-  add('wordmark', '05 · Vize', title(file('art/title.png')))
-  add('shade', '06 · Soft shadow', shade(file('art/penumbra.png')))
-  add('table', '07 · Light table', cyclorama(file('art/ivory.png')), false)
-  const shots = [
-    [0, 0, 0, 23.5],
-    [1300, 0, 0, 23.5],
-    [2350, 1.32, 0.47, 23.3],
-    [3900, 0, 0, 23.5],
-    [5180, -0.95, 0.75, 23.7],
-    [6200, 0, 0, 23.5],
-    [10950, 0, 0, 23.5],
-    [13200, 0, 0, 23.5],
-    [15460, 1.9, -1, 23.4],
-    [16660, -1.8, 1.1, 23.65],
-    [17920, 0, 0, 23.5],
-    [19250, 0, 0, 23.5],
-    [20280, -1.33, -0.27, 23.9],
-    [21100, 0, 0, 23.5],
-    [22000, 0, 0, 23.5],
-  ].map(([at, x, y, z]) => ({
-    at,
-    from: [x, y, z],
-    to: [0, 0, 0],
-    fov: (2 * Math.atan(5.4 / 23.5) * 180) / Math.PI,
-  }))
+  add('iris', '04 · Negative and fan', negative(notice))
+  add('wordmark', '05 · Vize', title(file('art/glyphs.png')))
+  add('shade', '06 · Soft shadow', shade(file('art/soft.png')))
+  add('atelier', '07 · Rolled paper backdrop', atelier())
   const background = '#f3f0e8'
   const props = {
     actors: [],
@@ -77,7 +59,7 @@ export function makeFlight(print = file('art/poster.png')) {
     scenes: [
       {
         id: 'main',
-        duration: 22000,
+        duration: durationMs,
         start: 'load',
         loop: true,
         layers: [{ id: 'characters', name: 'Paper Flight', component: 'Characters', props }],

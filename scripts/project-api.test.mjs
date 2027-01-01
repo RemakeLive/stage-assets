@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {gunzipSync, gzipSync} from 'node:zlib'
-import {encodeProject} from './project-api.mjs'
+import {audioReference, encodeProject} from './project-api.mjs'
 import {grade} from './hanami/grade.mjs'
 import {isDeepStrictEqual} from 'node:util'
 
@@ -76,7 +76,8 @@ test('the tour directory reconstructs every verified portable project, including
   assert.equal(new Set([...projects.map(p => p.id), ...index.projects.filter(p => p.editor === 'stage-2d')
     .map(p => p.id)]).size, projects.length + index.projects.length - legacy.length)
   assert.equal(projects.filter(row => row.tour).length, catalog.projects.length)
-  for (const {credits, tour, layerName, outdoors, dimensions, tags, ...row} of projects.filter(p => !p.format)) {
+  assert.deepEqual(projects.filter(p => p.audio).map(p => p.id), ['paper-flight'])
+  for (const {credits, tour, layerName, outdoors, dimensions, tags, audio, ...row} of projects.filter(p => !p.format)) {
     assert.deepEqual(row, legacy.find(item => item.id === row.id))
     assert(credits.characters.license.startsWith('MIT License'))
     const data = JSON.parse(gunzipSync(await load(row.file)))
@@ -85,7 +86,8 @@ test('the tour directory reconstructs every verified portable project, including
       assert.equal(outdoors, undefined)
       assert.equal(tour, undefined)
       assert.equal(layerName, 'Paper Flight')
-      assert.deepEqual(tags.map(t => t.id), ['camera', 'glb', 'model-animation'])
+      assert(audio)
+      assert.deepEqual(tags.map(t => t.id), ['audio', 'camera', 'glb', 'model-animation'])
       continue
     }
     assert(tags.some(tag => tag.id === "reflections"))
@@ -229,6 +231,45 @@ test('Paper Flight keeps the editable camera and self-contained animated models 
     }
     if (animation?.enabled) assert(model.animations?.[animation.clip]?.channels.length, id)
   }
+})
+
+test('only the supplement references the reviewed Paper Flight MP3', async () => {
+  const load = file => readFile(new URL(file, dir))
+  const {projects, sequences} = JSON.parse(await load('../v2/tours.json'))
+  const row = projects.find(p => p.id === 'paper-flight')
+  const source = await load('../../../scripts/paper-flight/art/mix.mp3')
+  assert(source.length <= 352896, 'Paper Flight audio budget exceeded')
+  assert.deepEqual(row.audio, {
+    file:'paper-flight-' + digest(source) + '.mp3', bytes:source.length, sha256:digest(source),
+  })
+  assert((await load('../v2/' + row.audio.file)).equals(source))
+  await assert.rejects(load(row.audio.file), {code:'ENOENT'})
+  for (const file of ['projects.json', '../v2/projects.json']) {
+    const base = JSON.parse(await load(file)).projects.find(p => p.id === row.id)
+    assert(!('audio' in base))
+    assert.equal(base.file, row.file)
+    assert.equal(base.sha256, row.sha256)
+  }
+  assert(!('audio' in JSON.parse(gunzipSync(await load(row.file)))))
+  assert(sequences.every(p => !('audio' in p)))
+})
+
+test('audio publication rejects an unreviewed file, invalid scene, size or MPEG timeline', async () => {
+  const data = await readFile(new URL('./paper-flight/art/mix.mp3', import.meta.url))
+  const scene = {id:'demo', editor:'stage-3d', duration:22000, bytes:1024}
+  const ref = (patch = {}, buffer = data) => audioReference({...scene, ...patch}, buffer, digest(buffer))
+  assert.equal(ref().file, 'demo-' + digest(data) + '.mp3')
+  assert.throws(() => audioReference(scene, data, 'mismatch'), /Unexpected audio revision/)
+  for (const patch of [
+    {id:'../invalid'}, {editor:'stage-2d'}, {format:'models-v2'}, {format:'sequence-v1'},
+    {duration:120001}, {duration:20000}, {bytes:12 * 1024 ** 2 - data.length + 1},
+  ]) assert.throws(() => ref(patch))
+  assert.throws(() => ref({}, data.subarray(0, -1)))
+  assert.throws(() => ref({}, Buffer.alloc(96)))
+  const tagged = Buffer.concat([Buffer.from('ID3\x04\0\0\0\0\0\0'), data])
+  assert.equal(ref({}, tagged).bytes, tagged.length)
+  tagged[6] = 128
+  assert.throws(() => ref({}, tagged))
 })
 
 test('new catalog IDs use data-only payloads and reject invalid models, tracks, grades and credits', () => {
