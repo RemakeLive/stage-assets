@@ -136,7 +136,7 @@ async function checkCatalog() {
       assert.equal(actual.objects.length, n + 3)
     }
     await close()
-    await button('Browse kit ↓').click()
+    await page.locator('section.trazo').getByRole('button', { name: 'Browse kit ↓', exact: true }).click()
     assert.equal(
       await page.locator('article').count(),
       costa.filter((a) => a.id.startsWith('costa-trazo')).length,
