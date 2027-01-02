@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Infinite zoom · Stage Assets</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#e9e6de;color:#26221a;font:14px/1.35 system-ui,sans-serif}
+    canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}
+    canvas:active{cursor:grabbing}
+    header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;padding:28px 4vw;pointer-events:none}
+    header{top:0;justify-content:space-between;background:linear-gradient(#e9e6ded9,transparent)}
+    h1{margin:3px 0;font:400 clamp(27px,3vw,42px)/1.05 Georgia,serif;letter-spacing:-.04em}
+    small{font-size:10px;letter-spacing:.21em;text-transform:uppercase;font-weight:600}
+    footer{bottom:0;justify-content:center;background:linear-gradient(transparent,#e9e6ded9)}
+    nav,section{display:flex;align-items:center;gap:8px;pointer-events:auto}
+    button,select,a{background:#fffdf7;color:#26221a;border-radius:9px;border:1px solid #ffffff50;font:inherit;font-weight:500;cursor:pointer;padding:10px 14px;text-decoration:none}
+    button:hover,select:hover,a:hover{background:#f3ecdc}
+    button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b3542e;outline-offset:2px}
+    #play{min-width:76px;color:#fffdf7;background:#26221a}
+    #play:hover{background:#454033}
+    input{accent-color:#b3542e;width:clamp(90px,26vw,470px);cursor:pointer}
+    output{font-variant-numeric:tabular-nums;min-width:86px;text-align:right;text-shadow:0 1px 4px #e9e6de}
+    .clean header,.clean footer{display:none}
+    #status{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);background:#fffdf7ee;padding:16px 26px;border-radius:10px}
+    #status:empty{display:none}
+    @media(max-width:820px){
+      header,footer{padding:18px 14px}
+      nav{align-items:end;flex-direction:column}
+      footer{flex-wrap:wrap;gap:9px}
+      section{order:-1;width:100%;justify-content:center}
+      input{flex:1;max-width:470px}
+      button,a,select{font-size:13px;padding:10px}
+    }
+    @media(max-width:420px){footer{gap:5px} small{font-size:9px}}
+  </style>
+</head>
+<body>
+  <canvas aria-label="Infinite zoom: Nido apartment nested inside itself. Drag to orbit."></canvas>
+  <header>
+    <div><small>Costa / Modular buildings</small><h1>Nido inside Nido</h1></div>
+    <nav>
+      <select id="building" aria-label="Building">
+        <option value="costa-nido-shell">Nido · apartment shell</option>
+        <option value="costa-alto-frame">Alto · timber frame</option>
+        <option value="cottage">Village cottage</option>
+        <option value="costa-villa-shell">Casa Mirador · shell</option>
+      </select>
+      <a href="../">Asset library</a>
+    </nav>
+  </header>
+  <footer>
+    <section>
+      <button id="play">Pause</button>
+      <input id="time" aria-label="Zoom cycle" min="0" max="7000" step="1" value="0" type="range">
+      <output for="time" id="clock">0%</output>
+    </section>
+    <button id="save">Save PNG</button>
+    <button id="hide" title="Tap the scene or press Escape to restore controls">Hide</button>
+  </footer>
+  <p id="status" role="status">Assembling nested buildings…</p>
+  <script type="module" src="../scripts/costa/zoom.mjs"></script>
+</body>
+</html>

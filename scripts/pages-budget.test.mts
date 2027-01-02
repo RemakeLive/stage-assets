@@ -6,7 +6,8 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-const limit = 970_000_000
+// 1 GiB is the Pages ceiling; the modular packs + compositions add ~47 MB.
+const limit = 1_040_000_000
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 
 function unpackedBytes(path: string): number {

@@ -93,6 +93,7 @@ export async function makeAsset<B extends Uint8Array>([id,name,category,build,le
   const entry:ModelEntry={id,name,category,style,unit:'meter',metersPerUnit:1,license:'CC0-1.0',
     model:id+'.glb',preview:id+'.webp',bytes:glb.length,triangles,draws,size}
   if(digest)entry.sha256=digest(glb)
+  if(category==='Buildings'||category==='Architecture')entry.modular=`compositions/${id}.stage-composition.json`
   const round=(x:number)=>+x.toFixed(6)||0
   const anchor=(y:number):XYZ=>[round(center.x),round(bounds.min.y+y),round(center.z)]
   if(level?.level)entry.lod={source:level.source,level:level.level,position:anchor(level.height)}

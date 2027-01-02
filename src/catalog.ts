@@ -50,6 +50,7 @@ export interface Item {
   placement?: XYZ
   unit?: string
   composition?: string
+  modular?: string
   blocks?: number
   species?: string
   animation?: string

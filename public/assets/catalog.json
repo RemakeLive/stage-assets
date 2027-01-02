@@ -152,7 +152,8 @@
         3,
         1.95
       ],
-      "sha256": "bcdc9dcb4226573d0e562b85e9101a47284053a2e38af8d982d5903aad317697"
+      "sha256": "bcdc9dcb4226573d0e562b85e9101a47284053a2e38af8d982d5903aad317697",
+      "modular": "compositions/cottage.stage-composition.json"
     },
     {
       "id": "townhouse",
@@ -169,7 +170,8 @@
         3.7,
         1.95
       ],
-      "sha256": "b151fb4106f2c411191914def90c7db564a2f2c0331363a6f286f1869a9ebf91"
+      "sha256": "b151fb4106f2c411191914def90c7db564a2f2c0331363a6f286f1869a9ebf91",
+      "modular": "compositions/townhouse.stage-composition.json"
     },
     {
       "id": "workshop",
@@ -186,7 +188,8 @@
         3,
         2.8
       ],
-      "sha256": "3517d35e64c96b623c4fe6078eed4f112b16d0af19b0c36ee31a0e8bac6a1e05"
+      "sha256": "3517d35e64c96b623c4fe6078eed4f112b16d0af19b0c36ee31a0e8bac6a1e05",
+      "modular": "compositions/workshop.stage-composition.json"
     },
     {
       "id": "well",
@@ -786,7 +789,8 @@
         7.5,
         7
       ],
-      "sha256": "f85bfb00c2ea5e7de4f4c7c77d0eacaf6928fe49542f767ffb2f7dba12782db5"
+      "sha256": "f85bfb00c2ea5e7de4f4c7c77d0eacaf6928fe49542f767ffb2f7dba12782db5",
+      "modular": "compositions/voxel-cottage.stage-composition.json"
     },
     {
       "id": "voxel-lodge",
@@ -808,7 +812,8 @@
         10.5,
         8
       ],
-      "sha256": "8f6004e4a8254486482b3bc61cb99cb530b66862e5a519dfcef6e9cb21f9f33b"
+      "sha256": "8f6004e4a8254486482b3bc61cb99cb530b66862e5a519dfcef6e9cb21f9f33b",
+      "modular": "compositions/voxel-lodge.stage-composition.json"
     },
     {
       "id": "voxel-tower",
@@ -830,7 +835,8 @@
         11,
         7
       ],
-      "sha256": "bfdcab9eaedb6701c40703d87883e20cd6be40c3847d0c43eb290f1efdc2cef6"
+      "sha256": "bfdcab9eaedb6701c40703d87883e20cd6be40c3847d0c43eb290f1efdc2cef6",
+      "modular": "compositions/voxel-tower.stage-composition.json"
     },
     {
       "id": "voxel-market",
@@ -852,7 +858,8 @@
         3.5,
         4.5
       ],
-      "sha256": "ff3a777c9d661cf1e2b0c2dd30ec76dd08661f75c56efef833496ee53249859c"
+      "sha256": "ff3a777c9d661cf1e2b0c2dd30ec76dd08661f75c56efef833496ee53249859c",
+      "modular": "compositions/voxel-market.stage-composition.json"
     },
     {
       "id": "voxel-well",
@@ -940,7 +947,8 @@
         8.5,
         7
       ],
-      "sha256": "b5b18ee93852b02f950a36aec1233e82ad0ccf9b2132bcce2f882bbe128c31ab"
+      "sha256": "b5b18ee93852b02f950a36aec1233e82ad0ccf9b2132bcce2f882bbe128c31ab",
+      "modular": "compositions/voxel-smithy.stage-composition.json"
     },
     {
       "id": "voxel-farm",
@@ -1006,7 +1014,8 @@
         8.5,
         9
       ],
-      "sha256": "c1527533069498e544ad9d60d501c06932a78a7eb9e8cf0d0d83b6b8ec319e70"
+      "sha256": "c1527533069498e544ad9d60d501c06932a78a7eb9e8cf0d0d83b6b8ec319e70",
+      "modular": "compositions/voxel-library.stage-composition.json"
     },
     {
       "id": "voxel-animal-pen",
@@ -1094,7 +1103,8 @@
         12,
         9
       ],
-      "sha256": "28aac28cfc7c0f48697b5ac4b8b66394db0996f43f8d8d5ccb3bfd74601a5394"
+      "sha256": "28aac28cfc7c0f48697b5ac4b8b66394db0996f43f8d8d5ccb3bfd74601a5394",
+      "modular": "compositions/voxel-chapel.stage-composition.json"
     },
     {
       "id": "structure-cottage-yard",
@@ -1282,7 +1292,8 @@
         5.09,
         11.8
       ],
-      "sha256": "f24a122d50623f7bcb2e0b08c7c0216ea2b614dff929f969700994d3564bb0a6"
+      "sha256": "f24a122d50623f7bcb2e0b08c7c0216ea2b614dff929f969700994d3564bb0a6",
+      "modular": "compositions/costa-villa.stage-composition.json"
     },
     {
       "id": "costa-villa-shell",
@@ -1302,7 +1313,8 @@
         5.09,
         11.8
       ],
-      "sha256": "af0c229a6af8496a8fd9065b8ed61e4f722764659ea6507027a2e4a1c61a3653"
+      "sha256": "af0c229a6af8496a8fd9065b8ed61e4f722764659ea6507027a2e4a1c61a3653",
+      "modular": "compositions/costa-villa-shell.stage-composition.json"
     },
     {
       "id": "costa-lounge",
@@ -1442,7 +1454,8 @@
         8.252,
         10.534
       ],
-      "sha256": "be78d95661e96cb725b7c2aabf816a0f4aba6ac663c0d002d1370528847ab5ec"
+      "sha256": "be78d95661e96cb725b7c2aabf816a0f4aba6ac663c0d002d1370528847ab5ec",
+      "modular": "compositions/costa-bruma.stage-composition.json"
     },
     {
       "id": "costa-ola",
@@ -1462,7 +1475,8 @@
         20.134,
         12.551
       ],
-      "sha256": "f42d0cec47a196668edbcc0c4987e58d149cec0a00ea835a033ce89533d78d9d"
+      "sha256": "f42d0cec47a196668edbcc0c4987e58d149cec0a00ea835a033ce89533d78d9d",
+      "modular": "compositions/costa-ola.stage-composition.json"
     },
     {
       "id": "costa-ola-cafe",
@@ -1482,7 +1496,8 @@
         5.385,
         9.375
       ],
-      "sha256": "8f409d3a028a07ce761e1044c1aa443eac28cebc4c81fb5e583862de8f989bdb"
+      "sha256": "8f409d3a028a07ce761e1044c1aa443eac28cebc4c81fb5e583862de8f989bdb",
+      "modular": "compositions/costa-ola-cafe.stage-composition.json"
     },
     {
       "id": "costa-ola-pergola",
@@ -1502,7 +1517,8 @@
         2.907,
         4.78
       ],
-      "sha256": "6b094e094b8086e451a25ed595a9eec0ae09ecd60a6c45aa1dc8ca9d238ab00c"
+      "sha256": "6b094e094b8086e451a25ed595a9eec0ae09ecd60a6c45aa1dc8ca9d238ab00c",
+      "modular": "compositions/costa-ola-pergola.stage-composition.json"
     },
     {
       "id": "costa-nacar",
@@ -1820,7 +1836,8 @@
         4.29,
         5.4
       ],
-      "sha256": "b3a2aa071e5c50801f281623a84c9508748e390fc84a70c28a5d060051ee30e2"
+      "sha256": "b3a2aa071e5c50801f281623a84c9508748e390fc84a70c28a5d060051ee30e2",
+      "modular": "compositions/costa-stair.stage-composition.json"
     },
     {
       "id": "costa-rail",
@@ -1840,7 +1857,8 @@
         1.05,
         0.095
       ],
-      "sha256": "7915196ab1c8f90a970c830c3b6a14dc0a8f213a0912fbb2144b0c1031f7c610"
+      "sha256": "7915196ab1c8f90a970c830c3b6a14dc0a8f213a0912fbb2144b0c1031f7c610",
+      "modular": "compositions/costa-rail.stage-composition.json"
     },
     {
       "id": "costa-window",
@@ -1860,7 +1878,8 @@
         2.4,
         0.32
       ],
-      "sha256": "e514ad4ad48f633a4f4aa935c8a8ffde137f58b9118dd4f26575d3c9816e5c95"
+      "sha256": "e514ad4ad48f633a4f4aa935c8a8ffde137f58b9118dd4f26575d3c9816e5c95",
+      "modular": "compositions/costa-window.stage-composition.json"
     },
     {
       "id": "costa-door",
@@ -1880,7 +1899,8 @@
         3,
         0.32
       ],
-      "sha256": "d7482dde5e61527ca6dab153ce822d681a434c1dba44df6848e0c3396039fee7"
+      "sha256": "d7482dde5e61527ca6dab153ce822d681a434c1dba44df6848e0c3396039fee7",
+      "modular": "compositions/costa-door.stage-composition.json"
     },
     {
       "id": "costa-vanity",
@@ -2040,7 +2060,8 @@
         3.52,
         12.551
       ],
-      "sha256": "d3d2dc70d4ea370b0df8eb4143b9f2ae9db65da655ea5bdb12bc99f2b506b9c0"
+      "sha256": "d3d2dc70d4ea370b0df8eb4143b9f2ae9db65da655ea5bdb12bc99f2b506b9c0",
+      "modular": "compositions/costa-ola-residence.stage-composition.json"
     },
     {
       "id": "costa-ola-furnished",
@@ -2060,7 +2081,8 @@
         20.134,
         12.551
       ],
-      "sha256": "f3313df1ea933dde7e9bcbc65a0055e79fc03befc41561fd240684ffb91fef94"
+      "sha256": "f3313df1ea933dde7e9bcbc65a0055e79fc03befc41561fd240684ffb91fef94",
+      "modular": "compositions/costa-ola-furnished.stage-composition.json"
     },
     {
       "id": "costa-bay",
@@ -2105,7 +2127,8 @@
         0,
         -0.25,
         0
-      ]
+      ],
+      "modular": "compositions/costa-lumbre-shell.stage-composition.json"
     },
     {
       "id": "costa-lumbre-salon",
@@ -2259,7 +2282,8 @@
           -0.25,
           0
         ]
-      }
+      },
+      "modular": "compositions/costa-lumbre-home.stage-composition.json"
     },
     {
       "id": "costa-miga",
@@ -2284,7 +2308,8 @@
         0.02565,
         -0.15,
         0.026146
-      ]
+      ],
+      "modular": "compositions/costa-miga.stage-composition.json"
     },
     {
       "id": "costa-miga-bakery",
@@ -2409,7 +2434,8 @@
         0,
         0,
         0.535
-      ]
+      ],
+      "modular": "compositions/costa-portal.stage-composition.json"
     },
     {
       "id": "costa-alameda",
@@ -2459,7 +2485,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-horizonte.stage-composition.json"
     },
     {
       "id": "costa-savia",
@@ -2582,7 +2609,8 @@
         0,
         -0.293,
         0.946
-      ]
+      ],
+      "modular": "compositions/costa-nido-shell.stage-composition.json"
     },
     {
       "id": "costa-nido-slider",
@@ -2607,7 +2635,8 @@
         -0.568,
         0,
         0.04775
-      ]
+      ],
+      "modular": "compositions/costa-nido-slider.stage-composition.json"
     },
     {
       "id": "costa-nido-sash",
@@ -2632,7 +2661,8 @@
         0,
         0,
         0.018
-      ]
+      ],
+      "modular": "compositions/costa-nido-sash.stage-composition.json"
     },
     {
       "id": "costa-nido-veranda",
@@ -2657,7 +2687,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-nido-veranda.stage-composition.json"
     },
     {
       "id": "costa-nido-screen",
@@ -2682,7 +2713,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-nido-screen.stage-composition.json"
     },
     {
       "id": "costa-nido-rail",
@@ -3136,7 +3168,8 @@
           -0.293,
           1.030098
         ]
-      }
+      },
+      "modular": "compositions/costa-nido-flat.stage-composition.json"
     },
     {
       "id": "costa-alto-site",
@@ -3211,7 +3244,8 @@
         -0.1275,
         -3.355907,
         2.925
-      ]
+      ],
+      "modular": "compositions/costa-alto-piers.stage-composition.json"
     },
     {
       "id": "costa-alto-grove",
@@ -3261,7 +3295,8 @@
         0,
         -0.25,
         0
-      ]
+      ],
+      "modular": "compositions/costa-alto-floor.stage-composition.json"
     },
     {
       "id": "costa-alto-walls",
@@ -3286,7 +3321,8 @@
         0.008517,
         0,
         0.000441
-      ]
+      ],
+      "modular": "compositions/costa-alto-walls.stage-composition.json"
     },
     {
       "id": "costa-alto-lights",
@@ -3311,7 +3347,8 @@
         0.012311,
         3.17803,
         0
-      ]
+      ],
+      "modular": "compositions/costa-alto-lights.stage-composition.json"
     },
     {
       "id": "costa-alto-pivot",
@@ -3336,7 +3373,8 @@
         -0.0105,
         0,
         0.63975
-      ]
+      ],
+      "modular": "compositions/costa-alto-pivot.stage-composition.json"
     },
     {
       "id": "costa-alto-frame",
@@ -3361,7 +3399,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-alto-frame.stage-composition.json"
     },
     {
       "id": "costa-alto-roof",
@@ -3386,7 +3425,8 @@
         0,
         2.675,
         0.175
-      ]
+      ],
+      "modular": "compositions/costa-alto-roof.stage-composition.json"
     },
     {
       "id": "costa-alto-rain",
@@ -3411,7 +3451,8 @@
         0,
         -0.3,
         0.175
-      ]
+      ],
+      "modular": "compositions/costa-alto-rain.stage-composition.json"
     },
     {
       "id": "costa-alto-deck",
@@ -3436,7 +3477,8 @@
         0,
         -0.25,
         7
-      ]
+      ],
+      "modular": "compositions/costa-alto-deck.stage-composition.json"
     },
     {
       "id": "costa-alto-pool",
@@ -3461,7 +3503,8 @@
         4.2,
         -1.8,
         7
-      ]
+      ],
+      "modular": "compositions/costa-alto-pool.stage-composition.json"
     },
     {
       "id": "costa-alto-grill",
@@ -3615,7 +3658,8 @@
           -6.45,
           0
         ]
-      }
+      },
+      "modular": "compositions/costa-alto-medium.stage-composition.json"
     },
     {
       "id": "costa-alto-distant",
@@ -3644,7 +3688,8 @@
           -6.45,
           0
         ]
-      }
+      },
+      "modular": "compositions/costa-alto-distant.stage-composition.json"
     },
     {
       "id": "costa-patio-court",
@@ -3819,7 +3864,8 @@
         0,
         3.79,
         -8.15475
-      ]
+      ],
+      "modular": "compositions/costa-patio-residence.stage-composition.json"
     },
     {
       "id": "costa-patio-landing",
@@ -3844,7 +3890,8 @@
         0,
         4,
         -9.624
-      ]
+      ],
+      "modular": "compositions/costa-patio-landing.stage-composition.json"
     },
     {
       "id": "costa-patio-club",
@@ -3869,7 +3916,8 @@
         0,
         16.5615,
         -7.282
-      ]
+      ],
+      "modular": "compositions/costa-patio-club.stage-composition.json"
     },
     {
       "id": "costa-patio-arc",
@@ -3894,7 +3942,8 @@
         0,
         -0.208,
         0.2575
-      ]
+      ],
+      "modular": "compositions/costa-patio-arc.stage-composition.json"
     },
     {
       "id": "costa-patio-veil",
@@ -3919,7 +3968,8 @@
         0,
         -0.208,
         0.222
-      ]
+      ],
+      "modular": "compositions/costa-patio-veil.stage-composition.json"
     },
     {
       "id": "costa-patio-niche",
@@ -3944,7 +3994,8 @@
         0,
         -0.2095,
         -0.0695
-      ]
+      ],
+      "modular": "compositions/costa-patio-niche.stage-composition.json"
     },
     {
       "id": "costa-patio-winter",
@@ -3969,7 +4020,8 @@
         0,
         -0.208,
         0.02475
-      ]
+      ],
+      "modular": "compositions/costa-patio-winter.stage-composition.json"
     },
     {
       "id": "costa-patio-arcade",
@@ -3994,7 +4046,8 @@
         -19.419,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-patio-arcade.stage-composition.json"
     },
     {
       "id": "costa-patio-portal",
@@ -4019,7 +4072,8 @@
         0,
         0,
         0.57275
-      ]
+      ],
+      "modular": "compositions/costa-patio-portal.stage-composition.json"
     },
     {
       "id": "costa-patio-bay",
@@ -4044,7 +4098,8 @@
         0,
         0,
         0.1925
-      ]
+      ],
+      "modular": "compositions/costa-patio-bay.stage-composition.json"
     },
     {
       "id": "costa-patio-podium",
@@ -4069,7 +4124,8 @@
         0,
         -0.2,
         -8
-      ]
+      ],
+      "modular": "compositions/costa-patio-podium.stage-composition.json"
     },
     {
       "id": "costa-patio-stair",
@@ -4094,7 +4150,8 @@
         -2.299,
         0.000667,
         -10.7715
-      ]
+      ],
+      "modular": "compositions/costa-patio-stair.stage-composition.json"
     },
     {
       "id": "costa-patio-lift",
@@ -4119,7 +4176,8 @@
         1.71,
         0,
         -11.85475
-      ]
+      ],
+      "modular": "compositions/costa-patio-lift.stage-composition.json"
     },
     {
       "id": "costa-patio-post",
@@ -4194,7 +4252,8 @@
         0,
         -0.2,
         0
-      ]
+      ],
+      "modular": "compositions/costa-patio-atelier.stage-composition.json"
     },
     {
       "id": "costa-patio-materials",
@@ -4294,7 +4353,8 @@
         0,
         0,
         -0.05125
-      ]
+      ],
+      "modular": "compositions/costa-patio-dock.stage-composition.json"
     },
     {
       "id": "costa-patio-carga",
@@ -4344,7 +4404,8 @@
         0,
         -0.3,
         3.5
-      ]
+      ],
+      "modular": "compositions/costa-patio-edge.stage-composition.json"
     },
     {
       "id": "costa-patio-medium",
@@ -4373,7 +4434,8 @@
           -0.302,
           3.5
         ]
-      }
+      },
+      "modular": "compositions/costa-patio-medium.stage-composition.json"
     },
     {
       "id": "costa-patio-distant",
@@ -4402,7 +4464,8 @@
           -0.302,
           3.5
         ]
-      }
+      },
+      "modular": "compositions/costa-patio-distant.stage-composition.json"
     },
     {
       "id": "costa-kiri-floor",
@@ -4427,7 +4490,8 @@
         0,
         -0.26,
         0
-      ]
+      ],
+      "modular": "compositions/costa-kiri-floor.stage-composition.json"
     },
     {
       "id": "costa-kiri-walls",
@@ -4452,7 +4516,8 @@
         0,
         0,
         0.046891
-      ]
+      ],
+      "modular": "compositions/costa-kiri-walls.stage-composition.json"
     },
     {
       "id": "costa-kiri-glass",
@@ -4477,7 +4542,8 @@
         0,
         0,
         -0.00475
-      ]
+      ],
+      "modular": "compositions/costa-kiri-glass.stage-composition.json"
     },
     {
       "id": "costa-kiri-rooms",
@@ -4502,7 +4568,8 @@
         5.175,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-kiri-rooms.stage-composition.json"
     },
     {
       "id": "costa-kiri-moon",
@@ -4527,7 +4594,8 @@
         0,
         0,
         0.066
-      ]
+      ],
+      "modular": "compositions/costa-kiri-moon.stage-composition.json"
     },
     {
       "id": "costa-kiri-rail",
@@ -4552,7 +4620,8 @@
         0,
         0,
         0.008
-      ]
+      ],
+      "modular": "compositions/costa-kiri-rail.stage-composition.json"
     },
     {
       "id": "costa-kiri-shoji",
@@ -4577,7 +4646,8 @@
         0,
         0,
         0.0025
-      ]
+      ],
+      "modular": "compositions/costa-kiri-shoji.stage-composition.json"
     },
     {
       "id": "costa-kiri-cocoon",
@@ -4627,7 +4697,8 @@
         0.048,
         0,
         -0.2035
-      ]
+      ],
+      "modular": "compositions/costa-kiri-linings.stage-composition.json"
     },
     {
       "id": "costa-kiri-acer",
@@ -4852,7 +4923,8 @@
         0,
         2.8,
         0
-      ]
+      ],
+      "modular": "compositions/costa-kiri-canopy.stage-composition.json"
     },
     {
       "id": "costa-kiri-sedum",
@@ -4902,7 +4974,8 @@
         0,
         -0.26,
         0
-      ]
+      ],
+      "modular": "compositions/costa-kiri-rain.stage-composition.json"
     },
     {
       "id": "costa-kiri-medium",
@@ -4931,7 +5004,8 @@
           -0.608,
           0
         ]
-      }
+      },
+      "modular": "compositions/costa-kiri-medium.stage-composition.json"
     },
     {
       "id": "costa-kiri-distant",
@@ -4960,7 +5034,8 @@
           -0.608,
           0
         ]
-      }
+      },
+      "modular": "compositions/costa-kiri-distant.stage-composition.json"
     },
     {
       "id": "costa-trazo-plinth",
@@ -4985,7 +5060,8 @@
         0,
         -0.26,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-plinth.stage-composition.json"
     },
     {
       "id": "costa-trazo-north",
@@ -5010,7 +5086,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-north.stage-composition.json"
     },
     {
       "id": "costa-trazo-west",
@@ -5035,7 +5112,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-west.stage-composition.json"
     },
     {
       "id": "costa-trazo-east",
@@ -5060,7 +5138,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-east.stage-composition.json"
     },
     {
       "id": "costa-trazo-entrance",
@@ -5085,7 +5164,8 @@
         0,
         0,
         0.3705
-      ]
+      ],
+      "modular": "compositions/costa-trazo-entrance.stage-composition.json"
     },
     {
       "id": "costa-trazo-flight",
@@ -5110,7 +5190,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-flight.stage-composition.json"
     },
     {
       "id": "costa-trazo-deck",
@@ -5135,7 +5216,8 @@
         0,
         -0.2,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-deck.stage-composition.json"
     },
     {
       "id": "costa-trazo-guard",
@@ -5160,7 +5242,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-guard.stage-composition.json"
     },
     {
       "id": "costa-trazo-return",
@@ -5185,7 +5268,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-return.stage-composition.json"
     },
     {
       "id": "costa-trazo-ridge",
@@ -5210,7 +5294,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-ridge.stage-composition.json"
     },
     {
       "id": "costa-trazo-sunrise",
@@ -5235,7 +5320,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-sunrise.stage-composition.json"
     },
     {
       "id": "costa-trazo-sunset",
@@ -5260,7 +5346,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-sunset.stage-composition.json"
     },
     {
       "id": "costa-trazo-bedroom",
@@ -5285,7 +5372,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-bedroom.stage-composition.json"
     },
     {
       "id": "costa-trazo-spa",
@@ -5310,7 +5398,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-spa.stage-composition.json"
     },
     {
       "id": "costa-trazo-backdrop",
@@ -5335,7 +5424,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-backdrop.stage-composition.json"
     },
     {
       "id": "costa-trazo-loggia",
@@ -5360,7 +5450,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-loggia.stage-composition.json"
     },
     {
       "id": "costa-trazo-balcony",
@@ -5385,7 +5476,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-balcony.stage-composition.json"
     },
     {
       "id": "costa-trazo-side",
@@ -5410,7 +5502,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-side.stage-composition.json"
     },
     {
       "id": "costa-trazo-canopy",
@@ -5435,7 +5528,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "modular": "compositions/costa-trazo-canopy.stage-composition.json"
     },
     {
       "id": "costa-trazo-medium",
@@ -5464,7 +5558,8 @@
           -0.608,
           0
         ]
-      }
+      },
+      "modular": "compositions/costa-trazo-medium.stage-composition.json"
     },
     {
       "id": "costa-trazo-distant",
@@ -5493,7 +5588,8 @@
           -0.608,
           0
         ]
-      }
+      },
+      "modular": "compositions/costa-trazo-distant.stage-composition.json"
     },
     {
       "id": "hanami-sakura",
@@ -6135,7 +6231,8 @@
         0,
         -0.005,
         0.05175
-      ]
+      ],
+      "modular": "compositions/hanami-tea.stage-composition.json"
     },
     {
       "id": "hanami-voxel-bridge",
@@ -8422,5 +8519,33 @@
       "shots": 6,
       "sha256": "3837ce3fbfb94ea027b18872e3810e9156a0c15745cb4fe89c6062b8922854f1"
     }
-  ]
+  ],
+  "modules": {
+    "index": "modules.json",
+    "compositions": "compositions.json",
+    "materials": "modules/materials.json",
+    "shards": 16,
+    "packs": {
+      "pack-00.bin": 1878602,
+      "pack-01.bin": 2007841,
+      "pack-02.bin": 1874319,
+      "pack-03.bin": 1724421,
+      "pack-04.bin": 1773190,
+      "pack-05.bin": 1679932,
+      "pack-06.bin": 1748076,
+      "pack-07.bin": 1647858,
+      "pack-08.bin": 1699993,
+      "pack-09.bin": 1672622,
+      "pack-10.bin": 1718471,
+      "pack-11.bin": 1581717,
+      "pack-12.bin": 1602687,
+      "pack-13.bin": 1659913,
+      "pack-14.bin": 1561855,
+      "pack-15.bin": 1524602
+    },
+    "moduleCount": 78095,
+    "placementCount": 355157,
+    "uniqueTriangles": 486966,
+    "textures": 48
+  }
 }

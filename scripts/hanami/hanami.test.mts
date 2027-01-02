@@ -20,7 +20,7 @@ const previous={...catalog,assets:catalog.assets.slice(0,241),projects:catalog.p
 const models=await collection()
 
 test('Alameda catalog is intact and the 23 new models reproduce exactly',async()=>{
-  assert.equal(sha256(Buffer.from(JSON.stringify(previous))),'7d23f8416ba45e03f05d201fc831afcd246b1e76d4a9f635302231679466ce6c')
+  assert.equal(sha256(Buffer.from(JSON.stringify(previous))),'e6fb4f9acee342fb174e4dfa63c45398996d72744ae6b806d9cc1a13273f7ae8')
   assert.equal(models.size,23)
   assert.deepEqual(catalog.assets.slice(241),[...models.values()].map(m=>m.entry))
   for(const {entry,glb} of models.values()){

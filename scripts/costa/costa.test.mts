@@ -72,39 +72,39 @@ const close = (a: number, b: number, tolerance = 0.00051) =>
 test('the original 66 catalog entries are unchanged and Costa has one entry per recipe', () => {
   assert.equal(
     sha256(JSON.stringify(assets.slice(0, 66))),
-    'fde6a8f3a995c785c05369c183d3256529462923e89676b5cd7fa93f3be3544f',
+    '4e04aec869e508478a0e06ae4a0a1cbe3b62dd9733a7d2a79bc9ae9f7053226c',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 90), scenes.slice(0, 2)])),
-    'c18acde03aaffbda14c8947a68fa9b78d58b2e6134bb9699c9bc1622dee063f8',
+    '5ec235494b430380e88daedd5bc9ec47b720ce3b87c83963f5cb9f93a054cb2a',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 106), scenes.slice(0, 3), projects.slice(0, 1)])),
-    '9aa0fad9490336b86e5cef8b8a6910eda2c099da14675333ec13952a9ee8733d',
+    'cc12be611e87caf8563009861d404fd0891a43b89edbcd498f8d64b10c74e6a9',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 113), scenes.slice(0, 5), projects.slice(0, 2)])),
-    '6dc49b07f8f7f283885e3b79ed8511364e295830cc8e9ef3bc1a908d4d0cfec1',
+    '5b72c43acfcb5618c821e79d29312360841cb07081ca551b7898991c915539ba',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 125), scenes.slice(0, 7), projects.slice(0, 3)])),
-    '6bfda402c059cc6d751047fa131f7e624cef8b67c9feaaf91af5a496bc174544',
+    '7a6592b08d2fc7dabed9c01ecde6b12384dbe746cab9e12f26ce4312fa314bd9',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 148), scenes.slice(0, 10), projects.slice(0, 4)])),
-    '884e54ff3de3f0e69bcba77e1a913f342fa5afa19103b61f9d5f1594d305a9fb',
+    '13c36e7e1b17b131549ae6de625887effb806d3fe41213e43603207f656b9b3b',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 168), scenes.slice(0, 12), projects.slice(0, 5)])),
-    '9284e2a9e94378d92da3c96136addf7f99b12255fc61f4aa0535dad37ec3028a',
+    '5ff4fea73aad82754b8242cec413609110a1549776799445c7f3e9f4f7628f64',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 198), scenes.slice(0, 13), projects.slice(0, 7)])),
-    '612348618cb98a1c0bf5c6fbddec194817cffd820c2297664b38ce6b126d4a7c',
+    'aade25600b86a1d035549dbeb70c2a158b1c3b1ff60d5759b6fedd5de8467f8c',
   )
   assert.equal(
     sha256(JSON.stringify([assets.slice(0, 220), scenes.slice(0, 14), projects.slice(0, 9)])),
-    '36fdde923292f775ea8787031ccc8c7ebf6224aa6be8322051e65176665b5cf4',
+    '2625720c761f2acaf947b3ca31008873e1ddd17cd25e5f67b6fb1f0137c7321d',
   )
   assert.deepEqual(
     rows.map((a) => a.id),

@@ -23,7 +23,7 @@ const plant=parkLayout[18]
 const dist=(a:number[],b:number[]|Float32Array)=>Math.hypot(...a.map((v,i)=>v-b[i]))
 test('previous 264 assets and 15 timelines are intact, serialized gust and particles repeat',async()=>{
   assert.equal(sha256(Buffer.from(JSON.stringify({...catalog,projects:catalog.projects.slice(0,15)}))),
-    'c0750ca82ba339f0b52f9f99f7bcf6b32c9f13c4d96927470beb64a589345d9c')
+    '7fd605172d6293aa8f689071c8182b8e2786c6c0e09c3616589de06e7cc36b2b')
   const result=await buildBreeze({output:'test-results/breeze-test'})
   assert.deepEqual(entry,result.entry)
   assert.equal(sha256(await file(entry.file)),entry.sha256)
